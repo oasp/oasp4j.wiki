@@ -24,22 +24,25 @@ For test automation we use http://junit.org/[JUnit]. Further we are using accord
 == Integration Levels
 There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a “module” may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision, what and how to test automatically.
 
-The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture] that helps us to define four different integration levels, numbered from one to four. Each of these integration levels may be object of automated test. 
-The server side code consists of three layers and cross-cutting components. For testing purposes, it is also important, to distinguish between application code and 3rd party code. Application-code is all code that is created for the application. 3rd party code includes all external tools and frameworks, e.g. Hibernate and Spring (see also https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[“Technology stack”]). The layers and cross-cutting components usually contain both kinds of code.
-
-image::https://raw.githubusercontent.com/wiki/oasp/oasp4j/images/integration-levels.png[Integration Levels]
+The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture] that helps us to define four different integration levels, numbered from one to four. The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure-components you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a tradeoff between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project.
 
 The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, the boxes around this integration level must be replaced by placeholders and drivers.
 
+image::https://raw.githubusercontent.com/wiki/oasp/oasp4j/images/integration-levels.png[Integration Levels]
+
+Note that the server side code consists of three layers and cross-cutting components. For testing purposes, it is also important, to distinguish between application code and 3rd party code. Application-code is all code that is created for the application. 3rd party code includes all external tools and frameworks, e.g. Hibernate and Spring (see also https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[“Technology stack”]). The layers and cross-cutting components usually contain both kinds of code.
+
 External systems do not belong to any integration level. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by placeholders/drivers in all automated tests. An exception may be external systems that are fully under control of the own development team.
-The following chapters describe the four integration levels. Note that there also client-side  module-, component- and integration-tests. These are described in the https://github.com/oasp/oasp4js/wiki/guide-testing[OASP4JS-Wiki].
+The following chapters describe the four integration levels. 
+
+There are also client-side  module- and integration-tests. These are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
 
 === Level 1: Module Test
 The goal of module test is to provide fast feedback to the developer. Consequently, module tests must not have any interaction with the client, the file system or the database.
 
 The focus of module test is on the logical layer. Data access layer and service layer are replaced by placeholders/drivers. An exception may be helper classes that are located in the data access or the service layer that do not interact with clients, file system and the database. If there is code within the crosscutting components that is worth to be tested, it also can be tested isolated within module test. 
 
-We recommend to have separate module tests for the pure application code without 3rd party code and module tests that integrate application and 3rd party code. The goal of the latter kind of module test is to prove, that the application code uses 3rd party code in the right way and that 3rd party tools and frameworks are configured correctly. For example, often Spring configuration is very complex, so it should be tested, if all objects are connected and initialized correctly. 
+We recommend having separate module tests for the pure application code without 3rd party code and module tests that integrate application and 3rd party code. The goal of the latter kind of module test is to prove, that the application code uses 3rd party code in the right way and that 3rd party tools and frameworks are configured correctly. For example, often Spring configuration is very complex, so it should be tested, if all objects are connected and initialized correctly. 
 
 === Level 2: Component Test
 Component testing means to test the logical layer together with the data access layer of one or more business components. Interaction with filesystem and database is also allowed in this integration level, but still there must not be any interaction via Http.  To avoid HTTP-communication, drivers and placeholders for external systems have to be located within the same virtual machine the test runs in. The service layer also has to be replaced by drivers/placeholders.
@@ -50,8 +53,17 @@ If there are crosscutting components that interact with the database or filesyst
 === Level 3: Integration Test
 Integration test cases run against the HTTP interface of the application. This means that they simulate a client (UI, batch or service consumer). Service providers  are simulated by placeholder, but these placeholders must be located outside the own virtual machine and accessed via HTTP.
 
-=== Level 4: Automated System Test
+=== Level 4: System Test
 The goal of system tests is to test the system as a whole against its official interfaces: Its UI and batches. Only External systems are simulated by drivers/placeholders outside the own virtual machine. 
+
+The OASP does only give advices for automated system test. In nearly every project there must be a manual system test, too. But this manual system test is not in OASP’s scope.
+
+== Deployment Pipeline
+
+A deployment pipeline is a semi-automated process that gets software-changes from version control into production. It contains several validation steps, e.g. automated tests of all integration levels.
+Because OASP4J should fit to different project types – from agile to waterfall – it does not define a standard deployment pipeline. But we recommend to define such a deployment pipeline explicitly for each project and to find the right place in it for each type of test. 
+
+For that purpose, it is advisable to have fast running test suite that gives as much confidence as possible without needing too much time and too much infrastructure. This test suite should run in an early stage of your deployment pipeline. Maybe the developer should run it even before he/she checked in the code. Usually lower integration levels are more suitable for this test suite than higher integration levels.
 
 == Test Coverage
 We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Please always keep in mind that the only reliable message of a code coverage of +X%+ is that +(100-X)%+ of the code is entirely untested. It does not say anything about the quality of the tests or the software though it often relates to it.
