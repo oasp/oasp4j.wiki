@@ -20,3 +20,5 @@ Contributions and improvements to the documentation are welcome. However, you sh
 * If you want to contribute larger changes (beyond fixing a typo or a link please) consider to get in contact with the community (by creating an https://github.com/oasp/oasp4j/issue[issue]) before getting started. You do not want to write complete chapters and then get your work rejected afterwards.
 * Please consult the https://github.com/oasp/oasp-docgen/wiki#guidelines[DocGen manual] as we are using DocGen
 to generate the documentation starting from link:oasp4j[].
+
+If you consider all the aspects above you can just edit this wiki (in oasp-forge, see above) if you have a https://github.com/join[github-account].
