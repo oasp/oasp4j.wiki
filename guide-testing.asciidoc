@@ -25,6 +25,7 @@ For testing entire components or integrations we recommend to use http://docs.sp
 
 == Placeholder
 TODO
+
 === Mocking
 TODO
 
