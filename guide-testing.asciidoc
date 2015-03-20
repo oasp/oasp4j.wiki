@@ -26,7 +26,7 @@ In order to mock remote connections we use http://wiremock.org/[wiremock].
 For testing entire components or integrations we recommend to use http://docs.spring.io/spring/docs/current/spring-framework-reference/html/testing.html#integration-testing[spring-test]. 
 
 ----
-*REVIEW JoeDoe:* Warum AssertJ? AssertJ ist ok, Hamcrest ist bei JUnit eingebaut und hat den Vorteil, nicht noch ein weiteres zu beherrschendes Tool mit in den Stack integreiren zu müssen. Vorschlag: Alternativ hier beide erwähnen und nennen, "Strictly doing" engt unnötig ein.
+*REVIEW JoeDoe:* Why AssertJ? AssertJ itself is ok, but Hamcrest is already part of JUnit. Suggesting yet antother framework blows up the stack with no further benefit. "Strictly doing" is very tight statement, why not mention and discuss this as an alternative here?
 ----
 
 
