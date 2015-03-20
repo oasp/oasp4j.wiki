@@ -64,6 +64,10 @@ A module test is testing a single classes or at least a small set of classes in 
 *REVIEW JoeDoe:* I agree with JH - subject of module test is self written code that will amost always rely and use 3rd party code that can not get factored out, a clear module test would not test the spring configuration at all, also i would consider to have DAO tests against a database still being module tests (but component tests when integration of logic and data access leyr is adressed) - better to focus on what to test here, like module tests are white boy tests and should depend on developers insight of the implementation and not just focus on the API interface
 ----
 
+----
+*REVIEW MG:* For me, it is Ok to remove the following section as recommended by JH. But I disagree with JoeDoes proposal to let the DAO-tests part of this integration level. The question is: What is the main criterion for seperating the integration levels. If we use the amount of infrastructure as main criterion, then the first integration level should be clearly without database. I know that the integration levels' names are problematical. Maybe we should call them just "level 1", "level 2" and so on.
+----
+
 We recommend having separate module tests for the pure application code without 3rd party code and module tests that integrate application and 3rd party code. The goal of the latter kind of module test is to prove, that the application code uses 3rd party code in the right way and that 3rd party tools and frameworks are configured correctly. For example, often Spring configuration is very complex, so it should be tested, if all objects are connected and initialized correctly. 
 
 === Component Test
@@ -72,6 +76,11 @@ We recommend having separate module tests for the pure application code without 
 *REVIEW JoeDoe:* The term component is well defined in OASP. Here Components address a different topic. This is confusing. For me a componnent is DAO and Logic and service , all other components are factored out. moving to integration tests all components are adressed (= the system of integrated and tested components). 
 
 Also i think that both component and integration tests are to be executed in a real server - go to use the real environment as early as possible and not in the end. Arquillian supports this (and thats why its needed) , as far as its not part of the test stack yet (see my mail about it) its ok so far.
+----
+----
+*REVIEW MG:* JoeDoe is right - in the OASP architecture the term "component" is defined in another way as on this wiki page. This is one more argument for removing the long names of integration levels and for just calling them "level 1", "level 2" and so on, unless somebody has better suggestions...
+
+Testing level 2 on a real server would make the testing infrastructure more complecated and tests slower. It is the purpose of level 3 tests to test the real infrastructure. The integration levels do not implicate an order, in which they are written and executed. If infrastructure is critical, level 3 tests should be created as early as possible. This should be mentioned in the text.
 ----
 
 A _component test_ (integration level 2) aims to test components or component parts as a unit.
