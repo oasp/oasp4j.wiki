@@ -67,6 +67,13 @@ A module test is testing a single classes or at least a small set of classes in 
 We recommend having separate module tests for the pure application code without 3rd party code and module tests that integrate application and 3rd party code. The goal of the latter kind of module test is to prove, that the application code uses 3rd party code in the right way and that 3rd party tools and frameworks are configured correctly. For example, often Spring configuration is very complex, so it should be tested, if all objects are connected and initialized correctly. 
 
 === Component Test
+
+----
+*REVIEW JoeDoe:* The term component is well defined in OASP. Here Components address a different topic. This is confusing. For me a componnent is DAO and Logic and service , all other components are factored out. moving to integration tests all components are adressed (= the system of integrated and tested components). 
+
+Also i think that both component and integration tests are to be executed in a real server - go to use the real environment as early as possible and not in the end. Arquillian supports this (and thats why its needed) , as far as its not part of the test stack yet (see my mail about it) its ok so far.
+----
+
 A _component test_ (integration level 2) aims to test components or component parts as a unit.
 These tests typically run with a (light-weight) infrastructure such as spring-test and can access resources such as a database (e.g. for DAO tests).
 Further, no remote communication is intended here. Access to external systems shall be replaced by a xref:placeholder[].
