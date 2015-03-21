@@ -54,23 +54,37 @@ The following chapters describe the four integration levels.
 There are also client-side  module- and integration-tests. These are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Ein tabellarischer Aufbau statt dem Fliesstext ist hier vielleicht hilfreich das auch implikationen aufzeigt: 
+
+* ANSWER FROM MG * Do you mean one column per integration level? This would be difficult to read. Or do you want to define attributes (number, name, goal, tools,...) and one table per integration level that allocates values to these attributes? To give the integration level description more structure may be a good idea, but please not a table. Maybe we can describe them in a list as follows:
+- Name: Module test
+- Goal: Ensure that....
+- Tools:....
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Das die layer von links nach rechts gehen finde ich gewöhnungsbedürfdtig, die alte orientierung (service layer über logic über Data access) finde ich einleuchtender
+
+*ANSWER FROM MG: As the layers have no meaning for seperating the integration levels, I want to remove them from the picture.
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Warum ist service layer level 3? Analog zu DAO Tests würde ich das als Level 2 sehen – beim DAO will ich die db nicht wegmocken, beim service layer brauche ich einen http server als infrastruktur, aber keine  DB
+
+*ANSWER FROM MG: Do you really want test cases against HTTP interfaces where the db is mocked? Isn't this a very rare edge case?
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Oder drücke die level die reihenfolge aus in der gestestet werden soll? Kommt im text dann nicht rüber weil dort auf den „amount of infastrcutre needed“ abgehibven wird. In diesem sinne: bei DAO /Servece tests benötige ich jeweils einen Server den ich nicht wegmocken möchte
+
+*ANSWER FROM MG*: See review remarks in "Component Tests"
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Mir ist nicht ganzb klar, ob die level der inegration in zahlen mit den nummern in den klammern übereinstimmen. Wenn es so wäre (also ein grad benötigter infrastrukr darstellt) dann müssten service tests gleich sein wie DAO tests – sind sie aber nicht (siehe diskussion oben) – die nummern in den klammern scheinen eher eine reihenfolge zu sein (erst logik bauen, dann die dao, dann den zugriff, dann das gesamtsystem) – mit dem grad der mehr infrastruktur die benötigt wird hat das aber nur bedingt zu tun (wie gesagt, ich kann den service level prima ohne DB testen, die DB Zugirffe prima ohne web server
+
+*ANSWER FROM MG*: See review remarks in "Component Tests"
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Integration Levels werden erst mit Zahlen dargestellt, dann mit Namen – ich würde direkt die integration level mit in den Text aufnehmen: Level 1 : Module Test, Level 2: Component Test, ….* 
-----
 
+*ANSWER FROM MG*: Ok
+----
 === Module Test
 The goal of a _module test_ (integration level 1) is to provide fast feedback to the developer. Consequently, module tests must not have any interaction with the client, the database, the network, etc.
 
@@ -80,10 +94,8 @@ A module test is testing a single classes or at least a small set of classes in 
 
 ----
 *REVIEW JoeDoe:* I agree with JH - subject of module test is self written code that will amost always rely and use 3rd party code that can not get factored out, a clear module test would not test the spring configuration at all, also i would consider to have DAO tests against a database still being module tests (but component tests when integration of logic and data access leyr is adressed) - better to focus on what to test here, like module tests are white boy tests and should depend on developers insight of the implementation and not just focus on the API interface
-----
 
-----
-*REVIEW MG:* For me, it is Ok to remove the following section as recommended by JH. But I disagree with JoeDoes proposal to let the DAO-tests part of this integration level. The question is: What is the main criterion for seperating the integration levels. If we use the amount of infrastructure as main criterion, then the first integration level should be clearly without database. I know that the integration levels' names are problematical. Maybe we should call them just "level 1", "level 2" and so on.
+*ANSWER FROM MG: For me, it is Ok to remove the following section as recommended by JH. But I disagree with JoeDoes proposal to let the DAO-tests part of this integration level. The question is: What is the main criterion for seperating the integration levels. If we use the amount of infrastructure as main criterion, then the first integration level should be clearly without database. I know that the integration levels' names are problematical. Maybe we should call them just "level 1", "level 2" and so on.
 ----
 
 We recommend having separate module tests for the pure application code without 3rd party code and module tests that integrate application and 3rd party code. The goal of the latter kind of module test is to prove, that the application code uses 3rd party code in the right way and that 3rd party tools and frameworks are configured correctly. For example, often Spring configuration is very complex, so it should be tested, if all objects are connected and initialized correctly. 
@@ -94,9 +106,8 @@ We recommend having separate module tests for the pure application code without 
 *REVIEW JoeDoe:* The term component is well defined in OASP. Here Components address a different topic. This is confusing. For me a componnent is DAO and Logic and service , all other components are factored out. moving to integration tests all components are adressed (= the system of integrated and tested components). 
 
 Also i think that both component and integration tests are to be executed in a real server - go to use the real environment as early as possible and not in the end. Arquillian supports this (and thats why its needed) , as far as its not part of the test stack yet (see my mail about it) its ok so far.
-----
-----
-*REVIEW MG:* JoeDoe is right - in the OASP architecture the term "component" is defined in another way as on this wiki page. This is one more argument for removing the long names of integration levels and for just calling them "level 1", "level 2" and so on, unless somebody has better suggestions...
+
+*ANSWER FROM MG:* JoeDoe is right - in the OASP architecture the term "component" is defined in another way as on this wiki page. This is one more argument for removing the long names of integration levels and for just calling them "level 1", "level 2" and so on, unless somebody has better suggestions...
 
 Testing level 2 on a real server would make the testing infrastructure more complecated and tests slower. It is the purpose of level 3 tests to test the real infrastructure. The integration levels do not implicate an order, in which they are written and executed. If infrastructure is critical, level 3 tests should be created as early as possible. This should be mentioned in the text.
 ----
@@ -122,7 +133,8 @@ Because OASP4J should fit to different project types – from agile to waterfall
 For that purpose, it is advisable to have fast running test suite that gives as much confidence as possible without needing too much time and too much infrastructure. This test suite should run in an early stage of your deployment pipeline. Maybe the developer should run it even before he/she checked in the code. Usually lower integration levels are more suitable for this test suite than higher integration levels.
 
 ----
-*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* -	Deployment Pipleine: Warum ist die semi-automated? Wegen dem letzten Deplyoment schritt der meistens manuell angestossen wird? Die pipleine ist schon automatisch, auch wenn es vom prozess her manchmal manueller ntscheidungen bedarf
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Deployment Pipleine: Warum ist die semi-automated? Wegen dem letzten Deplyoment schritt der meistens manuell angestossen wird? Die pipleine ist schon automatisch, auch wenn es vom prozess her manchmal manueller ntscheidungen bedarf
+*ANSWER FROM MG:* A deployment pipeline should contain also a manual testing stage. Before getting a change into production there must be manual tests in any case.
 ----
 
 == Test Coverage
