@@ -52,6 +52,24 @@ External systems do not belong to any integration level. OASP does not recommend
 The following chapters describe the four integration levels. 
 
 There are also client-side  module- and integration-tests. These are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
+----
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Ein tabellarischer Aufbau statt dem Fliesstext ist hier vielleicht hilfreich das auch implikationen aufzeigt: 
+----
+----
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Das die layer von links nach rechts gehen finde ich gewöhnungsbedürfdtig, die alte orientierung (service layer über logic über Data access) finde ich einleuchtender
+----
+----
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Warum ist service layer level 3? Analog zu DAO Tests würde ich das als Level 2 sehen – beim DAO will ich die db nicht wegmocken, beim service layer brauche ich einen http server als infrastruktur, aber keine  DB
+----
+----
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Oder drücke die level die reihenfolge aus in der gestestet werden soll? Kommt im text dann nicht rüber weil dort auf den „amount of infastrcutre needed“ abgehibven wird. In diesem sinne: bei DAO /Servece tests benötige ich jeweils einen Server den ich nicht wegmocken möchte
+----
+----
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Mir ist nicht ganzb klar, ob die level der inegration in zahlen mit den nummern in den klammern übereinstimmen. Wenn es so wäre (also ein grad benötigter infrastrukr darstellt) dann müssten service tests gleich sein wie DAO tests – sind sie aber nicht (siehe diskussion oben) – die nummern in den klammern scheinen eher eine reihenfolge zu sein (erst logik bauen, dann die dao, dann den zugriff, dann das gesamtsystem) – mit dem grad der mehr infrastruktur die benötigt wird hat das aber nur bedingt zu tun (wie gesagt, ich kann den service level prima ohne DB testen, die DB Zugirffe prima ohne web server
+----
+----
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Integration Levels werden erst mit Zahlen dargestellt, dann mit Namen – ich würde direkt die integration level mit in den Text aufnehmen: Level 1 : Module Test, Level 2: Component Test, ….* 
+----
 
 === Module Test
 The goal of a _module test_ (integration level 1) is to provide fast feedback to the developer. Consequently, module tests must not have any interaction with the client, the database, the network, etc.
@@ -102,6 +120,10 @@ A deployment pipeline is a semi-automated process that gets software-changes fro
 Because OASP4J should fit to different project types – from agile to waterfall – it does not define a standard deployment pipeline. But we recommend to define such a deployment pipeline explicitly for each project and to find the right place in it for each type of test. 
 
 For that purpose, it is advisable to have fast running test suite that gives as much confidence as possible without needing too much time and too much infrastructure. This test suite should run in an early stage of your deployment pipeline. Maybe the developer should run it even before he/she checked in the code. Usually lower integration levels are more suitable for this test suite than higher integration levels.
+
+----
+*REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* -	Deployment Pipleine: Warum ist die semi-automated? Wegen dem letzten Deplyoment schritt der meistens manuell angestossen wird? Die pipleine ist schon automatisch, auch wenn es vom prozess her manchmal manueller ntscheidungen bedarf
+----
 
 == Test Coverage
 We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Please always keep in mind that the only reliable message of a code coverage of +X%+ is that +(100-X)%+ of the code is entirely untested. It does not say anything about the quality of the tests or the software though it often relates to it.
