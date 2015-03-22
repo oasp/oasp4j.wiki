@@ -7,8 +7,8 @@ toc::[]
 For testing please follow our general best practices:
 
 * Tests should have a clear goal that should also be documented.
-* Tests have to be classified into different integration levels that are explained in the following section.
-* Tests should follow a clear naming convention.
+* Tests have to be classified into different xref:integration-levels[integration levels].
+* Tests should follow a clear naming convention _(TODO: provide some best practice to enable shared tooling - e.g. Extration of test documentation using CobiGen)_.
 * Automated tests need to properly assert the result of the tested operation(s) in a reliable way. E.g. avoid stuff like +assertEquals(42, service.getAllEntities())+ or even worse tests that have no assertion at all (might still be reasonable to test that an entire configuration setup such as spring config of application is intact).
 * Tests need to be independent of each other. Never write test-cases or tests (in Java +@Test+ methods) that depend on another test to be executed before. 
 * *Use assert frameworks* like https://code.google.com/p/hamcrest/[Hamcrest] or http://joel-costigliola.github.io/assertj/[AssertJ] to write good readable and maintainable tests that also provide out-of-the-box good failure reports in case a test fails.
@@ -21,21 +21,45 @@ For testing please follow our general best practices:
 * *Do not use inheritance for cross-cutting testing functionality*: Sometimes cross-cutting functionality like opening/closing a database connection or code to fill a database with testdata is put in a common parent class like +AbstractTestCase+ that all test classes need to inherit from. Starting with some functions this classes tend to grow up to the point where they become real maintenance nightmares. Good places to put this needed kind of code can be realized using JUnit +@Rule+ mechanism. In general favor delegation over inheritance. There are reasons why frameworks like JEE or JUnit do not use inheritance for technical features - and for the same reasons also project test frameworks should not do it.
 
 == Test Automation Technology Stack
-For test automation we use http://junit.org/[JUnit]. However, we are strictly doing all assertions with http://joel-costigliola.github.io/assertj/[AssertJ]. For xlink:mocking[] we use http://mockito.org/[mockito].
+For test automation we use http://junit.org/[JUnit]. However, we are strictly doing all assertions with http://joel-costigliola.github.io/assertj/[AssertJ]. For xref:test-doubles[mocking] we use http://mockito.org/[mockito].
 In order to mock remote connections we use http://wiremock.org/[wiremock].
 For testing entire components or integrations we recommend to use http://docs.spring.io/spring/docs/current/spring-framework-reference/html/testing.html#integration-testing[spring-test]. 
 
 ----
 *REVIEW JoeDoe:* Why AssertJ? AssertJ itself is ok, but Hamcrest is already part of JUnit. Suggesting yet antother framework blows up the stack with no further benefit. "Strictly doing" is very tight statement, why not mention and discuss this as an alternative here?
+
+* ANSWER may-bee: have a look at the community discussion in https://github.com/oasp/oasp4j/issues/184. 
+In short: Due to the statically designed API of Hamcrest, there is at least no nice code assist for discovering the API. AssertJ handles this issue nicely by providing a builder pattern for asserts.
 ----
 
 
+== Test Doubles
+Due to the non-consistent use and understanding of mocks/stubs/fakes/dummies for any kind of interface for testing purposes, we shortly want to give a common understanding about the different types of test doubles. Therefore we mainly stick on Gerard Meszaros's definitions, who also introduced the term http://xunitpatterns.com/Using%20Test%20Doubles.html[test doubles] as generic term for mocks/stubs/fakes/dummies/spys. Another interesting discussion about http://martinfowler.com/articles/mocksArentStubs.html[stubs VS mocks] has been published by Martin Fowler, which focuses more on the differences between stubs and mocks. A short summary (by Martin Fowler):
 
-== Placeholder
-TODO
+[subs="verbatim,macros"]
+----
+pass:quotes[
+<ul><li>**Dummy** objects are passed around but never actually used. Usually they are just used to fill parameter lists.</li>
+<li>**Fake** objects actually have working implementations, but usually take some shortcut which makes them not suitable for production (an in memory database is a good example).</li>
+<li>**Stubs** provide canned answers to calls made during the test, usually not responding at all to anything outside what's programmed in for the test. Stubs may also record information about calls, such as an email gateway stub that remembers the messages it 'sent', or maybe only how many messages it 'sent'.</li>
+<li>**Mocks** are what we are talking about here: objects pre-programmed with expectations which form a specification of the calls they are expected to receive.</li></ul>]
+----
 
-=== Mocking
-TODO
+What both authors do not cover is the applicability of the different concepts. We try to give some examples, which should make it somehow clearer:
+
+* Stubs
+** Best Practices for applications
+*** A good way to replace small to medium large boundary systems, whose impact (e.g. latency) should be ignored during performing penetration tests of the application under development.
+** Threads
+*** As stub implementation will rely on state-based verification, there is the threat, that test developers will partially reimplement the state transitions based on the replaced code. This will immediately lead to a black maintenance whole, so better use mocks to assure the certain behavior on interface level.
+*** Do NOT use stubs as basis of a large amount of test cases as due to state-based verification of stubs, test developers will enrich the stub implementation to become a large monster with its own hunger after maintenance efforts.
+* Mocks
+** Best Practices for applications
+*** Replace not-needed dependencies of your system-under-test (SUT) to minimize the application context to start of your component framework.
+*** Replace dependencies of your SUT to impact the control flow under test without establishing all the context parameters needed to match the control flow.
+** Threads
+*** Remember: Not everything has to be mocked! Especially on lower levels of tests like xref:module-test[module tests] you can be betrayed into a mocking delusion, where you end up in a hundered lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
+
 
 == Integration Levels
 There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a “module” may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision, what and how to test automatically.
@@ -88,7 +112,7 @@ There are also client-side  module- and integration-tests. These are described i
 === Module Test
 The goal of a _module test_ (integration level 1) is to provide fast feedback to the developer. Consequently, module tests must not have any interaction with the client, the database, the network, etc.
 
-A module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:placeholder[].
+A module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
 
 *JH:* The following section does not make sense to me. E.g. Spring tests are component tests. Should be better focus on fewer but most important aspects and recommendations?
 
@@ -114,14 +138,14 @@ Testing level 2 on a real server would make the testing infrastructure more comp
 
 A _component test_ (integration level 2) aims to test components or component parts as a unit.
 These tests typically run with a (light-weight) infrastructure such as spring-test and can access resources such as a database (e.g. for DAO tests).
-Further, no remote communication is intended here. Access to external systems shall be replaced by a xref:placeholder[].
+Further, no remote communication is intended here. Access to external systems shall be replaced by a xref:test-doubles[test double].
 
 === Integration Test
 An _integration test_ (integration level 3) runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. For testing the server, this has to be integrated and started in a container.
 Tests act as a client (e.g. service consumer). On the other hand for testing the client the tests may simulate a server.
 
 === System Test
-A _system test_ (integration level 4) has the goal to test the system as a whole against its official interfaces such as its UI or batches. The system itself runs as a separate process in a way close to a regular deployment. Only external systems are simulated by xref:placeholder[]s. 
+A _system test_ (integration level 4) has the goal to test the system as a whole against its official interfaces such as its UI or batches. The system itself runs as a separate process in a way close to a regular deployment. Only external systems are simulated by xref:test-doubles[test doubles]. 
 
 The OASP does only give advices for automated system test. In nearly every project there must be manual system tests, too. This manual system tests are out of scope here.
 
