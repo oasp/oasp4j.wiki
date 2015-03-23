@@ -68,7 +68,7 @@ The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/archit
 
 The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, the boxes around this integration level must be replaced by placeholders and drivers.
 
-image::https://raw.githubusercontent.com/wiki/oasp/oasp4j/images/integration-levels.png[Integration Levels]
+image::images/integration-levels.png[Integration Levels]
 
 Note that the server side code consists of three layers and cross-cutting components. For testing purposes, it is also important, to distinguish between application code and 3rd party code. Application-code is all code that is created for the application. 3rd party code includes all external tools and frameworks, e.g. Hibernate and Spring (see also https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[“Technology stack”]). The layers and cross-cutting components usually contain both kinds of code.
 
