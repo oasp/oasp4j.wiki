@@ -36,14 +36,11 @@ In short: Due to the statically designed API of Hamcrest, there is at least no n
 == Test Doubles
 Due to the non-consistent use and understanding of mocks/stubs/fakes/dummies for any kind of interface for testing purposes, we shortly want to give a common understanding about the different types of test doubles. Therefore we mainly stick on Gerard Meszaros's definitions, who also introduced the term http://xunitpatterns.com/Using%20Test%20Doubles.html[test doubles] as generic term for mocks/stubs/fakes/dummies/spys. Another interesting discussion about http://martinfowler.com/articles/mocksArentStubs.html[stubs VS mocks] has been published by Martin Fowler, which focuses more on the differences between stubs and mocks. A short summary (by Martin Fowler):
 
-[subs="verbatim,macros"]
-----
-pass:quotes[
-<ul><li>**Dummy** objects are passed around but never actually used. Usually they are just used to fill parameter lists.</li>
-<li>**Fake** objects actually have working implementations, but usually take some shortcut which makes them not suitable for production (an in memory database is a good example).</li>
-<li>**Stubs** provide canned answers to calls made during the test, usually not responding at all to anything outside what's programmed in for the test. Stubs may also record information about calls, such as an email gateway stub that remembers the messages it 'sent', or maybe only how many messages it 'sent'.</li>
-<li>**Mocks** are what we are talking about here: objects pre-programmed with expectations which form a specification of the calls they are expected to receive.</li></ul>]
-----
+* **Dummy** objects are passed around but never actually used. Usually they are just used to fill parameter lists.
+* **Fake** objects actually have working implementations, but usually take some shortcut which makes them not suitable for production (an in memory database is a good example).
+* **Stubs** provide canned answers to calls made during the test, usually not responding at all to anything outside what's programmed in for the test. Stubs may also record information about calls, such as an email gateway stub that remembers the messages it 'sent', or maybe only how many messages it 'sent'.
+* **Mocks** are objects pre-programmed with expectations, which form a specification of the calls they are expected to receive.
+
 
 What both authors do not cover is the applicability of the different concepts. We try to give some examples, which should make it somehow clearer:
 
