@@ -62,6 +62,9 @@ What both authors do not cover is the applicability of the different concepts. W
 There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a “module” may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision, what and how to test automatically.
 
 The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture] that helps us to define four different integration levels, numbered from one to four. The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure-components you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a trade-off between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project.
+----
+*REVIEW MKU:* If you use more infrastructure-components you will not always find more bugs. Some bugs could be masked and it could be very difficult to find them.
+----
 
 The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, the boxes around this integration level must be replaced by placeholders and drivers.
 
@@ -140,6 +143,9 @@ Further, no remote communication is intended here. Access to external systems sh
 === Integration Test
 An _integration test_ (integration level 3) runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. For testing the server, this has to be integrated and started in a container.
 Tests act as a client (e.g. service consumer). On the other hand for testing the client the tests may simulate a server.
+----
+*REVIEW MKU:* Sometimes Integration Test means the integration of diffrent systems (Verbundtest). Maybe component integration test is a better word for it. 
+----
 
 === System Test
 A _system test_ (integration level 4) has the goal to test the system as a whole against its official interfaces such as its UI or batches. The system itself runs as a separate process in a way close to a regular deployment. Only external systems are simulated by xref:test-doubles[test doubles]. 
@@ -156,7 +162,11 @@ For that purpose, it is advisable to have fast running test suite that gives as 
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Deployment Pipleine: Warum ist die semi-automated? Wegen dem letzten Deplyoment schritt der meistens manuell angestossen wird? Die pipleine ist schon automatisch, auch wenn es vom prozess her manchmal manueller ntscheidungen bedarf
 *ANSWER FROM MG:* A deployment pipeline should contain also a manual testing stage. Before getting a change into production there must be manual tests in any case.
+*ANSWER FROM MKU:* Maybe it is a good idea, to write some words about what kind of test could only be done in manual stage, e.g. usability testing
 ----
 
 == Test Coverage
 We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Please always keep in mind that the only reliable message of a code coverage of +X%+ is that +(100-X)%+ of the code is entirely untested. It does not say anything about the quality of the tests or the software though it often relates to it.
+----
+*REVIEW MKU on behalf of JoeDoe (from JoeDoes's email):* There are many aspects of mesure test coverage. We schould talk about useful levels of coverage and how we can use the results.
+----
