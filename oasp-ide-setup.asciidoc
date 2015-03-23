@@ -1,6 +1,6 @@
 === IDE Setup
 
-TODO: This is just the internal draft, needs more explanation.
+TODO: This is just the internal draft, needs more explanation..
 
 We are using the link:../../oasp4j-ide[oasp4j-ide] for development. To get started follow these steps:
 
