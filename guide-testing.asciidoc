@@ -81,14 +81,14 @@ Consider, that more infrastructure does not lead to more bugs automatically. The
 *MG*: Worked in.
 ----
 
-The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, the boxes around this integration level must be replaced by placeholders and drivers.
+The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, the boxes around this integration level must be replaced by test doub,es or drivers.
 
 image::images/integration-levels.png[Integration Levels]
 
-External systems do not belong to any integration level. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by placeholders/drivers in all automated tests. An exception may be external systems that are fully under control of the own development team.
-The following chapters describe the four integration levels. 
 
-There are also client-side  module- and integration-tests. These are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
+External systems do not belong to any integration level. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by test doubles/drivers in all automated tests. An exception may be external systems that are fully under control of the own development team.
+
+There are also client-side  module- and integration-tests. These are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki]. The following chapters describe the four server side integration levels. 
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Ein tabellarischer Aufbau statt dem Fliesstext ist hier vielleicht hilfreich das auch implikationen aufzeigt: 
 
@@ -130,13 +130,13 @@ There are also client-side  module- and integration-tests. These are described i
 *MG*: Worked in. I added level number to headings (e.g. isolated module test -> isolated module test (level 1). But then I removed the level number from the level descriptions. I think it is enaugh to have the number in the headings.
 ----
 === Isolated Module Test (Level 1)
-The goal of a _isolated module test_ is to provide fast feedback to the developer. Consequently, isolated module tests must not have any interaction with the client, the database, the network, etc.
+The goal of a _isolated module test_ is to provide fast feedback to the developer. Consequently, isolated module tests must not have any interaction with the client, the database, the file system, the network, etc.
 
 An isolated module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
 
-*JH:* The following section does not make sense to me. E.g. Spring tests are component tests. Should be better focus on fewer but most important aspects and recommendations?
-
 ----
+*REVIEW JH:* The following section does not make sense to me. E.g. Spring tests are component tests. Should be better focus on fewer but most important aspects and recommendations?
+
 *REVIEW JoeDoe:* I agree with JH - subject of module test is self written code that will amost always rely and use 3rd party code that can not get factored out, a clear module test would not test the spring configuration at all, also i would consider to have DAO tests against a database still being module tests (but component tests when integration of logic and data access leyr is adressed) - better to focus on what to test here, like module tests are white boy tests and should depend on developers insight of the implementation and not just focus on the API interface
 
 *ANSWER FROM MG: For me, it is Ok to remove the following section as recommended by JH. But I disagree with JoeDoes proposal to let the DAO-tests part of this integration level. The question is: What is the main criterion for seperating the integration levels. If we use the amount of infrastructure as main criterion, then the first integration level should be clearly without database. I know that the integration levels' names are problematical. Maybe we should call them just "level 1", "level 2" and so on.
