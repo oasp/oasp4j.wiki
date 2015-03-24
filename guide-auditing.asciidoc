@@ -3,7 +3,7 @@ toc::[]
 
 = Auditing
 
-For database auditing we use http://envers.jboss.org/[hibernate envers]. If you want to use auditing place an additional dependency to the module +oasp4j-jpa-envers+.
+For database auditing we use http://envers.jboss.org/[hibernate envers]. If you want to use auditing ensure you have the following dependency in your +pom.xml+:
 [source,xml]
 ----
 <dependency>
@@ -12,7 +12,7 @@ For database auditing we use http://envers.jboss.org/[hibernate envers]. If you 
 </dependency>
 ----
 
-Make sure that entity manager (configured via beans-jpa.xml) also scans the package from the oasp4j-jpa[-envers] in order to work properly.
+Make sure that entity manager (configured in +beans-jpa.xml+) also scans the package from the +oasp4j-jpa[-envers]+ module in order to work properly.
 [source,xml]
 ----
 ...
@@ -23,7 +23,7 @@ Make sure that entity manager (configured via beans-jpa.xml) also scans the pack
   </list>
 ----
 
-Now let your DAO implementation extend from +AbstractRevisionedDaoEnvers+ instead of +AbstractDao+ and your DAO interface extend from +RevisionedDao+ instead of +Dao+.
+Now let your DAO implementation extend from +AbstractRevisionedDao+ instead of +AbstractDao+ and your DAO interface extend from +[Application]RevisionedDao+ instead of +[Application]Dao+.
 
 The DAO now has a method +getRevisionHistory(entity)+ available to get a list of revisions for a given entity and a method +load(id, revision)+ to load a specific revision of an entity with the given ID.
 
@@ -42,7 +42,7 @@ When auditing is enabled for an entity an additional database table is used to s
   database.hibernate.hbm2ddl.auto=create
 ----
 
-An other possibility is to put them in your link:guide-database-migration[database migration] scripts like so.
+Another possibility is to put them in your link:guide-database-migration[database migration] scripts like so.
 [source, sql]
 ----
 CREATE CACHED TABLE PUBLIC.REVINFO(
