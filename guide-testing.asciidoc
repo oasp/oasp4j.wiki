@@ -195,4 +195,5 @@ Note, that the deployment pipeline always should contain manual validation steps
 We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Please always keep in mind that the only reliable message of a code coverage of +X%+ is that +(100-X)%+ of the code is entirely untested. It does not say anything about the quality of the tests or the software though it often relates to it.
 ----
 *REVIEW MKU on behalf of JoeDoe (from JoeDoes's email):* There are many aspects of mesure test coverage. We schould talk about useful levels of coverage and how we can use the results.
+*MG:* Rejected temporarily. This topic should be part of the product backlog for future OASP4J-releases.
 ----
