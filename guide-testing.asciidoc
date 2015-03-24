@@ -179,10 +179,13 @@ Because OASP4J should fit to different project types – from agile to waterfall
 
 For that purpose, it is advisable to have fast running test suite that gives as much confidence as possible without needing too much time and too much infrastructure. This test suite should run in an early stage of your deployment pipeline. Maybe the developer should run it even before he/she checked in the code. Usually lower integration levels are more suitable for this test suite than higher integration levels.
 
+Note, that the deployment pipeline always should contain manual validation steps, at least manual acceptance testing. There also may be manual validation steps that have to be executed for special changes only, e.g. usability testing. Management and execution processes of those manual validation steps are currently not in the scope of OASP.
+
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Deployment Pipleine: Warum ist die semi-automated? Wegen dem letzten Deplyoment schritt der meistens manuell angestossen wird? Die pipleine ist schon automatisch, auch wenn es vom prozess her manchmal manueller ntscheidungen bedarf
 *ANSWER FROM MG:* A deployment pipeline should contain also a manual testing stage. Before getting a change into production there must be manual tests in any case.
 *ANSWER FROM MKU:* Maybe it is a good idea, to write some words about what kind of test could only be done in manual stage, e.g. usability testing
+*MG:* @MKU Worked in. @JoeDoe: Rejected.
 ----
 
 == Test Coverage
