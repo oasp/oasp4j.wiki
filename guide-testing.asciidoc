@@ -137,6 +137,8 @@ Also i think that both component and integration tests are to be executed in a r
 *ANSWER FROM MG:* JoeDoe is right - in the OASP architecture the term "component" is defined in another way as on this wiki page. This is one more argument for removing the long names of integration levels and for just calling them "level 1", "level 2" and so on, unless somebody has better suggestions...
 
 Testing level 2 on a real server would make the testing infrastructure more complecated and tests slower. It is the purpose of level 3 tests to test the real infrastructure. The integration levels do not implicate an order, in which they are written and executed. If infrastructure is critical, level 3 tests should be created as early as possible. This should be mentioned in the text.
+
+*MG*: Renamed integration levels.
 ----
 
 A _extended module test_ (integration level 2) aims to test components or component parts as a unit.
