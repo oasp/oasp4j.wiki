@@ -61,9 +61,12 @@ What both authors do not cover is the applicability of the different concepts. W
 == Integration Levels
 There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a “module” may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision, what and how to test automatically.
 
-The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture] that helps us to define four different integration levels, numbered from one to four. The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure-components you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a trade-off between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project.
+The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture] that helps us to define four different integration levels, numbered from one to four. The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure-components you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a trade-off between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project. 
+
+Consider, that more infrastructure does not lead to more bugs automatically. There may be bugs in your software that are masked by bugs in the infrastrucutre. The best way to find those bugs is to test with very few infrastrucutre.
 ----
 *REVIEW MKU:* If you use more infrastructure-components you will not always find more bugs. Some bugs could be masked and it could be very difficult to find them.
+*MG*: Worked in.
 ----
 
 The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, the boxes around this integration level must be replaced by placeholders and drivers.
