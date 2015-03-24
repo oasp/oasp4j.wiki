@@ -8,17 +8,17 @@ For testing please follow our general best practices:
 
 * Tests should have a clear goal that should also be documented.
 * Tests have to be classified into different xref:integration-levels[integration levels].
-* Tests should follow a clear naming convention _(TODO: provide some best practice to enable shared tooling - e.g. Extration of test documentation using CobiGen)_.
+* Tests should follow a clear naming convention _(TODO: provide some best practice to enable shared tooling - e.g. extraction of test documentation using CobiGen)_.
 * Automated tests need to properly assert the result of the tested operation(s) in a reliable way. E.g. avoid stuff like +assertEquals(42, service.getAllEntities())+ or even worse tests that have no assertion at all (might still be reasonable to test that an entire configuration setup such as spring config of application is intact).
 * Tests need to be independent of each other. Never write test-cases or tests (in Java +@Test+ methods) that depend on another test to be executed before. 
 * *Use assert frameworks* like https://code.google.com/p/hamcrest/[Hamcrest] or http://joel-costigliola.github.io/assertj/[AssertJ] to write good readable and maintainable tests that also provide out-of-the-box good failure reports in case a test fails.
 * In general tests should NOT have side-effects. Otherwise following tests may fail and it is very hard to trace down the actual reason of the error. If changing the state (e.g. database) is required for some advanced integration test (e.g. only real commit will trigger and test DB constraints) then it has to be ensured that the test-case performs a cleanup (e.g. in +@AfterClass+). A best practice for integration testing is to combine operations that are neutral in combination (e.g. create entity, read again by id, change and update entity, search entity by updated values, delete entity). However, you need to ensure that the transaction only gets committed if this entire combination succeeds.
-* Plan your tests and testdata management properly before implementing.
+* Plan your tests and test data management properly before implementing.
 * Instead of having a too strong focus on test coverage better ensure you have covered your critical core functionality properly and review the code including tests.
 * Test code shall NOT be seen as second class code. You shall consider design, architecture and code-style also for your test code but do not over-engineer it.
 * Test automation is good but should be considered in relation to cost per use. Creating full coverage via _automated system tests_ can cause a massive amount of test-code that can turn out as a huge maintenance hell. Always consider all aspects including product life-cycle, criticality of use-cases to test, and variability of the aspect to test (e.g. UI, test-data).
 * Use continuous integration and establish that the entire team wants to have clean builds and running tests.
-* *Do not use inheritance for cross-cutting testing functionality*: Sometimes cross-cutting functionality like opening/closing a database connection or code to fill a database with testdata is put in a common parent class like +AbstractTestCase+ that all test classes need to inherit from. Starting with some functions this classes tend to grow up to the point where they become real maintenance nightmares. Good places to put this needed kind of code can be realized using JUnit +@Rule+ mechanism. In general favor delegation over inheritance. There are reasons why frameworks like JEE or JUnit do not use inheritance for technical features - and for the same reasons also project test frameworks should not do it.
+* *Do not use inheritance for cross-cutting testing functionality*: Sometimes cross-cutting functionality like opening/closing a database connection or code to fill a database with test data is put in a common parent class like +AbstractTestCase+ that all test classes need to inherit from. Starting with some functions this classes tend to grow up to the point where they become real maintenance nightmares. Good places to put this needed kind of code can be realized using JUnit +@Rule+ mechanism. In general favor delegation over inheritance. There are reasons why frameworks like JEE or JUnit do not use inheritance for technical features - and for the same reasons also project test frameworks should not do it.
 
 == Test Automation Technology Stack
 For test automation we use http://junit.org/[JUnit]. However, we are strictly doing all assertions with http://joel-costigliola.github.io/assertj/[AssertJ]. For xref:test-doubles[mocking] we use http://mockito.org/[mockito].
@@ -58,7 +58,7 @@ What both authors do not cover is the applicability of the different concepts. W
 ** Do NOT use stubs as basis of a large amount of test cases as due to state-based verification of stubs, test developers will enrich the stub implementation to become a large monster with its own hunger after maintenance efforts.
 
 ----
-*REVIEW MG:* The bullet point structure seams to be misleadingly. The last point is not a sub point of "Threads". And it makes no sense to have a bullet point with just one sub-bullet-point like the second one.
+*REVIEW MG:* The bullet point structure seems to be misleadingly. The last point is not a sub point of "Threads". And it makes no sense to have a bullet point with just one sub-bullet-point like the second one.
 ----
 
 === Mocks
@@ -66,17 +66,17 @@ What both authors do not cover is the applicability of the different concepts. W
 ** Replace not-needed dependencies of your system-under-test (SUT) to minimize the application context to start of your component framework.
 ** Replace dependencies of your SUT to impact the control flow under test without establishing all the context parameters needed to match the control flow.
 * Threads
-** Remember: Not everything has to be mocked! Especially on lower levels of tests like xref:isolated-module-test (Level 1)[isolated module tests] you can be betrayed into a mocking delusion, where you end up in a hundered lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
+** Remember: Not everything has to be mocked! Especially on lower levels of tests like xref:isolated-module-test (Level 1)[isolated module tests] you can be betrayed into a mocking delusion, where you end up in a hundred lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
 
 ----
-*REVIEW MG:* The bullet point structure seams to be misleadingly (same problem as above).
+*REVIEW MG:* The bullet point structure seems to be misleadingly (same problem as above).
 ----
 == Integration Levels
 There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a “module” may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision, what and how to test automatically.
 
 The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture] that helps us to define four different integration levels, numbered from one to four. The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure-components you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a trade-off between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project. 
 
-Consider, that more infrastructure does not lead to more bugs automatically. There may be bugs in your software that are masked by bugs in the infrastrucutre. The best way to find those bugs is to test with very few infrastrucutre.
+Consider, that more infrastructure does not lead to more bugs automatically. There may be bugs in your software that are masked by bugs in the infrastructure. The best way to find those bugs is to test with very few infrastructure.
 ----
 *REVIEW MKU:* If you use more infrastructure-components you will not always find more bugs. Some bugs could be masked and it could be very difficult to find them.
 *MG*: Worked in.
@@ -133,7 +133,7 @@ There are also client-side  module- and integration-tests. These are described i
 === Isolated Module Test (Level 1)
 The goal of a _isolated module test_ is to provide fast feedback to the developer. Consequently, isolated module tests must not have any interaction with the client, the database, the network, etc.
 
-A isolated module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
+An isolated module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
 
 *JH:* The following section does not make sense to me. E.g. Spring tests are component tests. Should be better focus on fewer but most important aspects and recommendations?
 
@@ -175,7 +175,7 @@ There is also a client-side  component integration tests which is described in t
 *MG:* Worked in.
 ----
 
-Do not confuse a _component integration test_ with a system integration test. A system integration test validates the interaction of several systems. We do not recommend to automate system integration tests.
+Do not confuse a _component integration test_ with a system integration test. A system integration test validates the interaction of several systems. We do not recommend automating system integration tests.
 ----
 *REVIEW MKU:* Sometimes Integration Test means the integration of diffrent systems (Verbundtest). Maybe component integration test is a better word for it. 
 *MG:* Worked in
