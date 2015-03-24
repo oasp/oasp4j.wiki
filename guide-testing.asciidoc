@@ -96,6 +96,8 @@ There are also client-side  module- and integration-tests. These are described i
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Warum ist service layer level 3? Analog zu DAO Tests würde ich das als Level 2 sehen – beim DAO will ich die db nicht wegmocken, beim service layer brauche ich einen http server als infrastruktur, aber keine  DB
 
 *ANSWER FROM MG: Do you really want test cases against HTTP interfaces where the db is mocked? Isn't this a very rare edge case?
+
+*MG*: Worked in partially. I added a remark for the edge case " test against external interface without DB". See _Component integratin test_.
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Oder drücke die level die reihenfolge aus in der gestestet werden soll? Kommt im text dann nicht rüber weil dort auf den „amount of infastrcutre needed“ abgehibven wird. In diesem sinne: bei DAO /Servece tests benötige ich jeweils einen Server den ich nicht wegmocken möchte
@@ -148,8 +150,16 @@ These tests typically run with a (light-weight) infrastructure such as spring-te
 Further, no remote communication is intended here. Access to external systems shall be replaced by a xref:test-doubles[test double].
 
 === Component Integration Test (Level 3)
-A _component integration test_ runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. For testing the server, this has to be integrated and started in a container.
-Tests act as a client (e.g. service consumer). On the other hand for testing the client the tests may simulate a server.
+A _component integration test_ runs against the external interfaces (e.g. HTTP service) of the integrated server subsystem. Tests act as a client (e.g. service consumer) and the server has to be integrated and started in a container.
+
+Usually the _component integration test_ runs against the database. There may be very rare cases where you want to test against external interfaces but to mock the database. For simplification reasons, such tests would also be called _component integration test_.
+
+There is also a client-side  component integration tests which is described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
+
+----
+*REVIEW MG:* Client testing is described in the OASP4JS wiki. The last sentence should be removed.
+*MG:* Worked in.
+----
 
 Do not confuse a _component integration test_ with a system integration test. A system integration test validates the interaction of several systems. We do not recommend to automate system integration tests.
 ----
