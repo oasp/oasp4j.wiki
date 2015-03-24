@@ -86,8 +86,6 @@ The boxes in the picture contain parenthesized numbers. These numbers depict the
 
 image::images/integration-levels.png[Integration Levels]
 
-Note that the server side code consists of three layers and cross-cutting components. For testing purposes, it is also important, to distinguish between application code and 3rd party code. Application-code is all code that is created for the application. 3rd party code includes all external tools and frameworks, e.g. Hibernate and Spring (see also https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[“Technology stack”]). The layers and cross-cutting components usually contain both kinds of code.
-
 External systems do not belong to any integration level. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by placeholders/drivers in all automated tests. An exception may be external systems that are fully under control of the own development team.
 The following chapters describe the four integration levels. 
 
@@ -105,6 +103,8 @@ There are also client-side  module- and integration-tests. These are described i
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Das die layer von links nach rechts gehen finde ich gewöhnungsbedürfdtig, die alte orientierung (service layer über logic über Data access) finde ich einleuchtender
 
 *ANSWER FROM MG: As the layers have no meaning for seperating the integration levels, I want to remove them from the picture.
+
+*MG:* Worked in (new picture is coming soon). Removed all layer-related text.
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Warum ist service layer level 3? Analog zu DAO Tests würde ich das als Level 2 sehen – beim DAO will ich die db nicht wegmocken, beim service layer brauche ich einen http server als infrastruktur, aber keine  DB
