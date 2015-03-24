@@ -30,6 +30,8 @@ For testing entire components or integrations we recommend to use http://docs.sp
 
 * ANSWER may-bee: have a look at the community discussion in https://github.com/oasp/oasp4j/issues/184. 
 In short: Due to the statically designed API of Hamcrest, there is at least no nice code assist for discovering the API. AssertJ handles this issue nicely by providing a builder pattern for asserts.
+
+*MG:* @JoeDoe: Rejected.
 ----
 
 
@@ -86,6 +88,7 @@ There are also client-side  module- and integration-tests. These are described i
 - Name: Module test
 - Goal: Ensure that....
 - Tools:....
+*MG:* @JoeDoe: Rejected, because no one else voted for this change.
 ----
 ----
 *REVIEW MG on behalf of JoeDoe (from JoeDoes's email):* Das die layer von links nach rechts gehen finde ich gewöhnungsbedürfdtig, die alte orientierung (service layer über logic über Data access) finde ich einleuchtender
@@ -142,7 +145,7 @@ Also i think that both component and integration tests are to be executed in a r
 
 Testing level 2 on a real server would make the testing infrastructure more complecated and tests slower. It is the purpose of level 3 tests to test the real infrastructure. The integration levels do not implicate an order, in which they are written and executed. If infrastructure is critical, level 3 tests should be created as early as possible. This should be mentioned in the text.
 
-*MG*: Renamed integration levels.
+*MG*: Worked in. Renamed integration levels.
 ----
 
 A _extended module test_  aims to test components or component parts as a unit.
