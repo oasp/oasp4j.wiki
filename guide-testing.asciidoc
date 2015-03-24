@@ -16,7 +16,7 @@ For testing please follow our general best practices:
 * Plan your tests and testdata management properly before implementing.
 * Instead of having a too strong focus on test coverage better ensure you have covered your critical core functionality properly and review the code including tests.
 * Test code shall NOT be seen as second class code. You shall consider design, architecture and code-style also for your test code but do not over-engineer it.
-* Test automation is good but should be considered in relation to cost per use. Creating full coverage via UI integration tests can cause a massive amount of test-code that can turn out as a huge maintenance hell. Always consider all aspects including product life-cycle, criticality of use-cases to test, and variability of the aspect to test (e.g. UI, test-data).
+* Test automation is good but should be considered in relation to cost per use. Creating full coverage via _automated system tests_ can cause a massive amount of test-code that can turn out as a huge maintenance hell. Always consider all aspects including product life-cycle, criticality of use-cases to test, and variability of the aspect to test (e.g. UI, test-data).
 * Use continuous integration and establish that the entire team wants to have clean builds and running tests.
 * *Do not use inheritance for cross-cutting testing functionality*: Sometimes cross-cutting functionality like opening/closing a database connection or code to fill a database with testdata is put in a common parent class like +AbstractTestCase+ that all test classes need to inherit from. Starting with some functions this classes tend to grow up to the point where they become real maintenance nightmares. Good places to put this needed kind of code can be realized using JUnit +@Rule+ mechanism. In general favor delegation over inheritance. There are reasons why frameworks like JEE or JUnit do not use inheritance for technical features - and for the same reasons also project test frameworks should not do it.
 
@@ -55,7 +55,7 @@ What both authors do not cover is the applicability of the different concepts. W
 *** Replace not-needed dependencies of your system-under-test (SUT) to minimize the application context to start of your component framework.
 *** Replace dependencies of your SUT to impact the control flow under test without establishing all the context parameters needed to match the control flow.
 ** Threads
-*** Remember: Not everything has to be mocked! Especially on lower levels of tests like xref:module-test[module tests] you can be betrayed into a mocking delusion, where you end up in a hundered lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
+*** Remember: Not everything has to be mocked! Especially on lower levels of tests like xref:isolated-module-test[isolated module tests] you can be betrayed into a mocking delusion, where you end up in a hundered lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
 
 
 == Integration Levels
@@ -112,10 +112,10 @@ There are also client-side  module- and integration-tests. These are described i
 
 *ANSWER FROM MG*: Ok
 ----
-=== Module Test
-The goal of a _module test_ (integration level 1) is to provide fast feedback to the developer. Consequently, module tests must not have any interaction with the client, the database, the network, etc.
+=== Isolated Module Test
+The goal of a _isolated module test_ (integration level 1) is to provide fast feedback to the developer. Consequently, isolated module tests must not have any interaction with the client, the database, the network, etc.
 
-A module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
+A isolated module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
 
 *JH:* The following section does not make sense to me. E.g. Spring tests are component tests. Should be better focus on fewer but most important aspects and recommendations?
 
@@ -123,11 +123,11 @@ A module test is testing a single classes or at least a small set of classes in 
 *REVIEW JoeDoe:* I agree with JH - subject of module test is self written code that will amost always rely and use 3rd party code that can not get factored out, a clear module test would not test the spring configuration at all, also i would consider to have DAO tests against a database still being module tests (but component tests when integration of logic and data access leyr is adressed) - better to focus on what to test here, like module tests are white boy tests and should depend on developers insight of the implementation and not just focus on the API interface
 
 *ANSWER FROM MG: For me, it is Ok to remove the following section as recommended by JH. But I disagree with JoeDoes proposal to let the DAO-tests part of this integration level. The question is: What is the main criterion for seperating the integration levels. If we use the amount of infrastructure as main criterion, then the first integration level should be clearly without database. I know that the integration levels' names are problematical. Maybe we should call them just "level 1", "level 2" and so on.
+
+*MG:* Worked in
 ----
 
-We recommend having separate module tests for the pure application code without 3rd party code and module tests that integrate application and 3rd party code. The goal of the latter kind of module test is to prove, that the application code uses 3rd party code in the right way and that 3rd party tools and frameworks are configured correctly. For example, often Spring configuration is very complex, so it should be tested, if all objects are connected and initialized correctly. 
-
-=== Component Test
+=== Extended Module Test
 
 ----
 *REVIEW JoeDoe:* The term component is well defined in OASP. Here Components address a different topic. This is confusing. For me a componnent is DAO and Logic and service , all other components are factored out. moving to integration tests all components are adressed (= the system of integrated and tested components). 
@@ -139,15 +139,18 @@ Also i think that both component and integration tests are to be executed in a r
 Testing level 2 on a real server would make the testing infrastructure more complecated and tests slower. It is the purpose of level 3 tests to test the real infrastructure. The integration levels do not implicate an order, in which they are written and executed. If infrastructure is critical, level 3 tests should be created as early as possible. This should be mentioned in the text.
 ----
 
-A _component test_ (integration level 2) aims to test components or component parts as a unit.
+A _extended module test_ (integration level 2) aims to test components or component parts as a unit.
 These tests typically run with a (light-weight) infrastructure such as spring-test and can access resources such as a database (e.g. for DAO tests).
 Further, no remote communication is intended here. Access to external systems shall be replaced by a xref:test-doubles[test double].
 
-=== Integration Test
-An _integration test_ (integration level 3) runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. For testing the server, this has to be integrated and started in a container.
+=== Component Integration Test
+A _component integration test_ (integration level 3) runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. For testing the server, this has to be integrated and started in a container.
 Tests act as a client (e.g. service consumer). On the other hand for testing the client the tests may simulate a server.
+
+Do not confuse a _component integration test_ with a system integration test. A system integration test validates the interaction of several systems. We do not recommend to automate system integration tests.
 ----
 *REVIEW MKU:* Sometimes Integration Test means the integration of diffrent systems (Verbundtest). Maybe component integration test is a better word for it. 
+*MG:* Worked in
 ----
 
 === System Test
