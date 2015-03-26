@@ -54,7 +54,7 @@ There are many discussions about the right level of integration for test automat
 we consider http://istqbexamcertification.com/what-are-software-testing-levels/[ISTQB]. However, with a technical focus on test automation we want to get more precise.
 
 The following picture shows a simplified view of an application based on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture]. We define four integration levels that are explained in detail below. 
-The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, related boxes with a lower integration level must be replaced by test xlink:test-doubles[doubles] or drivers.
+The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, related boxes with a lower integration level must be replaced by test xref:test-doubles[doubles] or drivers.
 
 image::images/integration-levels.png[Integration Levels]
 
@@ -62,7 +62,7 @@ The main difference between the integration levels is the amount of infrastructu
 
 Consider, that more infrastructure does not automatically lead to a better bug-detection. There may be bugs in your software that are masked by bugs in the infrastructure. The best way to find those bugs is to test with very few infrastructure.
 
-External systems do not belong to any of the integration levels defined here. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by test xlink:test-doubles[doubles] in automated tests. An exception may be external systems that are fully under control of the own development team.
+External systems do not belong to any of the integration levels defined here. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by test xref:test-doubles[doubles] in automated tests. An exception may be external systems that are fully under control of the own development team.
 
 The following chapters describe the four integration levels.
 
