@@ -8,7 +8,7 @@ For testing please follow our general best practices:
 
 * Tests should have a clear goal that should also be documented.
 * Tests have to be classified into different xref:integration-levels[integration levels].
-* Tests should follow a clear naming convention _(TODO: provide some best practice to enable shared tooling - e.g. extraction of test documentation using CobiGen)_.
+* Tests should follow a clear naming convention.
 * Automated tests need to properly assert the result of the tested operation(s) in a reliable way. E.g. avoid stuff like +assertEquals(42, service.getAllEntities())+ or even worse tests that have no assertion at all (might still be reasonable to test that an entire configuration setup such as spring config of application is intact).
 * Tests need to be independent of each other. Never write test-cases or tests (in Java +@Test+ methods) that depend on another test to be executed before. 
 * *Use assert frameworks* like http://joel-costigliola.github.io/assertj/[AssertJ] to write good readable and maintainable tests that also provide out-of-the-box good failure reports in case a test fails.
@@ -37,7 +37,7 @@ What both authors do not cover is the applicability of the different concepts. W
 === Stubs
 Best Practices for applications:
 
-* A good way to replace small to medium large boundary systems, whose impact (e.g. latency) should be ignored during performing penetration tests of the application under development.
+* A good way to replace small to medium large boundary systems, whose impact (e.g. latency) should be ignored during performing load and performance tests of the application under development.
 * As stub implementation will rely on state-based verification, there is the threat, that test developers will partially reimplement the state transitions based on the replaced code. This will immediately lead to a black maintenance whole, so better use mocks to assure the certain behavior on interface level.
 * Do NOT use stubs as basis of a large amount of test cases as due to state-based verification of stubs, test developers will enrich the stub implementation to become a large monster with its own hunger after maintenance efforts.
 
