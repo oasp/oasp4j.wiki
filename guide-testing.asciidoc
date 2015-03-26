@@ -11,7 +11,7 @@ For testing please follow our general best practices:
 * Tests should follow a clear naming convention _(TODO: provide some best practice to enable shared tooling - e.g. extraction of test documentation using CobiGen)_.
 * Automated tests need to properly assert the result of the tested operation(s) in a reliable way. E.g. avoid stuff like +assertEquals(42, service.getAllEntities())+ or even worse tests that have no assertion at all (might still be reasonable to test that an entire configuration setup such as spring config of application is intact).
 * Tests need to be independent of each other. Never write test-cases or tests (in Java +@Test+ methods) that depend on another test to be executed before. 
-* *Use assert frameworks* like https://code.google.com/p/hamcrest/[Hamcrest] or http://joel-costigliola.github.io/assertj/[AssertJ] to write good readable and maintainable tests that also provide out-of-the-box good failure reports in case a test fails.
+* *Use assert frameworks* like http://joel-costigliola.github.io/assertj/[AssertJ] to write good readable and maintainable tests that also provide out-of-the-box good failure reports in case a test fails.
 * Plan your tests and test data management properly before implementing.
 * Instead of having a too strong focus on test coverage better ensure you have covered your critical core functionality properly and review the code including tests.
 * Test code shall NOT be seen as second class code. You shall consider design, architecture and code-style also for your test code but do not over-engineer it.
