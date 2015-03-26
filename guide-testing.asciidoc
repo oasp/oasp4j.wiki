@@ -36,6 +36,7 @@ What both authors do not cover is the applicability of the different concepts. W
 
 === Stubs
 Best Practices for applications:
+
 * A good way to replace small to medium large boundary systems, whose impact (e.g. latency) should be ignored during performing penetration tests of the application under development.
 * As stub implementation will rely on state-based verification, there is the threat, that test developers will partially reimplement the state transitions based on the replaced code. This will immediately lead to a black maintenance whole, so better use mocks to assure the certain behavior on interface level.
 * Do NOT use stubs as basis of a large amount of test cases as due to state-based verification of stubs, test developers will enrich the stub implementation to become a large monster with its own hunger after maintenance efforts.
@@ -43,47 +44,47 @@ Best Practices for applications:
 
 === Mocks
 Best Practices for applications:
+
 * Replace not-needed dependencies of your system-under-test (SUT) to minimize the application context to start of your component framework.
 * Replace dependencies of your SUT to impact the control flow under test without establishing all the context parameters needed to match the control flow.
 * Remember: Not everything has to be mocked! Especially on lower levels of tests like xref:isolated-module-test (Level 1)[isolated module tests] you can be betrayed into a mocking delusion, where you end up in a hundred lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
 
 == Integration Levels
-There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a “module” may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision, what and how to test automatically.
+There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a “module” may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision where to put the focus of test automation. There is no worldwide accepted terminology for the integration levels of testing. In general we
+we consider http://istqbexamcertification.com/what-are-software-testing-levels/[ISTQB]. However, with a technical focus on test automation we want to get more precise.
 
-The picture below shows a view on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture] that helps us to define four different integration levels, numbered from one to four. The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure-components you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a trade-off between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project. 
-
-Consider, that more infrastructure does not lead to more bugs automatically. There may be bugs in your software that are masked by bugs in the infrastructure. The best way to find those bugs is to test with very few infrastructure.
-
-The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, the boxes around this integration level must be replaced by test doub,es or drivers.
+The following picture shows a simplified view of an application based on the https://github.com/oasp/oasp4j/wiki/architecture#technical-architecture[OASP reference architecture]. We define four integration levels that are explained in detail below. 
+The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, related boxes with a lower integration level must be replaced by test xlink:test-doubles[doubles] or drivers.
 
 image::images/integration-levels.png[Integration Levels]
 
+The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a trade-off between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project. 
 
-External systems do not belong to any integration level. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by test doubles/drivers in all automated tests. An exception may be external systems that are fully under control of the own development team.
+Consider, that more infrastructure does not automatically lead to a better bug-detection. There may be bugs in your software that are masked by bugs in the infrastructure. The best way to find those bugs is to test with very few infrastructure.
 
-There are also client-side  module- and integration-tests. These are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki]. The following chapters describe the four server side integration levels. 
+External systems do not belong to any of the integration levels defined here. OASP does not recommend involving real external systems in test automation. This means, they have to be replaced by test xlink:test-doubles[doubles] in automated tests. An exception may be external systems that are fully under control of the own development team.
 
-=== Isolated Module Test (Level 1)
+The following chapters describe the four integration levels.
+
+=== Level 1 Module Test
 The goal of a _isolated module test_ is to provide fast feedback to the developer. Consequently, isolated module tests must not have any interaction with the client, the database, the file system, the network, etc.
 
 An isolated module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
 
+For an example see https://github.com/oasp/oasp4j/blob/develop/oasp4j-modules/oasp4j-rest/src/test/java/io/oasp/module/rest/service/impl/RestServiceExceptionFacadeTest.java[here].
 
-=== Extended Module Test (Level 2)
+=== Level 2 Component Test
 
-A _extended module test_  aims to test components or component parts as a unit.
+A _component test_ aims to test components or component parts as a unit.
 These tests typically run with a (light-weight) infrastructure such as spring-test and can access resources such as a database (e.g. for DAO tests).
 Further, no remote communication is intended here. Access to external systems shall be replaced by a xref:test-doubles[test double].
 
-=== Component Integration Test (Level 3)
-A _component integration test_ runs against the external interfaces (e.g. HTTP service) of the integrated server subsystem. Tests act as a client (e.g. service consumer) and the server has to be integrated and started in a container.
+=== Level 3 Subsystem Test
+A _subsystem test_ runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. In OASP4J the server (JEE application) is the subsystem under test. The tests act as a client (e.g. service consumer) and the server has to be integrated and started in a container.
 
-Usually the _component integration test_ runs against the database. There may be very rare cases where you want to test against external interfaces but to mock the database. For simplification reasons, such tests would also be called _component integration test_.
+Subsystem tests of the client subsystem are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
 
-There is also a client-side  component integration tests which is described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
-
-Do not confuse a _component integration test_ with a system integration test. A system integration test validates the interaction of several systems. We do not recommend automating system integration tests.
-
+Do not confuse a _subsystem test_ with a http://istqbexamcertification.com/what-is-system-integration-testing/[system integration test]. A system integration test validates the interaction of several systems where we do not recommend test automation.
 
 === System Test (Level 4)
 A _system test_ has the goal to test the system as a whole against its official interfaces such as its UI or batches. The system itself runs as a separate process in a way close to a regular deployment. Only external systems are simulated by xref:test-doubles[test doubles]. 
