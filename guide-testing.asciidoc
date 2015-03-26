@@ -91,7 +91,7 @@ A http://istqbexamcertification.com/what-is-system-testing/[_system test_] has t
 
 The OASP does only give advices for automated system test. In nearly every project there must be manual system tests, too. This manual system tests are out of scope here.
 
-=== Categories
+=== Classifying Integration-Levels
 OASP4J defines https://github.com/oasp/oasp4j/tree/develop/oasp4j-modules/oasp4j-test/src/main/java/io/oasp/module/test/common/api/category[Category-Interfaces] that shall be used as https://github.com/junit-team/junit/wiki/Categories[JUnit Categories].
 Also OSAP4J provides https://github.com/oasp/oasp4j/tree/develop/oasp4j-modules/oasp4j-test/src/main/java/io/oasp/module/test/common/base[abstract base classes] that you may extend in your test-cases if you like.
 
