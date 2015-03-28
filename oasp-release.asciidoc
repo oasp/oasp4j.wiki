@@ -2,6 +2,8 @@
 
 This page documents how to create and publish a release of OASP4J.
 
+For each release there is a https://github.com/oasp/oasp4j/milestones[milestone] that contains an issue for creating the release itself (what is referred to as +<issue>+).
+
 == Releasing the code
 To release the code follow these steps.
 
@@ -38,6 +40,20 @@ mvn clean deploy -P deploy,!all
 * Refresh the repository and copy the URL.
 * Create a vote for the release and paste the URL of the staging repository.
 * After the vote has passed with success go back to OSSRH and and click on +Release+ to publish the release and stage to maven central.
+* Switch back to the +develop+ branch and merge from +master+:
++
+[source,bash]
+git checkout develop
+git merge master
++
+* Edit the top-level +pom.xml+ and change +oasp4j.version+ property to the next planned release version including the +-SNAPSHOT+ suffix.
+* Commit and push the changes:
++
+[source,bash]
+git commit -m "#<issue>: open next snapshot version"
+git push
++
+
 
 == Releasing the documentation
 
