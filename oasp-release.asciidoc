@@ -1,0 +1,37 @@
+= Creating a Release
+
+In order to create and publish a release of OASP4J do the following steps:
+
+* Create a clean clone of the repository
++
+[source,bash]
+git clone https://github.com/oasp/oasp4j.git
++
+* Switch (from develop) to the master branch
++
+[source,bash]
+git checkout master
++
+* Merge the develop branch into master
++
+[source,bash]
+git merge develop
++
+* Ensure that the result is what you want to release (+mvn clean install+)
+* Bump the release version by removing the +-SNAPSHOT+ from +oasp4j.version+ property in top-level +pom.xml+
+* Create an annotated tag for your release
++
+[source,bash]
+git tag -a release/x.y.z -m "#<issue>: tagged x.y.z"
++
+* Build and deploy the release (you need to have a proper PGP key, and configure your credentials for OSSRH)
++
+[source,bash]
+mvn clean deploy -P deploy,!all
++
+* Open https://oss.sonatype.org/[OSSRH], login and open staging repositories
+* Find your deployment repository as +iooasp-NNNN+ and check its +Content+
+* Then click on +Close+ to close the repository and wait a minute
+* Refresh the repository and copy the URL
+* Create a vote for the release and paste the URL of the staging repository
+* After the vote has passed with success go back to OSSRH and and click on +Release+ to publish the release and stage to maven central 
