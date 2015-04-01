@@ -14,7 +14,7 @@ We are using the link:../../oasp4j-ide[oasp4j-ide] for development. To get start
 +
 [source,bash]
 -----
-set SETTINGS_REL_PATH=oasp4j/oasp4j-ide/oasp4j-ide-settings/src/main/settings
+set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings
 -----
 +
 . Clone the git repositories you need to work on into +$projectLoc\workspaces\main+. E.g. open +console.bat+:
@@ -22,7 +22,7 @@ set SETTINGS_REL_PATH=oasp4j/oasp4j-ide/oasp4j-ide-settings/src/main/settings
 [source,bash]
 -----
 cd workspaces/main
-git clone https://github.com/oasp/oasp4j.git
+git clone --recursive https://github.com/oasp/oasp4j.git
 git clone https://github.com/oasp/oasp4js.git
 -----
 +
