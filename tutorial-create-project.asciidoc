@@ -1,7 +1,7 @@
 :toc:
 toc::[]
 :idprefix:
-:idseparator: -
+:idseparator:
 = OASP4J Tutorial
 
 Tools
