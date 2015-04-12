@@ -2,5 +2,4 @@
 
 TODO
 
-* link:tutorial-ide-setup[Setup IDE]
 * link:tutorial-create-project[Create Your First Project]
