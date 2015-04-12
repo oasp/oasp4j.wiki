@@ -1,7 +1,9 @@
 Tools
 -------
 * Eclipse
-  https://www.eclipse.org/downloads/
+  Download Link: https://www.eclipse.org/downloads/
 * Maven 
-  https://maven.apache.org
+  Download & Info Link: https://maven.apache.org
   - Choose: Run Maven
+  - JAVA_HOME needs to be stored as an environmental variable 
+    - Select "New", "Variable Name": JAVA_HOME, "Variable Value": C:\Program Files\Java\jdk1.7.0_45
