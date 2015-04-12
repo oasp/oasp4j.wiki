@@ -15,7 +15,7 @@ Maven
 
   - In Windows JAVA_HOME needs to be stored as an environment variable 
 
-    ** Control Panel/System ans Security/System/Advanced system settings/Environment Variables
+    ** Control Panel/System and Security/System/Advanced system settings/Environment Variables
 
     ** System variables - select "New"
 
