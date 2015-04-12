@@ -4,11 +4,11 @@ Tools
 
 Eclipse
 ~~~~~~
-* Download Link: https://www.eclipse.org/downloads/
+* Download: https://www.eclipse.org/downloads/
 
 Maven
 ~~~~~~
-* Download & Info Link: https://maven.apache.org
+* Download & Info: https://maven.apache.org
 
   - Choose: Run Maven
 
