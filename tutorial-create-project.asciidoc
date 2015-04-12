@@ -1,23 +1,39 @@
 Tools
+
 ------
+
 -> Example for Windows 
 
+
+
+
+
 Eclipse
+
 ~~~~~~
+
 * Download: https://www.eclipse.org/downloads/
 
-Maven
+
+
+
+
+Maven 
+
 ~~~~~~
+
 * Download & Info: https://maven.apache.org
 
-  - Choose: Run Maven
+  - Choose: *Run Maven*
 
   - In Windows JAVA_HOME needs to be stored as an environment variable 
 
-      - Control Panel/System and Security/System/Advanced system settings/Environment Variables
+    ** Control Panel/System ans Security/System/Advanced system settings/Environment Variables
 
-        -- System variables - select "New"
+    
 
-        -- "Variable Name": JAVA_HOME, 
+    ** System variables - select "New"
 
-        -- "Variable Value": C:\Program Files\Java\jdk1.7.0_45
+    ** Variable Name": JAVA_HOME, 
+
+    ** "Variable Value": C:\Program Files\Java\jdk1.7.0_45
