@@ -28,3 +28,10 @@ Maven
     *** Variable Name": JAVA_HOME
 
     *** "Variable Value": C:\Program Files\Java\jdk1.7.0_45
+
+
+== Project in Eclipse
+* Start Eclipse
+
+
+
