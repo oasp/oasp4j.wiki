@@ -263,3 +263,5 @@ avoid polymorphism, RPC methods with unique name per signature and no overloadin
 
 == Security
 A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks. In OASP4J we are using spring-security that already solves CSRF token generation and verification. The integration is part of the application template as well as the sample-application.
+
+For testing in development environment the CSRF protection can be disabled using the JVM option +-DCsrfDisabled=true+ when starting the application.
