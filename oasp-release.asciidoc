@@ -91,6 +91,7 @@ mvn site
 mvn site:deploy
 +
 * Review that the maven site is intact and copy it to the new release version folder (from +oasp4j/target/oasp4j/maven+ to +oasp.github.io/oasp4j/x.y.z/maven+).
+* Update the link in the oasp4j/index.html to the latest stable documentation.
 * Add, commit and push the new release version folder.
 +
 [source,bash]
