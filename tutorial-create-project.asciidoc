@@ -33,7 +33,7 @@ Maven
 
 TO DO - insert screenshots
 
-. *Create a new folder in System C:\projects\oasp*
+. *Create a new folder structure in System C:\ -> projects\oasp*
 
 . *Go to file://de-file10/ClientPE/OASP/oasp4j-ide/Releases/ and download*
 
