@@ -70,6 +70,8 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 
 . *Start Eclipse from C:\projects\oasp*
 * run -> _eclipse-main.bat_ to start the Eclipse IDE.
-*
+* select File -> Import -> Maven -> Existing Maven Projects -> Next 
+* Root Directory: C:\projects\oasp\workspaces\main 
+** you can also klick the _Browse..._ button and select the folder structure
 
 
