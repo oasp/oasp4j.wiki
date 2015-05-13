@@ -39,7 +39,7 @@ Maven
 
 . Create a new file in C:\projects\oasp
 * right button click in this folder
-* New -> Text Document -> name it _$projectLoc\variables-customized.bat_
+* New -> Text Document -> save and name it _$projectLoc\variables-customized.bat_ (without .txt)
 * Open the document and write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings_ and save it 
 
 
