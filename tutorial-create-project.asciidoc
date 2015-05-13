@@ -86,17 +86,24 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 * check if your git client is on your path by 
 ** git -- help 
 * go to folder structure -> cd workspaces\main\oasp4js\
-** prompt npm install -g gulp
-** prompt npm install -g bower
-** prompt npm install 
+** prompt: npm install -g gulp
+** prompt: npm install -g bower
+** prompt: npm install 
 
 * go to folder structure -> cd java
-** prompt mvn install 
+** prompt: mvn install 
 
 * if [INFO] BUILD SUCCESS
 ** go to folder structure -> cd workspaces/main/oasp4js
-** prompt gulp serve
+** prompt: gulp serve
 *** if there is an Windows Security Alert -> Allow access
+
+. *Sign in*
+
+* Test
+** User Name: waiter
+** Password: waiter 
+
 
 
 
