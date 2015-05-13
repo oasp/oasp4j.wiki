@@ -40,34 +40,34 @@ Maven
 
 ** Do not use the Winodws internal ZIP folder feature to extract -> use *Extract Here* from 7zip or any other file archiver
 
-. Create a new file in C:\projects\oasp
+. *Create a new file in C:\projects\oasp*
 
 * right button click in this folder
 * New -> Text Document -> save and name it _$projectLoc\variables-customized.bat_ (without .txt)
 * right button click on the document -> Edit -> 
 write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings_ in it -> Save it
 
-. in C:\projects\oasp\workspaces\main
+. *Check out the git repositories*
 
-* check out the git repositories
-** go to root folder -> C:\projects\oasp
-** click on _console.bat_
-** go to workspaces folder -> cd workspaces\main
-** type -> _git clone --recursive https://github.com/oasp/oasp4js.git_
-** type -> _git clone https://github.com/oasp/oasp4js.git_
-** go to C:\projects\oasp -> run _update-all-workspaces.bat_ 
-*** check your folder structure. It should look like this
-**** conf
-**** scripts
-**** software
-**** system
-**** workspaces
-***** main
-**** console.bat
+
+* *go to root folder -> C:\projects\oasp*
+* click on _console.bat_
+* go to workspaces folder -> cd workspaces\main
+* type -> _git clone --recursive https://github.com/oasp/oasp4js.git_
+* type -> _git clone https://github.com/oasp/oasp4js.git_
+* go to C:\projects\oasp -> run _update-all-workspaces.bat_ 
+** check your folder structure. It should look like this
+*** conf
+*** scripts
+*** software
+*** system
+*** workspaces
+**** main
+*** console.bat
 **** ...
 **** variables-customized.bat
 
-. Start Eclipse from C:\projects\oasp
+. *Start Eclipse from C:\projects\oasp*
 * run -> _eclipse-main.bat_ to start the Eclipse IDE.
 *
 
