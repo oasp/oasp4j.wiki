@@ -31,11 +31,11 @@ Maven
 
 == Project in Eclipse
 
-. go to file://de-file10/ClientPE/OASP/oasp4j-ide/Releases/ and download 
+. Create a new folder in System C:\projects\oasp
+
+.. Go to file://de-file10/ClientPE/OASP/oasp4j-ide/Releases/ and download 
 * oasp4j-ide-software-*.zip
 * oasp4j-ide-scripts-*.zip
 
-
-
-
+save and extract in C:\projects\oasp 
 
