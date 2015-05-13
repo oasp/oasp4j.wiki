@@ -83,7 +83,17 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 
 . *Go to C:\projects\oasp and run _console.bat_*
 
-*
+* check if your git client is on your path by 
+** git -- help 
+* go to folder structure -> cd workspaces\main\oasp4js\
+** npm install -g gulp
+** npm install -g bower
+** npm install 
+
+* go to folder structure -> cd java
+** mvn install 
+
+
 
 
 
