@@ -51,7 +51,7 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 ** click on _console.bat_
 ** go to workspaces folder -> cd workspaces\main
 ** type -> _git clone --recursive https://github.com/oasp/oasp4js.git_
-** type -> _git clone https://github.com/oasp/oasp4js.git_
+** type -> _git clone <https://github.com/oasp/oasp4js.git_>
 
 
 
