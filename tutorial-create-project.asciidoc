@@ -55,7 +55,6 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 ** type -> _git clone https://github.com/oasp/oasp4js.git_
 ** go to C:\projects\oasp -> run _update-all-workspaces.bat_ 
 *** check your folder structure. It should look like this
-
 **** conf
 **** scripts
 **** software
