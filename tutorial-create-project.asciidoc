@@ -48,7 +48,7 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 
 .in C:\projects\oasp\workspaces\main
 * check out the git repositories
-** go to root folder -> C:\projects
+** go to root folder -> C:\projects\oasp
 ** click on _console.bat_
 ** go to workspaces folder -> cd workspaces\main
 ** type -> _git clone --recursive https://github.com/oasp/oasp4js.git_
@@ -66,6 +66,8 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 **** ...
 **** variables-customized.bat
 
-. 
+. Start Eclipse from C:\projects\oasp
+* run -> _eclipse-main.bat_ to start the Eclipse IDE.
+*
 
 
