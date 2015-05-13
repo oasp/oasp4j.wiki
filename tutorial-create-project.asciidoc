@@ -73,5 +73,14 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 * select File -> Import -> Maven -> Existing Maven Projects -> Next 
 * Root Directory: C:\projects\oasp\workspaces\main 
 ** you can also click the _Browse..._ button and select the folder structure
+* Finish 
+** if there is a exception: Auto share git projects (Waiting)
+   click _Run in Background_
+
+
+
+
+
+
 
 
