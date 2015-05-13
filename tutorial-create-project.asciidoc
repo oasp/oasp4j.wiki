@@ -37,5 +37,5 @@ Maven
 * oasp4j-ide-software-*.zip
 * oasp4j-ide-scripts-*.zip
 
-save and extract in C:\projects\oasp 
+... save and extract in C:\projects\oasp 
 
