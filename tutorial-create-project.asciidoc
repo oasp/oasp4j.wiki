@@ -49,8 +49,8 @@ Maven
 ** go to root folder -> C:\projects
 ** click on _console.bat_
 ** go to workspaces folder -> cd workspaces\main
-** type -> git clone --recursive https://github.com/oasp/oasp4j.git 
-** type -> git clone https://github.com/oasp/oasp4js.git 
+** type -> git clone --recursive https://github.com/oasp/oasp4js.git
+** type -> git clone https://github.com/oasp/oasp4js.git
 
 
 
