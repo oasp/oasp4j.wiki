@@ -31,7 +31,7 @@ Maven
 
 == Project in Eclipse
 
-TO DO - insert screenshots
+*TO DO - insert screenshots*
 
 . *Create a new folder structure in System C:\ -> projects\oasp*
 
@@ -105,7 +105,9 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 * Test
 ** User Name: waiter
 ** Password: waiter 
-*** if "Authentication failed. Please try again!" try to restart Tomcat in Eclipse
+*** if "Authentication failed. Please try again!" 
+**** try to restart Tomcat in Eclipse
+**** try to right button click on Tomcat -> Clean... or Clean Tomcat Work Directory
 
 
 
