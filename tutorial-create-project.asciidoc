@@ -98,11 +98,14 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 ** prompt: gulp serve
 *** if there is an Windows Security Alert -> Allow access
 
+-> a new tab in your explorer should opened
+
 . *Sign in*
 
 * Test
 ** User Name: waiter
 ** Password: waiter 
+*** if "Authentication failed. Please try again!" try to restart Tomcat in Eclipse
 
 
 
