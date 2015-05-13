@@ -31,7 +31,7 @@ Maven
 
 == Project in Eclipse
 
-. Create a new folder in System C:\projects\oasp
+*. Create a new folder in System C:\projects\oasp*
 
 . Go to file://de-file10/ClientPE/OASP/oasp4j-ide/Releases/ and download 
 * oasp4j-ide-software-*.zip - save and *Extrace Here* in C:\projects\oasp 
@@ -40,17 +40,17 @@ Maven
 
 ** Do not use the Winodws internal ZIP folder feature to extract -> use *Extract Here* from 7zip or any other file archiver
 
-. *Create a new file in C:\projects\oasp*
+*. Create a new file in C:\projects\oasp*
 
 * right button click in this folder
 * New -> Text Document -> save and name it _$projectLoc\variables-customized.bat_ (without .txt)
 * right button click on the document -> Edit -> 
 write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings_ in it -> Save it
 
-. *Check out the git repositories*
+*. Check out the git repositories*
 
 
-* *go to root folder -> C:\projects\oasp*
+* go to root folder -> C:\projects\oasp
 * click on _console.bat_
 * go to workspaces folder -> cd workspaces\main
 * type -> _git clone --recursive https://github.com/oasp/oasp4js.git_
