@@ -36,6 +36,7 @@ Maven
 . Go to file://de-file10/ClientPE/OASP/oasp4j-ide/Releases/ and download 
 * oasp4j-ide-software-*.zip - save and *Extrace Here* in C:\projects\oasp 
 * oasp4j-ide-scripts-*.zip - save and *Extrace Here* in C:\projects\oasp 
+* oasp4j-ide-software-1.3.1-capgemini-only.zip *Extrace Here* in C:\projects\oasp 
 
 ** Do not use the Winodws internal ZIP folder feature to extract -> use *Extract Here* from 7zip or any other file archiver
 
@@ -64,5 +65,7 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 **** console.bat
 **** ...
 **** variables-customized.bat
+
+. 
 
 
