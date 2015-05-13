@@ -30,9 +30,10 @@ Maven
     *** "Variable Value": C:\Program Files\Java\jdk1.7.0_45
 
 == Project in Eclipse
-TODO
 
-
+. go to file://de-file10/ClientPE/OASP/oasp4j-ide/Releases/[Releases] and download 
+* oasp4j-ide-software-*.zip
+* oasp4j-ide-scripts-*.zip
 
 
 
