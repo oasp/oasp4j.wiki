@@ -79,11 +79,11 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 * Finish 
 ** if there is a exception: Auto share git projects (Waiting)
    click _Run in Background_
+* go to Servers tab -> Tomcat right button click _Add and Remove..._ -> Add _oasp4j-sample-server_ -> Finish 
 
+. *Go to C:\projects\oasp and run _console.bat_*
 
-
-
-
+*
 
 
 
