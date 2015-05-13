@@ -35,9 +35,9 @@ Maven
 
 . *Go to file://de-file10/ClientPE/OASP/oasp4j-ide/Releases/ and download*
 
-* oasp4j-ide-software-*.zip - save and *Extrace Here* in C:\projects\oasp 
-* oasp4j-ide-scripts-*.zip - save and *Extrace Here* in C:\projects\oasp 
-* oasp4j-ide-software-1.3.1-capgemini-only.zip *Extrace Here* in C:\projects\oasp 
+* oasp4j-ide-software-*.zip - save and _Extrace Here_ in C:\projects\oasp 
+* oasp4j-ide-scripts-*.zip - save and _Extrace Here_ in C:\projects\oasp 
+* oasp4j-ide-software-1.3.1-capgemini-only.zip _Extrace Here_ in C:\projects\oasp 
 
 ** Do not use the Winodws internal ZIP folder feature to extract -> use *Extract Here* from 7zip or any other file archiver
 
