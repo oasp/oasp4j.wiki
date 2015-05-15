@@ -102,6 +102,8 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 
 . *Sign in*
 
+image::https://github.com/schowalter0112/Prints-OASP4j-Tutorial/blob/master/Git%20hub%20client/Sign%20in.jpg?raw=true[Sign in]
+
 * Test
 ** User Name: waiter
 ** Password: waiter 
