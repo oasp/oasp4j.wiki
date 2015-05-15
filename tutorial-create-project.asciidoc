@@ -31,7 +31,7 @@ Maven
 
 == Project in Eclipse
 
-*First overview*
+=== First overview 
 
 . *Create a new folder structure in System C:\ -> projects\oasp*
 
