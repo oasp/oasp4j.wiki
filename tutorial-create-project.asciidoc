@@ -111,9 +111,7 @@ write _set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\sett
 **** try to right button click on Tomcat -> Clean... or Clean Tomcat Work Directory
 
 You should be at this page:
-https://github.com/schowalter0112/Prints-OASP4j-Tutorial/blob/master/Git%20hub%20client/Sign%20in.jpg?raw=true
-
-
+image::https://github.com/schowalter0112/Prints-OASP4j-Tutorial/blob/master/Git%20hub%20client/Sign%20in.jpg?raw=true[Output]
 
 
 
