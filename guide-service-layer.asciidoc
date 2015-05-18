@@ -210,6 +210,18 @@ You need to configure it in your +beans-service.xml+ as following:
 --------
 Now your service may throw exceptions but the facade with automatically handle them for you.
 
+==== Metadata
+OASP has support for the following metadata in REST service invocations:
+
+[options="header"]
+|=======
+|Name |Description| Further information
+|Correlation ID |A unique identifier to associate different requests belonging to the same session / action| link:guide-logging[Logging guide]
+|Validation errors |Standardized format for a service to communicate validation errors to the client| Server-side validation is documented in the link:guide-validation[Validation guide].
+
+The protocol to communicate these validation errors to the client is worked on at https://github.com/oasp/oasp4j/issues/218
+|Pagination |Standardized format for a service to offer paginated access to a list of entities| Currently being worked on at https://github.com/oasp/oasp4j/issues/193
+|=======
 ==== REST Media Types
 The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the OASP recommends are link:guide-xml[XML] and link:guide-json[JSON]. Follow these links for further details and guidance how to use them properly. +JAX-RS+ and +CXF+ properly support these formats (+MediaType.APPLICATION_JSON+ and +MediaType.APPLICATION_XML+ can be specified for +@Produces+ or +@Consumes+). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
 
