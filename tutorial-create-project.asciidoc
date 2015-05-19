@@ -5,8 +5,8 @@ toc::[]
 = OASP4J Tutorial
 
 
-Build a customer poject via OASP4j
-------------------------------
+== Build a customer poject via OASP4j
+
 -> Example for Windows 
 
 
