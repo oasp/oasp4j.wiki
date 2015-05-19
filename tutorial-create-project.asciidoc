@@ -6,7 +6,7 @@ toc::[]
 
 
 Build a customer project via OASP 
-~~~~~~~~~
+~~~~~~
 -> Example for Windows
 
 
