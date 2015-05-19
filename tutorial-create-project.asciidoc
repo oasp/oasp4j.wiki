@@ -4,6 +4,7 @@ toc::[]
 :idseparator: 
 = OASP4J Tutorial
 
+This tutorial should help you setting up an own client project at the basis of OASP4j in your application development system.
 
 == Build a customer poject via OASP4j
 
