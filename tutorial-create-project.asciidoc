@@ -4,8 +4,10 @@ toc::[]
 :idseparator: 
 = OASP4J Tutorial
 
-Build a customer project via OASP 
+
 -----
+Build a customer project via OASP 
+
 -> Example for Windows 
 
 
