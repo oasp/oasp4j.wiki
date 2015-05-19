@@ -29,9 +29,8 @@ Maven
 
     *** "Variable Value": C:\Program Files\Java\jdk1.7.0_45
 
-== Project in Eclipse
+== Application Overview
 
-=== First overview 
 
 . *Create a new folder structure in System C:\ -> projects\oasp*
 
