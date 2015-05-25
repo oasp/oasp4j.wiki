@@ -2,5 +2,6 @@
 
 TODO
 
-* link:tutorial-ide-setup[Setup IDE]
+* link:ide-setup-oasp4j[IDE-Setup-OASP4j]
+
 * link:tutorial-create-project[Create Your First Project]

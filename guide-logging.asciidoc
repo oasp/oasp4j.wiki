@@ -94,3 +94,6 @@ Example:
 
 == Security
 In order to prevent https://www.owasp.org/index.php/Log_Forging[log forging] attacks we provide a special appender for logback in https://github.com/oasp/oasp4j/tree/oasp4j-logging[oasp4j-logging]. If you use it (see xref:configuration[]) you are safe from such attacks.
+
+== Correlating separate requests
+In order to correlate separate HTTP requests to services belonging to the same user / session, we provide a servlet filter called "DiagnosticContextFilter". This filter first searches for a configurable HTTP header containing a correlation id. If none was found, it will generate a new correlation id. By default the HTTP header used is called "CorrelationId".
