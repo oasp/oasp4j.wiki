@@ -49,17 +49,6 @@ You should end up having a structure like this in +$projectLoc+
 +
 . Run the new script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
 . *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace.
-
-Root Directory: C:\projects\oasp\workspaces\main 
-
-** you can also click the _Browse..._ button and select the folder structure
-
-* Finish 
-
-** if there is a exception: Auto share git projects (Waiting)
-
-   click _Run in Background_
-
 * go to Servers tab -> Tomcat right button click _Add and Remove..._ -> Add _oasp4j-sample-server_ -> Finish 
 . In Eclipse +Servers+ view right click on +Tomcat+, select +Add and remove...+ and choose the +oasp4j-sample-server+ project. Then if you start tomcat, you can test the sample application  browsing to +http://localhost:8081/oasp4j-sample-server/security/login+ (see https://github.com/oasp/oasp4j/blob/develop/settings/eclipse/workspace/setup/Servers/Tomcat7-config/tomcat-users.xml[+tomcat-users.xml+] for login credentials). ATTENTION: By default the sample application redirects to +jsclient+ for the oasp4js sample client that is build later in a following step (see below). Until then you will get a 404 (not found) error after that redirect.
 . If you want to properly test the example you also need the client from the OASP4JS. Build +oasp4js+ as following: 
