@@ -12,6 +12,11 @@ To release the code follow these steps.
 [source,bash]
 git clone https://github.com/oasp/oasp4j.git
 +
+* Ensure your repository is up-to-date:
++
+[source,bash]
+git pull
++
 * Switch (from develop) to the master branch:
 +
 [source,bash]
