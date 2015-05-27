@@ -24,8 +24,8 @@ cd workspaces/main
 git clone https://github.com/oasp/oasp4j.git
 git clone https://github.com/oasp/oasp4js.git
 -----
-+
-. Run the script +$projectLoc\update-all-workspaces.bat+.
+
++. Run the script +$projectLoc\update-all-workspaces.bat+.
 You should end up having a structure like this in +$projectLoc+
 
 * +conf+
