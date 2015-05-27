@@ -79,7 +79,7 @@ cd workspaces/main/oasp4js
 gulp serve
 -----
 +
-A new tab in your explorer should opened and you can try to sign in:
+A new tab in your explorer should open and you can try to sign in:
 Test
 User Name: waiter
 Password: waiter 
