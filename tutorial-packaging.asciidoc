@@ -1,0 +1,5 @@
+= Packaging the application
+
+== Packaging as WAR file
+
+== Packaging as EAR file
