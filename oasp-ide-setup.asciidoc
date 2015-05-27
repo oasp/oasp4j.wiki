@@ -25,10 +25,10 @@ cd workspaces/main
 git clone https://github.com/oasp/oasp4j.git
 git clone https://github.com/oasp/oasp4js.git
 -----
-+
+
 . Run the script +$projectLoc\update-all-workspaces.bat+.
 You should end up having a structure like this in +$projectLoc+
-+
+
 * +conf+
 * +scripts+
 * +software+
@@ -46,7 +46,7 @@ You should end up having a structure like this in +$projectLoc+
 * ...
 * +variables.bat+
 * +variables-customized.bat+
-+
+
 . Run the new script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
 . *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace.
 
