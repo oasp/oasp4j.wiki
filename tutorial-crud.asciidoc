@@ -1,0 +1,26 @@
+= Creating a CRUD functionality for an entity
+
+== Persitence provider configuration
+== Create the JPA entity
+=== Optimistic locking
+=== Validation
+
+== Expose logic to services
+
+=== Creating REST endpoints
+
+==== DTO conversion
+==== Validation
+==== Exceptions
+===== User exceptions
+===== Non controlled exceptions
+== Internationalization
+
+=== Pagination
+=== Sorting
+=== Testing endpoints
+
+SOAPUI, JUnit? 
+
+=== Creating Web Services
+
