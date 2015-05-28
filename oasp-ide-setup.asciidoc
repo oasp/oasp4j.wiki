@@ -29,6 +29,9 @@ git clone https://github.com/oasp/oasp4js.git
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/console.bat.jpg[console]
 
 . Run the script +$projectLoc\update-all-workspaces.bat+.
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/update.jpg[update]
+
 You should end up having a structure like this in +$projectLoc+
 
 * +conf+
