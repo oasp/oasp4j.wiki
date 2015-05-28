@@ -7,12 +7,13 @@ We are using the link:../../oasp4j-ide[oasp4j-ide] for development. To get start
 . Get a Git client. For Windows use:
 * http://msysgit.github.io/ (install without explorer integration but with option +Use Git from the Windows Command Prompts+)
 
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/Use%20Git%20from%20the%20Windows%20Command%20Prompts.jpg[command]
+
+* Download TortoiseGit from https://code.google.com/p/tortoisegit/ 
+
+Generate a SSH key via PuTTYgen (its in your TortoiseGut folder) 
+
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/puTTYgen.jpg[puTTY]
-
-* https://code.google.com/p/tortoisegit/ 
-Generate a SSH Key via PuTTYgen (its in your TortoiseGut folder) 
-
-image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j Tutorial/master/Git%20hub%20client/puTTYgen.jpg[puTTY]
 
 Save it as your public key in any folder you want it to be and also as a private key. Now insert your private key in Settings -> SSH keys
 
