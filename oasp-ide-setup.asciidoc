@@ -17,8 +17,8 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 +
 Save it as your public key in any folder you want it to be and also as a private key. 
 +
-image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key] 
-+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]+
+
 -> Insert your private key in your GitHub page at Settings -> SSH keys
 +
 * https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials)
