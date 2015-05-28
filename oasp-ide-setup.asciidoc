@@ -19,7 +19,7 @@ Save it as your public key in any folder you want it to be and also as a private
 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
 
-*Now insert your private key in Settings -> SSH keys*
+*Now insert your private key in Settings -> SSH keys*.
 
 * https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials)
 . Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ and +oasp4j-ide-software-1.3.1-capgemini-only.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
