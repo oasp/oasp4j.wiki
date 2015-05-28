@@ -5,11 +5,11 @@ TODO: This is just the internal draft, needs more explanation.
 We are using the link:../../oasp4j-ide[oasp4j-ide] for development. To get started follow these steps:
 
 . Get a Git client. For Windows use:
-*http://msysgit.github.io/ (install without explorer integration but with option +Use Git from the Windows Command Prompts+)
+* http://msysgit.github.io/ (install without explorer integration but with option +Use Git from the Windows Command Prompts+)
 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/Use%20Git%20from%20the%20Windows%20Command%20Prompts.jpg[command]
 
-*Download TortoiseGit from https://code.google.com/p/tortoisegit/ 
+** Download TortoiseGit from https://code.google.com/p/tortoisegit/ 
 
 Generate a SSH key via PuTTYgen (its in your TortoiseGit folder) 
 
@@ -21,7 +21,7 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 
 -> Insert your public key at your GitHub page in Settings -> SSH keys 
 
-*https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials)
+*** https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials)
 
 . Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ and +oasp4j-ide-software-1.3.1-capgemini-only.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Winodws internal ZIP folder feature to extract as this is not working properly due to long filenames.
