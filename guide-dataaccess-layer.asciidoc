@@ -19,7 +19,7 @@ The following listing shows a simple example:
 ----
 @Entity
 @Table(name="TEXTMESSAGE")
-public class Message extends AbstractPersistenceEntity {
+public class MessageEntity extends AbstractPersistenceEntity {
 
   private String text;
  
