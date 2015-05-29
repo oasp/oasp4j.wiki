@@ -50,7 +50,7 @@ You should end up having a structure like this in +$projectLoc+
 +
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/folder%20structure.jpg[folder structure]
 +
-Check if there are any files in the folder +workspaces+!
+Do another check whether there are files in folder +$projectLoc\workspaces\main\oasp4j\oasp4j-ide+!
 . Run the new script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
 . *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace. Root Directory: C:\projects\oasp\workspaces\main. You can also click the Browse button and select the folder structure. (If there is a exception: Auto share git projects (Waiting) - choose Run in Background)
 
