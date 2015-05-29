@@ -33,7 +33,7 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 set SETTINGS_REL_PATH=oasp4j/oasp4j-ide/oasp4j-ide-settings/src/main/settings
 -----
 +
-. Clone the git repositories you need to work on into +$projectLoc\workspaces\main+. E.g. open +console.bat+ and check out the git repositories:
+. Open +console.bat+ and check out the git repositories you need to work on into +$projectLoc\workspaces\main+. with the following commands:
 +
 [source,bash]
 -----
