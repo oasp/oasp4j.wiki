@@ -11,15 +11,13 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 * Download TortoiseGit from https://code.google.com/p/tortoisegit/ 
 Generate a SSH key via PuTTYgen (its in your TortoiseGit folder) 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/puTTYgen.jpg[puTTY]
-
++
 Save it as your public key in any folder you want it to be and also as a private key. 
-
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
-
 -> Insert your public key at your GitHub page in Settings -> SSH keys 
-
-* https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials) + 
-
++
+* https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials)
++
 . Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Winodws internal ZIP folder feature to extract as this is not working properly due to long filenames.
 . Create a file named +$projectLoc\variables-customized.bat+ in your project location with the following contents: 
