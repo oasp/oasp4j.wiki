@@ -5,9 +5,24 @@ TODO: This is just the internal draft, needs more explanation.
 We are using the link:../../oasp4j-ide[oasp4j-ide] for development. To get started follow these steps:
 
 . Get a Git client. For Windows use:
-* http://msysgit.github.io/ (install without explorer integration but with option +Use Git from the Windows Command Prompts+)
-* https://code.google.com/p/tortoisegit/
-* https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials)
+* http://msysgit.github.io/ (install without explorer integration but with option +Use Git from the Windows Command Prompts+) 
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/Use%20Git%20from%20the%20Windows%20Command%20Prompts.jpg[command]
+
+* Download TortoiseGit from https://code.google.com/p/tortoisegit/ 
+
+Generate a SSH key via PuTTYgen (its in your TortoiseGit folder) 
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/puTTYgen.jpg[puTTY]
+
+Save it as your public key in any folder you want it to be and also as a private key. 
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
+
+-> Insert your public key at your GitHub page in Settings -> SSH keys 
+
+* https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials) + 
+
 . Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Winodws internal ZIP folder feature to extract as this is not working properly due to long filenames.
 . Create a file named +$projectLoc\variables-customized.bat+ in your project location with the following contents: 
@@ -17,7 +32,7 @@ We are using the link:../../oasp4j-ide[oasp4j-ide] for development. To get start
 set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings
 -----
 +
-. Clone the git repositories you need to work on into +$projectLoc\workspaces\main+. E.g. open +console.bat+:
+. Clone the git repositories you need to work on into +$projectLoc\workspaces\main+. E.g. open +console.bat+ and check out the git repositories:
 +
 [source,bash]
 -----
@@ -25,30 +40,22 @@ cd workspaces/main
 git clone --recursive https://github.com/oasp/oasp4j.git
 git clone https://github.com/oasp/oasp4js.git
 -----
-+
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/console.bat.jpg[console]
+
 . Run the script +$projectLoc\update-all-workspaces.bat+.
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/update.jpg[update]
+
 You should end up having a structure like this in +$projectLoc+
-+
-* +conf+
-* +scripts+
-* +software+
-* +system+
-* +workspaces+
-** +main+
-*** +oasp4j+
-**** +settings+
-**** ...
-*** +oasp4js+
-**** +app+
-**** ...
-** +readme.txt+
-* +console.bat+
-* ...
-* +variables.bat+
-* +variables-customized.bat+
-+
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/folder%20structure.jpg[folder structure]
+
+Check if there are any files in the folder +workspaces+!
+
 . Run the new script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
-. *In Eclipse* select +File > Import... > Import existing Maven Project+ and then choose the cloned projects from your workspace.
+. *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace. Root Directory: C:\projects\oasp\workspaces\main. You can also click the Browse button and select the folder structure. (If there is a exception: Auto share git projects (Waiting) - choose Run in Background)
+
 . In Eclipse +Servers+ view right click on +Tomcat+, select +Add and remove...+ and choose the +oasp4j-sample-server+ project. Then if you start tomcat, you can test the sample application  browsing to +http://localhost:8081/oasp4j-sample-server/security/login+ (see https://github.com/oasp/oasp4j/blob/develop/settings/eclipse/workspace/setup/Servers/Tomcat7-config/tomcat-users.xml[+tomcat-users.xml+] for login credentials). ATTENTION: By default the sample application redirects to +jsclient+ for the oasp4js sample client that is build later in a following step (see below). Until then you will get a 404 (not found) error after that redirect.
 . If you want to properly test the example you also need the client from the OASP4JS. Build +oasp4js+ as following: 
 .. Run +console.bat+ 
@@ -71,6 +78,7 @@ npm install
 cd java
 mvn install
 -----
+If [INFO] BUILD SUCCESS -> next step
 +
 .. You can then extract the client from +oasp4js/java/target/oasp4js-sample-*-web.zip+ into +oaps4j-sample-server/src/main/webapp/jsclient+ (restart your tomcat and open http://localhost:8081/oasp4j-sample-server/ ) or for simpler development run both tomcat and a grunt-server as overlay via:
 +
@@ -80,3 +88,12 @@ cd workspaces/main/oasp4js
 gulp serve
 -----
 +
+A new tab in your explorer should open and you can try to sign in:
+
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/sign%20in1.jpg[sign in1]
+
+Test - User Name: waiter, Password: waiter. (Exception: If "Authentication failed. Please try again!" -> try to restart Tomcat in Eclipse or try to click the right button on Tomcat -> Clean... or Clean Tomcat Work Directory)
+
+You should end up at this page:
+
+image::https://github.com/schowalter0112/Prints-OASP4j-Tutorial/blob/master/Git%20hub%20client/Sign%20in.jpg?raw=true[Output][sign in ]
