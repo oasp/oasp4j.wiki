@@ -88,12 +88,12 @@ cd workspaces/main/oasp4js
 gulp serve
 -----
 +
-A new tab in your explorer should open and you can try to sign in:
-
+A new tab in your webbrowser should open and you can try to sign in:
++
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/sign%20in1.jpg[sign in1]
-
++
 Test - User Name: waiter, Password: waiter. (Exception: If "Authentication failed. Please try again!" -> try to restart Tomcat in Eclipse or try to click the right button on Tomcat -> Clean... or Clean Tomcat Work Directory)
-
++
 You should end up at this page:
-
++
 image::https://github.com/schowalter0112/Prints-OASP4j-Tutorial/blob/master/Git%20hub%20client/Sign%20in.jpg?raw=true[Output][sign in ]
