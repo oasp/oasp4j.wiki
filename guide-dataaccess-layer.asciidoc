@@ -24,7 +24,7 @@ public class Message extends AbstractPersistenceEntity {
   private String text;
  
   public String getText() {
-    return this.name;
+    return this.text;
   }
  
   public void setText(String text) {
