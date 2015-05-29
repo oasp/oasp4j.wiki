@@ -2,6 +2,16 @@
 
 == Persitence provider configuration
 == Create the JPA entity
+We are going to create a `Table` entity for...
+
+[source,java]
+----
+public class Table {
+}
+----
+
+
+
 === Optimistic locking
 === Validation
 
