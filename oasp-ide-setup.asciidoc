@@ -8,14 +8,16 @@ We are using a prepared IDE link:../../oasp4j-ide[oasp4j-ide] for development. T
 * http://msysgit.github.io/ (install without explorer integration but with option +Use Git from the Windows Command Prompts+)
 +
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/Use%20Git%20from%20the%20Windows%20Command%20Prompts.jpg[command]
-* Download TortoiseGit from https://code.google.com/p/tortoisegit/ 
+* Download TortoiseGit from https://code.google.com/p/tortoisegit/
++ 
 Generate a SSH key via PuTTYgen (its in your TortoiseGit folder)
 + 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/puTTYgen.jpg[puTTY]
 +
 Save it as your public key in any folder you want it to be and also as a private key.
- 
++ 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
++
 -> Insert your public key at your GitHub page in Settings -> SSH keys 
 +
 * https://gitcredentialstore.codeplex.com/ (for safe storage of your credentials)
@@ -37,7 +39,7 @@ cd workspaces/main
 git clone --recursive https://github.com/oasp/oasp4j.git
 git clone https://github.com/oasp/oasp4js.git
 -----
-
++
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/console.bat.jpg[console]
 
 . Run the script +$projectLoc\update-all-workspaces.bat+.
