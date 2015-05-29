@@ -13,7 +13,7 @@ In general we distinguish the following kinds of configurations that are explain
 
 == Application Configuration
 The application configuration contains all internal settings of the application (component implementations, integration, database mappings, etc.) and is maintained by the application developers.
-As we make intensive use of the spring framework this is especially about Spring XML configuration files. According to link:guide-dependency-injection[dependency-injection] we only use Spring XML to configure specific integrations and general setup. The application configuration resides in the folder +app+. 
+As we make intensive use of the spring framework this is especially about Spring XML configuration files. According to link:guide-dependency-injection[dependency-injection] we only use Spring XML to configure specific integrations (e.g. EntityManager configuration) and general setup. Component beans are configured via annotations. The application configuration resides in the folder +app+. 
 
 === beans-application
 As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the configuration of the entire application. This file represents the root of the application configuration and imports all other configurations for different aspects (layers and technical components).
