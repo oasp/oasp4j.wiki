@@ -91,6 +91,8 @@ public enum TableState {
 
 ----
 
+Finally, we should create the entity implementation:
+
 [source,java]
 ----
 
