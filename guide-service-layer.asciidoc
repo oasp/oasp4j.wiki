@@ -235,7 +235,7 @@ The OASP proposes, for simplicity, the following conventions:
 |Saving a resource| POST| +/products+| The resource will be passed via JSON in the request body. If updating an existing resource, include the resource's +identifier+ in the JSON and not in the URL, in order to avoid ambiguity.
 |Parameterized loading of a resource| POST| +/products/search+ |In order to differentiate from an unparameterized load, a special _subpath_ (for example +search+) is introduced. The parameters are passed via JSON in the request body. An example of a simple, paginated search would be:
 [code,javascript]
-====
+----
 {
     "status": "OPEN",
     "pagination": {
@@ -243,7 +243,7 @@ The OASP proposes, for simplicity, the following conventions:
         "size": 25
     }
 }
-====
+----
 |======
 
 ==== REST Media Types
