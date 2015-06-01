@@ -48,6 +48,46 @@ public interface Table extends ApplicationEntity {
 }
 ----
 
+That is the TableState class necessary for our CRUD example:
+
+[source,java]
+----
+
+/**
+ * Represents the state table.
+ */
+public enum TableState {
+  FREE,
+  RESERVED,
+  OCCUPIED;
+
+  /**
+   * @return <code>true</code> if {@link #FREE}, <code>false</code> otherwise.
+   */
+  public boolean isFree() {
+
+    return (this == FREE);
+  }
+
+  /**
+   * @return <code>true</code> if {@link #RESERVED}, <code>false</code> otherwise.
+   */
+  public boolean isReserved() {
+
+    return (this == RESERVED);
+  }
+
+  /**
+   * @return <code>true</code> if {@link #OCCUPIED}, <code>false</code> otherwise.
+   */
+  public boolean isOccupied() {
+
+    return (this == OCCUPIED);
+  }
+
+}
+
+----
 
 
 === Optimistic locking
