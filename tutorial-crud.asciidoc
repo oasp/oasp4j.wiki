@@ -2,7 +2,7 @@
 
 == Persitence provider configuration
 == Create the JPA entity
-We are going to create a `Table` entity for...
+We are going to create a `Table` entity. At first, we are going to create the `Table` entity interface:
 
 [source,java]
 ----
