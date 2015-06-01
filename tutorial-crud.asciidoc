@@ -176,14 +176,23 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 === Optimistic locking
 === Validation
 
-== Expose logic to services
+== Expose logic as services
+
+The logic layer is for internal use of an application. In order to access the functionality of the logic layer from other applications it should be exposed with a bridge layer called the service layer.
+
+This layer should be in charge of converting between Java objects to its serialized form and back. It also provide the means to publish to an endpoint and securize the access to certain users. Last but not less important it is responsible to wrap any error coming from the logic layer to a format that would be understood by the client of the service. 
+
 
 === Creating REST endpoints
 
-Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to this applications. So we need a class that expose a URLs to allow to the applications get the data.
-For convention, we call this class XXXmanagementRestServiceImpl.
+Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to this applications. We need a class that exposes methods as URLs to allow to the applications get the data. By convention, we call this class `[XXX]managementRestServiceImpl` where `[XXX]` will be the name of the entity.
 
-This is an example of a REST API for our Table user case using JAX-RS.
+This is an example of a REST API for our `Table` use case using JAX-RS. OASP recommends to use CXF as the implementation for JAX-RS but other libraries following the standard will perform equally.
+
+Also note that the implementation does not follow the canonical +RESTFUL+ approach as Devon proposes a more pragmatic way to use REST. Please refer to the Platform Guide https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-service-layer[service layer] chapter for more information on the subject.
+
+TODO: put the package and the imports, as they show how the service class is not coupled with Spring or other proprietary solution and uses the standard
+
 
 [source,java]
 ----
@@ -276,6 +285,7 @@ public class TablemanagementRestServiceImpl {
 ----
 
 Is important to mention:
+
 * We send and receive the information in JSON format.
 * We specify the version of the entire API or every method. 
 
@@ -300,7 +310,13 @@ Finally, we need to add this implementation into JAX-RS server bean definition:
 
 ----
 
-As you can see, we have defined the RESTFUL URLs for our Table user case. Now, for example, you can find all tables in this URL: http://server:port/application-name/tablemanagement/v1/table/
+As you can see, we have defined the REST URLs for our Table user case. Now, for example, you can find all tables on this URL: 
+
+[source]
+----
+http://server:port/application-name/tablemanagement/v1/table/
+----
+
 
 ==== DTO conversion
 
@@ -318,7 +334,7 @@ This is an example of how to convert a entity into a DTO:
 
 ----
 
-In the example, we use the function getBeanMapper(). This function provides us an API to convert entities into DTOs. In the logic layer, we only have to extend the class AbstractUc to access to this functionality.
+In the example, we use the function +getBeanMapper()+. This function provides us an API to convert entities into DTOs. In the logic layer, we only have to extend the class +AbstractUc+ to access to this functionality.
 
 ==== Validation
 ==== Exceptions
