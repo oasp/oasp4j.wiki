@@ -1,5 +1,10 @@
 = Creating a CRUD functionality for an entity
 
+In this step we are going to create an entity and provide services for Creating, Retrieving, Updating and Deleting instances of that entity.
+
+
+TODO: describe the concrete package for each class and explain why it goes there.
+
 == Persitence provider configuration
 == Create the JPA entity
 We are going to create a `Table` entity. At first, we are going to create the `Table` entity interface:
