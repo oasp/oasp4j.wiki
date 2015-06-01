@@ -7,9 +7,7 @@ We are going to create a `Table` entity. At first, we are going to create the `T
 [source,java]
 ----
 /**
- * This is the interface for a table of the restaurant. It has a unique {@link #getNumber() number} 
- * can be {@link TableState#isReserved() reserved}, {@link TableState#isOccupied() occupied} 
- * and may have a {@link #getWaiterId() waiter} assigned.
+ * This is the interface for a table of the restaurant. 
  */
 public interface Table extends ApplicationEntity {
 
