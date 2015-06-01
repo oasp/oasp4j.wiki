@@ -228,10 +228,39 @@ Please be aware that code-generation can be painful especially with large teams.
 ==== Using Wildcards
 For flexible queries it is often required to allow wildcards (especially in xref:dynamic_queries[dynamic queries]). While users intuitively expect glob syntax the SQL and JPQL standards work different. Therefore a mapping is required (see http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/api/jpql/JpqlSyntax.html#PATTERN_VALUE[here]).
 
-==== Query Meta-Parameters and Paging
-A query allows to set some meta-parameters such as +maxResults+, +firstResult+ (+offset+), or +timeout+.
-The OASP provides the method +applyCriteria+ in +AbstractGenericDao+ that applies meta-parameters to a query based on +AbstractSearchCriteria+. So all you need to do is derive your individual search criteria object from +AbstractSearchCriteria+ and you can use +applyCriteria+ in the query implementation of your DAO.
-Then the query allows paging by setting +maxResults+ (+AbstractSearchCriteria.setMaximumHitCount(Integer)+) to the number of hits per page (plus one extra hit to determine if there are more hits available) and increasing the +firstResult+ (+AbstractSearchCriteria.setHitOffset(int)+) by the number of hits per page to step to the next page. If you allow the client to specify +maxResults+ it is recommended to limit this value on the server side to prevent performance problems or DOS-attacks.
+=== Pagination
+The OASP provides the method +findPaginated+ in +AbstractGenericDao+ that executes a given query (for now only QueryDSL is supported) with pagination parameters based on +SearchCriteriaTo+. So all you need to do is derive your individual search criteria objects from +SearchCriteriaTo+, prepare a QueryDSL-query with the needed custom search criterias, and call +findPaginated+. Here is an example from our sample application:
+
+[source,java]
+----
+  @Override
+  public PaginatedListTo<OrderEntity> findOrders(OrderSearchCriteriaTo criteria) {
+
+    OrderEntity order = Alias.alias(OrderEntity.class);
+    EntityPathBase<OrderEntity> alias = Alias.$(order);
+    JPAQuery query = new JPAQuery(getEntityManager()).from(alias);
+
+    Long tableId = criteria.getTableId();
+    if (tableId != null) {
+      query.where(Alias.$(order.getTableId()).eq(tableId));
+    }
+    OrderState state = criteria.getState();
+    if (state != null) {
+      query.where(Alias.$(order.getState()).eq(state));
+    }
+
+    return findPaginated(criteria, query, alias);
+  }
+----
+
+Then the query allows pagination by setting +pagination.size+ (+SearchCriteriaTo.getPagination().setSize(Integer)+) to the number of hits per page and +pagination.page+ (+SearchCriteriaTo.getPagination().setPage(int)+) to the desired page.
+If you allow the client to specify +pagination.size+, it is recommended to limit this value on the server side (+SearchCriteriaTo.limitMaximumPageSize(int)+) to prevent performance problems or DOS-attacks.
+If you need to also return the total number of hits available, you can set +SearchCriteria.getPagination().setTotal(boolean)+ to +true+.
+
+==== Query Meta-Parameters
+Queries can have meta-parameters and the OASP currently provides support for _timeout_.
+The OASP provides the method +applyCriteria+ in +AbstractGenericDao+ that applies meta-parameters to a query based on +SearchCriteriaTo+.
+If you already use the pagination support (see above), you do not need to call +applyCriteria+ manually, as it is called internally by +findPaginated+.
 
 === Relationships
 ==== n:1 and 1:1 Relationships
