@@ -2,6 +2,8 @@
 
 This is an step by step tutorial for starting a Devon application including setting up the environment and packaging for production.
 
+Devon is the standardized Capgemini platform for Java development. Devon is based on the Open Source project OASP (Open Application Standard Project) also developed within Capgemini. This OASP project supplies the base for creating a running server and client application only with open source technologies. Devon applications provide further features such a rich client based on Sencha libraries and other advanced modules.
+
 The tutorial starts by setting up the programmer environment with the aid of the OASP-IDE project and verifies everything is correct by running the sample restaurant application of the OASP project.
 
 Afterwards a new blank application is created by using the provided archetypes and all generated files are reviewed to explain what Devon provides for.
