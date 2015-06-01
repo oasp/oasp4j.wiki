@@ -2,7 +2,7 @@
 
 == Running the archetype
 
-To create a new Devon application, you should have installed OASP IDE. After that, you should follow this Eclipse steps to create your Devon application:
+To create a new application, you should have installed OASP IDE. After that, you should follow this Eclipse steps to create your application:
 
 * Create a new Maven Project.
 * Choose the oas4j-template-server archetype, just like the image.
@@ -14,7 +14,7 @@ If you want to add an EAR generation mechanism to your project, you should fill 
 
 image::https://cloud.githubusercontent.com/assets/11404205/7910208/f60d9340-0852-11e5-9efe-16c7c2f17441.PNG[EAR]
 
-* Finish the Eclipse assistant and you are ready to start your Devon project.
+* Finish the Eclipse assistant and you are ready to start your project.
 
 == What's generated
 
