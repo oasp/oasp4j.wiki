@@ -48,7 +48,9 @@ public interface Table extends ApplicationEntity {
 }
 ----
 
-That is the TableState class necessary for our CRUD example:
+As you can see, Table should extend `ApplicationEntity` class. This class provides the neccesary methods for a mutable entity (ID getter and setter basically).
+
+In this case, we also need a TableState class for our CRUD example:
 
 [source,java]
 ----
@@ -89,6 +91,80 @@ public enum TableState {
 
 ----
 
+[source,java]
+----
+
+@Entity(name = "Table")
+@javax.persistence.Table(name = "RestaurantTable")
+public class TableEntity extends ApplicationPersistenceEntity implements Table {
+
+  private static final long serialVersionUID = 1L;
+
+  private Long number;
+
+  private Long waiterId;
+
+  private TableState state;
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Column(unique = true)
+  public Long getNumber() {
+
+    return this.number;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void setNumber(Long number) {
+
+    this.number = number;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Column(name = "waiter_id")
+  public Long getWaiterId() {
+
+    return this.waiterId;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void setWaiterId(Long waiterId) {
+
+    this.waiterId = waiterId;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public TableState getState() {
+
+    return this.state;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void setState(TableState state) {
+
+    this.state = state;
+  }
+
+}
+
+----
 
 === Optimistic locking
 === Validation
