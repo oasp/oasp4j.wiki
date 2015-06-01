@@ -232,11 +232,41 @@ The OASP proposes, for simplicity, the following conventions:
 
 For loading of a single resource, embed the +identifier+ of the resource in the URL (for example +/products/123+).
 
+The response contains the resource in JSON format, using a JSON object at the top-level, for example:
+
+[source,javascript]
+----
+{
+    "name": "Steak",
+    "color": "brown"
+}
+----
+
 ===== Unparameterized loading of a collection of resources
 * *HTTP Method*: +GET+
 * *URL example*: +/products+
 
 For loading of a collection of resources, make sure that the size of the collection can never exceed a reasonable maximum size. For parameterized loading (searching, pagination), see below.
+
+The response contains the collection in JSON format, using a JSON object at the top-level, and the actual collection underneath a +result+ key, for example:
+
+[source,javascript]
+----
+{
+    "result": [
+        {
+            "name": "Steak",
+            "color": "brown"
+        },
+        {
+            "name": "Broccoli",
+            "color": "green"
+        }
+    ]
+}
+----
+
+Avoid returning JSON arrays at the top-level, to prevent CSRF attacks (see https://www.owasp.org/index.php/OWASP_AJAX_Security_Guidelines)
 
 ===== Saving a resource
 * *HTTP Method*: +POST+
@@ -260,6 +290,10 @@ In order to differentiate from an unparameterized load, a special _subpath_ (for
     }
 }
 --------
+
+===== Deletion of a resource
+* *HTTP Method*: +DELETE+
+* *URL example*: +/products/123+
 
 
 
