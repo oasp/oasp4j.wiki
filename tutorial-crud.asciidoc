@@ -176,6 +176,19 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 === Creating REST endpoints
 
 ==== DTO conversion
+
+In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in OASP we have a mechanism to convert the entities into DTOs.
+
+This is an example of how to convert a entity into a DTO:
+
+[source,java]
+----
+    List<TableEntity> tables = getTableDao().findAll();
+    getBeanMapper().mapList(tables, TableDto.class);
+----
+
+In the example, we use the function getBeanMapper(). This function provides us an API to convert entities into DTOs. In the logic layer, we only have to extend the class AbstractUc to access to this functionality.
+
 ==== Validation
 ==== Exceptions
 ===== User exceptions
@@ -189,4 +202,3 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 SOAPUI, JUnit? 
 
 === Creating Web Services
-
