@@ -274,6 +274,10 @@ Avoid returning JSON arrays at the top-level, to prevent CSRF attacks (see https
 
 The resource will be passed via JSON in the request body. If updating an existing resource, include the resource's +identifier+ in the JSON and not in the URL, in order to avoid ambiguity.
 
+If saving was successful, an empty HTTP 204 response is generated.
+
+If saving was unsuccessful, refer below for the format to return errors to the client.
+
 ===== Parameterized loading of a resource
 * *HTTP Method*: +POST+
 * *URL example*: +/products/search+
@@ -325,6 +329,37 @@ The service is free to honour this request. If it chooses to do so, it returns t
 * *URL example*: +/products/123+
 
 For deletion of a single resource, embed the +identifier+ of the resource in the URL (for example +/products/123+).
+
+===== Error results
+
+The general format for returning an error to the client is as follows:
+
+[source,javascript]
+----
+{
+    "message": "A human-readable message describing the error",
+    "code": "A code identifying the concrete error",
+    "uuid": "An identifier (generally the correlation id) to help identify corresponding requests in logs"
+}
+----
+
+If the error is caused by a failed validation of the entity, the above format is extended to also include the list of individual validation errors:
+
+[source,javascript]
+----
+{
+    "message": "A human-readable message describing the error",
+    "code": "A code identifying the concrete error",
+    "uuid": "An identifier (generally the correlation id) to help identify corresponding requests in logs",
+    "errors": {
+        "property failing validation": [
+            "First error message on this property",
+            "Second error message on this property"
+        ],
+        // ....
+    }
+}
+----
 
 ==== REST Media Types
 The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the OASP recommends are link:guide-xml[XML] and link:guide-json[JSON]. Follow these links for further details and guidance how to use them properly. +JAX-RS+ and +CXF+ properly support these formats (+MediaType.APPLICATION_JSON+ and +MediaType.APPLICATION_XML+ can be specified for +@Produces+ or +@Consumes+). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
