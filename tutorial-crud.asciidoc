@@ -203,6 +203,99 @@ The logic layer is for internal use of an application. In order to access the fu
 
 This layer should be in charge of converting between Java objects to its serialized form and back. It also provide the means to publish to an endpoint and securize the access to certain users. Last but not less important it is responsible to wrap any error coming from the logic layer to a format that would be understood by the client of the service. 
 
+In OASP, we propose to divide the CRUD logic into two classes:
+* A class for CRUD read only methods. E.g. UCFindTable.
+* A class fro CRUD write methods. E.g. UCManageTable.
+
+So, continuing with our sample, we are going to define a class (and it interface) toimplement CRUD read only operations and a class (and it interface) to implement CRUD write operations. Finally, we are going to create a class that joins both of them classes.
+
+.UCFindTable.java
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
+
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+
+import java.util.List;
+
+/**
+ * Interface of UcFindTable to centralize documentation and signatures of methods.
+ *
+ */
+public interface UcFindTable {
+
+  /**
+   * Returns a restaurant table by its id 'id'.
+   *
+   * @param id The id 'id' of the restaurant table.
+   * @return The restaurant {@link TableEto} with id 'id'
+   */
+  TableEto findTable(Long id);
+
+  /**
+   * Returns a list of all existing restaurant tables.
+   *
+   * @return {@link List} of all existing restaurant {@link TableEto}s
+   */
+  List<TableEto> findAllTables();
+
+}
+
+----
+
+.UCFindTableImpl.java
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
+
+import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
+import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.AbstractTableUc;
+
+import java.util.List;
+
+import javax.inject.Named;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Implementation of {@link UcFindTable}.
+ *
+ */
+@Named
+@UseCase
+public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public TableEto findTable(Long id) {
+
+    return getBeanMapper().map(getTableDao().findOne(id), TableEto.class);
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public List<TableEto> findAllTables() {
+
+    List<TableEntity> tables = getTableDao().findAll();
+    return getBeanMapper().mapList(tables, TableEto.class);
+  }
+
+}
+
+----
 
 === Creating REST endpoints
 
