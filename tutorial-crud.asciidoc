@@ -402,7 +402,7 @@ public class UcManageTableImpl extends AbstractTableUc implements UcManageTable 
 
 ----
 
-As you can see, implementation classes extends and AbstractTableUC. This class provides the DAO class injection.
+As you can see, implementation classes extend AbstractTableUC class. This class provides the DAO class injection.
 
 .AbstractTableUC.java
 
