@@ -14,13 +14,18 @@ For only war packaging (argumens before archetype:generate identifies oasp artif
 
 [source]
 ---- 
-mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=archetype.it -DartifactId=basic -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg
+mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates 
+-DarchetypeArtifactId=oasp4j-template-server archetype:generate 
+-DgroupId=archetype.it -DartifactId=basic -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg
 ---- 
 
 For war and ear packaging (argumens before archetype:generate identifies oasp artifact): 
 [source]
 ---- 
-mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=archetype.it -DartifactId=enterprise -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg -DearProjectName=enterprise-ear
+mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates 
+-DarchetypeArtifactId=oasp4j-template-server archetype:generate 
+-DgroupId=archetype.it -DartifactId=enterprise -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg 
+-DearProjectName=enterprise-ear
 ---- 
 
 === From Eclipse
