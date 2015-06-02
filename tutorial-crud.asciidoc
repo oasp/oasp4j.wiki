@@ -11,6 +11,21 @@ For an application as part of an IT application landscape we recommend to use th
 [source]
 <organization>.<domain>.<application>
 
+E.g. in our example application we find the DAO interfaces for the +salesmanagement+ component in the package +io.oasp.gastronomy.restaurant.salesmanagement.dataaccess.api.dao+
+
+.Segments of package schema
+[options="header"]
+|=============================================
+|*Segment*      | *Description* | *Example*
+|<organization>|Is the basic Java Package name-space of the organization owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |+io.oasp+
+| <domain> | Is the business domain of the application. Especially important in large enterprises that have an large IT landscape with different domains. | +gastronomy+
+| <application> | The name of the application build in this project. | +restaurant+
+| <component> | The (business) component the code belongs to. It is defined by the business architecture and uses terms from the business domain. Use the implicit component +general+ for code not belonging to a specific component (foundation code).| +salesmanagement+
+| <layer> | The name of the technical layer (See link:architecture[technical architecture]) which is one of the predefined layers (+dataaccess+, +logic+, +service+, +batch+, +gui+, +client+) or +common+ for code not assigned to a technical layer (datatypes, cross-cutting concerns). | +dataaccess+
+| <scope> | The scope which is one of +api+ (official API to be used by other layers or components), +base+ (basic code to be reused by other implementations) and +impl+ (implementation that should never be imported from outside) | +api+
+| <detail> | Here you are free to further divide your code into sub-components and other concerns according to the size of your component part. | +dao+
+|=============================================
+Please note that for library modules where we use +io.oasp.module+ as +<basepackage>+ and the name of the module as +<component>+. E.g. the API of our +monitoring+ module can be found in the package +io.oasp.module.monitoring.common.api+.
 
 == Persitence provider configuration
 == Create the JPA entity
