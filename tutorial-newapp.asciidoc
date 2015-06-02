@@ -12,16 +12,17 @@ To create a new application from command line, you must execute the next command
 
 For only war packaging (argumens before archetype:generate identifies oasp artifact): 
 
-[code]
----
+[source]
+---- 
 mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=archetype.it -DartifactId=basic -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg
----
+---- 
 
 For war and ear packaging (argumens before archetype:generate identifies oasp artifact): 
-[code]
----
+[source]
+---- 
 mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=archetype.it -DartifactId=enterprise -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg -DearProjectName=enterprise-ear
----
+---- 
+
 === From Eclipse
 To create a new application, you should have installed OASP IDE. After that, you should follow this Eclipse steps to create your application:
 
