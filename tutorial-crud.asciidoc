@@ -200,7 +200,12 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 === Optimistic locking
 === Validation
 
-== Create DAO and querys
+== Creating persistence layer
+
+Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <Entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as query or locking methods.
+
+For each DAO there is an interface named <Entity>Dao that defines the API. For CRUD support and common naming we derive it from the interface ApplicationDao that extends io.oasp.module.jpa.persistence.api.Dao.
+So we are going to define our TableDao.
 
 .TableDao.java
 
@@ -231,6 +236,10 @@ public interface TableDao extends ApplicationDao<TableEntity>, MasterDataDao<Tab
 }
 
 ----
+
+Implementing a DAO is quite simple. We should create a class named <Entity>DaoImpl that extends ApplicationMasterDataDaoImpl class and implements our DAO interface. 
+
+This is the DAO implementation for our table sample:
 
 .TableDaoImpl.java
 
@@ -287,6 +296,29 @@ public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> impl
 
 ----
 
+As you can see ApplicationMasterDataDaoImpl already implements the CRUD operations so you only have to implement the additional methods that you have declared in your <Entity>Dao interface.
+
+=== Defining querys
+
+OASP advises to specify all queries in one mapping file called NamedQueries.xml. So we are going to create a query to get free tables that we have used in TableDaoImpl.
+
+[source,xml]
+----
+
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
+
+  <named-query name="get.free.tables">
+    <query><![CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]></query>
+  </named-query>
+
+</entity-mappings>
+
+----
+
+To avoid redundant occurrences of the query name we define the constants for each named query:
+
 [source,java]
 ----
 
@@ -306,20 +338,7 @@ public abstract class NamedQueries {
 
 ----
 
-[source,xml]
-----
-
-<?xml version="1.0" encoding="UTF-8"?>
-<entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
-
-  <named-query name="get.free.tables">
-    <query><![CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]></query>
-  </named-query>
-
-</entity-mappings>
-
-----
+Note that changing the name of the java constant can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
 
 == Expose logic as services
 
