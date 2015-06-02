@@ -2,8 +2,15 @@
 
 In this step we are going to create an entity and provide services for Creating, Retrieving, Updating and Deleting instances of that entity.
 
+OASP use a strict packaging convention to map technical layers and business components to the code. OASP use the following Java-Package schema:
 
-TODO: describe the concrete package for each class and explain why it goes there.
+[source]
+<basepackage>.<component>.<layer>.<scope>[.<detail>]*
+
+For an application as part of an IT application landscape we recommend to use the followng schema for +<basepackage>+:
+[source]
+<organization>.<domain>.<application>
+
 
 == Persitence provider configuration
 == Create the JPA entity
@@ -191,11 +198,35 @@ This is an example of a REST API for our `Table` use case using JAX-RS. OASP rec
 
 Also note that the implementation does not follow the canonical +RESTFUL+ approach as Devon proposes a more pragmatic way to use REST. Please refer to the Platform Guide https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-service-layer[service layer] chapter for more information on the subject.
 
-TODO: put the package and the imports, as they show how the service class is not coupled with Spring or other proprietary solution and uses the standard
-
-
 [source,java]
 ----
+package io.oasp.gastronomy.restaurant.tablemanagement.service.impl.rest;
+
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
+
+import java.util.List;
+
+import javax.inject.Inject;
+import javax.inject.Named;
+import javax.ws.rs.BadRequestException;
+import javax.ws.rs.Consumes;
+import javax.ws.rs.DELETE;
+import javax.ws.rs.GET;
+import javax.ws.rs.NotFoundException;
+import javax.ws.rs.POST;
+import javax.ws.rs.Path;
+import javax.ws.rs.PathParam;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.MediaType;
+
+import net.sf.mmm.util.exception.api.ObjectNotFoundUserException;
+
+import org.springframework.transaction.annotation.Transactional;
+
 /**
  * The service class for REST calls in order to execute the methods in {@link Tablemanagement}.
  */
