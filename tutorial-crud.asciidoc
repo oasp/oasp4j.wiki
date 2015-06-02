@@ -404,7 +404,7 @@ public class UcManageTableImpl extends AbstractTableUc implements UcManageTable 
 
 As you can see, implementation classes extends and AbstractTableUC. This class provides the DAO class injection.
 
-. AbstractTableUC.java
+.AbstractTableUC.java
 
 [source,java]
 ----
@@ -447,7 +447,7 @@ public abstract class AbstractTableUc extends AbstractUc {
 
 Finally, we are going to create an interface and it implementation that joins both classes. OASP naming convention for this classes is: [XXX]management and [XXX]managementImpl.
 
-. Tablemanagement.java
+.Tablemanagement.java
 
 [source,java]
 ----
@@ -467,7 +467,7 @@ public interface Tablemanagement extends UcFindTable, UcManageTable {
 
 ----
 
-. TablemanagementImpl.java
+.TablemanagementImpl.java
 
 [source,java]
 ----
