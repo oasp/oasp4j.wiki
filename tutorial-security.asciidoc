@@ -13,4 +13,6 @@ OASP uses the synchronizer token pattern to avoid this problem. This solution is
 OASP has extended the Csrf Spring filter and has applied it to REST request, by OASP convention, the request to the path `/services/rest/**`.
 This filter is active by default, but it can be disabled changing the value of the system property `CsrfDisabled`.
 
-At this point we have resolved the issue in the server side but we have to manage the token in the client side. Send the token in every request to the server, is responsability for the client side developers.
+OASP also provides a REST service that allow to retrieve the CSRF token in the URL: `services/rest/security/v1/csrftoken/`
+
+At this point we have resolved the issue in the server side but we have to manage the token in the client side. This is responsability for the client side developers so we should retrive the CSRF token after the login and then, we should send the token in every request to the server.
