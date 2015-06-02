@@ -2,7 +2,7 @@
 
 In this step we are going to create an entity and provide services for Creating, Retrieving, Updating and Deleting instances of that entity.
 
-OASP use a strict packaging convention to map technical layers and business components to the code. OASP use the following Java-Package schema:
+At the beginning is important to mention OASP packaging convention. OASP use a strict packaging convention to map technical layers and business components to the code. OASP use the following Java-Package schema:
 
 [source]
 <basepackage>.<component>.<layer>.<scope>[.<detail>]*
