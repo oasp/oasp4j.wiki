@@ -2,9 +2,10 @@
 
 The application packaging is based on maven package, so you must execute the command 
 
-^ 
+[source]
+---- 
 mvn package
- ^ 
+----
 
 Based on which choose you done on archetype execution, the project will create war or ear packaging in the apropiate project. 
 
