@@ -1,3 +1,6 @@
+:toc:
+toc::[]
+
 = Creating a CRUD functionality for an entity
 
 In this step we are going to create an entity and provide services for Creating, Retrieving, Updating and Deleting instances of that entity.
