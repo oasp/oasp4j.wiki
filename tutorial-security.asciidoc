@@ -8,9 +8,9 @@ Cross-Site Request Forgery (CSRF) is an attack that forces an end user to execut
 
 In https://www.owasp.org/index.php/Main_Page[OWASP] (Open Web Application Security Project) they talk about this vulnerability and they have written a guide to prevent CSRF attacks (https://www.owasp.org/index.php/CSRF_Prevention_Cheat_Sheet[CSRF Prevention]).
 
-OASP uses the Spring synchronizer token pattern to avoid this problem. This solution is to ensure that each request requires, in addition to our session cookie, a randomly generated token as an HTTP parameter. When a request is submitted, the server must look up the expected value for the parameter and compare it against the actual value in the request. If the values do not match, the request should fail.
+OASP uses the synchronizer token pattern to avoid this problem. This solution is to ensure that each request requires, in addition to our session cookie, a randomly generated token as an HTTP parameter. When a request is submitted, the server must look up the expected value for the parameter and compare it against the actual value in the request. If the values do not match, the request should fail.
 
-OASP has defined a Spring filter for REST request, by OASP convention, the request to the path `/services/rest/**`.
-This filter is active by default, but it can be override changing the value of the system property `CsrfDisabled`.
+OASP has extended the Csrf Spring filter and has applied it to REST request, by OASP convention, the request to the path `/services/rest/**`.
+This filter is active by default, but it can be disabled changing the value of the system property `CsrfDisabled`.
 
 At this point we have resolved the issue in the server side but we have to manage the token in the client side. Send the token in every request to the server, is responsability for the client side developers.
