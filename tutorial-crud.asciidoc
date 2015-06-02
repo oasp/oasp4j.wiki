@@ -204,10 +204,10 @@ The logic layer is for internal use of an application. In order to access the fu
 This layer should be in charge of converting between Java objects to its serialized form and back. It also provide the means to publish to an endpoint and securize the access to certain users. Last but not less important it is responsible to wrap any error coming from the logic layer to a format that would be understood by the client of the service. 
 
 In OASP, we propose to divide the CRUD logic into two classes:
-* A class for CRUD read only methods. E.g. UCFindTable.
-* A class fro CRUD write methods. E.g. UCManageTable.
+* A class for CRUD read only methods, UCFind[XXX]. E.g. UCFindTable.
+* A class fro CRUD write methods, UCManage[XXX]. E.g. UCManageTable.
 
-So, continuing with our sample, we are going to define a class (and it interface) toimplement CRUD read only operations and a class (and it interface) to implement CRUD write operations. Finally, we are going to create a class that joins both of them classes.
+So, continuing with our sample, we are going to define a class (and it interface) toimplement CRUD read only operations and a class (and it interface) to implement CRUD write operations.
 
 .UCFindTable.java
 
@@ -296,6 +296,154 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
 }
 
 ----
+
+.UCManageTable.java
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
+
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+
+import javax.validation.Valid;
+
+/**
+ * Interface of UcManageTable to centralize documentation and signatures of methods.
+ *
+ */
+public interface UcManageTable {
+
+  /**
+   * Deletes a restaurant table from the database by its id 'id'.
+   *
+   * @param tableId Id of the restaurant table to delete
+   */
+  void deleteTable(Long tableId);
+
+  /**
+   * Creates a new restaurant table and store it in the database.
+   *
+   * @param table the {@link TableEto} to create.
+   * @return the new {@link TableEto} that has been saved with ID and version.
+   */
+  TableEto saveTable(@Valid TableEto table);
+
+}
+
+----
+
+.UCManageTableImpl.java
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
+
+import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
+import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.AbstractTableUc;
+
+import java.util.Objects;
+
+import javax.inject.Named;
+import javax.validation.Valid;
+
+import org.springframework.validation.annotation.Validated;
+
+/**
+ * Implementation of {@link UcManageTable}.
+ *
+ */
+@Named
+@UseCase
+@Validated
+public class UcManageTableImpl extends AbstractTableUc implements UcManageTable {
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void deleteTable(Long tableId) {
+
+    TableEntity table = getTableDao().find(tableId);
+
+    if (!table.getState().isFree()) {
+      throw new IllegalEntityStateException(table, table.getState());
+    }
+
+    getTableDao().delete(table);
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public TableEto saveTable(@Valid TableEto table) {
+
+    Objects.requireNonNull(table, "table");
+
+    TableEntity tableEntity = getBeanMapper().map(table, TableEntity.class);
+    if (tableEntity.getState() == null) {
+      tableEntity.setState(TableState.FREE);
+    }
+
+    getTableDao().save(tableEntity);
+    return getBeanMapper().map(tableEntity, TableEto.class);
+  }
+
+}
+
+----
+
+As you can see, implementation classes extends and AbstractTableUC. This class provides the DAO class injection.
+
+. AbstractTableUC.java
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase;
+
+import io.oasp.gastronomy.restaurant.general.logic.base.AbstractUc;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
+
+import javax.inject.Inject;
+
+/**
+ *
+ */
+public abstract class AbstractTableUc extends AbstractUc {
+
+  /** @see #getTableDao() */
+  private TableDao tableDao;
+
+  /**
+   * @return the {@link TableDao} instance.
+   */
+  public TableDao getTableDao() {
+
+    return this.tableDao;
+  }
+
+  /**
+   * @param tableDao the {@link TableDao} to {@link Inject}.
+   */
+  @Inject
+  public void setTableDao(TableDao tableDao) {
+
+    this.tableDao = tableDao;
+  }
+
+}
+
+----
+
+Finally, we are going to create an interface and it implementation that joins both classes.
 
 === Creating REST endpoints
 
