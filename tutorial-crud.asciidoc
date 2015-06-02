@@ -367,6 +367,13 @@ public interface UcFindTable {
    */
   List<TableEto> findAllTables();
 
+ /**
+   * Returns a list of all existing free restaurant tables.
+   *
+   * @return {@link List} of all existing free restaurant {@link TableEto}s
+   */
+  List<TableEto> findFreeTables();
+
 }
 
 ----
@@ -416,6 +423,16 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
   public List<TableEto> findAllTables() {
 
     List<TableEntity> tables = getTableDao().findAll();
+    return getBeanMapper().mapList(tables, TableEto.class);
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public List<TableEto> findFreeTables() {
+
+    List<TableEntity> tables = getTableDao().getFreeTables();
     return getBeanMapper().mapList(tables, TableEto.class);
   }
 
@@ -673,6 +690,15 @@ public class TablemanagementImpl extends AbstractBeanMapperSupport implements Ta
 
   /**
    * {@inheritDoc}
+   */
+  @Override
+  public List<TableEto> findAllTables() {
+
+    return this.ucFindTable.findAllTables();
+  }
+
+  /**
+   * {@inheritDoc}
    *
    */
   @Override
@@ -791,6 +817,18 @@ public class TablemanagementRestServiceImpl {
 
     List<TableEto> allTables = this.tableManagement.findAllTables();
     return allTables;
+  }
+
+  /**
+   * Delegates to {@link UcFindTable#findFreeTables}.
+   *
+   * @return list of all existing free {@link TableEto}s
+   */
+  @GET
+  @Path("/freetables/")
+  public List<TableEto> getFreeTables() {
+
+    return this.tableManagement.findFreeTables();
   }
 
   /**
