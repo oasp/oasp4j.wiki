@@ -200,6 +200,127 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 === Optimistic locking
 === Validation
 
+== Create DAO and querys
+
+.TableDao.java
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao;
+
+import io.oasp.gastronomy.restaurant.general.dataaccess.api.dao.ApplicationDao;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
+import io.oasp.module.jpa.dataaccess.api.MasterDataDao;
+
+import java.util.List;
+
+/**
+ * {@link ApplicationDao Data Access Object} for {@link TableEntity} entity.
+ *
+ */
+public interface TableDao extends ApplicationDao<TableEntity>, MasterDataDao<TableEntity> {
+
+  /**
+   * Returns a list of free restaurant tables.
+   *
+   * @return {@link List} of free restaurant {@link TableEntity}s
+   */
+  List<TableEntity> getFreeTables();
+
+}
+
+----
+
+.TableDaoImpl.java
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.impl.dao;
+
+import io.oasp.gastronomy.restaurant.general.common.api.constants.NamedQueries;
+import io.oasp.gastronomy.restaurant.general.dataaccess.base.dao.ApplicationMasterDataDaoImpl;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
+
+import java.util.List;
+
+import javax.inject.Named;
+import javax.persistence.Query;
+
+/**
+ * Implementation of {@link TableDao}.
+ *
+ */
+@Named
+public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> implements TableDao {
+
+  /**
+   * The constructor.
+   */
+  public TableDaoImpl() {
+
+    super();
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public Class<TableEntity> getEntityClass() {
+
+    return TableEntity.class;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public List<TableEntity> getFreeTables() {
+
+    Query query = getEntityManager().createNamedQuery(NamedQueries.GET_FREE_TABLES, TableEntity.class);
+    return query.getResultList();
+  }
+
+}
+
+----
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.general.common.api.constants;
+
+/**
+ * Constants of the named queries defined in <code>NamedQueries.xml</code>.
+ *
+ */
+public abstract class NamedQueries {
+
+  // put your query names from NamedQueries.xml as constants here
+  /** @see io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.impl.dao.TableDaoImpl#getFreeTables() */
+  public static final String GET_FREE_TABLES = "get.free.tables";
+
+}
+
+----
+
+[source,xml]
+----
+
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
+
+  <named-query name="get.free.tables">
+    <query><![CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]></query>
+  </named-query>
+
+</entity-mappings>
+
+----
+
 == Expose logic as services
 
 The logic layer is for internal use of an application. In order to access the functionality of the logic layer from other applications it should be exposed with a bridge layer called the service layer.
