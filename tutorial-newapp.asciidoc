@@ -37,7 +37,7 @@ To create a new application, you should have installed OASP IDE. After that, you
 image::https://cloud.githubusercontent.com/assets/11404205/7963677/43414e14-0a14-11e5-9bee-ae45179f8d5c.PNG[Archetype]
 
 * Fill the Group Id, Artifact Id, Version and Package for your project.
-If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "myproject-ear". If you only want to WAR generation, you can remove the property earProjectName.
+If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "sampleapp-ear". If you only want to WAR generation, you can remove the property earProjectName.
 
 image::https://cloud.githubusercontent.com/assets/11404205/7963678/43421092-0a14-11e5-86a1-ed9202674339.PNG[EAR]
 
