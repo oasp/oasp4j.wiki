@@ -413,10 +413,8 @@ import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.Abstract
 
 import java.util.List;
 
+import javax.annotation.security.RolesAllowed;
 import javax.inject.Named;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of {@link UcFindTable}.
@@ -430,6 +428,7 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
    * {@inheritDoc}
    */
   @Override
+  @RolesAllowed(PermissionConstants.FIND_TABLE)
   public TableEto findTable(Long id) {
 
     return getBeanMapper().map(getTableDao().findOne(id), TableEto.class);
@@ -439,6 +438,7 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
    * {@inheritDoc}
    */
   @Override
+  @RolesAllowed(PermissionConstants.FIND_TABLE)
   public List<TableEto> findAllTables() {
 
     List<TableEntity> tables = getTableDao().findAll();
@@ -449,6 +449,7 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
    * {@inheritDoc}
    */
   @Override
+  @RolesAllowed(PermissionConstants.FIND_TABLE)
   public List<TableEto> findFreeTables() {
 
     List<TableEntity> tables = getTableDao().getFreeTables();
@@ -502,6 +503,7 @@ public interface UcManageTable {
 
 package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
 
+import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
 import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
 import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
 import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
@@ -512,6 +514,7 @@ import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.Abstract
 
 import java.util.Objects;
 
+import javax.annotation.security.RolesAllowed;
 import javax.inject.Named;
 import javax.validation.Valid;
 
@@ -530,6 +533,7 @@ public class UcManageTableImpl extends AbstractTableUc implements UcManageTable 
    * {@inheritDoc}
    */
   @Override
+  @RolesAllowed(PermissionConstants.DELETE_TABLE)
   public void deleteTable(Long tableId) {
 
     TableEntity table = getTableDao().find(tableId);
@@ -545,11 +549,13 @@ public class UcManageTableImpl extends AbstractTableUc implements UcManageTable 
    * {@inheritDoc}
    */
   @Override
+  @RolesAllowed(PermissionConstants.SAVE_TABLE)
   public TableEto saveTable(@Valid TableEto table) {
 
     Objects.requireNonNull(table, "table");
 
     TableEntity tableEntity = getBeanMapper().map(table, TableEntity.class);
+    // initialize
     if (tableEntity.getState() == null) {
       tableEntity.setState(TableState.FREE);
     }
@@ -741,72 +747,8 @@ public class TablemanagementImpl extends AbstractBeanMapperSupport implements Ta
 
 ----
 
-=== Securying logic
-
-OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, for authorizing method calls against the permissions defined in the annotation body. This has to be done for each use-case method in logic layer
-
-So we are going to annotate our methods with @RolesAllowed:
-
-[source,java]
-----
-
-public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
-
-  /** Logger instance. */
-  private static final Logger LOG = LoggerFactory.getLogger(UcFindTableImpl.class);
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public TableEto findTable(Long id) {
-    ...
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public List<TableEto> findAllTables() {
-      ...
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public List<TableEto> findFreeTables() {
-     ...
-  }
-}
-
-public class UcManageTableImpl extends AbstractTableUc implements UcManageTable {
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.DELETE_TABLE)
-  public void deleteTable(Long tableId) {
-    ...
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.SAVE_TABLE)
-  public TableEto saveTable(@Valid TableEto table) {
-     ...
-  }
-}
-
-----
-
-We have defined the value of the annotation RolesAllowed as constants, so we need to create a constant class for this purpose:
+OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
+So, finally, we have to create a class to declare the RollesAllowed annotation value as constants:
 
 [source,java]
 ----
