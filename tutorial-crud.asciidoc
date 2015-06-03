@@ -15,6 +15,7 @@ For an application as part of an IT application landscape we recommend to use th
 <organization>.<domain>.<application>
 
 In our example application we find the different classes in this packages:
+
 * Entity and DAO: +io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api[.<detail>]+
 
 * Logic: +io.oasp.gastronomy.restaurant.tablemanagement.logic[.<detail>]+
