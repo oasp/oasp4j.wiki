@@ -17,7 +17,7 @@ OASP also provides a REST service that allow to retrieve the CSRF token in the U
 
 At this point we have resolved the issue in the server side but we have to manage the token in the client side. This is responsability for the client side developers so we should retrive the CSRF token after the login and then, we should send the token in every request to the server.
 
-=== Securying application methods
+== Securying application methods
 
 OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, for authorizing method calls against the permissions defined in the annotation body. This has to be done for each use-case method in logic layer
 This is an example of how to annotate the methods with RolesAllowed:
