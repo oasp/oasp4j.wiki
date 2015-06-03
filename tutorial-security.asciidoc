@@ -3,8 +3,6 @@ toc::[]
 
 = Securing the application
 
-Security is todays most important cross-cutting concern of an application and an enterprise IT-landscape. OASP seriously care about security and give you detailed guides to prevent pitfalls, vulnerabilities, and other disasters. While many mistakes can be avoided by following our guidelines you still have to consider security and think about it in your design and implementation. The security guides provided by this document will not automatically prevent you from any harm, but they may give you hints and best practices already used in different software products.
-
 == CORS filter
 
 Cross-origin resource sharing (CORS) is a mechanism that allows restricted resources on a web page to be requested from another domain outside the domain from which the resource originated.
