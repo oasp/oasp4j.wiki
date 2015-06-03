@@ -35,6 +35,13 @@ We are going to create a `Table` entity. At first, we are going to create the `T
 
 [source,java]
 ----
+package io.oasp.gastronomy.restaurant.tablemanagement.common.api;
+
+import io.oasp.gastronomy.restaurant.general.common.api.ApplicationEntity;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 /**
  * This is the interface for a table of the restaurant. 
  */
@@ -84,6 +91,8 @@ In this case, we also need a TableState class for our CRUD example:
 [source,java]
 ----
 
+package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
+
 /**
  * Represents the state table.
  */
@@ -124,6 +133,15 @@ Finally, we should create the entity implementation:
 
 [source,java]
 ----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api;
+
+import io.oasp.gastronomy.restaurant.general.dataaccess.api.ApplicationPersistenceEntity;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
 
 @Entity(name = "Table")
 @javax.persistence.Table(name = "RestaurantTable")
