@@ -22,6 +22,7 @@ In our example application we find the different classes in this packages:
 
 * Services: +io.oasp.gastronomy.restaurant.tablemanagement.services[.<detail>]+
 
+For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[packaging OASP documentation]
 
 == Persitence provider configuration
 == Create the JPA entity
