@@ -220,8 +220,147 @@ OASP has support for the following metadata in REST service invocations:
 |Validation errors |Standardized format for a service to communicate validation errors to the client| Server-side validation is documented in the link:guide-validation[Validation guide].
 
 The protocol to communicate these validation errors to the client is worked on at https://github.com/oasp/oasp4j/issues/218
-|Pagination |Standardized format for a service to offer paginated access to a list of entities| Currently being worked on at https://github.com/oasp/oasp4j/issues/193
+|Pagination |Standardized format for a service to offer paginated access to a list of entities| Server-side support for pagination is documented in the link:guide-dataaccess-layer#pagination[Data-Access Layer Guide].
 |=======
+
+==== Recommendations for REST requests and responses
+The OASP proposes, for simplicity, the following conventions:
+
+===== Unparameterized loading of a single resource
+* *HTTP Method*: +GET+
+* *URL example*: +/products/123+
+
+For loading of a single resource, embed the +identifier+ of the resource in the URL (for example +/products/123+).
+
+The response contains the resource in JSON format, using a JSON object at the top-level, for example:
+
+[source,javascript]
+----
+{
+    "name": "Steak",
+    "color": "brown"
+}
+----
+
+===== Unparameterized loading of a collection of resources
+* *HTTP Method*: +GET+
+* *URL example*: +/products+
+
+For loading of a collection of resources, make sure that the size of the collection can never exceed a reasonable maximum size. For parameterized loading (searching, pagination), see below.
+
+The response contains the collection in JSON format, using a JSON object at the top-level, and the actual collection underneath a +result+ key, for example:
+
+[source,javascript]
+----
+{
+    "result": [
+        {
+            "name": "Steak",
+            "color": "brown"
+        },
+        {
+            "name": "Broccoli",
+            "color": "green"
+        }
+    ]
+}
+----
+
+Avoid returning JSON arrays at the top-level, to prevent CSRF attacks (see https://www.owasp.org/index.php/OWASP_AJAX_Security_Guidelines)
+
+===== Saving a resource
+* *HTTP Method*: +POST+
+* *URL example*: +/products+
+
+The resource will be passed via JSON in the request body. If updating an existing resource, include the resource's +identifier+ in the JSON and not in the URL, in order to avoid ambiguity.
+
+If saving was successful, an empty HTTP 204 response is generated.
+
+If saving was unsuccessful, refer below for the format to return errors to the client.
+
+===== Parameterized loading of a resource
+* *HTTP Method*: +POST+
+* *URL example*: +/products/search+
+
+In order to differentiate from an unparameterized load, a special _subpath_ (for example +search+) is introduced. The parameters are passed via JSON in the request body. An example of a simple, paginated search would be:
+
+[source,javascript]
+--------
+{
+    "status": "OPEN",
+    "pagination": {
+        "page": 2,
+        "size": 25
+    }
+}
+--------
+
+The response contains the requested page of the collection in JSON format, using a JSON object at the top-level, the actual page underneath a +result+ key, and additional pagination information underneath a +pagination+ key, for example:
+
+[source,javascript]
+----
+{
+    "pagination": {
+        "page": 2,
+        "size": 25,
+        "total": null
+    },
+    "result": [
+        {
+            "name": "Steak",
+            "color": "brown"
+        },
+        {
+            "name": "Broccoli",
+            "color": "green"
+        }
+    ]
+}
+----
+
+====== Pagination details
+
+The client can choose to request a count of the total size of the collection, for example to calculate the total number of available pages. It does so, by specifying the +pagination.total+ property with a value of +true+.
+
+The service is free to honour this request. If it chooses to do so, it returns the total count as the +pagination.total+ property in the response.
+
+===== Deletion of a resource
+* *HTTP Method*: +DELETE+
+* *URL example*: +/products/123+
+
+For deletion of a single resource, embed the +identifier+ of the resource in the URL (for example +/products/123+).
+
+===== Error results
+
+The general format for returning an error to the client is as follows:
+
+[source,javascript]
+----
+{
+    "message": "A human-readable message describing the error",
+    "code": "A code identifying the concrete error",
+    "uuid": "An identifier (generally the correlation id) to help identify corresponding requests in logs"
+}
+----
+
+If the error is caused by a failed validation of the entity, the above format is extended to also include the list of individual validation errors:
+
+[source,javascript]
+----
+{
+    "message": "A human-readable message describing the error",
+    "code": "A code identifying the concrete error",
+    "uuid": "An identifier (generally the correlation id) to help identify corresponding requests in logs",
+    "errors": {
+        "property failing validation": [
+            "First error message on this property",
+            "Second error message on this property"
+        ],
+        // ....
+    }
+}
+----
+
 ==== REST Media Types
 The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the OASP recommends are link:guide-xml[XML] and link:guide-json[JSON]. Follow these links for further details and guidance how to use them properly. +JAX-RS+ and +CXF+ properly support these formats (+MediaType.APPLICATION_JSON+ and +MediaType.APPLICATION_XML+ can be specified for +@Produces+ or +@Consumes+). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
 
