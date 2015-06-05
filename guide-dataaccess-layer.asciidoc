@@ -301,7 +301,7 @@ POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
 }
 ----
 
-Note: as we are requesting with the +total+ property set to +true+ the server responds with the total count of rows for the query.
+NOTE: as we are requesting with the +total+ property set to +true+ the server responds with the total count of rows for the query.
 
 For retrieving a concrete page, we provide the +page+ attribute with the desired value. Here we also left out the +total+ property so the server doesn't incur on the effort to calculate it:
 
