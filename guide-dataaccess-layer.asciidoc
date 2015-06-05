@@ -257,6 +257,97 @@ Then the query allows pagination by setting +pagination.size+ (+SearchCriteriaTo
 If you allow the client to specify +pagination.size+, it is recommended to limit this value on the server side (+SearchCriteriaTo.limitMaximumPageSize(int)+) to prevent performance problems or DOS-attacks.
 If you need to also return the total number of hits available, you can set +SearchCriteria.getPagination().setTotal(boolean)+ to +true+.
 
+===== Pagination example
+
+For the table entity we can make a search request by accessing the REST endpoint with pagination support like in the following examples:
+
+
+
+[source,json]
+----
+POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
+{
+  "pagination": { 
+    "size":2,
+    "total":true
+  }
+}
+
+//Response
+{
+    "pagination": {
+        "size": 2,
+        "page": 1,
+        "total": 11
+    },
+    "result": [
+        {
+            "id": 101,
+            "modificationCounter": 1,
+            "revision": null,
+            "waiterId": null,
+            "number": 1,
+            "state": "OCCUPIED"
+        },
+        {
+            "id": 102,
+            "modificationCounter": 1,
+            "revision": null,
+            "waiterId": null,
+            "number": 2,
+            "state": "FREE"
+        }
+    ]
+}
+----
+
+Note: as we are requesting with the +total+ property set to +true+ the server responds with the total count of rows for the query.
+
+For retrieving a concrete page, we provide the +page+ attribute with the desired value. Here we also left out the +total+ property so the server doesn't incur on the effort to calculate it:
+
+[source,json]
+----
+POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
+{
+  "pagination": { 
+    "size":2, 
+    "page":2
+  }
+}
+
+//Response
+
+{
+    "pagination": {
+        "size": 2,
+        "page": 2,
+        "total": null
+    },
+    "result": [
+        {
+            "id": 103,
+            "modificationCounter": 1,
+            "revision": null,
+            "waiterId": null,
+            "number": 3,
+            "state": "FREE"
+        },
+        {
+            "id": 104,
+            "modificationCounter": 1,
+            "revision": null,
+            "waiterId": null,
+            "number": 4,
+            "state": "FREE"
+        }
+    ]
+}
+---- 
+
+
+
+
+
 ==== Query Meta-Parameters
 Queries can have meta-parameters and the OASP currently provides support for _timeout_.
 The OASP provides the method +applyCriteria+ in +AbstractGenericDao+ that applies meta-parameters to a query based on +SearchCriteriaTo+.
