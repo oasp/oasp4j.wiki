@@ -224,7 +224,14 @@ The protocol to communicate these validation errors to the client is worked on a
 |=======
 
 ==== Recommendations for REST requests and responses
-The OASP proposes, for simplicity, the following conventions:
+The OASP proposes, for simplicity, a deviation from the REST common pattern:
+
+* Using +POST+ for updates (instead of +PUT+)
+* Using the payload for addressing resources on POST (instead of identifier on the +URL+)
+* Using parametrized +POST+ for searches
+
+This use of REST will lead to simpler code both on client and on server. We discuss this use on the following points:
+
 
 ===== Unparameterized loading of a single resource
 * *HTTP Method*: +GET+
@@ -278,6 +285,7 @@ If saving was successful, an empty HTTP 204 response is generated.
 
 If saving was unsuccessful, refer below for the format to return errors to the client.
 
+
 ===== Parameterized loading of a resource
 * *HTTP Method*: +POST+
 * *URL example*: +/products/search+
@@ -317,6 +325,35 @@ The response contains the requested page of the collection in JSON format, using
     ]
 }
 ----
+
+
+Compare the code needed on server side to accept this request:
+
+[source,java]
+----
+@Path("/order")
+ @POST
+ public List<OrderCto> findOrders(OrderSearchCriteriaTo criteria) {
+    return this.salesManagement.findOrderCtos(criteria);
+ }
+----
+
+With the equivalent code required if doing it the REST way by issuing a +GET+ request:
+
+[source,java]
+----
+  @Path("/order")
+  @GET
+  public List<OrderCto> findOrders(@Context UriInfo info) {
+
+    RequestParameters parameters = RequestParameters.fromQuery(info);
+    OrderSearchCriteriaTo criteria = new OrderSearchCriteriaTo();
+    criteria.setTableId(parameters.get("tableId", Long.class, false));
+    criteria.setState(parameters.get("state", OrderState.class, false));
+    return this.salesManagement.findOrderCtos(criteria);
+  }
+----
+
 
 ====== Pagination details
 
