@@ -9,7 +9,7 @@ According to our link:architecture#business-architecture[business architecture] 
 == Use Case
 For each general business operation we create a _use case_. In the code we use the prefix +Uc+ for all use cases. 
 
-First we create an interface +Uc<MyUseCase>+ that contains the method(s) with the business operation documented with JavaDoc. The API of the use cases has to be business oriented. This means that all parameters and return types of a use case method have to be business link:guide-transferobject[transfer-objects], link:guide-datatype[datatypes] (+String+, +Integer+, +MyCustomerNumber+, etc.), or collections of these. The API may not access objects from other business components not in the (transitive) link:architecture#business-architecture[dependencies] of the declaring business component.
+First we create an interface +Uc<MyUseCase>+ that contains the method(s) with the business operation documented with JavaDoc. The API of the use cases has to be business oriented. This means that all parameters and return types of a use case method have to be business link:guide-transferobject[transfer-objects], link:guide-datatype[datatypes] (+String+, +Integer+, +MyCustomerNumber+, etc.), or collections of these. The API may only access objects from other business components in the (transitive) link:architecture#business-architecture[dependencies] of the declaring business component.
 Here is an example of a use case interface:
 [source,java]
 ----
