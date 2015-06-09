@@ -2,10 +2,12 @@
 
 Welcome to the Java edition of OASP. OASP4J is documented by a platform guide and a step-by-step-tutorial (see the side-bar of this wiki) to be used in customer projects.
 
-Here you can find the latest http://oasp.github.io/oasp4j/1.0.0/OASP4J.pdf[stable OASP platform guide as PDF].
-Here you can find the latest http://oasp.github.io/oasp4j/1.0.0/OASP4Jtutorial.pdf[stable OASP tutorial as PDF]. 
+Here you can find the latest:
+ * http://oasp.github.io/oasp4j/1.0.0/OASP4J.pdf[stable OASP platform guide as PDF].
+ * http://oasp.github.io/oasp4j/1.0.0/OASP4Jtutorial.pdf[stable OASP tutorial as PDF]. 
 
-Contributors that like to contribute to the platform OASP, please read section OASP Development: link:oasp-ide-setup[IDE setup] and link:oasp-code-contributions[Contribute code to OASP] and link:oasp-documentation[Maintain OASP documentation] to get started.
+== For contributers
+Contributors that like to contribute to the platform OASP, please find menu-section OASP Development on the right: link:oasp-ide-setup[IDE setup] and link:oasp-code-contributions[Contribute code to OASP] and link:oasp-documentation[Maintain OASP documentation] to get started.
 
 == Wikis for OASP4J Documentation
 There are two places for this wiki:
