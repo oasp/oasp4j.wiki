@@ -1,7 +1,7 @@
 = Open Application Standard Platform for Java (OASP4J)
 
 Welcome to the Java edition of OASP. For the documentation of OASP4J see the side-bar of this wiki.
-For developers and contributors please read link:oasp-ide-setup[IDE setup] and link:oasp-code[code guideline] to get started.
+For developers and contributors please read link:oasp-ide-setup[IDE setup] and link:oasp-code-contributions[code guideline] to get started.
 
 == Wikis for OASP4J Documentation
 There are two places for this wiki:
