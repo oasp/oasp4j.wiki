@@ -1,8 +1,8 @@
 = Open Application Standard Platform for Java (OASP4J)
 
-Welcome to the Java edition of OASP. OASP4J is documented by a platform guide and a step-by-step-tutorial (see the side-bar of this wiki) to be used in customer projects.
+Welcome to the Java edition of OASP. OASP4J is documented by a platform guide and a step-by-step-tutorial (see the side-bar of this wiki) to be used in your projects.
 
-Here you can find the latest:
+You will find the latest stable versions of documents generated from this wiki here:
 
 * http://oasp.github.io/oasp4j/1.0.0/OASP4J.pdf[stable OASP platform guide as PDF] .
 * http://oasp.github.io/oasp4j/1.0.0/OASP4Jtutorial.pdf[stable OASP tutorial as PDF] (tbd). 
