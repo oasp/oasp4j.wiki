@@ -34,13 +34,6 @@
 * link:coding-conventions[Coding Conventions]
 * link:coding-tools[Development Tools]
 
-=== OASP Development 
-* link:oasp-ide-setup[Setup OASP IDE]
-* link:oasp-code-contributions[Contribute Code to OASP]
-* link:oasp-issue-work[Working on OASP Issues]
-* link:oasp-documentation[Maintain OASP documentation]
-* link:oasp-release[Create a new OASP release]
-
 === OASP Tutorial
 * link:tutorial-introduction[Introduction]
 * link:tutorial-environment[Environment setup]
@@ -52,3 +45,10 @@
 * link:tutorial-security[Securing the application]
 * link:tutorial-monitoring[Monitoring]
 * link:tutorial-packaging[Packaging the application]
+
+=== OASP Development 
+* link:oasp-ide-setup[Setup OASP IDE]
+* link:oasp-code-contributions[Contribute Code to OASP]
+* link:oasp-issue-work[Working on OASP Issues]
+* link:oasp-documentation[Maintain OASP documentation]
+* link:oasp-release[Create a new OASP release]
