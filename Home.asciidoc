@@ -7,20 +7,19 @@ Here you can find the latest:
 * http://oasp.github.io/oasp4j/1.0.0/OASP4J.pdf[stable OASP platform guide as PDF] .
 * http://oasp.github.io/oasp4j/1.0.0/OASP4Jtutorial.pdf[stable OASP tutorial as PDF] (tbd). 
 
+If you want to search the wiki you might want to try https://github.com/linyows/github-wiki-search[github-wiki-search].
+
+
 == For contributers
 Contributors that like to contribute to the platform OASP, please find menu-section OASP Development on the right: link:oasp-ide-setup[IDE setup] and link:oasp-code-contributions[Contribute code to OASP] and link:oasp-documentation[Maintain OASP documentation] to get started.
 
 == Wikis for OASP4J Documentation
-There are two places for this wiki:
-
-* https://github.com/oasp/oasp4j/wiki[oasp4j] for stable states of this wiki that is read-only for regular users.
-* https://github.com/oasp-forge/oasp4j-wiki/wiki[oasp4j-wiki] for development and contributions to this wiki. Here you can edit and contribute.
-
-If you want to search the wiki you might want to try https://github.com/linyows/github-wiki-search[github-wiki-search].
-
 == Contribution to OASP4J Documentation
 Contributions and improvements to the documentation are welcome. However, you should be aware of the following aspects:
 
+* There are two places for this wiki:
+ * https://github.com/oasp/oasp4j/wiki[oasp4j] for stable states of this wiki that is read-only for regular users.
+ * https://github.com/oasp-forge/oasp4j-wiki/wiki[oasp4j-wiki] for development and contributions to this wiki. Here you can edit and contribute.
 * Your contributions will become part of the OASP4J documentation and is licensed under creative commons (see footer).
 * If you want to contribute larger changes (beyond fixing a typo or a link) please consider to get in contact with the community (by creating an https://github.com/oasp/oasp4j/issue[issue]) before getting started. You do not want to write complete chapters and then get your work rejected afterwards.
 * Please consult the https://github.com/oasp/oasp-docgen/wiki#guidelines[DocGen manual] as we are using DocGen
