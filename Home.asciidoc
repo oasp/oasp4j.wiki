@@ -3,6 +3,7 @@
 Welcome to the Java edition of OASP. OASP4J is documented by a platform guide and a step-by-step-tutorial (see the side-bar of this wiki) to be used in customer projects.
 
 Here you can find the latest:
+
 * http://oasp.github.io/oasp4j/1.0.0/OASP4J.pdf[stable OASP platform guide as PDF].
 * http://oasp.github.io/oasp4j/1.0.0/OASP4Jtutorial.pdf[stable OASP tutorial as PDF]. 
 
