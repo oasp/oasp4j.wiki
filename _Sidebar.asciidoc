@@ -35,11 +35,11 @@
 * link:coding-tools[Development Tools]
 
 === OASP Development 
-* link:oasp-ide-setup[IDE Setup]
-* link:oasp-code-contributions[Contribute Code]
-* link:oasp-issue-work[Working on Issues]
-* link:oasp-documentation[Maintain documentation]
-* link:oasp-release[Create a new release]
+* link:oasp-ide-setup[Setup OASP IDE]
+* link:oasp-code-contributions[Contribute Code to OASP]
+* link:oasp-issue-work[Working on OASP Issues]
+* link:oasp-documentation[Maintain OASP documentation]
+* link:oasp-release[Create a new OASP release]
 
 === OASP Tutorial
 * link:tutorial-introduction[Introduction]
