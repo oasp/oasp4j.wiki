@@ -1,9 +1,4 @@
-:toc:
-toc::[]
-
-= OASP Code
-
-We are looking forward for your contribution to OASP4J. This documentation describes the lean conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
+We are looking forward to your contribution to OASP4J. This page describes the few conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
 
 == Code contribution
 For contributions to the code please consider:
