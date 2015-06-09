@@ -28,17 +28,16 @@
 * link:guide-accessibility[Accessibility]
 * link:guide-caching[Caching]
 
-=== Coding
+=== Coding conventions
 * link:coding-conventions[Coding Conventions]
+
+=== OASP Development 
+* link:oasp-ide-setup[IDE Setup]
+* link:oasp-code-contributions[Contribute Code]
 * link:coding-issue-work[Working on Issues]
 * link:coding-tools[Tools]
-
-=== OASP Development
-* link:oasp-ide-setup[IDE Setup]
-* link:oasp-code[Code]
-* link:oasp-documentation[Documentation]
-* link:oasp-release[Release]
-
+* link:oasp-documentation[Maintain documentation]
+* link:oasp-release[Create a new release]
 
 === OASP Tutorial
 * link:tutorial-introduction[Introduction]
