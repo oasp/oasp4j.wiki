@@ -3,7 +3,7 @@ toc::[]
 
 = Tools
 
-.Development Tools suggested by OASP4J
+.Development Tools used for OASP4J
 [options="header"]
 |=======================
 |*Topic*|*Detail*|*Suggested Tool*
