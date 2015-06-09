@@ -9,6 +9,7 @@ Please consult the https://github.com/oasp/oasp-docgen/wiki#guidelines[DocGen ma
 to generate the documentation starting from link:oasp4j[].
 
 == Contribution to OASP4J Documentation
+
 Documentation is maintained in WIKIs (which is source for pdf-generation). There are two places for this wiki:
 * https://github.com/oasp/oasp4j/wiki[oasp4j] for stable states of this wiki that is read-only for regular users.
 * https://github.com/oasp-forge/oasp4j-wiki/wiki[oasp4j-wiki] for development and contributions to this wiki. Here you can edit and contribute.
