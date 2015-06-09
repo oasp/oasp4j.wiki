@@ -27,8 +27,6 @@
 * link:guide-database-migration[Database Migration]
 * link:guide-accessibility[Accessibility]
 * link:guide-caching[Caching]
-
-=== Coding conventions
 * link:coding-conventions[Coding Conventions]
 
 === OASP Development 
