@@ -32,12 +32,12 @@
 
 === Coding conventions
 * link:coding-conventions[Coding Conventions]
+* link:coding-tools[Development Tools]
 
 === OASP Development 
 * link:oasp-ide-setup[IDE Setup]
 * link:oasp-code-contributions[Contribute Code]
-* link:coding-issue-work[Working on Issues]
-* link:coding-tools[Tools]
+* link:oasp-issue-work[Working on Issues]
 * link:oasp-documentation[Maintain documentation]
 * link:oasp-release[Create a new release]
 
