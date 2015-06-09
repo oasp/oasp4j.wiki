@@ -2,19 +2,14 @@
 toc::[]
 
 = OASP Documentation 
+We are using the github wiki feature to create and maintain the documentation of the OASP. The WIKI is source for pdf-generation of pdf-versions of the platform guide and tutorials. 
 
-We are using the github wiki feature to create and maintain the documentation of the OASP.
-
-Please consult the https://github.com/oasp/oasp-docgen/wiki#guidelines[DocGen manual] as we are using DocGen
-to generate the documentation starting from link:oasp4j[].
-
-== Contribution to OASP4J Documentation
-
-Documentation is maintained in WIKIs (which is source for pdf-generation). There are two places for this wiki:
+There are two places for this wiki:
 
 * https://github.com/oasp/oasp4j/wiki[oasp4j] for stable states of this wiki that is read-only for regular users.
 * https://github.com/oasp-forge/oasp4j-wiki/wiki[oasp4j-wiki] for development and contributions to this wiki. Here you can edit and contribute.
 
+== Contribution to OASP4J Documentation
 Contributions and improvements to the documentation are welcome. However, you should be aware of the following aspects:
 
 * Your contributions will become part of the OASP4J documentation and is licensed under creative commons (see footer).
