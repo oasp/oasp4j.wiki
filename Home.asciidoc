@@ -9,9 +9,8 @@ Here you can find the latest:
 
 If you want to search the wiki you might want to try https://github.com/linyows/github-wiki-search[github-wiki-search].
 
-
 == For contributers
-Contributors that like to contribute to the platform OASP, please find menu-section OASP Development on the right: link:oasp-ide-setup[IDE setup] and link:oasp-code-contributions[Contribute code to OASP] and link:oasp-documentation[Maintain OASP documentation] to get started.
+Contributors that like to contribute to the platform OASP, please find menu-section OASP Development on the right. Please read link:oasp-ide-setup[IDE setup] and link:oasp-code-contributions[Contribute code to OASP] and link:oasp-documentation[Maintain OASP documentation] to get started.
 
 == Contribution to OASP4J Documentation
 Documentation is maintained in WIKIs (which is source for pdf-generation). There are two places for this wiki:
