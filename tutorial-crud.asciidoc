@@ -3,16 +3,12 @@ toc::[]
 
 = Creating a CRUD functionality for an entity
 
-In this step we are going to create an entity and provide services for Creating, Retrieving, Updating and Deleting instances of that entity.
+In this tutorial we are going to create an entity for the application and provide services for Create, Read, Update and Delete instances of that entity.
 
-At the beginning is important to mention OASP packaging convention. OASP use a strict packaging convention to map technical layers and business components to the code. OASP use the following Java-Package schema:
+It is important to mention OASP packaging convention. OASP use a strict packaging convention to map technical layers and business components to the code. OASP use the following Java-Package schema:
 
 [source]
 <basepackage>.<component>.<layer>.<scope>[.<detail>]*
-
-For an application as part of an IT application landscape we recommend to use the followng schema for +<basepackage>+:
-[source]
-<organization>.<domain>.<application>
 
 In our example application we find the different classes in this packages:
 
@@ -26,7 +22,7 @@ For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-
 
 == Persitence provider configuration
 == Create the JPA entity
-We are going to create a `Table` entity. At first, we are going to create the `Table` entity interface:
+We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with table on the different layers.
 
 [source,java]
 ----
@@ -97,7 +93,7 @@ public enum TableState {
   OCCUPIED;
 
   /**
-   * @return <code>true</code> if {@link #FREE}, <code>false</code> otherwise.
+   * @return ``true`` if {@link #FREE}, ``false`` otherwise.
    */
   public boolean isFree() {
 
@@ -105,7 +101,7 @@ public enum TableState {
   }
 
   /**
-   * @return <code>true</code> if {@link #RESERVED}, <code>false</code> otherwise.
+   * @return ``true`` if {@link #RESERVED}, ``false`` otherwise.
    */
   public boolean isReserved() {
 
@@ -113,7 +109,7 @@ public enum TableState {
   }
 
   /**
-   * @return <code>true</code> if {@link #OCCUPIED}, <code>false</code> otherwise.
+   * @return ``true`` if {@link #OCCUPIED}, ``false`` otherwise.
    */
   public boolean isOccupied() {
 
@@ -215,10 +211,9 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 
 == Creating persistence layer
 
-Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <Entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as query or locking methods.
+Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
 
-For each DAO there is an interface named <Entity>Dao that defines the API. For CRUD support and common naming we derive it from the interface ApplicationDao that extends io.oasp.module.jpa.persistence.api.Dao.
-So we are going to define our TableDao.
+For each DAO there is an interface named <entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `io.oasp.module.jpa.persistence.api.dao.ApplicationDao`.
 
 .TableDao.java
 
@@ -237,20 +232,20 @@ import java.util.List;
  * {@link ApplicationDao Data Access Object} for {@link TableEntity} entity.
  *
  */
-public interface TableDao extends ApplicationDao<TableEntity>, MasterDataDao<TableEntity> {
+public interface TableDao extends ApplicationDao<tableentity>, MasterDataDao<tableentity> {
 
   /**
    * Returns a list of free restaurant tables.
    *
    * @return {@link List} of free restaurant {@link TableEntity}s
    */
-  List<TableEntity> getFreeTables();
+  List<tableentity> getFreeTables();
 
 }
 
 ----
 
-Implementing a DAO is quite simple. We should create a class named <Entity>DaoImpl that extends ApplicationMasterDataDaoImpl class and implements our DAO interface. 
+Implementing a DAO is quite simple. We should create a class named <entity>DaoImpl that extends ApplicationMasterDataDaoImpl class and implements our DAO interface. 
 
 This is the DAO implementation for our table sample:
 
@@ -276,7 +271,7 @@ import javax.persistence.Query;
  *
  */
 @Named
-public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> implements TableDao {
+public class TableDaoImpl extends ApplicationMasterDataDaoImpl<tableentity> implements TableDao {
 
   /**
    * The constructor.
@@ -290,7 +285,7 @@ public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> impl
    * {@inheritDoc}
    */
   @Override
-  public Class<TableEntity> getEntityClass() {
+  public Class<tableentity> getEntityClass() {
 
     return TableEntity.class;
   }
@@ -299,7 +294,7 @@ public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> impl
    * {@inheritDoc}
    */
   @Override
-  public List<TableEntity> getFreeTables() {
+  public List<tableentity> getFreeTables() {
 
     Query query = getEntityManager().createNamedQuery(NamedQueries.GET_FREE_TABLES, TableEntity.class);
     return query.getResultList();
@@ -309,21 +304,21 @@ public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> impl
 
 ----
 
-As you can see ApplicationMasterDataDaoImpl already implements the CRUD operations so you only have to implement the additional methods that you have declared in your <Entity>Dao interface.
+As you can see ApplicationMasterDataDaoImpl already implements the CRUD operations so you only have to implement the additional methods that you have declared in your <entity>Dao interface.
 
 === Defining querys
 
 OASP advises to specify all queries in one mapping file called NamedQueries.xml. So we are going to create a query to get free tables that we have used in TableDaoImpl.
 
+.src/main/resources/config/app/dataaccess/NamedQueries.xml
 [source,xml]
 ----
 
-<?xml version="1.0" encoding="UTF-8"?>
-<entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemalocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
 
   <named-query name="get.free.tables">
-    <query><![CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]></query>
+    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
   </named-query>
 
 </entity-mappings>
@@ -332,13 +327,14 @@ OASP advises to specify all queries in one mapping file called NamedQueries.xml.
 
 To avoid redundant occurrences of the query name we define the constants for each named query:
 
+.NamedQueries.java
 [source,java]
 ----
 
 package io.oasp.gastronomy.restaurant.general.common.api.constants;
 
 /**
- * Constants of the named queries defined in <code>NamedQueries.xml</code>.
+ * Constants of the named queries defined in ``NamedQueries.xml``.
  *
  */
 public abstract class NamedQueries {
@@ -359,13 +355,12 @@ The logic layer is for internal use of an application. In order to access the fu
 
 This layer should be in charge of converting between Java objects to its serialized form and back. It also provide the means to publish to an endpoint and securize the access to certain users. Last but not less important it is responsible to wrap any error coming from the logic layer to a format that would be understood by the client of the service. 
 
-In OASP, we propose to divide the CRUD logic into two classes:
+In OASP, we propose to divide the CRUD logic into different files to sepparate responsability:
 
-* A class for CRUD read only methods, UCFind[XXX]. E.g. UCFindTable.
+* An interface and an implementing class for CRUD read only methods, UCFind[XXX]. E.g. UCFindTable.
 
-* A class fro CRUD write methods, UCManage[XXX]. E.g. UCManageTable.
+* An interface and an implementing class fro CRUD write methods, UCManage[XXX]. E.g. UCManageTable.
 
-So, continuing with our sample, we are going to define a class (and it interface) toimplement CRUD read only operations and a class (and it interface) to implement CRUD write operations.
 
 .UCFindTable.java
 
@@ -397,14 +392,14 @@ public interface UcFindTable {
    *
    * @return {@link List} of all existing restaurant {@link TableEto}s
    */
-  List<TableEto> findAllTables();
+  List<tableeto> findAllTables();
 
  /**
    * Returns a list of all existing free restaurant tables.
    *
    * @return {@link List} of all existing free restaurant {@link TableEto}s
    */
-  List<TableEto> findFreeTables();
+  List<tableeto> findFreeTables();
 
 }
 
@@ -452,9 +447,9 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
    */
   @Override
   @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public List<TableEto> findAllTables() {
+  public List<tableeto> findAllTables() {
 
-    List<TableEntity> tables = getTableDao().findAll();
+    List<tableentity> tables = getTableDao().findAll();
     return getBeanMapper().mapList(tables, TableEto.class);
   }
 
@@ -463,9 +458,9 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
    */
   @Override
   @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public List<TableEto> findFreeTables() {
+  public List<tableeto> findFreeTables() {
 
-    List<TableEntity> tables = getTableDao().getFreeTables();
+    List<tableentity> tables = getTableDao().getFreeTables();
     return getBeanMapper().mapList(tables, TableEto.class);
   }
 
@@ -624,7 +619,7 @@ public abstract class AbstractTableUc extends AbstractUc {
 
 ----
 
-Finally, we are going to create an interface and it implementation that joins both classes. OASP naming convention for this classes is: [XXX]management and [XXX]managementImpl.
+Finally, we are going to create an interface and the implementating class that joins both UC classes. OASP naming convention for this classes are: [XXX]management and [XXX]managementImpl.
 
 .Tablemanagement.java
 
@@ -721,7 +716,7 @@ public class TablemanagementImpl extends AbstractBeanMapperSupport implements Ta
    * {@inheritDoc}
    */
   @Override
-  public List<TableEto> findAllTables() {
+  public List<tableeto> findAllTables() {
 
     return this.ucFindTable.findAllTables();
   }
@@ -730,7 +725,7 @@ public class TablemanagementImpl extends AbstractBeanMapperSupport implements Ta
    * {@inheritDoc}
    */
   @Override
-  public List<TableEto> findAllTables() {
+  public List<tableeto> findAllTables() {
 
     return this.ucFindTable.findAllTables();
   }
@@ -755,10 +750,13 @@ public class TablemanagementImpl extends AbstractBeanMapperSupport implements Ta
     this.ucManageTable.deleteTable(id);
   }
 
-
 }
 
 ----
+
+This code shows that is merely a delegation for the injected UC and can be automatically generated with eclipse's powerful refactoring capabilities.
+
+== Securing the application
 
 OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
 So, finally, we have to create a class to declare the RollesAllowed annotation value as constants:
@@ -795,6 +793,8 @@ This is an example of a REST API for our `Table` use case using JAX-RS. OASP rec
 
 Also note that the implementation does not follow the canonical +RESTFUL+ approach as Devon proposes a more pragmatic way to use REST. Please refer to the Platform Guide https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-service-layer[service layer] chapter for more information on the subject.
 
+
+.TablemanagementRestServiceImpl.java
 [source,java]
 ----
 package io.oasp.gastronomy.restaurant.tablemanagement.service.impl.rest;
@@ -878,9 +878,9 @@ public class TablemanagementRestServiceImpl {
    */
   @GET
   @Path("/table/")
-  public List<TableEto> getAllTables() {
+  public List<tableeto> getAllTables() {
 
-    List<TableEto> allTables = this.tableManagement.findAllTables();
+    List<tableeto> allTables = this.tableManagement.findAllTables();
     return allTables;
   }
 
@@ -891,7 +891,7 @@ public class TablemanagementRestServiceImpl {
    */
   @GET
   @Path("/freetables/")
-  public List<TableEto> getFreeTables() {
+  public List<tableeto> getFreeTables() {
 
     return this.tableManagement.findFreeTables();
   }
@@ -937,15 +937,15 @@ Finally, we need to add this implementation into JAX-RS server bean definition:
     <jaxrs:providers>
       <bean class="com.fasterxml.jackson.jaxrs.json.JacksonJsonProvider">
       <property name="mapper">
-        <ref bean="JacksonObjectMapper"/>
-      </property>
+        <ref bean="JacksonObjectMapper">
+      </ref></property>
       </bean>
-      <ref bean="RestServiceExceptionFacade"/>
-    </jaxrs:providers>
-    <jaxrs:serviceBeans>
-      <ref bean="TablemanagementRestService"/>
-      <ref bean="SecurityRestService"/>
-    </jaxrs:serviceBeans>
+      <ref bean="RestServiceExceptionFacade">
+    </ref></jaxrs:providers>
+    <jaxrs:servicebeans>
+      <ref bean="TablemanagementRestService">
+      <ref bean="SecurityRestService">
+    </ref></ref></jaxrs:servicebeans>
   </jaxrs:server>
 
 ----
@@ -957,7 +957,6 @@ As you can see, we have defined the REST URLs for our Table user case. Now, for 
 http://server:port/application-name/tablemanagement/v1/table/
 ----
 
-
 ==== DTO conversion
 
 In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in OASP we have a mechanism to convert the entities into DTOs.
@@ -968,7 +967,7 @@ This is an example of how to convert a entity into a DTO:
 ----
     // Conversion for lists
     getBeanMapper().mapList(tableList, TableDto.class);
-    
+
     // Conversion for objects
     getBeanMapper().map(table, TableDto.class);
 
