@@ -24,13 +24,11 @@ Insert your public key at your GitHub page in Settings → SSH keys
 +
 image:images/register_sshkey_at_github.png[]
 +
-image:images/appcore_usecase_crud.png[]
-+
 Give it a name (i.e. OASP) and copy the public key from your PuTTYgen-Dialoge which fulfills the right format (open ssh).
 +
-image:images/register_sshkey_at_github2.png[ssh-key]
+image:images/register_sshkey_at_github2.png[]
 +
-Now you can close PuTTYgen
+Now you can close PuTTYgen.
 +
 . Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Windows native ZIP tool to extract as this is not working properly on long paths and filenames.
