@@ -24,6 +24,8 @@ Insert your public key at your GitHub page in Settings → SSH keys
 +
 image:images/register_sshkey_at_github.png[ssh-key]
 +
+image:images/appcore_usecase_crud.png[]
++
 Give it a name (i.e. OASP) and copy the public key from your PuTTYgen-Dialoge which fulfills the right format (open ssh).
 +
 image:images/register_sshkey_at_github2.png[ssh-key]
