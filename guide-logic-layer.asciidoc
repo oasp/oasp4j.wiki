@@ -95,7 +95,8 @@ public class StaffManagementImpl extends AbstractLayerImpl implements StaffManag
 Similar to link:guide-dataaccess-layer#data-access-object[DAOs] there is an interface for every component interface implementation in the package of the component (e.g. +io.oasp.gastronomy.restaurant.staffmanagement.logic.api+ or +io.oasp.gastronomy.restaurant.salesmanagement.logic.api+), which contains all public methods. As shown above, all entities, that pass that interface, are redirected to the corresponding xref:use-case[Use Cases] where the actual mapping takes action.
 
 Below, a class diagram illustrating the pattern is shown (here: the +offermanagement+ business component):
-image::images/component-facade-example.png[]
+
+image:images/component-facade-example.png[]
  
 === Passing Parameters Among Components
 link:guide-dataaccess-layer#entity[Entities] have to be detached for the reasons of data sovereignty, if entities are passed among components or link:architecture#technical-architecture[layers] (to service layer). For further details see link:guide-beanmapping[Bean-Mapping]. Therefore we are using link:guide-transferobject[transfer-objects] (TO) with the same attributes as the entity that is persisted. The packages are: +
