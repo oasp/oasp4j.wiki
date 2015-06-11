@@ -22,7 +22,7 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 +
 Insert your public key at your GitHub page in Settings → SSH keys
 +
-image:images/register_sshkey_at_github.png[ssh-key]
+image:images/register_sshkey_at_github.png[]
 +
 image:images/appcore_usecase_crud.png[]
 +
