@@ -21,9 +21,11 @@ Save your public and private key in a suitable folder (it is suggested to later 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh-key]
 +
 Insert your public key at your GitHub page in Settings → SSH keys
++
 image:images/register_sshkey_at_github.png[ssh-key]
 +
 Give it a name (i.e. OASP) and copy the public key from your PuTTYgen-Dialoge which fulfills the right format (open ssh).
++
 image:images/register_sshkey_at_github2.png[ssh-key]
 +
 Now you can close PuTTYgen
