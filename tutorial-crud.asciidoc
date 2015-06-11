@@ -41,8 +41,6 @@ public interface Table extends ApplicationEntity {
   /**
    * @return the unique table number.
    */
-  @NotNull
-  @Min(0)
   Long getNumber();
 
   /**
@@ -208,6 +206,21 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 
 === Optimistic locking
 === Validation
+
+You can read more about OASP validation in https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-validation[OASP validation]
+
+For example, we are going to add a validation in TableEntity to validate number property to allow only values greater than 0.
+
+[source,java]
+----
+  
+  @Min(0)
+  @Column(unique = true)
+  public Long getNumber() {
+
+    return this.number;
+  }
+----
 
 == Creating persistence layer
 
