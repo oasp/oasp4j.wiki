@@ -20,10 +20,6 @@ Save your public and private key in a suitable folder (it is suggested to later 
 + 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
 +
-image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
-+
-Store your public and private key in a save place: e.g. use a credentialsstore https://gitcredentialstore.codeplex.com/
-+
 . Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Windows native ZIP tool to extract as this is not working properly on long paths and filenames.
 . Create a file named +$projectLoc\variables-customized.bat+ in your project location with the following contents: 
