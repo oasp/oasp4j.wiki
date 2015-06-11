@@ -16,28 +16,37 @@ This tutorial is a practical way to get to know the Framework with an step by st
 :toc:
 
 include::tutorial-introduction[leveloffset=2]
+
 <<<<
 
 include::tutorial-environment[leveloffset=2]
+
 <<<<
 
 include::tutorial-sample[leveloffset=2]
+
 <<<<
 
 include::tutorial-newapp[leveloffset=2]
+
 <<<<
 
 include::tutorial-eclipse[leveloffset=2]
+
 <<<<
 
 include::tutorial-crud[leveloffset=2]
+
 <<<<
 
 include::tutorial-security[leveloffset=2]
+
 <<<<
 
 include::tutorial-monitoring[leveloffset=2]
+
 <<<<
 
 include::tutorial-packaging[leveloffset=2]
+
 <<<<
