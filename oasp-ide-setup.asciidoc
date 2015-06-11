@@ -16,11 +16,11 @@ Generate a SSH key via PuTTYgen (its in your TortoiseGit folder)
 + 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/puTTYgen.jpg[puTTY]
 +
-Save it as your public key in any folder you want it to be and also as a private key.
+Save your public and private key in a suitable folder (it is suggested to later move your credentials to a save place: e.g. use a credentialsstore https://gitcredentialstore.codeplex.com/).
 + 
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
 +
-Insert your public key (as stated in OpenSSH-format in the PuttyGen-Dialog: ssh-rsa ...) at your GitHub page in Settings -> SSH keys 
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/ssh%20key.jpg[ssh key]
 +
 Store your public and private key in a save place: e.g. use a credentialsstore https://gitcredentialstore.codeplex.com/
 +
