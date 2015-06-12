@@ -14,17 +14,17 @@ For only war packaging (argumens before archetype:generate identifies oasp artif
 
 [source]
 ---- 
-mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates 
+mvn -DarchetypeVersion=1.2.0 -DarchetypeGroupId=io.oasp.java.templates 
 -DarchetypeArtifactId=oasp4j-template-server archetype:generate 
--DgroupId=archetype.it -DartifactId=basic -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg
+-DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp
 ---- 
 
 For war and ear packaging (argumens before archetype:generate identifies oasp artifact): 
 [source]
 ---- 
-mvn -DarchetypeVersion=1.1.0 -DarchetypeGroupId=io.oasp.java.templates 
+mvn -DarchetypeVersion=1.2.0 -DarchetypeGroupId=io.oasp.java.templates 
 -DarchetypeArtifactId=oasp4j-template-server archetype:generate 
--DgroupId=archetype.it -DartifactId=enterprise -Dversion=0.1-SNAPSHOT -Dpackage=it.pkg 
+-DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp 
 -DearProjectName=enterprise-ear
 ---- 
 
@@ -54,6 +54,5 @@ Including driver installation if oracle or other db is required.
 == Editing the pom.xml
 
 How to edit the pom.xml file for the project to add dependencies and modules for the application.
-
 
 
