@@ -30,9 +30,19 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 -io.oasp.sample.general
     -common
        -api
-          -constants 
+          -constants
+             *PermissionConstants.java: Constants for AccessControlPermission´s keys.
+             *NamedQueries.java.bak:  ??
           -datatype
+             *OrderBy.java: Enum for sort order.
+             *Role.java: Enum for roles.
           -exception
+             *OrderBy.java: Enum for sort order.
+             *Role.java: Enum for roles.
+             *Role.java: 
+             *Role.java: 
+             *Role.java: 
+             *Role.java: 
           -security
           -to
           *ApplicationEntity.java: Abstract interface for a MutableGenericEntity of this application.
