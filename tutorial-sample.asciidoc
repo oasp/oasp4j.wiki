@@ -56,6 +56,11 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
           *NlsBundleApplicationRoot.java: NlsBundle for this application.
           *Usermanagement.java: Interface to get a user from its login.
           *UserProfile.java: Interface for the profile of a logged user.
+       -base
+          *AbstractBeanMapperSupport.java: Provides access to the BeanMapper.
+       -impl.security
+          *ApplicationAuthenticationProvider.java: Responsible for the security aspects of authentication.
+          *PrincipalAccessControlProviderImpl.java: Implementation of PrincipalAccessControlProvider.
 ----
 
 === Server Module
