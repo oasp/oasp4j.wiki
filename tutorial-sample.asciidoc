@@ -28,50 +28,30 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 |=============================================
 |*Package*      | *Class Name* | *Descripcion*
 |common.api.constants|PermissionConstants|Constants for AccessControlPermission´s keys.
+|common.api.datatype|OrderBy|Enum for sort order.
+|common.api.datatype|Role|Enum for roles.
+|common.api.exception|ApplicationBusinessException|Abstract business main exception.
+|common.api.exception|ApplicationException|Abstract main exception.
+|common.api.exception|ApplicationTechnicalException|Abstract technical main exception.
+|common.api.exception|IllegalEntityStateException|Manage entities illegal state exceptions.
+|common.api.exception|IllegalPropertyChangeException|Manage entities illegal property changes exceptions.
+|common.api.exception|NoActiveUserException| Manage exceptions when user require to be logged in.
+|common.api.security|UserData|Container class for the profile of a user.
+|common.api.to|AbstractCto|Abstract class for Composite Transfer Object.
+|common.api.to|AbstractEto|Abstract class for Entity Transfer Object.
+|common.api.to|AbstractTo|Abstract class for a plain Transfer Object.
+|common.api.to|SearchCriteriaTo|Abstract class for a Transfer Object with the criteria for a search query.
+|common.api.to|UserDetailsClientTo|.
+|.|ApplicationEntity|Abstract interface for a MutableGenericEntity of this application.
+|.|BinaryObject|Interface for a BinaryObject.
+|.|NlsBundleApplicationRoot|NlsBundle for this application.
+|.|Usermanagement|Interface to get a user from its login.
+|.|UserProfile|Interface for the profile of a logged user.
+|base|AbstractBeanMapperSupport|Provides access to the BeanMapper.
+|impl.security|ApplicationAuthenticationProvider|Responsible for the security aspects of authentication.
+|impl.security|PrincipalAccessControlProviderImpl|Implementation of PrincipalAccessControlProvider.
 |=============================================
 
-
-[source]
-----
-
--io.oasp.sample.general
-    -common
-       -api
-          -constants
-             *PermissionConstants.java: Constants for AccessControlPermission´s keys.
-             *NamedQueries.java.bak:  ??
-          -datatype
-             *OrderBy.java: Enum for sort order.
-             *Role.java: Enum for roles.
-          -exception
-             *ApplicationBusinessException.java: Abstract business main exception.
-             *ApplicationException.java: Abstract main exception.
-             *ApplicationTechnicalException.java: Abstract technical main exception.
-             *IllegalEntityStateException.java: Manage entities illegal state exceptions.
-             *IllegalPropertyChangeException.java: Manage entities illegal property changes exceptions.
-             *NoActiveUserException.java: Manage exceptions when user require to be logged in.
-          -security
-             *UserData.java: Container class for the profile of a user.
-          -to
-             *AbstractCto.java: Abstract class for Composite Transfer Object.
-             *AbstractEto.java: Abstract class for Entity Transfer Object
-             *AbstractTo.java: Abstract class for a plain Transfer Object.
-             *SearchCriteriaTo.java: Abstract class for a Transfer Object with the criteria for a search query.
-             *UserDetailsClientTo.java: 
-          *ApplicationEntity.java: Abstract interface for a MutableGenericEntity of this application.
-          *BinaryObject.java: Interface for a BinaryObject.
-          *NlsBundleApplicationRoot.java: NlsBundle for this application.
-          *Usermanagement.java: Interface to get a user from its login.
-          *UserProfile.java: Interface for the profile of a logged user.
-       -base
-          *AbstractBeanMapperSupport.java: Provides access to the BeanMapper.
-       -impl.security
-          *ApplicationAuthenticationProvider.java: Responsible for the security aspects of authentication.
-          *PrincipalAccessControlProviderImpl.java: Implementation of PrincipalAccessControlProvider.
-----
-
-
-sfsdf:fsdfsdfsd
 
 === Server Module
 
