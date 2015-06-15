@@ -41,7 +41,6 @@
 * link:tutorial-crud[Creating a CRUD for an entity]
 * link:tutorial-components[Using business components]
 * link:tutorial-security[Securing the application]
-* link:tutorial-monitoring[Monitoring]
 * link:tutorial-packaging[Packaging the application]
 
 === OASP Development 
