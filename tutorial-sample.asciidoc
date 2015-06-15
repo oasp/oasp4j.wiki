@@ -55,7 +55,18 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 |=============================================
 
+* general.dataaccess
 
+[options="header"]
+|=============================================
+|*Package*      | *Class Name* | *Descripcion*
+|api.dao|ApplicationDao|Interface for all DAOs of the application.
+|api.dao|ApplicationRevisionedDao|Interface for all revisioned DAOs of the application.
+|api.dao|BinaryObjectDao|DAO for BinaryObject entity.
+|api|ApplicationPersistenceEntity|Abstract Entity for all Entities with an id and a version field.
+|api|BinaryObjectEntity|BinaryObject entity.
+
+|=============================================
 
 === Server Module
 
