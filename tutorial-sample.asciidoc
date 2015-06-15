@@ -68,6 +68,20 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 |=============================================
 
+* general.logic
+
+[options="header"]
+|=============================================
+|*Package*      | *Class Name* | *Descripcion*
+|api.to|BinaryObjectEto|ETO for a BinaryObject.
+|api|UseCase|Annotation to mark all use-cases.
+|base|AbstractUc|Abstract base class for any use case in the application.
+|base|UcManageBinaryObject|Use case for managing BinaryObject.
+|impl|UcManageBinaryObjectImpl|Implementation of the UcManageBinaryObject interface.
+|impl|UsermanagementDummyImpl|Implementation of Usermanagement.
+
+|=============================================
+
 === Server Module
 
 
