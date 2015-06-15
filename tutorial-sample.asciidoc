@@ -26,40 +26,36 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 * general.common
 
-** api
-
-
 [options="header"]
 |=============================================
 |*Package*      | *Class Name* | *Descripcion*
-|common.api.constants|PermissionConstants|Constants for AccessControlPermission´s keys.
-|common.api.datatype|OrderBy|Enum for sort order.
-|common.api.datatype|Role|Enum for roles.
-|common.api.exception|ApplicationBusinessException|Abstract business main exception.
-|common.api.exception|ApplicationException|Abstract main exception.
-|common.api.exception|ApplicationTechnicalException|Abstract technical main exception.
-|common.api.exception|IllegalEntityStateException|Manage entities illegal state exceptions.
-|common.api.exception|IllegalPropertyChangeException|Manage entities illegal property changes exceptions.
-|common.api.exception|NoActiveUserException| Manage exceptions when user require to be logged in.
-|common.api.security|UserData|Container class for the profile of a user.
-|common.api.to|AbstractCto|Abstract class for Composite Transfer Object.
-|common.api.to|AbstractEto|Abstract class for Entity Transfer Object.
-|common.api.to|AbstractTo|Abstract class for a plain Transfer Object.
-|common.api.to|SearchCriteriaTo|Abstract class for a Transfer Object with the criteria for a search query.
-|common.api.to|UserDetailsClientTo|.
-|.|ApplicationEntity|Abstract interface for a MutableGenericEntity of this application.
-|.|BinaryObject|Interface for a BinaryObject.
-|.|NlsBundleApplicationRoot|NlsBundle for this application.
-|.|Usermanagement|Interface to get a user from its login.
-|.|UserProfile|Interface for the profile of a logged user.
+|api.constants|PermissionConstants|Constants for AccessControlPermission´s keys.
+|api.datatype|OrderBy|Enum for sort order.
+|api.datatype|Role|Enum for roles.
+|api.exception|ApplicationBusinessException|Abstract business main exception.
+|api.exception|ApplicationException|Abstract main exception.
+|api.exception|ApplicationTechnicalException|Abstract technical main exception.
+|api.exception|IllegalEntityStateException|Manage entities illegal state exceptions.
+|api.exception|IllegalPropertyChangeException|Manage entities illegal property changes exceptions.
+|api.exception|NoActiveUserException| Manage exceptions when user require to be logged in.
+|api.security|UserData|Container class for the profile of a user.
+|api.to|AbstractCto|Abstract class for Composite Transfer Object.
+|api.to|AbstractEto|Abstract class for Entity Transfer Object.
+|api.to|AbstractTo|Abstract class for a plain Transfer Object.
+|api.to|SearchCriteriaTo|Abstract class for a Transfer Object with the criteria for a search query.
+|api.to|UserDetailsClientTo|.
+|api|ApplicationEntity|Abstract interface for a MutableGenericEntity of this application.
+|api|BinaryObject|Interface for a BinaryObject.
+|api|NlsBundleApplicationRoot|NlsBundle for this application.
+|api|Usermanagement|Interface to get a user from its login.
+|api|UserProfile|Interface for the profile of a logged user.
 |base|AbstractBeanMapperSupport|Provides access to the BeanMapper.
 |impl.security|ApplicationAuthenticationProvider|Responsible for the security aspects of authentication.
 |impl.security|PrincipalAccessControlProviderImpl|Implementation of PrincipalAccessControlProvider.
+
 |=============================================
 
-** base
 
-** impl.security
 
 === Server Module
 
