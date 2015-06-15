@@ -35,7 +35,7 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
           -exception
           -security
           -to
-          *ApplicationEntity.java
+          *ApplicationEntity.java: Abstract interface for a MutableGenericEntity of this application
           *BinaryObject.java
           *NlsBundleApplicationRoot.java
           *Usermanagement.java
