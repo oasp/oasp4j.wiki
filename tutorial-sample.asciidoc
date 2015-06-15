@@ -68,6 +68,15 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 |=============================================
 
+* general.gui.api
+
+[options="header"]
+|=============================================
+| *Class Name* | *Descripcion*
+|LoginController|Controller for login page.
+
+|=============================================
+
 * general.logic
 
 [options="header"]
@@ -79,6 +88,17 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 |base|UcManageBinaryObject|Use case for managing BinaryObject.
 |impl|UcManageBinaryObjectImpl|Implementation of the UcManageBinaryObject interface.
 |impl|UsermanagementDummyImpl|Implementation of Usermanagement.
+
+|=============================================
+
+* general.service.impl.rest
+
+[options="header"]
+|=============================================
+| *Class Name* | *Descripcion*
+|ApplicationAccessDeniedHandler|Class to manage denied access.
+|ApplicationObjectMapperFactory| MappingFactory class to resolve polymorphic conflicts within the application.
+|SecurityRestServiceImpl|Class that represents REST service for security.
 
 |=============================================
 
