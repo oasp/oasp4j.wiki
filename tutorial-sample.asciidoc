@@ -1,3 +1,22 @@
 = Running the sample restaurant application
 
 TODO: put here the complete instructions to run the sample app from eclipse
+
+OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a pom.xml file:
+
+* xxx-core: This Maven Module Project constains the different Java classes in our application and the application configuration (beans definition, security configuration, access to database configuration, etc).
+
+* xxx-ear: This module is responsible to packaging the application as a EAR file.
+
+* xxx-server: 
+
+* pom.xml: 
+
+
+=== Core Module
+
+
+=== Server Module
+
+
+=== EAR Module
