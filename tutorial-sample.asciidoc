@@ -27,6 +27,13 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 [source]
 ----
 
+[options="header"]
+|=============================================
+|*Segment*      | *Description* | *Example*
+|<organization>|Is the basic Java Package name-space of the organization owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |+io.oasp+
+| <domain> | Is the business domain of the application. Especially important in large enterprises that have an large IT landscape with different domains. | +gastronomy+
+| <application> | The name of the application build in this project. | +restaurant+
+
 -io.oasp.sample.general
     -common
        -api
