@@ -129,6 +129,15 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 |app|beans-application|Root file configuration. It starts the chain and imports other configuration files.
 |env|application|Specific application properties values.
 
+|=============================================
+
+
+* db
+
+[options="header"]
+|=============================================
+|*Path*      | *FileName* | *Descripcion*
+|migration|V0001__Create_schema|Script template to create the database schema and tables definition.
 
 |=============================================
 
