@@ -8,7 +8,7 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 * xxx-ear: This module is responsible to packaging the application as a EAR file.
 
-* xxx-server: This module ... TODO
+* xxx-server: This module is the responsible to package the application as a WAR file. It has as a dependency the core module.
 
 * pom.xml: 
 
@@ -157,6 +157,11 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 === Server Module
 
+This module is constains two files:
+
+* lockback.xml: This file is in the resources folder and it is the resposinble to configure the log.
+
+* pom.xml: This file has Maven configuration for packaging the application as a WAR. Also, this file has a profile to package the Javascript client ZIP file into the WAR.
 
 === EAR Module
 
