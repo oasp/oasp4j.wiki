@@ -24,6 +24,8 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 === Core Module
 
+==== Java 
+
 * general.common
 
 [options="header"]
@@ -113,7 +115,7 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 |app.common|beans-dozer|Beans relationated with Dozer Mappers.
 |app.common|dozer-mapping|Dozer mapping configuration.
 |app.dataaccess|beans-dataaccess|Parent from the other data access files.
-|app.dataaccess|beans-db-plain|Data source configuration for profile `db-plain.`
+|app.dataaccess|beans-db-plain|Data source configuration for profile `db-plain` (testing).
 |app.dataaccess|beans-db-server|Data source configuration for profile distinct to `db-plain.`
 |app.dataaccess|beans-jpa|Contains neccessary beans to configure JPA.
 |app.dataaccess|NamedQueries|
@@ -131,13 +133,25 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 
 |=============================================
 
-
 * db
 
 [options="header"]
 |=============================================
 |*Path*      | *FileName* | *Descripcion*
 |migration|V0001__Create_schema|Script template to create the database schema and tables definition.
+
+|=============================================
+
+==== Test
+
+* general.common
+
+[options="header"]
+|=============================================
+|*Class Name* | *Descripcion*
+|AbstractSpringIntegrationTest|.
+|AccessControlSchemaXmlValidationTest|Tests if the access-control-schema.xml is valid.
+|PermissionCheckTest|Test to check if all relevant methods in use case implementations have permission checks.
 
 |=============================================
 
