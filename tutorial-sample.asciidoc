@@ -109,13 +109,13 @@ OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a p
 [options="header"]
 |=============================================
 |*Path*      | *FileName* | *Descripcion*
-|app.common|beans-common|
-|app.common|beans-dozer|
-|app.common|dozer-mapping|
-|app.dataaccess|beans-dataaccess|
-|app.dataaccess|beans-db-plain|
-|app.dataaccess|beans-db-server|
-|app.dataaccess|beans-jpa|
+|app.common|beans-common|Constains beans definition for application common beans like propertyConfigurer bean.
+|app.common|beans-dozer|Beans relationated with Dozer Mappers.
+|app.common|dozer-mapping|Dozer mapping configuration.
+|app.dataaccess|beans-dataaccess|Parent from the other data access files.
+|app.dataaccess|beans-db-plain|Data source configuration for profile ´db-plain.´
+|app.dataaccess|beans-db-server|Data source configuration for profile distinct to ´db-plain.´
+|app.dataaccess|beans-jpa|Contains neccessary beans to configure JPA.
 |app.dataaccess|NamedQueries|
 |app.gui|dispatcher-servlet|
 |app.logic|beans-logic|
