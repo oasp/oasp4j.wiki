@@ -17,5 +17,6 @@ We recommend to use AOP with care but we consider it established for the followi
 
 * link:guide-transactions[Transaction-Handling]
 * link:guide-security#method-authorization[Authorization]
+* link:guide-validation[Validation]
 * link:guide-logging#tracing[Trace-Logging] (for testing and debugging)
 * Exception facades for link:guide-service-layer[services] but only if no other solution is possible (use alternatives such as link:guide-service-layer#rest-exception-handling[JAX-RS provider] instead).

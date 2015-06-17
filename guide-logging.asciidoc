@@ -21,6 +21,15 @@ In the +pom.xml+ of your application add this dependency (that also adds transit
 === Configuration
 The configuration file is +logback.xml+ and is to put in the directory +src/main/resources+ of your main application. For details consult the http://logback.qos.ch/manual/configuration.html[logback configuration manual]. OASP4J provides a production ready configuration https://github.com/oasp/oasp4j/blob/develop/oasp4j-samples/oasp4j-sample-server/src/main/resources/logback.xml[here]. Simply copy this configuration into your application in order to benefit from the provided xref:operations[operational] and xref:security[] aspects. We do not include the configuration into the +oasp4j-logging+ module to give you the freedom of customizations (e.g. tune log levels for components and integrated products and libraries of your application).
 
+The provided +logback.xml+ is configured to use variables defined on the +config/env/application.properties+ file. On our example, the log files path point to +../logs/+ in order to log to tomcat log directory when starting tomcat on the bin folder. Change it according to your custom needs.
+
+.config/env/application.properties
+[source,properties]
+----
+log.dir=../logs/
+----
+
+
 === Logger Access
 The general pattern for accessing loggers from your code is a static logger instance per class. We pre-configured the development environment so you can just type +LOG+ and hit +[ctrl][space]+ (and then +[arrow up]+) to insert the code pattern line into your class:
 
