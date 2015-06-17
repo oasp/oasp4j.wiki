@@ -39,7 +39,7 @@ image::https://cloud.githubusercontent.com/assets/11404205/7963678/43421092-0a14
 
 * Finish the Eclipse assistant and you are ready to start your project.
 
-== What's generated
+== What is generated
 
 OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a pom.xml file:
 
@@ -72,31 +72,32 @@ Those are the different Java files contained in each package:
 * general.common
 
 [options="header"]
+[cols="40,60"]
 |=============================================
-|*Package*      | *Class Name* | *Descripcion*
-|api.constants|PermissionConstants|Constants for AccessControlPermission´s keys.
-|api.datatype|OrderBy|Enum for sort order.
-|api.datatype|Role|Enum for roles.
-|api.exception|ApplicationBusinessException|Abstract business main exception.
-|api.exception|ApplicationException|Abstract main exception.
-|api.exception|ApplicationTechnicalException|Abstract technical main exception.
-|api.exception|IllegalEntityStateException|Manage entities illegal state exceptions.
-|api.exception|IllegalPropertyChangeException|Manage entities illegal property changes exceptions.
-|api.exception|NoActiveUserException| Manage exceptions when user require to be logged in.
-|api.security|UserData|Container class for the profile of a user.
-|api.to|AbstractCto|Abstract class for Composite Transfer Object.
-|api.to|AbstractEto|Abstract class for Entity Transfer Object.
-|api.to|AbstractTo|Abstract class for a plain Transfer Object.
-|api.to|SearchCriteriaTo|Abstract class for a Transfer Object with the criteria for a search query.
-|api.to|UserDetailsClientTo|.
-|api|ApplicationEntity|Abstract interface for a MutableGenericEntity of this application.
-|api|BinaryObject|Interface for a BinaryObject.
-|api|NlsBundleApplicationRoot|NlsBundle for this application.
-|api|Usermanagement|Interface to get a user from its login.
-|api|UserProfile|Interface for the profile of a logged user.
-|base|AbstractBeanMapperSupport|Provides access to the BeanMapper.
-|impl.security|ApplicationAuthenticationProvider|Responsible for the security aspects of authentication.
-|impl.security|PrincipalAccessControlProviderImpl|Implementation of PrincipalAccessControlProvider.
+|*File*   |*Descripcion*
+|api.ApplicationEntity.java|Abstract interface for a MutableGenericEntity of this application.
+|api.BinaryObject.java|Interface for a BinaryObject.
+|api.NlsBundleApplicationRoot.java|NlsBundle for this application.
+|api.Usermanagement.java|Interface to get a user from its login.
+|api.UserProfile.java|Interface for the profile of a logged user.
+|api.constants.PermissionConstants.java|Constants for AccessControlPermission´s keys.
+|api.datatype.OrderBy.java|Enum for sort order.
+|api.datatype.Role.java|Enum for roles.
+|api.exception.ApplicationBusinessException.java|Abstract business main exception.
+|api.exception.ApplicationException.java|Abstract main exception.
+|api.exception.ApplicationTechnicalException.java|Abstract technical main exception.
+|api.exception.IllegalEntityStateException.java|Manage entities illegal state exceptions.
+|api.exception.IllegalPropertyChangeException.java|Manage entities illegal property changes exceptions.
+|api.exception.NoActiveUserException.java| Manage exceptions when user require to be logged in.
+|api.security.UserData.java|Container class for the profile of a user.
+|api.to.AbstractCto.java|Abstract class for Composite Transfer Object.
+|api.to.AbstractEto.java|Abstract class for Entity Transfer Object.
+|api.to.AbstractTo.java|Abstract class for a plain Transfer Object.
+|api.to.SearchCriteriaTo.java|Abstract class for a Transfer Object with the criteria for a search query.
+|api.to.UserDetailsClientTo.java|.
+|base.AbstractBeanMapperSupport.java|Provides access to the BeanMapper.
+|impl.security.ApplicationAuthenticationProvider.java|Responsible for the security aspects of authentication.
+|impl.security.PrincipalAccessControlProviderImpl.java|Implementation of PrincipalAccessControlProvider.
 
 |=============================================
 
@@ -104,12 +105,12 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-|*Package*      | *Class Name* | *Descripcion*
-|api.dao|ApplicationDao|Interface for all DAOs of the application.
-|api.dao|ApplicationRevisionedDao|Interface for all revisioned DAOs of the application.
-|api.dao|BinaryObjectDao|DAO for BinaryObject entity.
-|api|ApplicationPersistenceEntity|Abstract Entity for all Entities with an id and a version field.
-|api|BinaryObjectEntity|BinaryObject entity.
+|*File* | *Descripcion*
+|api.ApplicationPersistenceEntity.java|Abstract Entity for all Entities with an id and a version field.
+|api.BinaryObjectEntity.java|BinaryObject entity.
+|api.dao.ApplicationDao.java|Interface for all DAOs of the application.
+|api.dao.ApplicationRevisionedDao.java|Interface for all revisioned DAOs of the application.
+|api.dao.BinaryObjectDao.java|DAO for BinaryObject entity.
 
 |=============================================
 
@@ -117,8 +118,8 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-| *Class Name* | *Descripcion*
-|LoginController|Controller for login page.
+| *File* | *Descripcion*
+|LoginController.java|Controller for login page.
 
 |=============================================
 
@@ -126,13 +127,13 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-|*Package*      | *Class Name* | *Descripcion*
-|api.to|BinaryObjectEto|ETO for a BinaryObject.
-|api|UseCase|Annotation to mark all use-cases.
-|base|AbstractUc|Abstract base class for any use case in the application.
-|base|UcManageBinaryObject|Use case for managing BinaryObject.
-|impl|UcManageBinaryObjectImpl|Implementation of the UcManageBinaryObject interface.
-|impl|UsermanagementDummyImpl|Implementation of Usermanagement.
+|*File* | *Descripcion*
+|api.UseCase.java|Annotation to mark all use-cases.
+|api.to.BinaryObjectEto.java|ETO for a BinaryObject.
+|base.AbstractUc.java|Abstract base class for any use case in the application.
+|base.UcManageBinaryObject.java|Use case for managing BinaryObject.
+|impl.UcManageBinaryObjectImpl.java|Implementation of the UcManageBinaryObject interface.
+|impl.UsermanagementDummyImpl.java|Implementation of Usermanagement.
 
 |=============================================
 
@@ -140,10 +141,10 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-| *Class Name* | *Descripcion*
-|ApplicationAccessDeniedHandler|Class to manage denied access.
-|ApplicationObjectMapperFactory| MappingFactory class to resolve polymorphic conflicts within the application.
-|SecurityRestServiceImpl|Class that represents REST service for security.
+| *File* | *Descripcion*
+|ApplicationAccessDeniedHandler.java|Class to manage denied access.
+|ApplicationObjectMapperFactory.java| MappingFactory class to resolve polymorphic conflicts within the application.
+|SecurityRestServiceImpl.java|Class that represents REST service for security.
 
 |=============================================
 
@@ -155,24 +156,24 @@ Those are the different XML files contained in resources folder:
 
 [options="header"]
 |=============================================
-|*Path*      | *FileName* | *Descripcion*
-|app.common|beans-common|Constains beans definition for application common beans like propertyConfigurer bean.
-|app.common|beans-dozer|Beans relationated with Dozer Mappers.
-|app.common|dozer-mapping|Dozer mapping configuration.
-|app.dataaccess|beans-dataaccess|Parent from the other data access files.
-|app.dataaccess|beans-db-plain|Data source configuration for profile `db-plain` (testing).
-|app.dataaccess|beans-db-server|Data source configuration for profile distinct to `db-plain.`
-|app.dataaccess|beans-jpa|Contains neccessary beans to configure JPA.
-|app.dataaccess|NamedQueries|
-|app.gui|dispatcher-servlet|
-|app.logic|beans-logic|Component scan configuration for classes in `logic` path.
-|app.security|access-control-schema|
-|app.security|beans-security-filters|Security filters definition.
-|app.security|beans-security|Application security configuration.
-|app.service|beans-monitoring|
-|app.service|beans-service|Importing configuration files, REST beans definition and configuration.
-|app.websocket|websocket-context|Scan component package definition for websockects.
-|app|application.default|Default application properties values.
+|*File* | *Descripcion*
+|app.common.beans-common.xml|Constains beans definition for application common beans like propertyConfigurer bean.
+|app.common.beans-dozer.xml|Beans relationated with Dozer Mappers.
+|app.common.dozer-mapping.xml|Dozer mapping configuration.
+|app.dataaccess.beans-dataaccess.xml|Parent from the other data access files.
+|app.dataaccess.beans-db-plain.xml|Data source configuration for profile `db-plain` (testing).
+|app.dataaccess.beans-db-server.xml|Data source configuration for profile distinct to `db-plain.`
+|app.dataaccess.beans-jpa.xml|Contains neccessary beans to configure JPA.
+|app.dataaccess.NamedQueries.xml|
+|app.gui.dispatcher-servlet.xml|
+|app.logic.beans-logic.xml|Component scan configuration for classes in `logic` path.
+|app.security.access-control-schema.xml|
+|app.security.beans-security-filters.xml|Security filters definition.
+|app.security.beans-security.xml|Application security configuration.
+|app.service.beans-monitoring.xml|
+|app.service.beans-service.xml|Importing configuration files, REST beans definition and configuration.
+|app.websocket.websocket-context.xml|Scan component package definition for websockects.
+|app.application.default.properties|Default application properties values.
 |app|beans-application|Root file configuration. It starts the chain and imports other configuration files.
 |env|application|Specific application properties values.
 
@@ -182,8 +183,8 @@ Those are the different XML files contained in resources folder:
 
 [options="header"]
 |=============================================
-|*Path*      | *FileName* | *Descripcion*
-|migration|V0001__Create_schema|Script template to create the database schema and tables definition.
+|*File* | *Descripcion*
+|migration.V0001__Create_schema.slq|Script template to create the database schema and tables definition.
 
 |=============================================
 
@@ -195,10 +196,10 @@ Those are different Java files to serve as base classes in testing:
 
 [options="header"]
 |=============================================
-|*Class Name* | *Descripcion*
-|AbstractSpringIntegrationTest|.
-|AccessControlSchemaXmlValidationTest|Tests if the access-control-schema.xml is valid.
-|PermissionCheckTest|Test to check if all relevant methods in use case implementations have permission checks.
+|*File* | *Descripcion*
+|AbstractSpringIntegrationTest.java|.
+|AccessControlSchemaXmlValidationTest.java|Tests if the access-control-schema.xml is valid.
+|PermissionCheckTest.java|Test to check if all relevant methods in use case implementations have permission checks.
 
 |=============================================
 
@@ -214,11 +215,10 @@ This module is constains two files:
 
 This module only contains a pom.xml file to packaging the application as EAR from the WAR generated.
 
-== Database configuration/creation
+== Database configuration and creation
 
 Including driver installation if oracle or other db is required.
 
 == Editing the pom.xml
 
 How to edit the pom.xml file for the project to add dependencies and modules for the application.
-
