@@ -72,31 +72,32 @@ Those are the different Java files contained in each package:
 * general.common
 
 [options="header"]
+[cols="40,60"]
 |=============================================
-|*Package*      | *Class Name* | *Descripcion*
-|api.constants|PermissionConstants|Constants for AccessControlPermission´s keys.
-|api.datatype|OrderBy|Enum for sort order.
-|api.datatype|Role|Enum for roles.
-|api.exception|ApplicationBusinessException|Abstract business main exception.
-|api.exception|ApplicationException|Abstract main exception.
-|api.exception|ApplicationTechnicalException|Abstract technical main exception.
-|api.exception|IllegalEntityStateException|Manage entities illegal state exceptions.
-|api.exception|IllegalPropertyChangeException|Manage entities illegal property changes exceptions.
-|api.exception|NoActiveUserException| Manage exceptions when user require to be logged in.
-|api.security|UserData|Container class for the profile of a user.
-|api.to|AbstractCto|Abstract class for Composite Transfer Object.
-|api.to|AbstractEto|Abstract class for Entity Transfer Object.
-|api.to|AbstractTo|Abstract class for a plain Transfer Object.
-|api.to|SearchCriteriaTo|Abstract class for a Transfer Object with the criteria for a search query.
-|api.to|UserDetailsClientTo|.
-|api|ApplicationEntity|Abstract interface for a MutableGenericEntity of this application.
-|api|BinaryObject|Interface for a BinaryObject.
-|api|NlsBundleApplicationRoot|NlsBundle for this application.
-|api|Usermanagement|Interface to get a user from its login.
-|api|UserProfile|Interface for the profile of a logged user.
-|base|AbstractBeanMapperSupport|Provides access to the BeanMapper.
-|impl.security|ApplicationAuthenticationProvider|Responsible for the security aspects of authentication.
-|impl.security|PrincipalAccessControlProviderImpl|Implementation of PrincipalAccessControlProvider.
+|*Package*   |*Descripcion*
+|api.ApplicationEntity.java|Abstract interface for a MutableGenericEntity of this application.
+|api.BinaryObject.java|Interface for a BinaryObject.
+|api.NlsBundleApplicationRoot.java|NlsBundle for this application.
+|api.Usermanagement.java|Interface to get a user from its login.
+|api.UserProfile.java|Interface for the profile of a logged user.
+|api.constants.PermissionConstants.java|Constants for AccessControlPermission´s keys.
+|api.datatype.OrderBy.java|Enum for sort order.
+|api.datatype.Role.java|Enum for roles.
+|api.exception.ApplicationBusinessException.java|Abstract business main exception.
+|api.exception.ApplicationException.java|Abstract main exception.
+|api.exception.ApplicationTechnicalException.java|Abstract technical main exception.
+|api.exception.IllegalEntityStateException.java|Manage entities illegal state exceptions.
+|api.exception.IllegalPropertyChangeException.java|Manage entities illegal property changes exceptions.
+|api.exception.NoActiveUserException.java| Manage exceptions when user require to be logged in.
+|api.security.UserData.java|Container class for the profile of a user.
+|api.to.AbstractCto.java|Abstract class for Composite Transfer Object.
+|api.to.AbstractEto.java|Abstract class for Entity Transfer Object.
+|api.to.AbstractTo.java|Abstract class for a plain Transfer Object.
+|api.to.SearchCriteriaTo.java|Abstract class for a Transfer Object with the criteria for a search query.
+|api.to.UserDetailsClientTo.java|.
+|base.AbstractBeanMapperSupport.java|Provides access to the BeanMapper.
+|impl.security.ApplicationAuthenticationProvider.java|Responsible for the security aspects of authentication.
+|impl.security.PrincipalAccessControlProviderImpl.java|Implementation of PrincipalAccessControlProvider.
 
 |=============================================
 
