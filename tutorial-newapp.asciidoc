@@ -39,7 +39,7 @@ image::https://cloud.githubusercontent.com/assets/11404205/7963678/43421092-0a14
 
 * Finish the Eclipse assistant and you are ready to start your project.
 
-== What's generated
+== What is generated
 
 OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a pom.xml file:
 
@@ -74,7 +74,7 @@ Those are the different Java files contained in each package:
 [options="header"]
 [cols="40,60"]
 |=============================================
-|*Package*   |*Descripcion*
+|*File*   |*Descripcion*
 |api.ApplicationEntity.java|Abstract interface for a MutableGenericEntity of this application.
 |api.BinaryObject.java|Interface for a BinaryObject.
 |api.NlsBundleApplicationRoot.java|NlsBundle for this application.
@@ -105,12 +105,12 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-|*Package*      | *Class Name* | *Descripcion*
-|api.dao|ApplicationDao|Interface for all DAOs of the application.
-|api.dao|ApplicationRevisionedDao|Interface for all revisioned DAOs of the application.
-|api.dao|BinaryObjectDao|DAO for BinaryObject entity.
-|api|ApplicationPersistenceEntity|Abstract Entity for all Entities with an id and a version field.
-|api|BinaryObjectEntity|BinaryObject entity.
+|*File* | *Descripcion*
+|api.ApplicationPersistenceEntity.java|Abstract Entity for all Entities with an id and a version field.
+|api.BinaryObjectEntity.java|BinaryObject entity.
+|api.dao.ApplicationDao.java|Interface for all DAOs of the application.
+|api.dao.ApplicationRevisionedDao.java|Interface for all revisioned DAOs of the application.
+|api.dao.BinaryObjectDao.java|DAO for BinaryObject entity.
 
 |=============================================
 
@@ -118,8 +118,8 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-| *Class Name* | *Descripcion*
-|LoginController|Controller for login page.
+| *File* | *Descripcion*
+|LoginController.java|Controller for login page.
 
 |=============================================
 
@@ -127,13 +127,13 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-|*Package*      | *Class Name* | *Descripcion*
-|api.to|BinaryObjectEto|ETO for a BinaryObject.
-|api|UseCase|Annotation to mark all use-cases.
-|base|AbstractUc|Abstract base class for any use case in the application.
-|base|UcManageBinaryObject|Use case for managing BinaryObject.
-|impl|UcManageBinaryObjectImpl|Implementation of the UcManageBinaryObject interface.
-|impl|UsermanagementDummyImpl|Implementation of Usermanagement.
+|*File* | *Descripcion*
+|api.UseCase.java|Annotation to mark all use-cases.
+|api.to.BinaryObjectEto.java|ETO for a BinaryObject.
+|base.AbstractUc.java|Abstract base class for any use case in the application.
+|base.UcManageBinaryObject.java|Use case for managing BinaryObject.
+|impl.UcManageBinaryObjectImpl.java|Implementation of the UcManageBinaryObject interface.
+|impl.UsermanagementDummyImpl.java|Implementation of Usermanagement.
 
 |=============================================
 
@@ -141,10 +141,10 @@ Those are the different Java files contained in each package:
 
 [options="header"]
 |=============================================
-| *Class Name* | *Descripcion*
-|ApplicationAccessDeniedHandler|Class to manage denied access.
-|ApplicationObjectMapperFactory| MappingFactory class to resolve polymorphic conflicts within the application.
-|SecurityRestServiceImpl|Class that represents REST service for security.
+| *File* | *Descripcion*
+|ApplicationAccessDeniedHandler.java|Class to manage denied access.
+|ApplicationObjectMapperFactory.java| MappingFactory class to resolve polymorphic conflicts within the application.
+|SecurityRestServiceImpl.java|Class that represents REST service for security.
 
 |=============================================
 
@@ -222,4 +222,3 @@ Including driver installation if oracle or other db is required.
 == Editing the pom.xml
 
 How to edit the pom.xml file for the project to add dependencies and modules for the application.
-
