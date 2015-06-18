@@ -10,7 +10,7 @@ So we should to prepare server side to accept request from other domains. We nee
 
 * Be prepare to receive secured request (cookies).
 
-Is important to note if you are using security in your request (sending cookies) you have to set to true `withCredentials` flag in your client side request and dealing with special IE8 characteristics.
+Is important to note if you are using security in your request (sending cookies) you have to set  `withCredentials` flag to `true` in your client side request and deal with special IE8 characteristics.
 
 == Configuring CORS support
 
