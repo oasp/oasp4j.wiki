@@ -14,9 +14,9 @@ Is important to note if you are using security in your request (sending cookies)
 
 == Configuring CORS support
 
-In server side we have defined a new filter in Spring security chain filters to support CORS and we have configured OASP security chain filter to use it.
+On the server side we have defined a new filter in Spring security chain filters to support CORS and we have configured OASP security chain filter to use it.
 
-You only have to change `CORSDisabled` propertie value in `application-default.properties` properties file.
+You only have to change `CORSDisabled` property value in `application-default.properties` properties file.
 
 [source]
 ----
