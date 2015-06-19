@@ -40,4 +40,4 @@
 * link:oasp-release[Create a new OASP release]
 
 === OASP Tutorial
-* link:oasp-newapp[Start a new application]
+* link:tutorial-newapp[Start a new application]
