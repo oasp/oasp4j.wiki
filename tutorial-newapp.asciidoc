@@ -97,7 +97,8 @@ Those are the different Java files contained in each package:
 |api.to.UserDetailsClientTo.java|.
 |base.AbstractBeanMapperSupport.java|Provides access to the BeanMapper.
 |impl.security.ApplicationAuthenticationProvider.java|Responsible for the security aspects of authentication.
-|impl.security.PrincipalAccessControlProviderImpl.java|Implementation of PrincipalAccessControlProvider.
+|impl.security.
+PrincipalAccessControlProviderImpl.java|Implementation of PrincipalAccessControlProvider.
 
 |=============================================
 

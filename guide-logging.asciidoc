@@ -39,6 +39,8 @@ public class MyClass {
   ...
 }
 
+Please note that in this case we are not using injection pattern but use the convenient static alternative. This is already a common solution and also has performance benefits.
+
 === How to log
 We use a common understanding of the log-levels as illustrated by the following table. This helps for better maintenance and operation of the systems by combining both views.
 
