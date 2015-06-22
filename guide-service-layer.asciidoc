@@ -163,18 +163,15 @@ Here we can see a REST service for the link:architecture#business-architecture[b
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (+@GET+,+@POST+,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
 ===== JAX-RS Configuration
-All your services have to be declared in the +beans-service.xml+ file. For the example this would look as following:
+Starting from CXF 3.0.0 it is possible to enable the auto-discovery of JAX-RS roots and providers thus avoiding having to specify each service bean in the +beans-service.xml+ file.
+
+When the jaxrs server is instantiated all the scanned root and provider beans (beans annotated with `javax.ws.rs.Path` and `javax.ws.rs.ext.Provider`) are configured. The xml configuration still allows us to specify the root path for all endpoints.
+
 [source,xml]
 --------
-  <jaxrs:server id="CxfRestServices" address="/rest">
-    <!-- ... -->
-    <jaxrs:serviceBeans>
-      <ref bean="TableManagementRestService"/>
-      <!-- ... -->
-    </jaxrs:serviceBeans>
-  </jaxrs:server>
+  <jaxrs:server id="CxfRestServices" address="/rest" />
+   
 --------
-Here +TableManagementRestService+ is the identifier used in the +@Named+ annotation of the REST service implementation (see example above).
 
 ==== HTTP Status Codes
 Further we define how to use the HTTP status codes for REST services properly. In general the 4xx codes correspond to an error on the client side and the 5xx codes to an error on the server side.
