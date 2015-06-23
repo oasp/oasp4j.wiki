@@ -4,7 +4,7 @@ toc::[]
 = Dependency Injection
 Dependency injection is one of the most important design patterns and is a key principle to a modular and component based architecture. The Java Standard for dependency injection is http://docs.oracle.com/javaee/6/api/javax/inject/package-summary.html[javax.inject (JSR330)] that we use in combination with http://docs.oracle.com/javaee/5/api/javax/annotation/package-summary.html[JSR250]. 
 
-There are many frameworks which support this standard including all recent JEE application servers. We recommend to use http://spring.io/[Spring] (a.k.a. springframework) that we use in our example application. However, the modules we provide typically just rely on JSR330 and can be used with any compliant container.
+There are many frameworks which support this standard including all recent Java EE application servers. We recommend to use http://spring.io/[Spring] (a.k.a. springframework) that we use in our example application. However, the modules we provide typically just rely on JSR330 and can be used with any compliant container.
 
 == Example Bean
 Here you can see the implementation of an example bean using JSR330 and JSR250:
@@ -69,8 +69,8 @@ We create a self-contained API documented with JavaDoc. Then we create an implem
 * *Stateless implementation* +
 By default implementations (CDI-Beans) shall always be stateless. If you store state information in member variables you can easily run into concurrency problems and nasty bugs. This is easy to avoid by using local variables and separate state classes for complex state-information. Try to avoid stateful CDI-Beans wherever possible. Only add state if you are fully aware of what you are doing and properly document this as a warning in your JavaDoc.
 * *Usage of JSR330* +
-We use javax.inject (JSR330) and JSR250 as a common standard that makes our code portable (works in any modern JEE environemnt). However, we recommend to use the springframework as container. But we never use proprietary annotations such as +@Autowired+ or +@Required+.
+We use javax.inject (JSR330) and JSR250 as a common standard that makes our code portable (works in any modern Java EE environemnt). However, we recommend to use the springframework as container. But we never use proprietary annotations such as +@Autowired+ or +@Required+.
 * *Setter Injection* +
-For productive code (+src/main/java+) we use setter injection. Compared to private field injection this allows better testability and setting breakpoints for debugging. Compared to constructor injection it is better for maintenance. In link:guide-testing[spring integration tests] (+src/test/java+) private field injection is preferred for simplicity.
+For productive code (+src/main/java+) we use setter injection. Compared to private field injection this allows better testability and setting breakpoints for debugging. It also allows greater flexibility as you can do some processing when injecting the value. Compared to constructor injection it is better for maintenance. In link:guide-testing[spring integration tests] (+src/test/java+) private field injection is preferred for simplicity.
 * *KISS* +
 To follow the KISS (keep it small and simple) principle we avoid advanced features (e.g. link:guide-aop[AOP], non-singleton beans) and only use them where necessary.
