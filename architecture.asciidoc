@@ -121,23 +121,3 @@ The technology stack of the OASP is illustrated by the following table.
 |link:guide-monitoring[monitoring]|HTTP Bridge|HTTP & JSON|http://www.jolokia.org[jolokia]
 |link:guide-aop[AOP]|framework|http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Proxy.html[dynamic proxies]|http://docs.spring.io/autorepo/docs/spring/3.0.6.RELEASE/spring-framework-reference/html/aop.html[spring AOP]
 |=======================
-
-=== Infrastructure Architecture
-The _infrastructure architecture_ describes an application from the operational infrastructure perspective.
-It defines the nodes (physical or virtual machines) used to run the application as well as additional devices such as loadbalancers, firewalls, etc. and the communication paths between these elements. Please note that this highly depends on the operational infrastructure so it is just a suggestion.
-
-An overview of the infrastructure reference architecture of the OASP is given by xref:img-ti-architecture[figure "Infrastructure Reference Architecture"] that it is based on http://www.cio.bund.de/Web/DE/Architekturen-und-Standards/SAGA/saga_node.html[SAGA].
-The infrastructure reference architecture defines the following tiers visualized as dashed boxes:
-
-* *Information-Tier* +
-contains the systems for communication with users and external systems. Here authentication and per-authorization takes place in order to keep not permitted requests out of the lower tiers. Also this is the central place for an http://en.wikipedia.org/wiki/Intrusion_detection_system[IDS]. Besides protocol-transformation and other technical aspects the systems in this tier act as proxies to the real applications in the _logic-tier_.
-* *Application-Tier* +
-contains the actual business applications as well as applications for cross cutting logic (e.g. Servers for GIS, LDAP, Printing, etc.). These systems should be build following the principles of the xref:application-architecture[application architecture].
-* *Data-Tier* +
-contains the systems for storing the data such as an RDBMS.
-
-Each of these tiers technically represent a http://en.wikipedia.org/wiki/DMZ_%28computing%29[demilitarized zone (DMZ)] and are therefore separated by firewalls.
-
-[[img-ti-architecture]]
-.Infrastructure Reference Architecture
-image::http://oasp.github.io/oasp4j/images/TI-Architecture.svg["infrastructure architecture", height="600", link="http://oasp.github.io/oasp4j/images/TI-Architecture.svg"]
