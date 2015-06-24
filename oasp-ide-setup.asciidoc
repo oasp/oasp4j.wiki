@@ -80,7 +80,7 @@ mvn install
 -----
 If [INFO] BUILD SUCCESS -> next step
 +
-.. You can then extract the client from +oasp4js/java/target/oasp4js-sample-*-web.zip+ into +oaps4j-sample-server/src/main/webapp/jsclient+ (restart your tomcat and open http://localhost:8081/oasp4j-sample-server/ ) or for simpler development run both tomcat and a grunt-server as overlay via:
+.. You can then extract the client from +oasp4js/java/target/oasp4js-sample-*-web.zip+ into +oasp4j/oasp4j-samples/oaps4j-sample-server/src/main/webapp/jsclient+. You may have to create the folder `jsclient` by yourself. Restart your tomcat and open http://localhost:8081/oasp4j-sample-server/ or for simpler development run both tomcat and a grunt-server as overlay via:
 +
 [source,cmd]
 -----
