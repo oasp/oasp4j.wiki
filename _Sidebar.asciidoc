@@ -27,7 +27,6 @@
 * link:guide-database-migration[Database Migration]
 * link:guide-accessibility[Accessibility]
 * link:guide-caching[Caching]
-* link:guide-layer-batch[Batch]
 
 === Coding 
 * link:coding-conventions[Coding Conventions]
