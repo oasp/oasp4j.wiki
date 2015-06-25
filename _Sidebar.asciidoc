@@ -6,6 +6,7 @@
 * link:guide-service-layer[Service Layer]
 * link:guide-logic-layer[Logic Layer]
 * link:guide-dataaccess-layer[Data Access Layer]
+* link:guide-layer-batch[Batch]
 
 === Guides
 * link:guide-logging[Logging]
@@ -28,8 +29,6 @@
 * link:guide-accessibility[Accessibility]
 * link:guide-caching[Caching]
 * link:guide-cors-support[CORS support]
-
-* link:guide-layer-batch[Batch]
 
 
 === Coding conventions
