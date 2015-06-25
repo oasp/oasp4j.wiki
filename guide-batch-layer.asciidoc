@@ -292,6 +292,8 @@ If your listener does anything in an +onError()+ method, it will be inside a tra
   </tx:advice>
 ----
 
+or
+
 [source,java]
 ----
 @Transactional(propagation = Propagation.REQUIRES_NEW)
