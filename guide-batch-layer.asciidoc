@@ -162,7 +162,7 @@ AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSyste
 
 == Batch Server Architecture
 
-Following diagram depict the batch server architecture. The Architecture is divided into multiple layers. In following we cover only Batch layer. For the description of other layers see link:technical-architecture[Technical Architecture]. 
+Following diagram depict the batch server architecture. The Architecture is divided into multiple layers. In following we cover only Batch layer. For the description of other layers see link:architecture#technical-architecture[Technical Architecture]. 
 
 TODO +Diagram batch layer+
 
@@ -212,7 +212,7 @@ Jobs can be started or restarted via command line but starting these jobs via ht
 
 TODO +Diagram BatchService+
 
-The Batch Service launches a Job asynchronously using a +JobOperator+, which immediately returns a Job Execution Id. The Job will likely still be running, however, this non blocking behavior allows the Batch Service to return immediately. 
+The Batch Service launches a Job asynchronously using a +JobOperator+, which immediately returns a +JobExecutionId+. The Job will likely still be running, however, this non blocking behavior allows the Batch Service to return immediately. 
 
 [source,java]
 ----
@@ -243,7 +243,7 @@ public class BatchServiceImpl {
 
 In some cases it is useful to skip bad records. But in some situation skipping problematic records is not a solution. In such cases it is helpful to log these records that were the cause of the error. 
 
-The Section link:logging[Logging] covers the logging in details. Therefore we focus here only on logging for batches.
+The Section link:guide-logging[Logging] covers the logging in details. Therefore we focus here only on logging for batches.
 
 The class +ItemListenerSupport+ can be used to log the invalid records. The +ItemListenerSupport+ class includes method like +onReadError(Exception ex)+ and +onWriteError(Exception ex, List<? extends O> item)+. These methods can be overridden to log error details. 
 
