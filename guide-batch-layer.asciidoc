@@ -21,4 +21,19 @@ Definition and ordering of Steps.
 
 Whether or not the job is restartable
 
+=== Job Instance
+
+A Job Instance refers to the concept of a logical job run. For example a batch job that should be run once a day, such as the 'Daily' job. There is one 'Daily' Job, but each individual job run is tracked separately. In the case of this job, there will be one logical Job-Instance per day.
+
+=== Job Parameters
+
+Job parameters can be specified each time a job is started or restarted.  Job parameters are Key/value string pairs.
+
+=== Job Execution
+
+A Job Execution refers to the technical concept of a single attempt to run a Job. Each time a job is started or restarted, a new Job Execution is created, belonging to the same Job Instance.
+
+== Step
+
+A Step is a domain object that encapsulates an independent, sequential phase of a batch job. Each Job is composed of one or more steps. A Step contains all of the information necessary to define and control the actual batch processing.
 
