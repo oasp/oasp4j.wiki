@@ -11,7 +11,14 @@ The Spring Batch support for JSR-352 has been fully implemented. The diagram bel
 
 TODO +Diagram+
 
-==Job
+== Job
 
 A Job is simply a container for Steps. It combines multiple steps that belong logically together in a flow and allows for configuration of properties global to all steps, such as restart ability. The job configuration contains:
+
+The simple name of the job.
+
+Definition and ordering of Steps.
+
+Whether or not the job is restartable
+
 
