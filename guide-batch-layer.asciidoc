@@ -3,6 +3,8 @@ toc::[]
 
 = Batches
 
+Batch processing is known as bulk-oriented, non-interactive, frequently long running background execution.  It executes sequentially or in parallel, and may be initiated through various invocation models, including ad hoc, scheduled, and on-demand.  
+
 TODO
 
 A Batch is realized as standalone application using JSR352 (recommended via spring-batch).
