@@ -37,3 +37,42 @@ A Job Execution refers to the technical concept of a single attempt to run a Job
 
 A Step is a domain object that encapsulates an independent, sequential phase of a batch job. Each Job is composed of one or more steps. A Step contains all of the information necessary to define and control the actual batch processing.
 
+=== Step Execution
+
+A Step Execution represents a single attempt to execute a Step. A new Step Execution will be created each time a Step is run. If a step fails to execute because the step before it fails, there will be no execution persisted for it. A Step Execution will only be created when its Step is actually started.
+
+TODO +Diagram+
+
+== Job Operator
+
+Job Operator provides an interface to manage all aspects of job processing, including operational commands, e.g. start, restart, and stop and job repository commands e.g. job retrieval and step executions.
+
+== Job Repository
+
+A job repository holds information about currently running jobs and jobs that have run in the past. The
+Job Operator interface provides access to this repository.  The repository contains job instances, job executions, and step executions.
+
+For item based processing a chunk size is set by the number of items processed by Item Reader, Item Writer and Item Processor.
+
+== Item Reader
+
+Item Reader is an abstraction that represents the retrieval of input for a Step, one item at a time.
+
+== Item Writer
+
+Item Writer is an abstraction that represents the output of a Step, one batch or chunk of items at a time
+
+== Item Processor
+Item Processor is an abstraction that represents the business processing of an item. While the Item Reader reads one item, and the Item Writer writes them, the Item Processor provides access to transform or apply other business processing.
+
+[source,xml]
+----
+<step id="step1">
+    <chunk checkpoint-policy="item" item-count="5">
+        <reader ref="productReader"/>
+        <processor ref="productProcessor"/>
+        <writer ref="productWriter"/>
+    </chunk>
+</step>
+---- 
+
