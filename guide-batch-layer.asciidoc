@@ -160,3 +160,141 @@ private static final String OUTPUT_FILE = " file:./temp/output.csv";
 AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSystemResource(OUTPUT_FILE));
 ---- 
 
+== Batch Server Architecture
+
+Following diagram depict the batch server architecture. The Architecture is divided into multiple layers. In following we cover only Batch layer. For the description of other layers see link:technical-architecture[Technical Architecture]. 
+
+TODO +Diagram batch layer+
+
+Following use cases are thinkable and can be considered for the batch layer:	
+
+Stop a job in case of error,
+
+Rerunning a job in case of failure,
+
+Process-state of items should be maintained,
+
+Log exception-details in case of error,
+
+List summary of errors, warnings and status,
+
+Rerun failed single item,
+
+Job triggers e.g. periodically at fixed rate for example once at the end-of-day job,
+
+In case of system shutdown request should be retrievable,
+
+Deactivate job execution.
+
+=== Monitoring and Tracing
+
+The Job Repository provides CRUD operations on the meta-data, and the +JobExplorer+ provides read-only operations on the meta-data. However, those operations are most useful when used together to perform common monitoring tasks such as stopping, restarting, or summarizing a Job, as is commonly done by batch operators. Spring Batch provides for these types of operations via the +JobOperator+ interface. The above operations represent methods from many different interfaces, such as +JobLauncher+, +JobRepository+, +JobExplorer+, and +JobRegistry+. For this reason, the provided implementation of +JobOperator+, +SimpleJobOperator+, has many dependencies. 
+
+If you set the table prefix on the job repository, don't forget to set it on the job explorer as well.
+
+[source,xml]
+----
+<bean id="jobOperator" class="org.spr...SimpleJobOperator">
+    <property name="jobExplorer">
+        <bean class="org.spr...JobExplorerFactoryBean">
+            <property name="dataSource" ref="dataSource" />
+        </bean>
+    </property>
+    <property name="jobRepository" ref="jobRepository" />
+    <property name="jobRegistry" ref="jobRegistry" />
+    <property name="jobLauncher" ref="jobLauncher" />
+</bean>
+---- 
+
+=== Start / Restart / Stop a Job
+
+Jobs can be started or restarted via command line but starting these jobs via http request should be a better option.  Because a batch job by definition is long running, the most important concern is ensuring to launch the job asynchronously.
+
+TODO +Diagram BatchService+
+
+The Batch Service launches a Job asynchronously using a +JobOperator+, which immediately returns a Job Execution Id. The Job will likely still be running, however, this non blocking behavior allows the Batch Service to return immediately. 
+
+[source,java]
+----
+@Path("/batchservice/v1")
+@Named("BatchRestService")
+@Consumes(MediaType.APPLICATION_JSON)
+@Produces(MediaType.APPLICATION_JSON)
+@Transactional
+public class BatchServiceImpl {
+
+    JobOperator jobOperator;
+    Job job;
+
+    @GET
+    @Path("/start/")
+    public void start() throws Exception{
+        jobOperator.start(job, new JobParameters());
+    }
+
+    @Inject
+    public void setJobOperator(JobLauncher jobLauncher) {
+		this. jobOperator = jobOperator;
+	}
+..
+---- 
+
+=== Error Handling / Logging
+
+In some cases it is useful to skip bad records. But in some situation skipping problematic records is not a solution. In such cases it is helpful to log these records that were the cause of the error. 
+
+The Section link:logging[Logging] covers the logging in details. Therefore we focus here only on logging for batches.
+
+The class +ItemListenerSupport+ can be used to log the invalid records. The +ItemListenerSupport+ class includes method like +onReadError(Exception ex)+ and +onWriteError(Exception ex, List<? extends O> item)+. These methods can be overridden to log error details. 
+
+[source,java]
+----
+public class ItemFailureLoggerListener extends ItemListenerSupport {
+    private static Log logger = LogFactory.getLog(ItemFailureLoggerListener.class);
+
+    public void onReadError(Exception ex) {
+        logger.error("Encountered error on read", e);
+    }
+
+    public void onWriteError(Exception ex, Object item) {
+        logger.error("Encountered error on write", ex);
+    }
+
+}
+----
+
+After implementing, the listener must be registered with the step:
+
+[source,xml]
+----
+<step id="step1">
+    ...
+    <listeners>
+        <listener>
+            <bean class="org.sample.ItemFailureLoggerListener"/>
+        </listener>
+    </listeners>
+</step>
+----
+
+If your listener does anything in an +onError()+ method, it will be inside a transaction that is going to be rolled back. If you need to use a transactional resource such as a database inside an +onError()+ method, consider adding a declarative transaction to that method, and giving its propagation attribute the value +REQUIRES_NEW+.
+
+[source,xml]
+----
+<aop:config>
+  <aop:advisor advice-ref="tx-advice"pointcut=" org.sample.ItemFailureLoggerListener.*(..)" />
+</aop:config>
+<bean id="transactionManager" class=" org.springframework.transaction.PlatformTransactionManager" />
+  <tx:advice id="tx-advice" transaction-manager="transactionManager">
+     <tx:attributes>
+	<tx:method name="*" propagation="REQUIRES_NEW" />
+     </tx:attributes>
+  </tx:advice>
+----
+
+[source,java]
+----
+@Transactional(propagation = Propagation.REQUIRES_NEW)
+public class ItemFailureLoggerListener extends ItemListenerSupport {..}
+----
+
