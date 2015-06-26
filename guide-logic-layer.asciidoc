@@ -59,8 +59,6 @@ The mapping process of these entities and the declaration of the +AbstractLayerI
   </mapping>
 ----
 
-Testing the component (interface) can be done in the same way that the link:guide-dataaccess-layer#data-access-object[DAOs] are tested, see link:guide-dataaccess-layer#testing-entities-and-daos[here] how this is done.
-
 Below, a class diagram illustrating the pattern is shown (here: the ``StaffManagement`` business component):
 
 image::images/guide-logic-layer.png[]
