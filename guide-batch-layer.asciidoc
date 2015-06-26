@@ -9,7 +9,7 @@ Batch applications have common requirements, including logging, check pointing, 
 
 The Spring Batch support for JSR-352 has been fully implemented. The diagram below is a simplified version of the batch reference architecture. It provides an overview of the components that highlights the key concepts of batch. A Job has one-to-many steps, which has no more than one Item Reader, Item Processor, and Item Writer.  A job needs to be launched (Job Operator), and Meta data about the currently running process needs to be stored (Job Repository).
 
-TODO image::images/batch-ref-arch.png[Batch Reference Architecture]
+TODO +Diagram+
 
 == Job
 
