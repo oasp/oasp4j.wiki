@@ -11,6 +11,8 @@ The Spring Batch support for JSR-352 has been fully implemented. The diagram bel
 
 image::images/batch-ref-arch.png[batch Reference Architecture, width="450"]
 
+image::http://oasp.github.io/oasp4j/images/batch-ref-arch.png["Batch Reference Architecture", width="450", link="http://oasp.github.io/oasp4j/images/batch-ref-arch.png"]
+
 TODO +Diagram+
 
 == Job
