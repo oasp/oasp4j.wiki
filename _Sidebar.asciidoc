@@ -2,10 +2,10 @@
 
 === Layers
 * link:guide-client-layer[Client Layer (GUI)]
-* link:guide-batch-layer[Batch Layer]
 * link:guide-service-layer[Service Layer]
 * link:guide-logic-layer[Logic Layer]
 * link:guide-dataaccess-layer[Data Access Layer]
+* link:guide-batch-layer[Batch Layer]
 
 === Guides
 * link:guide-logging[Logging]
