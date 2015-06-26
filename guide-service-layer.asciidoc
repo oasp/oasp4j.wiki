@@ -31,7 +31,7 @@ The choices for technology and protocols will depend on the type of service. The
 |*Aspect*                     |*External Service*|*Back-end Service*|*JS-Client Service*|*Java-Client Service*
 |xref:versioning[*versioning*]|required          |required          |not required       |not required
 |xref:interoperability[*interoperability*]|mandatory         |not required      |implicit           |not required
-|xref:protocol[recommended *protocol*]|xref:soap[SOAP] or xref:rest[REST]|xref:http-invoker[HTTP-Invoker]|xref:rest[REST]+JSON|xref:http-invoker[HTTP-Invoker]
+|xref:protocol[recommended *protocol*]|xref:soap[SOAP] or xref:rest[REST]|xref:rest[REST]|xref:rest[REST]+JSON|xref:rest[REST]
 |=======================
 
 == Versioning
@@ -424,9 +424,6 @@ For manual testing REST services there are browser plugins:
 
 * Firefox: https://addons.mozilla.org/en-US/firefox/addon/httprequester/[httprequester] (or https://addons.mozilla.org/en-US/firefox/addon/poster/[poster])
 * Chrome: http://www.getpostman.com/[postman] (https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo[advanced-rest-client])
-
-=== HTTP-Invoker
-http://docs.spring.io/spring-integration/docs/2.0.x/reference/html/httpinvoker.html[HTTP-Invoker] is a very simple and easy to use communication protocol that is part of spring remoting. It simply sends the serialized method call with all its arguments and sends the data via HTTP(S).
 
 == Service Considerations
 The term _service_ is quite generic and therefore easily misunderstood. It is a unit exposing coherent functionality via a well-defined interface over a network. For the design of a service we consider the following aspects:
