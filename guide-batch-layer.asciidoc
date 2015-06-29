@@ -176,6 +176,8 @@ TODO +Diagram batch layer+
 
 Batch layer consists of batch application. The batch application depends on spring dependency Injection and spring batch framework. The spring batch framework defines an XML-based job configuration model. Beside xml based configuration Spring Batch offers also java based configuration, which is type-safe and therefore the configuration can be validated at compile-time. The Spring Dependency Injection framework helps to provide dependencies from the other layers e.g. from logic layer, where the business logic for the batch layer can be implemented. For details see link:guide-logic-layer[Logic Layer] .
 
+=== Configuring a Job
+
 In the following the xml based job configuration for the batch Layer is shown. The job +productImportJob+ is restartable by default and has two steps +drinkImportStep+  and  +mealImportStep+.  
 
 [source,xml]
