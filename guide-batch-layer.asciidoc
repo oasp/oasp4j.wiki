@@ -199,7 +199,7 @@ In the following the xml based job configuration for the batch Layer is shown. T
 
 ----
 
-+Incrementer+ is a reference to a +JobParametersIncrementer+ bean definition. This will be used to provide new parameters to a Job instance that is starting in a sequence. Attribute +next+ specify the next step to be executed after the current step is completed. Tasklet can be used to configure chunks. The chunk configuration shows that the step + drinkImportStep + will preform chunk oriented processing and has two delegates + drinkReader + and + productWriter +.  The + commit-interval + configures the number of items that will be processed before commit is called for the given transaction.
++Incrementer+ is a reference to a +JobParametersIncrementer+ bean definition. This will be used to provide new parameters to a Job instance that is starting in a sequence. Attribute +next+ specify the next step to be executed after the current step is completed. Tasklet can be used to configure chunks. The chunk configuration shows that the step +drinkImportStep+ will preform chunk oriented processing and has two delegates +drinkReader+ and +productWriter+.  The +commit-interval+ configures the number of items that will be processed before commit is called for the given transaction.
 
 If a Job should never be restarted, but should always be run as part of a new JobInstance, then the restartable property may be set to 'false':
 
@@ -208,7 +208,7 @@ If a Job should never be restarted, but should always be run as part of a new Jo
 <batch:job id="productImportJob" restartable="false">
 ----
 
-The class + ProductWriter + depends on the +OffermanagementImpl+ component from logic layer and make use of the use case +UcManageProduct+ for saving the result to the databse. 
+The class +ProductWriter+ depends on the +OffermanagementImpl+ component from logic layer and make use of the use case +UcManageProduct+ for saving the result to the databse. 
 
 [source,java]
 ----
@@ -226,7 +226,7 @@ public class ProductWriter implements ItemWriter<ProductEto> {
 
 === Configuring JobRepository
 
-As described earlier the +jobRepository holds information about currently running jobs and jobs that have run in the past. The repository contains +jobInstances+,+ jobExecutions+, and +stepExecutions+.
+As described earlier the +jobRepository+ holds information about currently running jobs and jobs that have run in the past. The repository contains +jobInstances+, +jobExecutions+, and +stepExecutions+.
 In the following jobRepository is configured using a database source.
 
 [source,xml]
@@ -241,7 +241,7 @@ In the following jobRepository is configured using a database source.
 
 === Configuring JobLauncher
 
-A +JobLauncher+ uses the JobRepository to create new JobExecution objects and run them. + JobLauncher + has dependency on +JobRepository and can be configured as follows:
+A +JobLauncher+ uses the JobRepository to create new JobExecution objects and run them. +JobLauncher+ has dependency on +JobRepository+ and can be configured as follows:
 
 [source,xml]
 ----
@@ -302,7 +302,7 @@ Launching a batch job requires two things: the Job to be launched and a JobLaunc
 
 ==== Running Jobs from the Command Line
 
-The entry point in Spring Batch for starting a job via command line is + CommandLineJobRunner +. The CommandLineJobRunner performs four tasks:
+The entry point in Spring Batch for starting a job via command line is +CommandLineJobRunner+. The CommandLineJobRunner performs four tasks:
 
 Load the appropriate ApplicationContext
 
@@ -332,124 +332,6 @@ These arguments must be passed in with the +path+ first and the +name+ second. A
 // Wir müssen über die Punkte hier nochmal ausführlich sprechen. 
 
 Jobs can be started or restarted via command line but starting these jobs via http request should be a better option.  Because a batch job by definition is long running, the most important concern is ensuring to launch the job asynchronously.
-
-TODO +Diagram BatchService+
-
-The Batch Service launches a Job asynchronously using a +JobOperator+, which immediately returns a +JobExecutionId+. The Job will likely still be running, however, this non blocking behavior allows the Batch Service to return immediately. 
-
-[source,java]
-----
-@Path("/batchservice/v1")
-@Named("BatchRestService")
-@Consumes(MediaType.APPLICATION_JSON)
-@Produces(MediaType.APPLICATION_JSON)
-@Transactional
-public class BatchServiceImpl {
-
-    JobOperator jobOperator;
-    Job job;
-
-    @GET
-    @Path("/start/")
-    public void start() throws Exception{
-        jobOperator.start(job, new JobParameters());
-    }
-
-    @Inject
-    public void setJobOperator(JobLauncher jobLauncher) {
-		this. jobOperator = jobOperator;
-	}
-..
----- 
-
-==== Job Scheduling
-
-// Review: Das macht so nicht so richtig Sinn, weil das Scheduling durch den Systembetrieb konfiguriert werden muss.
-
-Jobs can be scheduled to run when a given Trigger occurs. Following combination may be considered for Triggers:
-
-on certain days of the year,
-
-on certain days of the month, 
-
-on certain days of the week, 
-
-at a certain time of day.
-
-Quartz is a full-featured, open source job scheduling tool that can be used with spring batch. Spring uses spring-context-support to support Quartz scheduler.  
-
-[source,xml]
-----
-<dependency>
-   <groupId>org.springframework</groupId>
- 	<artifactId>spring-context-support</artifactId>
-  	<version>${spring.version}</version>
-</dependency>
-<dependency>
-   <groupId>org.quartz-scheduler</groupId>
-	<artifactId>quartz</artifactId>
-	<version>${quartz.version}</version>
-</dependency>
-----
-
-+JobRegistryBeanPostProcessor+ bean registers Job beans with +JobRegistry+, so that +QuartzJobBean+ is able to get the Job bean via +JobRegister+ (+JobLocator+).
-
-[source,xml]
-----
-<bean class="org.springframework.batch.core.configuration.support.JobRegistryBeanPostProcessor">
-   <property name="jobRegistry" ref="jobRegistry" />
-</bean>
-<bean id="jobRegistry" class="org.springframework.batch.core.configuration.support.MapJobRegistry" />
-<bean class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
-   <property name="triggers">
-      <bean id="cronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
-         <property name="jobDetail" ref="jobDetail" />
-      <!-- "Fire at 2:10am and at 2:44am every Wednesday in the month of March. -->
-      <property name="cronExpression" value="0 10,44 02 ? 3 WED" />
-   </bean>
-   </property>
-</bean>
-<batch:job id="myJob">
-   <batch:step id="step1">
-      <batch:tasklet>
-	<batch:chunk reader="fileReader" writer="writer" commit-interval="10" />
-      </batch:tasklet>
-   </batch:step>
-</batch:job>
-<bean id="jobDetail" class="org.springframework.scheduling.quartz.JobDetailBean">
-   <property name="jobClass" value="com.sample.quartz.QuartzJobLauncher" />
-   <property name="group" value="quartz-batch" />
-   <property name="jobDataAsMap">
-	<map>
-    	   <entry key="jobName" value="myJob" />
-	   <entry key="jobLocator" value-ref="jobRegistry" />
-	   <entry key="jobLauncher" value-ref="jobLauncher" />
-	   <entry key="param1" value="value1" />
-	   <entry key="param2" value="value2" />
-	</map>
-   </property>
-</bean>
-----
-
-Spring batch communicates with Quartz via +QuartzJobBean+.
-
-[source,java]
-----
-public class QuartzJobLauncher extends QuartzJobBean {
-	..
-	protected void executeInternal(JobExecutionContext context) {
-		..
-		try {
-			jobLauncher.run(jobLocator.getJob(job), jobParameters);
-		} catch (JobExecutionException e) {..}
-	}
-	..
-}
-----
-
-In the above example the trigger is configured in xml file. For the dynamic scheduling you cannot rely on XML configuration.  You have to configure the example above programmatically.
-
-TODO +dynamic scheduling+
 
 // Review: Diese Kapitel sollte weiter nach vorne.
 
