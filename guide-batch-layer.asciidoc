@@ -1,6 +1,9 @@
 :toc:
 toc::[]
 
+// Review: Generell: Der Anfang ist ein guter Abriss über Sprint Batch. Was mir fehlt ist die spezielle Beschreibung für OASP. D.h. wie implementiere ich eigenltich einen Batch, d.h. welche Packages, Architektur richtlinine (z.B. Implementierung der Business Logik in einem Awf im Kern, der dann vom Batch augerufen wird, ...)
+// Das Thema Schedlung muss aus meiner Sicht ebenfalls überarbeitet werden.
+
 = Batches
 
 Batch processing is known as bulk-oriented, non-interactive, frequently long running background execution.  It executes sequentially or in parallel, and may be initiated through various invocation models, including ad hoc, scheduled, and on-demand.
@@ -13,7 +16,7 @@ TODO +Diagram+
 
 == Job
 
-A Job is simply a container for Steps. It combines multiple steps that belong logically together in a flow and allows for configuration of properties global to all steps, such as restart ability. The job configuration contains:
+A Job is simply a container for Steps. It combines multiple steps that belong logically together in a flow and allows for configuration of properties common to all steps, such as restartability. The job configuration contains:
 
 The simple name of the job.
 
@@ -23,47 +26,49 @@ Whether or not the job is restartable
 
 === Job Instance
 
-A Job Instance refers to the concept of a logical job run. For example a batch job that should be run once a day, such as the 'Daily' job. There is one 'Daily' Job, but each individual job run is tracked separately. In the case of this job, there will be one logical Job-Instance per day.
+A Job Instance refers to the concept of a logical job run. For example a batch job that should be run once a day, such as the 'Daily' job. There is one 'Daily' Job, but each individual job run is tracked separately. In the case of this job, there will be one logical job instance per day.
 
 === Job Parameters
 
-Job parameters can be specified each time a job is started or restarted.  Job parameters are Key/value string pairs.
+Job parameters can be specified each time a job is started or restarted.  Job parameters are key/value string pairs.
 
 === Job Execution
 
-A Job Execution refers to the technical concept of a single attempt to run a Job. Each time a job is started or restarted, a new Job Execution is created, belonging to the same Job Instance.
+A job execution refers to the technical concept of a single attempt to run a Job. Each time a job is started or restarted, a new Job Execution is created, belonging to the same job instance.
 
 == Step
 
-A Step is a domain object that encapsulates an independent, sequential phase of a batch job. Each Job is composed of one or more steps. A Step contains all of the information necessary to define and control the actual batch processing.
+A step is a domain object that encapsulates an independent, sequential phase of a batch job. Each job is composed of one or more steps. A step contains all of the information necessary to define and control the actual batch processing.
 
 === Step Execution
 
-A Step Execution represents a single attempt to execute a Step. A new Step Execution will be created each time a Step is run. If a step fails to execute because the step before it fails, there will be no execution persisted for it. A Step Execution will only be created when its Step is actually started.
+A step execution represents a single attempt to execute a Step. A new step execution will be created each time a step is run. If a step fails to execute because the step before it fails, there will be no execution persisted for it. A step execution will only be created when its step is actually started.
 
 TODO +Diagram+
 
 == Job Operator
 
-Job Operator provides an interface to manage all aspects of job processing, including operational commands, e.g. start, restart, and stop and job repository commands e.g. job retrieval and step executions.
+Job operator provides an interface to manage all aspects of job processing, including operational commands, e.g. start, restart, stop and job repository commands e.g. job retrieval and step executions.
 
 == Job Repository
 
 A job repository holds information about currently running jobs and jobs that have run in the past. The
-Job Operator interface provides access to this repository.  The repository contains job instances, job executions, and step executions.
+job operator interface provides access to this repository.  The repository contains job instances, job executions, and step executions.
 
-For item based processing a chunk size is set by the number of items processed by Item Reader, Item Writer and Item Processor.
+For item based processing a chunk size is set by the number of items processed by item reader, item writer and item processor.
 
 == Item Reader
 
-Item Reader is an abstraction that represents the retrieval of input for a Step, one item at a time.
+Item reader is an abstraction that represents the retrieval of input for a step, one item at a time.
 
 == Item Writer
 
-Item Writer is an abstraction that represents the output of a Step, one batch or chunk of items at a time
+Item writer is an abstraction that represents the output of a step, one batch or chunk of items at a time
 
 == Item Processor
-Item Processor is an abstraction that represents the business processing of an item. While the Item Reader reads one item, and the Item Writer writes them, the Item Processor provides access to transform or apply other business processing.
+Item processor is an abstraction that represents the business processing of an item. While the item reader reads one item, and the item writer writes them, the item processor provides access to transform or apply other business processing.
+
+// Review: Hier fehlt der Bezug zum Code Beispiel. Was stellt es da?
 
 [source,xml]
 ----
@@ -78,7 +83,7 @@ Item Processor is an abstraction that represents the business processing of an i
 
 == Chunk-oriented Processing
 
-Chunk oriented processing refers to reading the data one item at a time, and creating 'chunks' that will be written out, within a transaction boundary. One item is read from an Item Reader, handed to an Item Processor. Once the number of items read equals the commit interval, the entire chunk is written out via the Item Writer, and then the transaction is committed.
+Chunk oriented processing refers to reading the data one item at a time, and creating 'chunks' that will be written out, within a transaction boundary. One item is read from an item reader, handed to an item processor. Once the number of items read equals the commit interval, the entire chunk is written out via the item writer, and then the transaction is committed.
 
 == Batch Checkpoints
 
@@ -112,7 +117,7 @@ public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {..
 
 === Testing Batch Jobs
 
-For Testing the complete run of a batch job from beginning to end involves following steps: 
+For testing the complete run of a batch job from beginning to end involves following steps: 
 
 Set up a test condition,
 
@@ -142,6 +147,8 @@ public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 
 ==== Testing Individual Steps
 
+// Review: Warum gibt es einen ReadFile Step? Das Lesen von Daten ist doch Teil eines Steps.
+
 For complex batch jobs individual steps can be tested. For example to test a readFile Step run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
 
 [source,java]
@@ -160,9 +167,10 @@ private static final String OUTPUT_FILE = " file:./temp/output.csv";
 AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSystemResource(OUTPUT_FILE));
 ---- 
 
+// Review: Das folgende Kapitel würde ich komplett raus lassen. Einen Batch server bieten wir nicht an. Zudem sind einige zentrale Punkte aus meiner Sicht so noch nicht abgestimmt. z.B. das Starten der Batches. Abgesprochen war ein Start über Command Line.
 == Batch Server Architecture
 
-Following diagram depict the batch server architecture. The Architecture is divided into multiple layers. In following we cover only Batch layer. For the description of other layers see link:architecture#technical-architecture[Technical Architecture]. 
+Following diagram depict the server architecture. The architecture is divided into multiple layers. In following we cover only the batch layer. For the description of other layers see link:architecture#technical-architecture[Technical Architecture]. 
 
 TODO +Diagram batch layer+
 
@@ -208,6 +216,9 @@ If you set the table prefix on the job repository, don't forget to set it on the
 
 === Start / Restart / Stop a Job
 
+// Review: Die standard variante ist das Ausführen der Batches via Command Line. In der Regel soll der Batch ja auch nicht auf dem App-Server laufen sondern auf separater Hardware.
+// Wir müssen über die Punkte hier nochmal ausführlich sprechen. 
+
 Jobs can be started or restarted via command line but starting these jobs via http request should be a better option.  Because a batch job by definition is long running, the most important concern is ensuring to launch the job asynchronously.
 
 TODO +Diagram BatchService+
@@ -240,6 +251,8 @@ public class BatchServiceImpl {
 ---- 
 
 ==== Job Scheduling
+
+// Review: Das macht so nicht so richtig Sinn, weil das Scheduling durch den Systembetrieb konfiguriert werden muss.
 
 Jobs can be scheduled to run when a given Trigger occurs. Following combination may be considered for Triggers:
 
@@ -325,6 +338,8 @@ public class QuartzJobLauncher extends QuartzJobBean {
 In the above example the trigger is configured in xml file. For the dynamic scheduling you cannot rely on XML configuration.  You have to configure the example above programmatically.
 
 TODO +dynamic scheduling+
+
+// Review: Diese Kapitel sollte weiter nach vorne.
 
 === Error Handling / Logging
 
