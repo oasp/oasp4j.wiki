@@ -109,21 +109,32 @@ For testing SOAP services manually we strongly recommend http://www.soapui.org/[
 REST is an inter-operable protocol that is more lightweight than SOAP.
 However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you.
 For a general introduction consult the http://en.wikipedia.org/wiki/Representational_State_Transfer[wikipedia].
-REST services are called via HTTP(S) URIs. We distinguish between *collection* and *element* URIs:
 
-* A collection URI is build from the rest service URI by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity
-* An element URI is build from a collection URI by appending an element ID. It identifies a single element (entity) within the collection. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity/42
+The "pure" REST architecture style is more suitable for creating "scalable" systems on the open web. But for usual business applications its complexity outweight its benefits, therefore the OASP proposes a more "pragmatic" approach to REST services.
 
-The following table specifies how to use the HTTP methods (verbs) for collection and element URIs properly (see http://en.wikipedia.org/wiki/Representational_State_Transfer#Applied_to_web_services[wikipedia]). For general design considerations beyond this documentation see the https://pages.apigee.com/web-api-design-ebook.html[API Design eBook].
+On the next table we compare the main differences between the "canonical" REST (or RESTful) and the OASP proposal.
+
 
 .Usage of HTTP methods
 [options="header"]
 |=======================
-|*HTTP Method*|*Meaning (Element URI)*  |*Meaning (Collection URI)*
-|+GET+        |Read element             |Read all elements (typically using paging and hit limit to prevent loading too much data)
-|+PUT+        |Replace element          |Replace entire collection (typically not supported)
-|+POST+       |Not supported            |Create a new element in the collection
-|+DELETE+     |Delete element           |Delete entire collection (typically not supported)
+|*HTTP Method*|*RESTful Meaning*|*OASP*
+|+GET+        |Read single element.
+
+Search on an entity (with parametrized url) |Read a single element.
+
+|+PUT+        |Replace entity data.         
+
+Replace entire collection (typically not supported) | Not used
+|+POST+       |Create a new element in the collection  | Create a new element in the collection.
+
+Search on an entity (parametrized post body)
+
+|+DELETE+     |Delete an entity.
+
+Delete an entiry collection (typically not supported).|Delete an entity.
+
+Delete an entiry collection (typically not supported).|
 |=======================
 
 ==== JAX-RS
@@ -227,8 +238,14 @@ The OASP proposes, for simplicity, a deviation from the REST common pattern:
 * Using the payload for addressing resources on POST (instead of identifier on the +URL+)
 * Using parametrized +POST+ for searches
 
-This use of REST will lead to simpler code both on client and on server. We discuss this use on the following points:
+This use of REST will lead to simpler code both on client and on server. We discuss this use on the next points.
 
+REST services are called via HTTP(S) URIs. We distinguish between *collection* and *element* URIs:
+
+* A collection URI is build from the rest service URI by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity
+* An element URI is build from a collection URI by appending an element ID. It identifies a single element (entity) within the collection. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity/42
+
+The following table specifies how to use the HTTP methods (verbs) for collection and element URIs properly (see http://en.wikipedia.org/wiki/Representational_State_Transfer#Applied_to_web_services[wikipedia]). For general design considerations beyond this documentation see the https://pages.apigee.com/web-api-design-ebook.html[API Design eBook].
 
 ===== Unparameterized loading of a single resource
 * *HTTP Method*: +GET+
