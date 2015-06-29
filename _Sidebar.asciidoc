@@ -29,8 +29,7 @@
 * link:guide-caching[Caching]
 * link:guide-cors-support[CORS support]
 
-
-=== Coding conventions
+=== Coding 
 * link:coding-conventions[Coding Conventions]
 * link:coding-tools[Development Tools]
 
