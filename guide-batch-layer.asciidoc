@@ -328,12 +328,33 @@ These arguments must be passed in with the +path+ first and the +name+ second. A
 
 +bash$ java CommandLineJobRunner beans-batch.xml productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
 
-=== Start / Restart / Stop a Job
+==== Restartability
 
-// Review: Die standard variante ist das Ausführen der Batches via Command Line. In der Regel soll der Batch ja auch nicht auf dem App-Server laufen sondern auf separater Hardware.
-// Wir müssen über die Punkte hier nochmal ausführlich sprechen. 
+By default a job is restartable. If a Job should never be restarted, but should always be run as part of a new JobInstance, then the restartable property may be set to false:
 
-Jobs can be started or restarted via command line but starting these jobs via http request should be a better option.  Because a batch job by definition is long running, the most important concern is ensuring to launch the job asynchronously.
+[source,xml]
+----
+<batch:job id="productImportJob" restartable="false">
+----
+
+==== Stopping a Job
+
+One of the most common use cases of JobOperator is stopping a Job:
+
+[source,java]
+----
+Set<Long> executions = jobOperator.getRunningExecutions("productImportJob");
+jobOperator.stop(executions.iterator().next());
+----
+
+The job is not shutdown immediately, since there is no way to force immediate shutdown, after shutdown, the status of the current StepExecution set to BatchStatus.STOPPED.
+
+==== Aborting a Job
+
++FAILED+ job executions can be restarted (if the Job is restartable). A job execution whose status is +ABANDONED+ will not be restarted by the framework.
+ 
+The +ABANDONED+ status is used in step executions to mark them as skippable in a restarted job execution. if a job is executing and encounters a step that has been marked +ABANDONED+ in the previous failed job execution, 
+it will move on to the next step.
 
 // Review: Diese Kapitel sollte weiter nach vorne.
 
