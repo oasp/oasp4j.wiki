@@ -208,7 +208,7 @@ If a Job should never be restarted, but should always be run as part of a new Jo
 <batch:job id="productImportJob" restartable="false">
 ----
 
-The class +ProductWriter+ depends on the +OffermanagementImpl+ component from logic layer and make use of the use case +UcManageProduct+ for saving the result to the databse. 
+The class +ProductWriter+ configured above depends on the +OffermanagementImpl+ component from logic layer and make use of the use case +UcManageProduct+ for persisting the result to the database. 
 
 [source,java]
 ----
