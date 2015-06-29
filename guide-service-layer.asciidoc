@@ -112,29 +112,29 @@ For a general introduction consult the http://en.wikipedia.org/wiki/Representati
 
 The "pure" REST architecture style is more suitable for creating "scalable" systems on the open web. But for usual business applications its complexity outweight its benefits, therefore the OASP proposes a more "pragmatic" approach to REST services.
 
-On the next table we compare the main differences between the "canonical" REST (or RESTful) and the OASP proposal.
+On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the OASP proposal.
 
 
 .Usage of HTTP methods
 [options="header"]
 |=======================
 |*HTTP Method*|*RESTful Meaning*|*OASP*
-|+GET+        |Read single element.
+|+GET+        .<|Read single element.
 
-Search on an entity (with parametrized url) |Read a single element.
+Search on an entity (with parametrized url) .<|Read a single element.
 
-|+PUT+        |Replace entity data.         
+|+PUT+        .<|Replace entity data.         
 
-Replace entire collection (typically not supported) | Not used
-|+POST+       |Create a new element in the collection  | Create a new element in the collection.
+Replace entire collection (typically not supported) .<| Not used
+|+POST+       .<|Create a new element in the collection  .<| Create a new element in the collection.
 
 Search on an entity (parametrized post body)
 
-|+DELETE+     |Delete an entity.
+|+DELETE+     .<|Delete an entity.
 
-Delete an entiry collection (typically not supported).|Delete an entity.
+Delete an entiry collection (typically not supported) .<|Delete an entity.
 
-Delete an entiry collection (typically not supported).|
+Delete an entiry collection (typically not supported)|
 |=======================
 
 ==== JAX-RS
