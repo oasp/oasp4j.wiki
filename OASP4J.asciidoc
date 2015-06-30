@@ -32,10 +32,6 @@ include::guide-client-layer[]
 
 <<<<
 
-include::guide-batch-layer[]
-
-<<<<
-
 include::guide-service-layer[]
 
 <<<<
