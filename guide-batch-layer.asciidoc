@@ -69,18 +69,6 @@ Item writer is an abstraction that represents the output of a step, one batch or
 Item processor is an abstraction that represents the business processing of an item. While the item reader reads one item, and the item writer writes them, the item processor provides access to transform or apply other business processing.
 
 // Review: Hier fehlt der Bezug zum Code Beispiel. Was stellt es da?
-
-[source,xml]
-----
-<step id="step1">
-    <chunk checkpoint-policy="item" item-count="5">
-        <reader ref="productReader"/>
-        <processor ref="productProcessor"/>
-        <writer ref="productWriter"/>
-    </chunk>
-</step>
----- 
-
 == Chunk-oriented Processing
 
 Chunk oriented processing refers to reading the data one item at a time, and creating 'chunks' that will be written out, within a transaction boundary. One item is read from an item reader, handed to an item processor. Once the number of items read equals the commit interval, the entire chunk is written out via the item writer, and then the transaction is committed.
@@ -149,11 +137,11 @@ public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 
 // Review: Warum gibt es einen ReadFile Step? Das Lesen von Daten ist doch Teil eines Steps.
 
-For complex batch jobs individual steps can be tested. For example to test a readFile Step run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
+For complex batch jobs individual steps can be tested. For example to test a +drinkImportStep+, run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
 
 [source,java]
 ----
-JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchStep(“readFile”);
+JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchStep(“drinkImportStep”);
 ---- 
 
 ==== Validating Output Files
