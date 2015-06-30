@@ -255,7 +255,7 @@ A +JobLauncher+ uses the JobRepository to create new JobExecution objects and ru
 
 === Monitoring and Tracing
 
-The monitoring and tracing can be performed by combining the operations from the different interfaces like +JobRepository+ and +JobExplorer+. This is done by batch operators. In the following we describe the steps needed for configuring these batch operators.
+The monitoring and tracing of currently running batch jobs can be performed by combining the operations from the  different interfaces like +JobRepository+ and +JobExplorer+. These interfaces offer methods to retrieve +JobExecutions+, and from +JobExecutions+, you can retrieve +StepExecutions+. All these give you the status of the job and individual steps inside the job. To combine these interfaces usually batch operators are used. In the following we describe the steps needed for configuring these batch operators.
 
 ==== Configuring JobExplorer
 
