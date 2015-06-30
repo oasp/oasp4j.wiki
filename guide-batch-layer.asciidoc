@@ -201,7 +201,7 @@ In the following the xml based job configuration for the batch Layer is shown. T
 
 ----
 
-+Incrementer+ is a reference to a +JobParametersIncrementer+ bean definition. This will be used to provide new parameters to a Job instance that is starting in a sequence. Attribute +next+ specify the next step to be executed after the current step is completed. Tasklet can be used to configure chunks. The chunk configuration shows that the step +drinkImportStep+ will preform chunk oriented processing and has two delegates +drinkReader+ and +productWriter+.  The +commit-interval+ configures the number of items that will be processed before commit is called for the given transaction.
++Incrementer+ is a reference to a +JobParametersIncrementer+ bean definition. This will be used to provide new parameters to a Job instance that is starting in a sequence. Attribute +next+ specify the next step to be executed after the current step is completed. A Tasklet defines the implementation strategy that will be used for this Step. Tasklet can be used to configure chunks. The chunk configuration shows that the step +drinkImportStep+ will preform chunk oriented processing and has two delegates +drinkReader+ and +productWriter+.  The +commit-interval+ configures the number of items that will be processed before commit is called for the given transaction.
 
 If a Job should never be restarted, but should always be run as part of a new JobInstance, then the restartable property may be set to 'false':
 
@@ -298,27 +298,27 @@ Spring Batch provides operations like stopping, restarting, or summarizing a Job
 </bean>
 ----
 
-=== Running a Job
+=== Job Operations
 
-Launching a batch job requires two things: the Job to be launched and a JobLauncher. By Launching a job from command line, a new JVM will be instantiated for each Job. Therefore both the Job  and the JobLauncher  are contained within different contexts and then every job will have its own JobLauncher.
+Job operations like +start+, +restart+ or +stop+ a job requires two things: the +Job+ and +JobLauncher+. By starting a job from command line, a new JVM will be instantiated for each Job. Therefore both the +Job+ and the +JobLauncher+ are contained within different contexts; therefore every +job+ will have its own +JobLauncher+.
 
-==== Running Jobs from the Command Line
+==== Starting a Job
 
-The entry point in Spring Batch for starting a job via command line is +CommandLineJobRunner+. The CommandLineJobRunner performs four tasks:
+The entry point in Spring Batch for starting a job via command line is +CommandLineJobRunner+. The +CommandLineJobRunner+ performs four tasks:
 
-Load the appropriate ApplicationContext
+Load the +ApplicationContext+
 
-Parse command line arguments into JobParameters
+Parse command line arguments into +JobParameters+
 
-Locate the appropriate job based on arguments
+Locate the job based on arguments
 
-Use the JobLauncher provided in the application context to launch the job.
+Use the +JobLauncher+ provided in the +ApplicationContext+ to start the job.
 
 All of these tasks are accomplished using only the arguments passed in. The following are required arguments by +CommandLineJobRunner+:
 
 ===== jobPath
 
-The location of the XML file that will be used to create an ApplicationContext. This file should contain everything needed to run the complete Job
+The location of the XML file that will be used to create an +ApplicationContext+. This file should contain everything needed to run the complete Job
 
 ===== jobName
 
@@ -328,33 +328,38 @@ These arguments must be passed in with the +path+ first and the +name+ second. A
 
 +bash$ java CommandLineJobRunner beans-batch.xml productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
 
-==== Restartability
+==== Restarting a Job
 
-By default a job is restartable. If a Job should never be restarted, but should always be run as part of a new JobInstance, then the restartable property may be set to false:
+By default is a job restartable. If a Job should never be restarted, but should always be run as part of a new JobInstance, then the restartable property may be set to false:
 
 [source,xml]
 ----
 <batch:job id="productImportJob" restartable="false">
 ----
 
+The command line option to restart the last failed execution is as follows:
+
++bash$ java CommandLineJobRunner beans-batch.xml –restart productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
+
 ==== Stopping a Job
 
-One of the most common use cases of JobOperator is stopping a Job:
+The command line option to stop a running execution is as follows:
 
-[source,java]
-----
-Set<Long> executions = jobOperator.getRunningExecutions("productImportJob");
-jobOperator.stop(executions.iterator().next());
-----
++bash$ java CommandLineJobRunner beans-batch.xml –stop productImportJob+
 
 The job is not shutdown immediately, since there is no way to force immediate shutdown, after shutdown, the status of the current StepExecution set to BatchStatus.STOPPED.
 
 ==== Aborting a Job
 
-+FAILED+ job executions can be restarted (if the Job is restartable). A job execution whose status is +ABANDONED+ will not be restarted by the framework.
- 
-The +ABANDONED+ status is used in step executions to mark them as skippable in a restarted job execution. if a job is executing and encounters a step that has been marked +ABANDONED+ in the previous failed job execution, 
-it will move on to the next step.
++FAILED+ job executions can be restarted (if the Job is restartable). A job execution whose status is +ABANDONED+ will not be restarted by the framework. 
+
+The +ABANDONED+ status is used in step executions to mark them as skippable in a restarted job execution: 
+
+If a job is executing and encounters a step that has been marked +ABANDONED+ in the previous failed job execution, it will move on to the next step.
+
+The command line option to  abandon a stopped execution is as follows:
+
++bash$ java CommandLineJobRunner beans-batch.xml – abandon productImportJob+
 
 // Review: Diese Kapitel sollte weiter nach vorne.
 
