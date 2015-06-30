@@ -6,29 +6,35 @@ toc::[]
 The logic layer is the heart of the application and contains the main business logic.
 According to our link:architecture#business-architecture[business architecture] we divide an application into _business components_. The _component part_ assigned to the logic layer contains the functional use-cases the business component is responsible for. For further understanding consult the link:architecture#application-architecture[application architecture].
 
-== Use Case
-For each general business operation we create a _use case_. In the code we use the prefix +Uc+ for all use cases. 
+== Component Interface
+A component may consist of several xref:use-case[Use Cases] but is only accessed by the next higher layer or other components through one interface, i.e. by using one Spring bean. 
 
-First we create an interface +Uc<MyUseCase>+ that contains the method(s) with the business operation documented with JavaDoc. The API of the use cases has to be business oriented. This means that all parameters and return types of a use case method have to be business link:guide-transferobject[transfer-objects], link:guide-datatype[datatypes] (+String+, +Integer+, +MyCustomerNumber+, etc.), or collections of these. The API may only access objects from other business components in the (transitive) link:architecture#business-architecture[dependencies] of the declaring business component.
+If the implementation of the component interface gets too complex it is recommended to further sub-divide it in separate use-case-interfaces to be aggregated in the main component interface. This suits for better maintainability.
+			
+First we create an interface  that contains the method(s) with the business operation documented with JavaDoc. The API of the use cases has to be business oriented. This means that all parameters and return types of a use case method have to be business link:guide-transferobject[transfer-objects], link:guide-datatype[datatypes] (+String+, +Integer+, +MyCustomerNumber+, etc.), or collections of these. The API may only access objects from other business components in the (transitive) link:architecture#business-architecture[dependencies] of the declaring business component.
 Here is an example of a use case interface:
 [source,java]
 ----
-public interface UcFindStaffMember {
+public interface StaffManagement {
 
   StaffMemberEto getStaffMemberByLogin(String login);
 
   StaffMemberEto getStaffMember(Long id);
+  
+  ...
 }
 ----
 
-The implementation of the use case is named +Uc<MyUseCase>Impl+. It typically needs access to the persistent data. This is done by link:guide-dependency-injection[injecting] the corresponding link:guide-dataaccess-layer#data-access-object[DAO]. For the link:architecture#architecture-principles[principle _data sovereignty_] only DAOs of the same business component may be accessed directly from the use case. For accessing data from other components the use case has to use the corresponding xref:component-interface[component interface]. Further it shall not expose persistent entities from the persistence layer and has to map them to link:guide-transferobject[transfer objects].
+== Component Implementation
 
-Within the different *Use Cases* entities are mapped via a +BeanMapper+ to link:guide-dataaccess-layer#entity[persistent entities]. Let's take a quick look at the Use Case FindStaffMember: 
+The implementation of the use case typically needs access to the persistent data. This is done by link:guide-dependency-injection[injecting] the corresponding link:guide-dataaccess-layer#data-access-object[DAO]. For the link:architecture#architecture-principles[principle _data sovereignty_] only DAOs of the same business component may be accessed directly from the use case. For accessing data from other components the use case has to use the corresponding xref:component-interface[component interface]. Further it shall not expose persistent entities from the persistence layer and has to map them to link:guide-transferobject[transfer objects].
+
+Within a use-case implementation, entities are mapped via a +BeanMapper+ to link:guide-dataaccess-layer#entity[persistent entities]. Let's take a quick look at some of the StaffManagement methods: 
 [source,java]
 ----
 package io.oasp.gastronomy.restaurant.staffmanagement.logic.impl;
 
-public class UcFindStaffMemberImpl extends AbstractStaffMemberUc implements UcFindStaffMember {
+public class StaffManagementImpl extends AbstractComponentFacade implements StaffManagement {
 
   public StaffMemberEto getStaffMemberByLogin(String login) {
     StaffMemberEntity staffMember = getStaffMemberDao().searchByLogin(login);
@@ -53,71 +59,21 @@ The mapping process of these entities and the declaration of the +AbstractLayerI
   </mapping>
 ----
 
-Testing the component (interface) can be done in the same way that the link:guide-dataaccess-layer#data-access-object[DAOs] are tested, see link:guide-dataaccess-layer#testing-entities-and-daos[here] how this is done.
+Below, a class diagram illustrating the pattern is shown (here: the ``StaffManagement`` business component):
 
-== Component Interface
-A component may consist of several xref:use-case[Use Cases] but is only accessed by the next higher layer or other components through one interface, i.e. by using one Spring bean. The task of this bean is to delegate the invocations to the respective Use Cases. The only exception is, that for the basic data sub applications, the link:guide-dataaccess-layer#data-access-object[DAOs] are accessed directly.
-				
-The following listing shows how to implement the component interface for +staffmanagement+: 
-[source,java]
-----
-package io.oasp.gastronomy.restaurant.staffmanagement.logic.impl;
+image::images/guide-logic-layer.png[]
 
-public class StaffManagementImpl extends AbstractLayerImpl implements StaffManagement {
+As the picture above illustrates, the necessary link:guide-dataaccess-layer#data-access-object[DAO] entity to access the database is provided by an abstract class. Use Cases that need access to this DAO entity, have to extend that abstract class. Needed dependencies (in this case the +staffMemberDao+) are resolved by Spring, see xref:component-interface[here]. For the validation (e.g. to check if all needed attributes of the +StaffMember+ have been set) either Java code or http://www.jboss.org/drools/[Drools], a business rule management system, can be used.
+
  
-    private UcFindStaffMember ucFindStaffMember;
- 
-    private UcManageStaffMember ucManageStaffMember;
- 
-    // ... The setter go here
-
-    @Override
-    public StaffMemberEto getStaffMember(String login) {
-        return this.ucFindStaffMember.getStaffMember(login);
-    }
-
-    @Override
-    public List<StaffMemberEto> getAllStaffMembers() {
-        return this.ucFindStaffMember.getAllStaffMember();
-    }
- 
-    @Override
-    public void updateStaffMember(StaffMemberEto staffMember) throws ValidationException {
-        this.ucManageStaffMember.updateStaffMember(staffMember);
-    }
-
-    @Override
-    public void deleteStaffMember(String login) {	
-        this.ucManageStaffMember.deleteStaffMember(login);
-    }
-}
-----
-Similar to link:guide-dataaccess-layer#data-access-object[DAOs] there is an interface for every component interface implementation in the package of the component (e.g. +io.oasp.gastronomy.restaurant.staffmanagement.logic.api+ or +io.oasp.gastronomy.restaurant.salesmanagement.logic.api+), which contains all public methods. As shown above, all entities, that pass that interface, are redirected to the corresponding xref:use-case[Use Cases] where the actual mapping takes action.
-
-Below, a class diagram illustrating the pattern is shown (here: the +offermanagement+ business component):
-
-image:images/component-facade-example.png[]
- 
-=== Passing Parameters Among Components
+== Passing Parameters Among Components
 link:guide-dataaccess-layer#entity[Entities] have to be detached for the reasons of data sovereignty, if entities are passed among components or link:architecture#technical-architecture[layers] (to service layer). For further details see link:guide-beanmapping[Bean-Mapping]. Therefore we are using link:guide-transferobject[transfer-objects] (TO) with the same attributes as the entity that is persisted. The packages are: +
-----
-Persistence Entities: <package-name-prefix>.<domain>.<application-name>.<component>.persistence.api.entity 
-Transfer Objects(TOs): <package-name-prefix>.<domain>.<application-name>.<component>.logic.api
-----
+
+[cols="1,3"]
+|===
+|Persistence Entities| <package-name-prefix>.<domain>.<application-name>.<component>.persistence.api.entity 
+|Transfer Objects(TOs)| <package-name-prefix>.<domain>.<application-name>.<component>.logic.api
+|===
+
 This mapping is a simple copy process. So changes out of the scope of the owning component to any TO do not directly affect the persistent entity.
 
-=== Use Case Example
-The CRUD (Create, Read, Update, Delete) functionality is a basic Use Case that has to be implemented for each component and usually for each entity managed by that component. This Use Case is split for every entity in the component logical layer. 
---
-* +UcFind<entity>+ provides methods for getting at least one entity from the database +
-* +UcManage<entity>+ provides methods for managing the entity. At least, create-, update- and delete-functionalities are provided by that class.
---        
-
-image:images/appcore_usecase_crud.png[]
-//TODO insert "img/glossary/appcore_usecase_crud.png" in analogy to image:images/t-architecture.png[Overview technical architecture]
-
-The Use Cases are structured in the logical layer and in the components as follows:
-        
-//TODO insert updated image of "img/glossary/appcore_usecase_hierarchy.png" 
-
-As the graphic above illustrates, the necessary link:guide-dataaccess-layer#data-access-object[DAO] entity to access the database is provided by an abstract class. Use Cases that need access to this DAO entity, have to extend that abstract class. Needed dependencies (in this case the +staffMemberDao+) are resolved by Spring, see xref:component-interface[here]. For the validation (e.g. to check if all needed attributes of the +StaffMember+ have been set) either Java code or http://www.jboss.org/drools/[Drools], a business rule management system, can be used.

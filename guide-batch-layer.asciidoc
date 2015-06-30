@@ -1,6 +1,417 @@
+:toc:
+toc::[]
+
+// Review: Generell: Der Anfang ist ein guter Abriss über Sprint Batch. Was mir fehlt ist die spezielle Beschreibung für OASP. D.h. wie implementiere ich eigenltich einen Batch, d.h. welche Packages, Architektur richtlinine (z.B. Implementierung der Business Logik in einem Awf im Kern, der dann vom Batch augerufen wird, ...)
+// Das Thema Schedlung muss aus meiner Sicht ebenfalls überarbeitet werden.
+
 = Batches
 
-TODO
+Batch processing is known as bulk-oriented, non-interactive, frequently long running background execution.  It executes sequentially or in parallel, and may be initiated through various invocation models, including ad hoc, scheduled, and on-demand.
 
-A Batch is realized as standalone application using JSR352 (recommended via spring-batch).
-TODO best practices, example
+Batch applications have common requirements, including logging, check pointing, and parallelization.    Batch workloads have common requirements, especially operational control, which allow for initiation of, and interaction with, batch instances; such interactions include stop and restart.
+
+The Spring Batch support for JSR-352 has been fully implemented. The diagram below is a simplified version of the batch reference architecture. It provides an overview of the components that highlights the key concepts of batch. A Job has one-to-many steps, which has no more than one Item Reader, Item Processor, and Item Writer.  A job needs to be launched (Job Operator), and Meta data about the currently running process needs to be stored (Job Repository).
+
+TODO +Diagram+
+
+image::images/batch-ref-arch.png[]
+
+== Job
+
+A Job is simply a container for Steps. It combines multiple steps that belong logically together in a flow and allows for configuration of properties common to all steps, such as restartability. The job configuration contains:
+
+The simple name of the job.
+
+Definition and ordering of Steps.
+
+Whether or not the job is restartable
+
+=== Job Instance
+
+A Job Instance refers to the concept of a logical job run. For example a batch job that should be run once a day, such as the 'Daily' job. There is one 'Daily' Job, but each individual job run is tracked separately. In the case of this job, there will be one logical job instance per day.
+
+=== Job Parameters
+
+Job parameters can be specified each time a job is started or restarted.  Job parameters are key/value string pairs.
+
+=== Job Execution
+
+A job execution refers to the technical concept of a single attempt to run a Job. Each time a job is started or restarted, a new Job Execution is created, belonging to the same job instance.
+
+== Step
+
+A step is a domain object that encapsulates an independent, sequential phase of a batch job. Each job is composed of one or more steps. A step contains all of the information necessary to define and control the actual batch processing.
+
+=== Step Execution
+
+A step execution represents a single attempt to execute a Step. A new step execution will be created each time a step is run. If a step fails to execute because the step before it fails, there will be no execution persisted for it. A step execution will only be created when its step is actually started.
+
+TODO +Diagram+
+
+== Job Operator
+
+Job operator provides an interface to manage all aspects of job processing, including operational commands, e.g. start, restart, stop and job repository commands e.g. job retrieval and step executions.
+
+== Job Repository
+
+A job repository holds information about currently running jobs and jobs that have run in the past. The
+job operator interface provides access to this repository.  The repository contains job instances, job executions, and step executions.
+
+For item based processing a chunk size is set by the number of items processed by item reader, item writer and item processor.
+
+== Item Reader
+
+Item reader is an abstraction that represents the retrieval of input for a step, one item at a time.
+
+== Item Writer
+
+Item writer is an abstraction that represents the output of a step, one batch or chunk of items at a time
+
+== Item Processor
+Item processor is an abstraction that represents the business processing of an item. While the item reader reads one item, and the item writer writes them, the item processor provides access to transform or apply other business processing.
+
+// Review: Hier fehlt der Bezug zum Code Beispiel. Was stellt es da?
+== Chunk-oriented Processing
+
+Chunk oriented processing refers to reading the data one item at a time, and creating 'chunks' that will be written out, within a transaction boundary. One item is read from an item reader, handed to an item processor. Once the number of items read equals the commit interval, the entire chunk is written out via the item writer, and then the transaction is committed.
+
+== Batch Checkpoints
+
+Checkpoint/restart is a common design requirement for data intensive batch applications that may run for long periods of time.  Checkpoints allow a step execution to periodically bookmark its current progress to enable restart from the last point of consistency, following a planned or unplanned interruption.
+
+Checkpoints work naturally with chunk-oriented processing.  The end of processing for each chunk is a natural point for taking a checkpoint.
+
+== Testing
+
+The Section link:guide-testing[Testing] covers how to unit and integration test in detail. Therefore we focus here on testing batches.
+
+In order for the unit test to run a batch job the unit test class must extends the +AbstractSpringBatchIntegrationTest+ class. Two annotations are used to load the job's ApplicationContext:
+
++@RunWith(SpringJUnit4ClassRunner.class): Indicates that the class should use Spring's JUnit facilities+
+
++@ContextConfiguration(locations = {...}): Indicates which XML files contain the ApplicationContext.+
+
+[source,java]
+----
+@RunWith(SpringJUnit4ClassRunner.class)
+@DirtiesContext(classMode = ClassMode.AFTER_CLASS)
+@ActiveProfiles("db-plain")
+public abstract class AbstractSpringBatchIntegrationTest {..}
+---- 
+
+[source,java]
+----
+@ContextConfiguration(locations = { ApplicationConfigurationConstants.BEANS_BATCH })
+public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {..}
+---- 
+
+=== Testing Batch Jobs
+
+For testing the complete run of a batch job from beginning to end involves following steps: 
+
+Set up a test condition,
+
+execute the job,
+
+Verify the end result.
+
+In the example below, the +billExportJob+ reads from the database and writes to a flat file. The test method begins by setting up the database with test data. The test then launches the Job using the +launchJob()+ method. The +launchJob()+ method is provided by the +JobLauncherTestUtils+ class. 
+
+Also provided by the utils class is +launchJob(JobParameters)+, which allows the test to give particular parameters. The +launchJob()+ method returns the +JobExecution+ object which is useful for asserting particular information about the Job run. In the case below, the test verifies that the Job ended with status "COMPLETED".
+
+[source,java]
+----
+@ContextConfiguration(locations = { ApplicationConfigurationConstants.BEANS_BATCH })
+public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
+
+  @Inject
+  private Job billExportJob;
+
+  @Test
+  public void shouldExportBills() throws Exception {
+    JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchJob();
+    assertEquals(BatchStatus.COMPLETED, jobExecution.getStatus());
+  }
+}
+---- 
+
+==== Testing Individual Steps
+
+// Review: Warum gibt es einen ReadFile Step? Das Lesen von Daten ist doch Teil eines Steps.
+
+For complex batch jobs individual steps can be tested. For example to test a +drinkImportStep+, run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
+
+[source,java]
+----
+JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchStep(“drinkImportStep”);
+---- 
+
+==== Validating Output Files
+
+When a batch job writes to the database, it is easy to query the database to verify the output. To facilitate the verification of output files spring batch provides a class AssertFile. The method assertFileEquals takes two File objects and asserts, line by line, that the two files have the same content. Therefore, it is possible to create a file with the expected output and to compare it to the actual result:
+
+[source,java]
+----
+private static final String EXPECTED_FILE = " classpath:expected.csv";
+private static final String OUTPUT_FILE = " file:./temp/output.csv";
+AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSystemResource(OUTPUT_FILE));
+---- 
+
+== Error Handling / Logging
+
+In some cases it is useful to skip bad records. But in some situation skipping problematic records is not a solution. In such cases it is helpful to log these records that were the cause of the error. 
+
+The Section link:guide-logging[Logging] covers the logging in details. Therefore we focus here only on logging for batches.
+
+The class +ItemListenerSupport+ can be used to log the invalid records. The +ItemListenerSupport+ class includes method like +onReadError(Exception ex)+ and +onWriteError(Exception ex, List<? extends O> item)+. These methods can be overridden to log error details. 
+
+[source,java]
+----
+public class ItemFailureLoggerListener extends ItemListenerSupport {
+    private static Log logger = LogFactory.getLog(ItemFailureLoggerListener.class);
+
+    public void onReadError(Exception ex) {
+        logger.error("Encountered error on read", e);
+    }
+
+    public void onWriteError(Exception ex, Object item) {
+        logger.error("Encountered error on write", ex);
+    }
+
+}
+----
+
+After implementing, the listener must be registered with the step:
+
+[source,xml]
+----
+<step id="step1">
+    ...
+    <listeners>
+        <listener>
+            <bean class="org.sample.ItemFailureLoggerListener"/>
+        </listener>
+    </listeners>
+</step>
+----
+
+If your listener does anything in an +onError()+ method, it will be inside a transaction that is going to be rolled back. If you need to use a transactional resource such as a database inside an +onError()+ method, consider adding a declarative transaction to that method, and giving its propagation attribute the value +REQUIRES_NEW+.
+
+[source,xml]
+----
+<aop:config>
+  <aop:advisor advice-ref="tx-advice"pointcut=" org.sample.ItemFailureLoggerListener.*(..)" />
+</aop:config>
+<bean id="transactionManager" class=" org.springframework.transaction.PlatformTransactionManager" />
+  <tx:advice id="tx-advice" transaction-manager="transactionManager">
+     <tx:attributes>
+	<tx:method name="*" propagation="REQUIRES_NEW" />
+     </tx:attributes>
+  </tx:advice>
+----
+
+or
+
+[source,java]
+----
+@Transactional(propagation = Propagation.REQUIRES_NEW)
+public class ItemFailureLoggerListener extends ItemListenerSupport {..}
+----
+
+// Review: Das folgende Kapitel würde ich komplett raus lassen. Einen Batch server bieten wir nicht an. Zudem sind einige zentrale Punkte aus meiner Sicht so noch nicht abgestimmt. z.B. das Starten der Batches. Abgesprochen war ein Start über Command Line.
+== Batch Layer
+
+Following diagram depict the technical reference architecture of the OASP. The architecture is divided into multiple layers. The batch layer is placed beside the service layer. 
+
+TODO +Diagram technical reference architecture with batch layer+
+
+In following we cover only the batch layer. For the description of other layers see link:architecture#technical-architecture[Technical Architecture]. 
+
+Batch layer consists of batch application. The batch application depends on spring dependency Injection and spring batch framework. The spring batch framework defines an XML-based job configuration model. Beside xml based configuration Spring Batch offers also java based configuration, which is type-safe and therefore the configuration can be validated at compile-time. The Spring Dependency Injection framework helps to provide dependencies from the other layers e.g. from logic layer, where the business logic for the batch layer can be implemented. For details see link:guide-logic-layer[Logic Layer] .
+
+TODO +Diagram batch layer+
+
+=== Configuring a Job
+
+In the following the xml based job configuration for the batch Layer is shown. The job +productImportJob+ is restartable by default and has two steps +drinkImportStep+  and  +mealImportStep+.  
+
+[source,xml]
+----
+<batch:job id="productImportJob" incrementer="incrementer">
+    <batch:step id="drinkImportStep" next="mealImportStep">
+      <batch:tasklet>
+        <batch:chunk reader="drinkReader" writer="productWriter" commit-interval="50"/>
+      </batch:tasklet>
+    </batch:step>
+    <batch:step id=" mealImportStep ">
+      <batch:tasklet>
+        <batch:chunk reader="mealReader" writer="productWriter" commit-interval="50"/>
+      </batch:tasklet>
+    </batch:step>
+  </batch:job>
+
+<bean id="drinkReader" class="io.oasp.gastronomy.restaurant.offermanagement.batch.impl.productimport.reader.DrinkReader" scope="step">
+  
+<bean id="productWriter" class="io.oasp.gastronomy.restaurant.offermanagement.batch.impl.productimport.writer.ProductWriter"/>
+
+----
+
++Incrementer+ is a reference to a +JobParametersIncrementer+ bean definition. This will be used to provide new parameters to a Job instance that is starting in a sequence. Attribute +next+ specify the next step to be executed after the current step is completed. A Tasklet defines the implementation strategy that will be used for this Step. Tasklet can be used to configure chunks. The chunk configuration shows that the step +drinkImportStep+ will preform chunk oriented processing and has two delegates +drinkReader+ and +productWriter+.  The +commit-interval+ configures the number of items that will be processed before commit is called for the given transaction.
+
+If a Job should never be restarted, but should always be run as part of a new JobInstance, then the restartable property may be set to 'false':
+
+[source,xml]
+----
+<batch:job id="productImportJob" restartable="false">
+----
+
+The class +ProductWriter+ configured above depends on the +OffermanagementImpl+ component from logic layer and make use of the use case +UcManageProduct+ for persisting the result to the database. 
+
+[source,java]
+----
+public class ProductWriter implements ItemWriter<ProductEto> {
+  private Offermanagement offerManagement;
+  @Override
+  public void write(List<? extends ProductEto> items) throws Exception {
+    for (ProductEto item : items) {
+      this.offerManagement.saveProduct(item);
+    }
+  }
+..
+}
+----
+
+=== Configuring JobRepository
+
+As described earlier the +jobRepository+ holds information about currently running jobs and jobs that have run in the past. The repository contains +jobInstances+, +jobExecutions+, and +stepExecutions+.
+In the following jobRepository is configured using a database source.
+
+[source,xml]
+----
+  <bean id="jobRepository"
+    class="org.springframework.batch.core.repository.support.JobRepositoryFactoryBean">
+    <property name="dataSource" ref="appDataSource" />
+    <property name="transactionManager" ref="transactionManager" />
+    <property name="isolationLevelForCreate" value="ISOLATION_DEFAULT"/>
+  </bean>
+----
+
+=== Configuring JobLauncher
+
+A +JobLauncher+ uses the JobRepository to create new JobExecution objects and run them. +JobLauncher+ has dependency on +JobRepository+ and can be configured as follows:
+
+[source,xml]
+----
+  <bean id="jobLauncher"
+    class="org.springframework.batch.core.launch.support.SimpleJobLauncher">
+    <property name="jobRepository" ref="jobRepository" />
+  </bean>
+----
+
+=== Monitoring and Tracing
+
+The monitoring and tracing of currently running batch jobs can be performed by combining the operations from the  different interfaces like +JobRepository+ and +JobExplorer+. These interfaces offer methods to retrieve +JobExecutions+, and from +JobExecutions+, you can retrieve +StepExecutions+. All these give you the status of the job and individual steps inside the job. To combine these interfaces usually batch operators are used. In the following we describe the steps needed for configuring these batch operators.
+
+==== Configuring JobExplorer
+
+With the help of JobExplorer the existing executions can be queried.  It provides read-only operations, and can be easily configured:
+
+[source,xml]
+----
+  <bean id="jobExplorer"
+    class="org.springframework.batch.core.explore.support.JobExplorerFactoryBean">
+    <property name="dataSource" ref="appDataSource" />
+  </bean>
+----
+
+If you set the table prefix on the job repository, set it on the job explorer as well.
+
+==== Configuring JobRegistry
+
+A +JobRegistry+ can be used if you want to keep track of which jobs are available in the context. Custom +JobRegistry+ implementations can also be used to manipulate the names and other properties of the jobs that are registered. It is configured as follows:
+
+[source,xml]
+----
+  <bean id="jobRegistry" class="org.springframework.batch.core.configuration.support.MapJobRegistry" />
+----
+
+==== Configuring JobOperator
+
+Spring Batch provides operations like stopping, restarting, or summarizing a Job via the JobOperator interface. The operations are represented by methods from many different interfaces, such as JobLauncher, JobRepository, JobExplorer, and JobRegistry. For this reason, the provided implementation of JobOperator, SimpleJobOperator, has many dependencies.
+
+[source,xml]
+----
+<bean id="jobOperator" class="org.spr...SimpleJobOperator">
+    <property name="jobExplorer">
+        <bean class="org.spr...JobExplorerFactoryBean">
+            <property name="dataSource" ref="dataSource" />
+        </bean>
+    </property>
+    <property name="jobRepository" ref="jobRepository" />
+    <property name="jobRegistry" ref="jobRegistry" />
+    <property name="jobLauncher" ref="jobLauncher" />
+</bean>
+----
+
+=== Job Controls
+
+Job controls like +start+, +restart+ or +stop+ a job requires two things: the +Job+ and +JobLauncher+. By starting a job from command line, a new JVM will be instantiated for each Job. Therefore both the +Job+ and the +JobLauncher+ are contained within different contexts; therefore every +job+ will have its own +JobLauncher+.
+
+==== Starting a Job
+
+The entry point in Spring Batch for starting a job via command line is +CommandLineJobRunner+. The +CommandLineJobRunner+ performs four tasks:
+
+Load the +ApplicationContext+
+
+Parse command line arguments into +JobParameters+
+
+Locate the job based on arguments
+
+Use the +JobLauncher+ provided in the +ApplicationContext+ to start the job.
+
+All of these tasks are accomplished using only the arguments passed in. The following are required arguments by +CommandLineJobRunner+:
+
+===== jobPath
+
+The location of the XML file that will be used to create an +ApplicationContext+. This file should contain everything needed to run the complete Job
+
+===== jobName
+
+The name of the job to be run.
+
+These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
+
++bash$ java CommandLineJobRunner beans-batch.xml productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
+
+==== Restarting a Job
+
+By default is a job restartable. If a Job should never be restarted, but should always be run as part of a new JobInstance, then the restartable property may be set to false:
+
+[source,xml]
+----
+<batch:job id="productImportJob" restartable="false">
+----
+
+The command line option to restart the last failed execution is as follows:
+
++bash$ java CommandLineJobRunner beans-batch.xml –restart productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
+
+==== Stopping a Job
+
+The command line option to stop a running execution is as follows:
+
++bash$ java CommandLineJobRunner beans-batch.xml –stop productImportJob+
+
+The job is not shutdown immediately, since there is no way to force immediate shutdown, after shutdown, the status of the current StepExecution set to BatchStatus.STOPPED.
+
+==== Aborting a Job
+
++FAILED+ job executions can be restarted (if the Job is restartable). A job execution whose status is +ABANDONED+ will not be restarted by the framework. 
+
+The +ABANDONED+ status is used in step executions to mark them as skippable in a restarted job execution: 
+
+If a job is executing and encounters a step that has been marked +ABANDONED+ in the previous failed job execution, it will move on to the next step.
+
+The command line option to  abandon a stopped execution is as follows:
+
++bash$ java CommandLineJobRunner beans-batch.xml – abandon productImportJob+

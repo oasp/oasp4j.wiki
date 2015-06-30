@@ -12,7 +12,7 @@ Important: install with option +Use Git from the Windows Command Prompts+ but wi
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/Use%20Git%20from%20the%20Windows%20Command%20Prompts.jpg[command]
 * Download TortoiseGit from https://code.google.com/p/tortoisegit/
 +
-. Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
+. Download the latest +oasp4j-ide-software-\*.zip+ and +oasp4j-ide-scripts-*.zip+ from +https://coconet.capgemini.com/sf/frs/do/viewRelease/projects.apps2_devon/frs.devon_distribution.1_0_0+ (externals shall consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide])
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Windows native ZIP tool to extract as this is not working properly on long paths and filenames.
 . Create a file named +$projectLoc\variables-customized.bat+ in your project location with the following contents: 
 +
@@ -68,7 +68,7 @@ mvn install
 -----
 If [INFO] BUILD SUCCESS -> next step
 +
-.. You can then extract the client from +oasp4js/java/target/oasp4js-sample-*-web.zip+ into +oaps4j-sample-server/src/main/webapp/jsclient+ (restart your tomcat and open http://localhost:8081/oasp4j-sample-server/ ) or for simpler development run both tomcat and a grunt-server as overlay via:
+.. You can then extract the client from +oasp4js/java/target/oasp4js-sample-*-web.zip+ into +oasp4j/oasp4j-samples/oaps4j-sample-server/src/main/webapp/jsclient+. You may have to create the folder `jsclient` by yourself. Restart your tomcat and open http://localhost:8081/oasp4j-sample-server/ or for simpler development run both tomcat and a grunt-server as overlay via:
 +
 [source,cmd]
 -----

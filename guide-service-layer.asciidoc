@@ -31,7 +31,7 @@ The choices for technology and protocols will depend on the type of service. The
 |*Aspect*                     |*External Service*|*Back-end Service*|*JS-Client Service*|*Java-Client Service*
 |xref:versioning[*versioning*]|required          |required          |not required       |not required
 |xref:interoperability[*interoperability*]|mandatory         |not required      |implicit           |not required
-|xref:protocol[recommended *protocol*]|xref:soap[SOAP] or xref:rest[REST]|xref:http-invoker[HTTP-Invoker]|xref:rest[REST]+JSON|xref:http-invoker[HTTP-Invoker]
+|xref:protocol[recommended *protocol*]|xref:soap[SOAP] or xref:rest[REST]|xref:rest[REST]|xref:rest[REST]+JSON|xref:rest[REST]
 |=======================
 
 == Versioning
@@ -109,21 +109,32 @@ For testing SOAP services manually we strongly recommend http://www.soapui.org/[
 REST is an inter-operable protocol that is more lightweight than SOAP.
 However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you.
 For a general introduction consult the http://en.wikipedia.org/wiki/Representational_State_Transfer[wikipedia].
-REST services are called via HTTP(S) URIs. We distinguish between *collection* and *element* URIs:
 
-* A collection URI is build from the rest service URI by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity
-* An element URI is build from a collection URI by appending an element ID. It identifies a single element (entity) within the collection. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity/42
+The "pure" REST architecture style is more suitable for creating "scalable" systems on the open web. But for usual business applications its complexity outweight its benefits, therefore the OASP proposes a more "pragmatic" approach to REST services.
 
-The following table specifies how to use the HTTP methods (verbs) for collection and element URIs properly (see http://en.wikipedia.org/wiki/Representational_State_Transfer#Applied_to_web_services[wikipedia]). For general design considerations beyond this documentation see the https://pages.apigee.com/web-api-design-ebook.html[API Design eBook].
+On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the OASP proposal.
+
 
 .Usage of HTTP methods
 [options="header"]
 |=======================
-|*HTTP Method*|*Meaning (Element URI)*  |*Meaning (Collection URI)*
-|+GET+        |Read element             |Read all elements (typically using paging and hit limit to prevent loading too much data)
-|+PUT+        |Replace element          |Replace entire collection (typically not supported)
-|+POST+       |Not supported            |Create a new element in the collection
-|+DELETE+     |Delete element           |Delete entire collection (typically not supported)
+|*HTTP Method*|*RESTful Meaning*|*OASP*
+|+GET+        .<|Read single element.
+
+Search on an entity (with parametrized url) .<|Read a single element.
+
+|+PUT+        .<|Replace entity data.         
+
+Replace entire collection (typically not supported) .<| Not used
+|+POST+       .<|Create a new element in the collection  .<| Create a new element in the collection.
+
+Search on an entity (parametrized post body)
+
+|+DELETE+     .<|Delete an entity.
+
+Delete an entiry collection (typically not supported) .<|Delete an entity.
+
+Delete an entiry collection (typically not supported)|
 |=======================
 
 ==== JAX-RS
@@ -163,18 +174,15 @@ Here we can see a REST service for the link:architecture#business-architecture[b
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (+@GET+,+@POST+,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
 ===== JAX-RS Configuration
-All your services have to be declared in the +beans-service.xml+ file. For the example this would look as following:
+Starting from CXF 3.0.0 it is possible to enable the auto-discovery of JAX-RS roots and providers thus avoiding having to specify each service bean in the +beans-service.xml+ file.
+
+When the jaxrs server is instantiated all the scanned root and provider beans (beans annotated with `javax.ws.rs.Path` and `javax.ws.rs.ext.Provider`) are configured. The xml configuration still allows us to specify the root path for all endpoints.
+
 [source,xml]
 --------
-  <jaxrs:server id="CxfRestServices" address="/rest">
-    <!-- ... -->
-    <jaxrs:serviceBeans>
-      <ref bean="TableManagementRestService"/>
-      <!-- ... -->
-    </jaxrs:serviceBeans>
-  </jaxrs:server>
+  <jaxrs:server id="CxfRestServices" address="/rest" />
+   
 --------
-Here +TableManagementRestService+ is the identifier used in the +@Named+ annotation of the REST service implementation (see example above).
 
 ==== HTTP Status Codes
 Further we define how to use the HTTP status codes for REST services properly. In general the 4xx codes correspond to an error on the client side and the 5xx codes to an error on the server side.
@@ -230,8 +238,14 @@ The OASP proposes, for simplicity, a deviation from the REST common pattern:
 * Using the payload for addressing resources on POST (instead of identifier on the +URL+)
 * Using parametrized +POST+ for searches
 
-This use of REST will lead to simpler code both on client and on server. We discuss this use on the following points:
+This use of REST will lead to simpler code both on client and on server. We discuss this use on the next points.
 
+REST services are called via HTTP(S) URIs. We distinguish between *collection* and *element* URIs:
+
+* A collection URI is build from the rest service URI by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity
+* An element URI is build from a collection URI by appending an element ID. It identifies a single element (entity) within the collection. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity/42
+
+The following table specifies how to use the HTTP methods (verbs) for collection and element URIs properly (see http://en.wikipedia.org/wiki/Representational_State_Transfer#Applied_to_web_services[wikipedia]). For general design considerations beyond this documentation see the https://pages.apigee.com/web-api-design-ebook.html[API Design eBook].
 
 ===== Unparameterized loading of a single resource
 * *HTTP Method*: +GET+
@@ -427,9 +441,6 @@ For manual testing REST services there are browser plugins:
 
 * Firefox: https://addons.mozilla.org/en-US/firefox/addon/httprequester/[httprequester] (or https://addons.mozilla.org/en-US/firefox/addon/poster/[poster])
 * Chrome: http://www.getpostman.com/[postman] (https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo[advanced-rest-client])
-
-=== HTTP-Invoker
-http://docs.spring.io/spring-integration/docs/2.0.x/reference/html/httpinvoker.html[HTTP-Invoker] is a very simple and easy to use communication protocol that is part of spring remoting. It simply sends the serialized method call with all its arguments and sends the data via HTTP(S).
 
 == Service Considerations
 The term _service_ is quite generic and therefore easily misunderstood. It is a unit exposing coherent functionality via a well-defined interface over a network. For the design of a service we consider the following aspects:
