@@ -160,11 +160,15 @@ AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSyste
 // Review: Das folgende Kapitel würde ich komplett raus lassen. Einen Batch server bieten wir nicht an. Zudem sind einige zentrale Punkte aus meiner Sicht so noch nicht abgestimmt. z.B. das Starten der Batches. Abgesprochen war ein Start über Command Line.
 == Batch Layer
 
-Following diagram depict the technical reference architecture of the OASP. The architecture is divided into multiple layers. The batch layer is placed beside the service layer. In following we cover only the batch layer. For the description of other layers see link:architecture#technical-architecture[Technical Architecture]. 
+Following diagram depict the technical reference architecture of the OASP. The architecture is divided into multiple layers. The batch layer is placed beside the service layer. 
 
-TODO +Diagram batch layer+
+TODO +Diagram technical reference architecture with batch layer+
+
+In following we cover only the batch layer. For the description of other layers see link:architecture#technical-architecture[Technical Architecture]. 
 
 Batch layer consists of batch application. The batch application depends on spring dependency Injection and spring batch framework. The spring batch framework defines an XML-based job configuration model. Beside xml based configuration Spring Batch offers also java based configuration, which is type-safe and therefore the configuration can be validated at compile-time. The Spring Dependency Injection framework helps to provide dependencies from the other layers e.g. from logic layer, where the business logic for the batch layer can be implemented. For details see link:guide-logic-layer[Logic Layer] .
+
+TODO +Diagram batch layer+
 
 === Configuring a Job
 
@@ -288,9 +292,9 @@ Spring Batch provides operations like stopping, restarting, or summarizing a Job
 </bean>
 ----
 
-=== Job Operations
+=== Job Controls
 
-Job operations like +start+, +restart+ or +stop+ a job requires two things: the +Job+ and +JobLauncher+. By starting a job from command line, a new JVM will be instantiated for each Job. Therefore both the +Job+ and the +JobLauncher+ are contained within different contexts; therefore every +job+ will have its own +JobLauncher+.
+Job controls like +start+, +restart+ or +stop+ a job requires two things: the +Job+ and +JobLauncher+. By starting a job from command line, a new JVM will be instantiated for each Job. Therefore both the +Job+ and the +JobLauncher+ are contained within different contexts; therefore every +job+ will have its own +JobLauncher+.
 
 ==== Starting a Job
 
