@@ -157,7 +157,7 @@ private static final String OUTPUT_FILE = " file:./temp/output.csv";
 AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSystemResource(OUTPUT_FILE));
 ---- 
 
-=== Error Handling / Logging
+== Error Handling / Logging
 
 In some cases it is useful to skip bad records. But in some situation skipping problematic records is not a solution. In such cases it is helpful to log these records that were the cause of the error. 
 
