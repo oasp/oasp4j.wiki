@@ -157,6 +157,67 @@ private static final String OUTPUT_FILE = " file:./temp/output.csv";
 AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSystemResource(OUTPUT_FILE));
 ---- 
 
+=== Error Handling / Logging
+
+In some cases it is useful to skip bad records. But in some situation skipping problematic records is not a solution. In such cases it is helpful to log these records that were the cause of the error. 
+
+The Section link:guide-logging[Logging] covers the logging in details. Therefore we focus here only on logging for batches.
+
+The class +ItemListenerSupport+ can be used to log the invalid records. The +ItemListenerSupport+ class includes method like +onReadError(Exception ex)+ and +onWriteError(Exception ex, List<? extends O> item)+. These methods can be overridden to log error details. 
+
+[source,java]
+----
+public class ItemFailureLoggerListener extends ItemListenerSupport {
+    private static Log logger = LogFactory.getLog(ItemFailureLoggerListener.class);
+
+    public void onReadError(Exception ex) {
+        logger.error("Encountered error on read", e);
+    }
+
+    public void onWriteError(Exception ex, Object item) {
+        logger.error("Encountered error on write", ex);
+    }
+
+}
+----
+
+After implementing, the listener must be registered with the step:
+
+[source,xml]
+----
+<step id="step1">
+    ...
+    <listeners>
+        <listener>
+            <bean class="org.sample.ItemFailureLoggerListener"/>
+        </listener>
+    </listeners>
+</step>
+----
+
+If your listener does anything in an +onError()+ method, it will be inside a transaction that is going to be rolled back. If you need to use a transactional resource such as a database inside an +onError()+ method, consider adding a declarative transaction to that method, and giving its propagation attribute the value +REQUIRES_NEW+.
+
+[source,xml]
+----
+<aop:config>
+  <aop:advisor advice-ref="tx-advice"pointcut=" org.sample.ItemFailureLoggerListener.*(..)" />
+</aop:config>
+<bean id="transactionManager" class=" org.springframework.transaction.PlatformTransactionManager" />
+  <tx:advice id="tx-advice" transaction-manager="transactionManager">
+     <tx:attributes>
+	<tx:method name="*" propagation="REQUIRES_NEW" />
+     </tx:attributes>
+  </tx:advice>
+----
+
+or
+
+[source,java]
+----
+@Transactional(propagation = Propagation.REQUIRES_NEW)
+public class ItemFailureLoggerListener extends ItemListenerSupport {..}
+----
+
 // Review: Das folgende Kapitel würde ich komplett raus lassen. Einen Batch server bieten wir nicht an. Zudem sind einige zentrale Punkte aus meiner Sicht so noch nicht abgestimmt. z.B. das Starten der Batches. Abgesprochen war ein Start über Command Line.
 == Batch Layer
 
@@ -354,66 +415,3 @@ If a job is executing and encounters a step that has been marked +ABANDONED+ in 
 The command line option to  abandon a stopped execution is as follows:
 
 +bash$ java CommandLineJobRunner beans-batch.xml – abandon productImportJob+
-
-// Review: Diese Kapitel sollte weiter nach vorne.
-
-=== Error Handling / Logging
-
-In some cases it is useful to skip bad records. But in some situation skipping problematic records is not a solution. In such cases it is helpful to log these records that were the cause of the error. 
-
-The Section link:guide-logging[Logging] covers the logging in details. Therefore we focus here only on logging for batches.
-
-The class +ItemListenerSupport+ can be used to log the invalid records. The +ItemListenerSupport+ class includes method like +onReadError(Exception ex)+ and +onWriteError(Exception ex, List<? extends O> item)+. These methods can be overridden to log error details. 
-
-[source,java]
-----
-public class ItemFailureLoggerListener extends ItemListenerSupport {
-    private static Log logger = LogFactory.getLog(ItemFailureLoggerListener.class);
-
-    public void onReadError(Exception ex) {
-        logger.error("Encountered error on read", e);
-    }
-
-    public void onWriteError(Exception ex, Object item) {
-        logger.error("Encountered error on write", ex);
-    }
-
-}
-----
-
-After implementing, the listener must be registered with the step:
-
-[source,xml]
-----
-<step id="step1">
-    ...
-    <listeners>
-        <listener>
-            <bean class="org.sample.ItemFailureLoggerListener"/>
-        </listener>
-    </listeners>
-</step>
-----
-
-If your listener does anything in an +onError()+ method, it will be inside a transaction that is going to be rolled back. If you need to use a transactional resource such as a database inside an +onError()+ method, consider adding a declarative transaction to that method, and giving its propagation attribute the value +REQUIRES_NEW+.
-
-[source,xml]
-----
-<aop:config>
-  <aop:advisor advice-ref="tx-advice"pointcut=" org.sample.ItemFailureLoggerListener.*(..)" />
-</aop:config>
-<bean id="transactionManager" class=" org.springframework.transaction.PlatformTransactionManager" />
-  <tx:advice id="tx-advice" transaction-manager="transactionManager">
-     <tx:attributes>
-	<tx:method name="*" propagation="REQUIRES_NEW" />
-     </tx:attributes>
-  </tx:advice>
-----
-
-or
-
-[source,java]
-----
-@Transactional(propagation = Propagation.REQUIRES_NEW)
-public class ItemFailureLoggerListener extends ItemListenerSupport {..}
-----
