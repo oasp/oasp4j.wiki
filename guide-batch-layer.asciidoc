@@ -42,7 +42,9 @@ A step is a domain object that encapsulates an independent, sequential phase of 
 
 === Step Execution
 
-A step execution represents a single attempt to execute a Step. A new step execution will be created each time a step is run. If a step fails to execute because the step before it fails, there will be no execution persisted for it. A step execution will only be created when its step is actually started.
+A step execution represents a single attempt to execute a Step. A new step execution will be created each time a step is run. If a step fails to execute because the step before it fails, there will be no execution persisted for it. A step execution will only be created when its step is actually started. 
+
+The following diagram provides an overview of relationships among the components discussed above.
 
 image::images/step-exec.png[Step Execution]
 
@@ -308,7 +310,7 @@ A +JobLauncher+ uses the JobRepository to create new JobExecution objects and ru
 
 === Monitoring and Tracing
 
-The monitoring and tracing of currently running batch jobs can be performed by combining the operations from the  different interfaces like +JobRepository+ and +JobExplorer+. These interfaces offer methods to retrieve +JobExecutions+, and from +JobExecutions+, you can retrieve +StepExecutions+. All these give you the status of the job and individual steps inside the job. To combine these interfaces usually batch operators are used. In the following we describe the steps needed for configuring these batch operators.
+The spring batch admin application may be used locally/remotely for monitoring the executing runs, starting and stopping jobs. However in case of self-implementation, it is worth to consider the interfaces like +JobRepository+ and +JobExplorer+.These interfaces offer methods to retrieve +JobExecutions+, and from +JobExecutions+, you can retrieve +StepExecutions+. All these give you the status of the job and individual steps inside the job. To combine these interfaces usually batch operators are used. In the following we describe the steps needed for configuring these batch operators.
 
 ==== Configuring JobExplorer
 
