@@ -1,16 +1,16 @@
 = CORS support
 
-When you are developing separately Javascript client and server application is usually you have to deal with cross domain issues. We have to do request from a origin domain distinct to target domain and browser does not allow this things. 
+When you are developing separately Javascript client and server application usually you have to deal with cross domain issues. We have to request from a origin domain distinct to target domain and browser does not allow this. 
 
-So we should to prepare server side to accept request from other domains. We need to cover this points:
+So we need to prepare server side to accept request from other domains. We need to cover the following points:
 
 * Accept request from other domains.
 
 * Accept OASP used headers like `X-CSRF-TOKEN` or `correlationId.`
 
-* Be prepare to receive secured request (cookies).
+* Be prepared to receive secured request (cookies).
 
-Is important to note if you are using security in your request (sending cookies) you have to set  `withCredentials` flag to `true` in your client side request and deal with special IE8 characteristics.
+It is important to note that if you are using security in your request (sending cookies) you have to set  `withCredentials` flag to `true` in your client side request and deal with special IE8 characteristics.
 
 == Configuring CORS support
 
