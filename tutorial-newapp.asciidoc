@@ -81,7 +81,6 @@ Those are the different Java files contained in each package:
 |api.Usermanagement.java|Interface to get a user from its login.
 |api.UserProfile.java|Interface for the profile of a logged user.
 |api.constants.PermissionConstants.java|Constants for AccessControlPermission´s keys.
-|api.datatype.OrderBy.java|Enum for sort order.
 |api.datatype.Role.java|Enum for roles.
 |api.exception.ApplicationBusinessException.java|Abstract business main exception.
 |api.exception.ApplicationException.java|Abstract main exception.
