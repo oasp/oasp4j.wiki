@@ -15,6 +15,7 @@ Injection flaws, such as SQL, OS, and LDAP injection occur when untrusted data i
 Application functions related to authentication and session management are often not implemented correctly, allowing attackers to compromise passwords, keys, or session tokens, or to exploit other implementation flaws to assume other users’ identities.   
 
 You may be vulnerable if:  
+
  1. User authentication credentials aren’t protected when stored using hashing or encryption. 
  2. Credentials can be guessed or overwritten through weak account management functions (e.g., account creation, change password, recover password, weak session IDs). 
  3. Session IDs are exposed in the URL (e.g., URL rewriting). 
