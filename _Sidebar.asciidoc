@@ -20,6 +20,7 @@
 * link:guide-json[JSON]
 * link:guide-validation[Validation]
 * link:guide-security[Security]
+** link:guide-security-owasp[OWASP top 10]
 * link:guide-testing[Testing]
 * link:guide-transactions[Transaction Handling]
 * link:guide-aop[AOP]
