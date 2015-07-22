@@ -1,8 +1,6 @@
 = Internationalization
 
 Internationalization (I18N) is about writing code independent from locale-specific informations.
-For I18N of text messages we are suggesting 
-http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/util/nls/api/package-summary.html#documentation[mmm native-language-support].
 
 In OASP we have developed a solution to manage text internationalization. OASP solution comes into two aspects:
 
@@ -20,7 +18,7 @@ We have defined two different points to bind locale information to user, dependi
 
 This image shows the entire process:
 
-![i18n](https://cloud.githubusercontent.com/assets/11404205/8746767/d6731de4-2c8c-11e5-9982-b04bc6a08961.png)
+image::images/oasp-i18n.png[scaledwidth="80%",align="center"]
 
 == Getting internationalizated messages
 
