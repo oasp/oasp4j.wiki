@@ -26,22 +26,23 @@ This image shows the entire process:
 
 OASP has a bean that manage i18n message resolution, the `ApplicationLocaleResolver.` This bean is responsible to get current user and extract locale information from it and read the correct properties file to get the message.
 
-The i18n properties file must be called `ApplicationMessage_co_la.properties` where co=country and la=language. This is an example of a i18n properties file for English language to translate OASP sample user roles:
+The i18n properties file must be called `ApplicationMessages_la_CO.properties` where la=language and CO=country. This is an example of a i18n properties file for English language to translate OASP sample user roles:
 
 ApplicationMessages_en_EN.properties
 [source]
 ----
-
 waiter=Waiter
 chief=Chief
 cook=Cook
 barkeeper=Barkeeper
-
 ----
 
-Also, a user can change language information calling a new “changelanguage” Rest service. This service will update user session information.
+You should define an ApplicationMessages_la_CO.properties file for every language that your application needs.
 
-Respect the second point, we have developed an ApplicationLocaleResolver bean. This class should be call every time we want to return a internationalized message. This class get the language from user session and find the message from the correct ApplicationMessage properties file (if does not exist language information in the user session, we use default server language defined in default.application.properties file). We should define an ApplicationMessage_xx_XX.properties file for every language that our application needs.
-Programmers only have to inject  ApplicationLocaleResolver  bean and put this line to get a internationalized message:
 
+`ApplicationLocaleResolver` bean is injected in AbstractComponentFacade so you have available this bean in logic layer so you only need to put this code to get an internationalizated message:
+
+[source,java]
+----
 String msg = getApplicationLocaleResolver().getMessage("mymessage");
+----
