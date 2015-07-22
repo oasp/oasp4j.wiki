@@ -35,10 +35,7 @@ cook=Cook
 barkeeper=Barkeeper
 ----
 
-image::images/tutorial_new_app_1_eclipse_archetype.png[scaledwidth="80%",align="center"]
-
 You should define an ApplicationMessages_la_CO.properties file for every language that your application needs.
-
 
 `ApplicationLocaleResolver` bean is injected in AbstractComponentFacade so you have available this bean in logic layer so you only need to put this code to get an internationalizated message:
 
