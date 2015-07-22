@@ -32,6 +32,10 @@ ApplicationMessages_en_EN.properties
 [source]
 ----
 
+waiter=Waiter
+chief=Chief
+cook=Cook
+barkeeper=Barkeeper
 
 ----
 
