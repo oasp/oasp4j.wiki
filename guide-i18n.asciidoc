@@ -22,7 +22,7 @@ image::images/oasp-i18n.png[scaledwidth="80%",align="center"]
 
 == Getting internationalizated messages
 
-OASP has a bean that manage i18n message resolution, the `ApplicationLocaleResolver.` This bean is responsible to get current user and extract locale information from it and read the correct properties file to get the message.
+OASP has a bean that manage i18n message resolution, the `ApplicationLocaleResolver.` This bean is responsible to get the current user and extract locale information from it and read the correct properties file to get the message.
 
 The i18n properties file must be called `ApplicationMessages_la_CO.properties` where la=language and CO=country. This is an example of a i18n properties file for English language to translate OASP sample user roles:
 
