@@ -37,7 +37,7 @@ barkeeper=Barkeeper
 
 You should define an ApplicationMessages_la_CO.properties file for every language that your application needs.
 
-`ApplicationLocaleResolver` bean is injected in AbstractComponentFacade so you have available this bean in logic layer so you only need to put this code to get an internationalizated message:
+`ApplicationLocaleResolver` bean is injected in `AbstractComponentFacade` class so you have available this bean in logic layer so you only need to put this code to get an internationalizated message:
 
 [source,java]
 ----
