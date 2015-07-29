@@ -7,7 +7,7 @@ toc::[]
 You can create an issue [here](https://github.com/oasp/oasp4j/issues/new). Please consider the following points:
 
 [square]
-* Put a label on the issue to mark whether you suggest an enhancement, an error or something else.
+* Put a label on the issue to mark whether you suggest an enhancement, report an error or something else.
 
 When reporting errors: 
 
