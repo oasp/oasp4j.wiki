@@ -15,7 +15,7 @@ The application showcases the following aspects of the architecture:
 
 
 
-== Logic Logic
+== Logic Layer
 
 The restaurant application showcases two approaches for the logic layer organization. For simple cases the common interface/implementation pattern is used but for more complex logic situations this pattern lacks clarity and can be improved by using the UseCase pattern.
 
