@@ -12,8 +12,8 @@ The application showcases the following aspects of the architecture:
 - Validation
 - Database access
 - Logic layer implementation patterns
--- Simple Interface/Implementation pattern
--- UseCase pattern for complex logic
+ - Simple Interface/Implementation pattern
+ - UseCase pattern for complex logic
 
 
 == Business Logic
