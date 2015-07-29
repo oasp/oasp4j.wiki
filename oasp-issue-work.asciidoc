@@ -7,6 +7,7 @@ toc::[]
 You can create an issue [here](https://github.com/oasp/oasp4j/issues/new). Please consider the following points:
 
 [square]
+* If your issue is related to a specific building block (like e.g. oasp4js), open an issue on that specific issue tracker. If you're unsure which building block is causing your problem open an issue on this repository.
 * Put a label on the issue to mark whether you suggest an enhancement, report an error or something else.
 
 When reporting errors: 
