@@ -12,11 +12,10 @@ The application showcases the following aspects of the architecture:
 - Validation
 - Database access
 - Logic layer implementation patterns
-  - Simple Interface/Implementation pattern
-  - UseCase pattern for complex logic
 
 
-== Business Logic
+
+== Logic Logic
 
 The restaurant application showcases two approaches for the logic layer organization. For simple cases the common interface/implementation pattern is used but for more complex logic situations this pattern lacks clarity and can be improved by using the UseCase pattern.
 
