@@ -5,9 +5,13 @@ toc::[]
 
 == Issue creation
 You can create an issue [here](https://github.com/oasp/oasp4j/issues/new). Please consider the following points:
-* put a label on the issue to mark whether you suggest an enhancement, an error or something else.
+
+[square]
+* Put a label on the issue to mark whether you suggest an enhancement, an error or something else.
 
 When reporting errors: 
+
+[square]
 * Include the version of OASP4j you are using.
 * Include screenshots, stack traces.
 * Include the behavior you expected.
