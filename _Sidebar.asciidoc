@@ -5,7 +5,6 @@
 * link:guide-service-layer[Service Layer]
 * link:guide-logic-layer[Logic Layer]
 * link:guide-dataaccess-layer[Data Access Layer]
-* link:guide-batch-layer[Batch Layer]
 
 === Guides
 * link:guide-logging[Logging]
@@ -35,10 +34,11 @@
 
 === OASP Development 
 * link:oasp-ide-setup[Setup OASP IDE]
-* link:oasp-code-contributions[Contribute Code to OASP]
-* link:oasp-issue-work[Working on OASP Issues]
-* link:oasp-documentation[Maintain OASP documentation]
+* link:oasp-issue-work[Issue creation & resolution]
+* link:oasp-code-contributions[Contribution of code]
+* link:oasp-documentation[Contribution to documentation]
 * link:oasp-release[Create a new OASP release]
 
 === OASP Tutorial
 * link:tutorial-newapp[Start a new application]
+* link:tutorial-sample[Sample application]
