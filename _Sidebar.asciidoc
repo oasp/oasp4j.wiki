@@ -38,7 +38,7 @@
 * link:oasp-ide-setup[Setup OASP IDE]
 * link:oasp-issue-work[Issue creation & resolution]
 * link:oasp-code-contributions[Contribution of code]
-* link:oasp-documentation[contribution to documentation]
+* link:oasp-documentation[Contribution to documentation]
 * link:oasp-release[Create a new OASP release]
 
 === OASP Tutorial
