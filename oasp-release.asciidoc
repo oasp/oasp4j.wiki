@@ -84,7 +84,7 @@ git pull forge
 git push origin
 +
 * In case you have rejected changes or merged content, you also need to integrate these changes back into the forge wiki.
-* Build the documentation PDF as described by https://github.com/oasp/oasp-docgen/wiki#usage[docgen] or fetch it from the automtic jenkins build job (report and pdf located at http://oasp-ci.cloudapp.net/jenkins/job/oasp4j-wiki/) which runs after every change of wiki.
+* Build the documentation PDF as described by https://github.com/oasp/oasp-docgen/wiki#usage[docgen] or fetch it from the automtic jenkins build job (report and pdf located at http://oasp-ci.cloudapp.net/jenkins/job/oasp4j-wiki/ ) which runs after every change of wiki.
 * Create a new folder for your version in your checkout of https://github.com/oasp/oasp.github.io/tree/master/oasp4j[oasp.github.io/oasp4j] (as +x.y.z+).
 * Copy the just generated +OASP4J.pdf+ into the new release version folder.
 * Copy the +index.html+ from the previous release to the new release version folder.
