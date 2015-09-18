@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Transaction Handling
 
 Transactions are technically processed by the link:guide-dataaccess-layer[data access layer]. However, the transaction control has to be performed in upper layers. To avoid dependencies on persistence layer and technical code in upper layers, we use link:guide-aop[AOP] to add transaction control via annotations as aspect.
