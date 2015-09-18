@@ -1,3 +1,5 @@
+:toc: macro
+toc::[]
 = Internationalization
 
 Internationalization (I18N) is about writing code independent from locale-specific informations.
