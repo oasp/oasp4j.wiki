@@ -1,4 +1,4 @@
-:toc:
+:toc: macro
 toc::[]
 
 = Aspect Oriented Programming (AOP)
