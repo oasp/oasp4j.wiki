@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Client Layer
 
 There are various technical approaches to build GUI clients. The OASP proposes rich clients that connect to the server via data-oriented link:guide-service-layer[services] (e.g. using REST with JSON).
