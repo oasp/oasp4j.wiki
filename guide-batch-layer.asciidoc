@@ -29,10 +29,10 @@ The batch calls the use case "create product" in the logic layer for actually cr
 ==========================
 
 ----
-TIP: Accessing data access layer
+*Accessing data access layer*
 In practices it is not always appropiate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
-Often deleting out-dated data is done by invoking a single sql statement it is appriopiate that this sql is implemented in a link:guide-data-acces-layer[dao] method and the batch directly uses the dao from the data acces layer.
+Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data acces layer.
 But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainabillity of your application.
 It is a typical design decision you have to take when designing your specific batches.
 ----
@@ -40,9 +40,9 @@ It is a typical design decision you have to take when designing your specific ba
 === Batch administration and execution
 
 In real world executing of batches is not as simple as it first might look like.
-Batches have to executed in order to achieve complex tasks. If one of those batches fails the further exection has to be stop and operations should be notified for example.
-Input files or those created by batches have to be copied from one node to another.
-Scheduling batch executing is a complex stories, too.
+   * Multiple batches have to be executed in order to achieve complex tasks. If one of those batches fails the further exection has to be stopped and operations should be notified for example.
+   * Input files or those created by batches have to be copied from one node to another.
+   * Scheduling batch executing is a complex story, too.
 
 For OASP we propose the batches themselfs should not mess around with details of batch administration.
 Likewise your application should not do so.
