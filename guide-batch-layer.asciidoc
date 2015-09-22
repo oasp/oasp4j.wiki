@@ -4,7 +4,7 @@ toc::[]
 = Batch Layer
 
 We undertand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks.
-For the sake of simplicity we call those tasks just "batches".
+To keep things easy we call those task batches in the following documentation.
 
 == Batch architecture
 
