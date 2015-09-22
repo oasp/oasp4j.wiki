@@ -22,18 +22,20 @@ So the bill-export-batch is implemented in the following package:
 Batches should invoke use cases in the logic layer for doing their work. 
 Only "batch specific" technical aspects should be implemented in the batch layer.
 
+==========================
 Example:
 For a batch, which imports product data from a csv file this means that all code for actually reading and parsing the csv input file is implemented in the batch layer.
-The batch calls than a use case "create product" in the logic layer for every entry in the csv file.
+The batch calls the use case "create product" in the logic layer for actually creating the products for each line read from the csv input file.
+==========================
 
-****
-Tip: Accessing data access layer
+----
+TIP: Accessing data access layer
 In practices it is not always appropiate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
 Often deleting out-dated data is done by invoking a single sql statement it is appriopiate that this sql is implemented in a link:guide-data-acces-layer[dao] method and the batch directly uses the dao from the data acces layer.
 But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainabillity of your application.
 It is a typical design decision you have to take when designing your specific batches.
-****
+----
 
 === Batch administration and execution
 
@@ -46,7 +48,7 @@ For OASP we propose the batches themselfs should not mess around with details of
 Likewise your application should not do so.
 
 Batch administration should be externalized to a dedicated batch administration service.
-This service could be a complex product or a simplistic tool like cron.
+This service could be a complex product or a simple tool like cron.
 This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
 
 To allow batches to be adminsitrated easily we propose the following solution in oasp.
@@ -55,12 +57,15 @@ Batches provide a simple command line api for execution and parametrization.
 Each batch runs as a "simple" standalone process. This is done by the a batch launcher which is included in the oasp application jar.
 
 So when running the application via java -jar instead of bootstrapping a tomcat instance spring batch and the selected job is started.
+
 Example:
 
 [Source]
 ----
 java -jar restaurant.jar -batch -job ExportBill -outputfile bills.csv 
 ----
+
+This will execute the export-bill-batch and sets the parameter outputfile to bills.csv.
 
 TODO create launcher for spring batch or use existing one. Idea since we use spring boot it should be possible to run the jar in way that tomcat is not started but a selected batch job...
 
