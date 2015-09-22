@@ -10,7 +10,8 @@ To keep things easy we call those task batches in the following documentation.
 
 === Layering
 
-Batches are implemented in the batch layer. From an architecture point of view each batch is implemented as a subcomponent in the corresponding business component.
+Batches are implemented in the batch layer. The batch layer is responsible for providing the business logic which is implemented in the logic layer in batch process. Compared to the link:guide-service-layer[service layer] you may understand the batch layer just as a different way of accessing the business logic.
+From an component point of view each batch is implemented as a subcomponent in the corresponding business component.
 The business component is defined by the link:architecture[business architecture].
 
 Let's make an example for that. The sample application implements a batch for exporting bills. This bill-export-batch belongs to the salesmanagement business component.
