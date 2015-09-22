@@ -1,22 +1,90 @@
 :toc:
 toc::[]
 
-// Review: Generell: Der Anfang ist ein guter Abriss über Sprint Batch. Was mir fehlt ist die spezielle Beschreibung für OASP. D.h. wie implementiere ich eigenltich einen Batch, d.h. welche Packages, Architektur richtlinine (z.B. Implementierung der Business Logik in einem Awf im Kern, der dann vom Batch augerufen wird, ...)
-// Das Thema Schedlung muss aus meiner Sicht ebenfalls überarbeitet werden.
+= Batch Layer
 
-= Batches
+We undertand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks.
+For the sake of simplicity we call those tasks just "batches".
 
-Batch processing is known as bulk-oriented, non-interactive, frequently long running background execution.  It executes sequentially or in parallel, and may be initiated through various invocation models, including ad hoc, scheduled, and on-demand.
+== Batch architecture
 
-Batch applications have common requirements, including logging, check pointing, and parallelization.    Batch workloads have common requirements, especially operational control, which allow for initiation of, and interaction with, batch instances; such interactions include stop and restart.
+=== Layering
 
-The Spring Batch support for JSR-352 has been fully implemented. The diagram below is a simplified version of the batch reference architecture. It provides an overview of the components that highlights the key concepts of batch. A Job has one-to-many steps, which has no more than one Item Reader, Item Processor, and Item Writer.  A job needs to be launched (Job Operator), and Meta data about the currently running process needs to be stored (Job Repository).
+Batches are implemented in the batch layer. From an architecture point of view each batch is implemented as a subcomponent in the corresponding business component.
+The business component is defined by the link:architecture[business architecture].
 
-image::images/batch-ref-arch.png[Batch Reference Architecture]
+Let's make an example for that. The sample application implements a batch for exporting bills. This bill-export-batch belongs to the salesmanagement business component.
+So the bill-export-batch is implemented in the following package:
 
-== Job
+[source]
+<basepackage>.salesmanagement.batch.impl.billexport.*
 
-A Job is simply a container for Steps. It combines multiple steps that belong logically together in a flow and allows for configuration of properties common to all steps, such as restartability. The job configuration contains:
+Batches should invoke use cases in the logic layer for doing their work. 
+Only "batch specific" technical aspects should be implemented in the batch layer.
+
+Example:
+For a batch, which imports product data from a csv file this means that all code for actually reading and parsing the csv input file is implemented in the batch layer.
+The batch calls than a use case "create product" in the logic layer for every entry in the csv file.
+
+****
+Tip: Accessing data access layer
+In practices it is not always appropiate to create use cases for every bit of work a batch should do.
+A example for that is a typical batch for data rentention which deletes out-of-time data.
+Often deleting out-dated data is done by invoking a single sql statement it is appriopiate that this sql is implemented in a link:guide-data-acces-layer[dao] method and the batch directly uses the dao from the data acces layer.
+But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainabillity of your application.
+It is a typical design decision you have to take when designing your specific batches.
+****
+
+=== Batch administration and execution
+
+In real world executing of batches is not as simple as it first might look like.
+Batches have to executed in order to achieve complex tasks. If one of those batches fails the further exection has to be stop and operations should be notified for example.
+Input files or those created by batches have to be copied from one node to another.
+Scheduling batch executing is a complex stories, too.
+
+For OASP we propose the batches themselfs should not mess around with details of batch administration.
+Likewise your application should not do so.
+
+Batch administration should be externalized to a dedicated batch administration service.
+This service could be a complex product or a simplistic tool like cron.
+This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
+
+To allow batches to be adminsitrated easily we propose the following solution in oasp.
+
+Batches provide a simple command line api for execution and parametrization.
+Each batch runs as a "simple" standalone process. This is done by the a batch launcher which is included in the oasp application jar.
+
+So when running the application via java -jar instead of bootstrapping a tomcat instance spring batch and the selected job is started.
+Example:
+
+[Source]
+----
+java -jar restaurant.jar -batch -job ExportBill -outputfile bills.csv 
+----
+
+TODO create launcher for spring batch or use existing one. Idea since we use spring boot it should be possible to run the jar in way that tomcat is not started but a selected batch job...
+
+=== Authentication
+
+TODO
+
+== Implementation
+
+TODO Rework the following chapters
+
+::::::::::::::::::::::::::::::::::::::::::::.
+
+
+
+
+
+OASP batches are implemented with link:TODO:Spring Batch
+
+Spring Batch defines the following elements of a batch
+
+=== Job
+
+Each batch is implemented as an spring batch job. A Job is thsimply a container for Steps. It combines multiple steps that belong logically together in a flow and allows for configuration of properties common to all steps, such as restartability. The job configuration contains:
 
 The simple name of the job.
 
