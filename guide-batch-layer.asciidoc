@@ -30,7 +30,7 @@ The batch calls the use case "create product" in the logic layer for actually cr
 ==========================
 
 ----
-*Accessing data access layer*
+Accessing data access layer
 In practices it is not always appropiate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
 Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data acces layer.
