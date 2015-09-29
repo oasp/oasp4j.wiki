@@ -40,24 +40,25 @@ It is a typical design decision you have to take when designing your specific ba
 === Batch administration and execution
 
 In real world executing of batches is not as simple as it first might look like.
-   * Multiple batches have to be executed in order to achieve complex tasks. If one of those batches fails the further exection has to be stopped and operations should be notified for example.
-   * Input files or those created by batches have to be copied from one node to another.
-   * Scheduling batch executing is a complex story, too.
 
-For OASP we propose the batches themself should not mess around with details of batch administration.
+* Multiple batches have to be executed in order to achieve complex tasks. If one of those batches fails the further execution has to be stopped and operations should be notified for example.
+* Input files or those created by batches have to be copied from one node to another.
+* Scheduling batch executing could get complex easily (quarterly jobs, run job on first workday of a month, ...)
+
+For OASP we propose the batches themselves should not mess around with details of batch administration.
 Likewise your application should not do so.
 
-Batch administration should be externalized to a dedicated batch administration service.
-This service could be a complex product or a simple tool like cron. We propose link:http://rundeck.org[Rundeck] as an open source solution for batch execution.
+Batch administration should be externalized to a dedicated batch administration service or scheduler.
+This service could be a complex product or a simple tool like cron. We propose link:http://rundeck.org[Rundeck] as an open source job scheduler.
  
 This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
 
 To allow batches to be administrated easily we propose the following solution in oasp.
 
 Batches provide a simple command line api for execution and parametrization.
-Each batch runs as a "simple" standalone process. This is done via spring batchs +CommandLineJobRunner+
+Each batch runs as a "simple" standalone process. This is done via spring batchs `CommandLineJobRunner`
 
-You find concrete examples for execution of the sample batches in the *oasp4j-sample-batch* project.
+You find concrete examples for execution of the sample batches in the `oasp4j-sample-batch` project.
 
 === Authentication
 
