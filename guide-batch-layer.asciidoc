@@ -52,23 +52,12 @@ This service could be a complex product or a simple tool like cron. We propose l
  
 This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
 
-To allow batches to be adminiitrated easily we propose the following solution in oasp.
+To allow batches to be administrated easily we propose the following solution in oasp.
 
 Batches provide a simple command line api for execution and parametrization.
-Each batch runs as a "simple" standalone process. This is done by the a batch launcher which is included in the oasp application jar.
+Each batch runs as a "simple" standalone process. This is done via spring batchs +CommandLineJobRunner+
 
-So when running the application via java -jar instead of bootstrapping a tomcat instance spring batch and the selected job is started.
-
-Example:
-
-[Source]
-----
-java -jar restaurant.jar -batch -job ExportBill -outputfile bills.csv 
-----
-
-This will execute the export-bill-batch and sets the parameter outputfile to bills.csv.
-
-TODO create launcher for spring batch or use existing one. Idea since we use spring boot it should be possible to run the jar in way that tomcat is not started but a selected batch job...
+You find concrete examples for execution of the sample batches in the *oasp4j-sample-batch* project.
 
 === Authentication
 
