@@ -29,14 +29,13 @@ For a batch, which imports product data from a csv file this means that all code
 The batch calls the use case "create product" in the logic layer for actually creating the products for each line read from the csv input file.
 ==========================
 
-----
-*Accessing data access layer*
+
+==== Accessing data access layer
 In practices it is not always appropiate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
 Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data acces layer.
 But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainabillity of your application.
 It is a typical design decision you have to take when designing your specific batches.
-----
 
 === Batch administration and execution
 
@@ -45,14 +44,15 @@ In real world executing of batches is not as simple as it first might look like.
    * Input files or those created by batches have to be copied from one node to another.
    * Scheduling batch executing is a complex story, too.
 
-For OASP we propose the batches themselfs should not mess around with details of batch administration.
+For OASP we propose the batches themself should not mess around with details of batch administration.
 Likewise your application should not do so.
 
 Batch administration should be externalized to a dedicated batch administration service.
-This service could be a complex product or a simple tool like cron.
+This service could be a complex product or a simple tool like cron. We propose link:http://rundeck.org[Rundeck] as an open source solution for batch execution.
+ 
 This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
 
-To allow batches to be adminsitrated easily we propose the following solution in oasp.
+To allow batches to be adminiitrated easily we propose the following solution in oasp.
 
 Batches provide a simple command line api for execution and parametrization.
 Each batch runs as a "simple" standalone process. This is done by the a batch launcher which is included in the oasp application jar.
