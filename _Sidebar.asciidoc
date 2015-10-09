@@ -39,7 +39,6 @@
 * link:oasp-code-contributions[Contribution of code]
 * link:oasp-documentation[Contribution to documentation]
 * link:oasp-release[Create a new OASP release]
-* link:oasp-secure-implementation-guide[Secure Implementation Guide]
 
 === OASP Tutorial
 * link:tutorial-newapp[Start a new application]
