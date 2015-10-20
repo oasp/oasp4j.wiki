@@ -25,3 +25,9 @@ The restaurant application showcases two approaches for the logic layer organiza
 This UseCase pattern divides the Business Facade into several fine grained sub-interfaces and implementations for better maintainability and testability. This pattern has been proven successful in several large scale projects with a big team of developers involved.
 
 Bear in mind that on a real engagement it should be better to opt for one single pattern to code all the appliction
+
+== Spring context hierarchy
+
+The following image depicts the hierarchy of the application context files for Spring.
+
+image::images/spring-context-files.png[]
