@@ -60,11 +60,20 @@ Each batch runs as a "simple" standalone process. This is done via spring batchs
 
 You find concrete examples for execution of the sample batches in the `oasp4j-sample-batch` project.
 
-=== Authentication
-
-TODO
-
 == Implementation
+
+At a first glimps, implementing batches is like implementing a backend for client processing.
+There are, however, some points at which batches have to be implemented differently. This is especially true for processing large data volumes.
+
+The most important points are:
+
+* Transaction handling:
+For processing request made by clients there is usually one transaction for each request. If anything goes wrong, the transaction is rolled back and all changes are reverted.
+A naive approach for batches would be to execute a whole batch in one single transaction so that if anything goes wrong, all changes are reverted and the batch could start from scratch. For processing large amounts of data, this is technically not feasible, because the database system would have to be able to undo every operation made within this transaction. And the space for storing this undo information (the so called "undo tablespace") is quite limited.
+So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in (TODO).
+* Restarts:
+* Exception handling:
+* Performance:
 
 TODO Rework the following chapters
 
