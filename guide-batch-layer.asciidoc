@@ -63,7 +63,7 @@ You find concrete examples for execution of the sample batches in the `oasp4j-sa
 == Implementation
 
 At a first glimps, implementing batches is much like implementing a backend for client processing.
-There are, however, some points at which batches have to be implemented totally different. This is especially true for processing large data volumes.
+There are, however, some points at which batches have to be implemented totally different. This is especially true if large data volumes are to be processed.
 
 The most important points are:
 
