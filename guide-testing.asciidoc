@@ -84,6 +84,9 @@ A _subsystem test_ runs against the external interfaces (e.g. HTTP service) of t
 
 Subsystem tests of the client subsystem are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
 
+If you are using spring-boot, you should use ```spring-test``` as leightweight and fast testing infrastructure that is already shipped with ```oasp4j-test```. In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian].
+To get started look http://arquillian.org/guides/getting_started/index.html#add_the_arquillian_apis[here].
+
 Do not confuse a _subsystem test_ with a http://istqbexamcertification.com/what-is-system-integration-testing/[system integration test]. A system integration test validates the interaction of several systems where we do not recommend test automation.
 
 === Level 4 System Test
