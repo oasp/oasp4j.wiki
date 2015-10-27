@@ -142,6 +142,10 @@ So there is a need of short running transactions. To help programmers to do so, 
 
 ==== Placeholders
 
+==== Folder structure
+
+==== Logging
+
 === Testing
 
 ==== Testing Restarts
