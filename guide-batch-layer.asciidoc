@@ -39,7 +39,7 @@ It is a typical design decision you have to take when designing your specific ba
 
 === Batch administration and execution
 
-TODO: rework
+TODO: rework, e.g. parameters
 
 In real world executing of batches is not as simple as it first might look like.
 
