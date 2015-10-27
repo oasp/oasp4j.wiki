@@ -130,7 +130,17 @@ So there is a need of short running transactions. To help programmers to do so, 
 
 ==== Mulithreaded Processing
 
-=== Placeholders
+=== Advanced staff
+
+==== Control flow 
+
+(JobExecutionDecider)
+
+==== Sharing state among Steps
+
+(JobContext)
+
+==== Placeholders
 
 === Testing
 
