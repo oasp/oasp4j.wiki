@@ -39,6 +39,8 @@ It is a typical design decision you have to take when designing your specific ba
 
 === Batch administration and execution
 
+TODO: rework
+
 In real world executing of batches is not as simple as it first might look like.
 
 * Multiple batches have to be executed in order to achieve complex tasks. If one of those batches fails the further execution has to be stopped and operations should be notified for example.
@@ -77,7 +79,62 @@ So there is a need of short running transactions. To help programmers to do so, 
 
 * Restarts:
 * Exception handling:
+(batch should not fail bacause of a single item - another reason why there should not be one transaction for a whole batch execution - 'solution': Skipping and Retry)
 * Performance:
+
+=== Database Setup
+
+(needed meta data tables, e.g. BATCH_JOB_INSTANCE)
+
+=== General Configration
+
+(JobRepository, JobOperator, standard listeners, e.g. for logging exceptions and corresponding items (-> toString-Method needed) etc.)
+
+=== Example-Batch
+
+(read e.g. bills from database and write to file)
+
+=== Restarts
+
+(restart by continuing at the step executed where the fail occured (best practice, supported by standard implementations) vs. restart at beginning vs. not restartable at all (should not happen))
+
+=== Chunk Processing
+
+(note: items should not be too 'big', e.g. there should not be one item for all bills from one month)
+
+==== ItemReader
+
+(a query that lives beyond the chunk's transaction boundaries, caching, detached entities, restoring state after restart, no business logic ...)
+
+===== Reading from Queues
+
+==== ItemProcessor
+
+==== ItemWriter
+
+(flush in the write method, as exception occuring at commit are considered critical, actions for skipped items, ...)
+
+=== Tasket-based Processing
+
+=== Exception Handling
+
+==== Skipping
+
+==== Retrying
+
+=== Listeners
+
+(exceptions often ignored ...)
+
+=== Performance Tuning
+
+==== Mulithreaded Processing
+
+=== Placeholders
+
+=== Testing
+
+==== Testing Restarts
 
 TODO Rework the following chapters
 
