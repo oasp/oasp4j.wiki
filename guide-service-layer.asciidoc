@@ -1,4 +1,4 @@
-:toc:
+:toc: macro
 toc::[]
 
 = Service Layer
@@ -33,74 +33,17 @@ The choices for technology and protocols will depend on the type of service. The
 == Versioning
 For services consumed by other applications we use versioning to prevent incompatibilities between applications when deploying updates. This is done by the following conventions:
 
-* We define a two digit version number separated by underscore and prefixed with +v+ for version (e.g. +v1_0+).
-* We use the version number as part of the Java package defining the service API (e.g. +com.foo.application.component.service.api.v1_0+)
-* We use the version number as part of the service name in the remote URL (e.g. +https://application.foo.com/services/ws/component/v1_0/MyService+)
-* Whenever we need to change the API of a service we create a new version (e.g. +v1_1+) as an isolated copy of the previous version of the service. In the implementation of different versions of the same service we can place compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
+* We define a version number and prefixed with +v+ for version (e.g. +v1+).
+* If we support previous versions we use that version numbers as part of the Java package defining the service API (e.g. +com.foo.application.component.service.api.v1+)
+* We use the version number as part of the service name in the remote URL (e.g. +https://application.foo.com/services/rest/component/v1/resource+)
+* Whenever we need to change the API of a service in an incompatible we increment the version (e.g. +v2+) as an isolated copy of the previous version of the service. In the implementation of different versions of the same service we can place compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
 * For maintenance and simplicity we avoid keeping more than one previous version.
-
-NOTE: (JH) Should we distinguish between major and minor version here (this is more implementation specific and can cause mystic discussions where linear versioning v1, v2, v3 would be more KISS)?
 
 == Interoperability
 For services that are consumed by clients with different technology _interoperability_ is required. This is addressed by selecting the right xref:protocol[protocol] following protocol-specific best practices and following our considerations especially _simplicity_.
 
 == Protocol
 For services there are different protocols. Those relevant for and recommended by OASP4J are listed in the following sections with examples how to implement them in Java.
-
-=== SOAP
-SOAP is a common protocol that is rather complex and heavy. It allows to build inter-operable and well specified services (see WSDL). SOAP is transport neutral what is not only an advantage. We strongly recommend to use HTTPS transport and ignore additional complex standards like WS-Security and use established HTTP-Standards such as RFC2617 (and RFC5280).
-
-==== JAX-WS
-For building web-services with Java we use the https://jcp.org/en/jsr/detail?id=224[JAX-WS] standard.
-There are two approaches:
-
-* code first
-* contract first
-
-Here is an example in case you define a code-first service.
-We define a regular interface to define the API of the service and annotate it with JAX-WS annotations:
-[source,java]
---------
-@WebService
-public interface TablemanagmentWebService {
-
-  @WebMethod
-  @WebResult(name = "message")
-  TableEto getTable(@WebParam(name = "id") String id);
-
-}
---------
-And here is a simple implementation of the service:
-[source,java]
---------
-@Named("TablemanagementWebService")
-@WebService(endpointInterface = "io.oasp.gastronomy.restaurant.tablemanagement.service.api.ws.TablemanagmentWebService")
-public class TablemanagementWebServiceImpl implements TablemanagmentWebService {
-
-  private Tablemanagement tableManagement;
-
-  @Override
-  public TableEto getTable(String id) {
-
-    return this.tableManagement.findTable(id);
-  }
---------
-Finally we have to register our service implementation in the spring configuration file +beans-service.xml+:
-[source,xml]
---------
-  <jaxws:endpoint id="tableManagement" implementor="#TablemanagementWebService" address="/ws/Tablemanagement/v1_0"/>
---------
-
-The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see link:guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
-
-==== SOAP Custom Mapping
-In order to map custom link:guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see link:guide-xml[XML]).
-
-==== SOAP Testing
-For testing SOAP services in general consult the link:guide-testing[testing guide].
-
-For testing SOAP services manually we strongly recommend http://www.soapui.org/[SoapUI].
-
 === REST
 REST is an inter-operable protocol that is more lightweight than SOAP.
 However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you.
@@ -454,6 +397,60 @@ Service provides rather large operations (save entire entity or set of entities 
 Process individual entities (for processing large sets of data use a link:guide-batch-layer[batch] instead of a service)
 * *simplicity* +
 avoid polymorphism, RPC methods with unique name per signature and no overloading, avoid attachments (consider separate download service), etc.
+
+=== SOAP
+SOAP is a common protocol that is rather complex and heavy. It allows to build inter-operable and well specified services (see WSDL). SOAP is transport neutral what is not only an advantage. We strongly recommend to use HTTPS transport and ignore additional complex standards like WS-Security and use established HTTP-Standards such as RFC2617 (and RFC5280).
+
+==== JAX-WS
+For building web-services with Java we use the https://jcp.org/en/jsr/detail?id=224[JAX-WS] standard.
+There are two approaches:
+
+* code first
+* contract first
+
+Here is an example in case you define a code-first service.
+We define a regular interface to define the API of the service and annotate it with JAX-WS annotations:
+[source,java]
+--------
+@WebService
+public interface TablemanagmentWebService {
+
+  @WebMethod
+  @WebResult(name = "message")
+  TableEto getTable(@WebParam(name = "id") String id);
+
+}
+--------
+And here is a simple implementation of the service:
+[source,java]
+--------
+@Named("TablemanagementWebService")
+@WebService(endpointInterface = "io.oasp.gastronomy.restaurant.tablemanagement.service.api.ws.TablemanagmentWebService")
+public class TablemanagementWebServiceImpl implements TablemanagmentWebService {
+
+  private Tablemanagement tableManagement;
+
+  @Override
+  public TableEto getTable(String id) {
+
+    return this.tableManagement.findTable(id);
+  }
+--------
+Finally we have to register our service implementation in the spring configuration file +beans-service.xml+:
+[source,xml]
+--------
+  <jaxws:endpoint id="tableManagement" implementor="#TablemanagementWebService" address="/ws/Tablemanagement/v1_0"/>
+--------
+
+The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see link:guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
+
+==== SOAP Custom Mapping
+In order to map custom link:guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see link:guide-xml[XML]).
+
+==== SOAP Testing
+For testing SOAP services in general consult the link:guide-testing[testing guide].
+
+For testing SOAP services manually we strongly recommend http://www.soapui.org/[SoapUI].
 
 == Security
 A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks. In OASP4J we are using spring-security that already solves CSRF token generation and verification. The integration is part of the application template as well as the sample-application.
