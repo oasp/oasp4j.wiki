@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Creating a Release
 
 This page documents how to create and publish a release of OASP4J.

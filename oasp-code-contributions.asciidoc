@@ -1,6 +1,10 @@
+:toc: macro
+toc::[]
+
+= Code contribution
+
 We are looking forward to your contribution to OASP4J. This page describes the few conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
 
-== Code contribution
 For contributions to the code please consider:
 
 * We are working issue-based so check if there is already an issue in our tracker for the task you want to work on or create a new issue for it.

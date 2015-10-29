@@ -3,11 +3,7 @@ toc::[]
 
 = Service Layer
 
-The service layer is responsible to expose functionality of the link:guide-logic-layer[logical layer] to external consumers over a network. It is responsible for the following aspects:
-
-* link:guide-dataaccess-layer[transaction control]
-* link:guide-security#authorization[authorization]
-* transformation of functionality to xref:protocol[technical protocols]
+The service layer is responsible to expose functionality of the link:guide-logic-layer[logical layer] to external consumers over a network via xref:protocol[technical protocols].
 
 == Types of Services
 If you want to create a service please distinguish the following types of services:
@@ -37,13 +33,11 @@ The choices for technology and protocols will depend on the type of service. The
 == Versioning
 For services consumed by other applications we use versioning to prevent incompatibilities between applications when deploying updates. This is done by the following conventions:
 
-* We define a two digit version number separated by underscore and prefixed with +v+ for version (e.g. +v1_0+).
-* We use the version number as part of the Java package defining the service API (e.g. +com.foo.application.component.service.api.v1_0+)
-* We use the version number as part of the service name in the remote URL (e.g. +https://application.foo.com/services/ws/component/v1_0/MyService+)
-* Whenever we need to change the API of a service we create a new version (e.g. +v1_1+) as an isolated copy of the previous version of the service. In the implementation of different versions of the same service we can place compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
+* We define a version number and prefixed with +v+ for version (e.g. +v1+).
+* If we support previous versions we use that version numbers as part of the Java package defining the service API (e.g. +com.foo.application.component.service.api.v1+)
+* We use the version number as part of the service name in the remote URL (e.g. +https://application.foo.com/services/rest/component/v1/resource+)
+* Whenever we need to change the API of a service in an incompatible we increment the version (e.g. +v2+) as an isolated copy of the previous version of the service. In the implementation of different versions of the same service we can place compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
 * For maintenance and simplicity we avoid keeping more than one previous version.
-
-NOTE: (JH) Should we distinguish between major and minor version here (this is more implementation specific and can cause mystic discussions where linear versioning v1, v2, v3 would be more KISS)?
 
 == Interoperability
 For services that are consumed by clients with different technology _interoperability_ is required. This is addressed by selecting the right xref:protocol[protocol] following protocol-specific best practices and following our considerations especially _simplicity_.
@@ -51,69 +45,18 @@ For services that are consumed by clients with different technology _interoperab
 == Protocol
 For services there are different protocols. Those relevant for and recommended by OASP4J are listed in the following sections with examples how to implement them in Java.
 
-=== SOAP
-SOAP is a common protocol that is rather complex and heavy. It allows to build inter-operable and well specified services (see WSDL). SOAP is transport neutral what is not only an advantage. We strongly recommend to use HTTPS transport and ignore additional complex standards like WS-Security and use established HTTP-Standards such as RFC2617 (and RFC5280).
-
-==== JAX-WS
-For building web-services with Java we use the https://jcp.org/en/jsr/detail?id=224[JAX-WS] standard.
-There are two approaches:
-
-* code first
-* contract first
-
-Here is an example in case you define a code-first service.
-We define a regular interface to define the API of the service and annotate it with JAX-WS annotations:
-[source,java]
---------
-@WebService
-public interface TablemanagmentWebService {
-
-  @WebMethod
-  @WebResult(name = "message")
-  TableEto getTable(@WebParam(name = "id") String id);
-
-}
---------
-And here is a simple implementation of the service:
-[source,java]
---------
-@Named("TablemanagementWebService")
-@WebService(endpointInterface = "io.oasp.gastronomy.restaurant.tablemanagement.service.api.ws.TablemanagmentWebService")
-public class TablemanagementWebServiceImpl implements TablemanagmentWebService {
-
-  private Tablemanagement tableManagement;
-
-  @Override
-  public TableEto getTable(String id) {
-
-    return this.tableManagement.findTable(id);
-  }
---------
-Finally we have to register our service implementation in the spring configuration file +beans-service.xml+:
-[source,xml]
---------
-  <jaxws:endpoint id="tableManagement" implementor="#TablemanagementWebService" address="/ws/Tablemanagement/v1_0"/>
---------
-
-The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see link:guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
-
-==== SOAP Custom Mapping
-In order to map custom link:guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see link:guide-xml[XML]).
-
-==== SOAP Testing
-For testing SOAP services in general consult the link:guide-testing[testing guide].
-
-For testing SOAP services manually we strongly recommend http://www.soapui.org/[SoapUI].
-
 === REST
 REST is an inter-operable protocol that is more lightweight than SOAP.
 However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you.
 For a general introduction consult the http://en.wikipedia.org/wiki/Representational_State_Transfer[wikipedia].
+For CRUD operations in REST we distinguish between collection and element URIs:
+
+* A collection URI is build from the rest service URI by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity
+* An element URI is build from a collection URI by appending an element ID. It identifies a single element (entity) within the collection. Example: https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42
 
 The "pure" REST architecture style is more suitable for creating "scalable" systems on the open web. But for usual business applications its complexity outweight its benefits, therefore the OASP proposes a more "pragmatic" approach to REST services.
 
 On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the OASP proposal.
-
 
 .Usage of HTTP methods
 [options="header"]
@@ -126,9 +69,11 @@ Search on an entity (with parametrized url) .<|Read a single element.
 |+PUT+        .<|Replace entity data.         
 
 Replace entire collection (typically not supported) .<| Not used
-|+POST+       .<|Create a new element in the collection  .<| Create a new element in the collection.
+|+POST+       .<|Create a new element in the collection  .<| Create or update an element in the collection.
 
 Search on an entity (parametrized post body)
+
+Bulk deletion.
 
 |+DELETE+     .<|Delete an entity.
 
@@ -136,6 +81,10 @@ Delete an entiry collection (typically not supported) .<|Delete an entity.
 
 Delete an entiry collection (typically not supported)|
 |=======================
+
+Please consider these guidelines and rationales:
+* We use +POST+ on the collection URL for both create and update operations on an entity. This avoids pointless discussions in distinctions between +PUT+ and +POST+ and what to do if a "creation" contains an ID or if an "update" is missing the ID property.
+* Hence, we do NOT use +PUT+ but always use +POST+ for write operations. As we always have a technical ID for each entity, we can simply distinguish create and update by the presence of the ID property.
 
 ==== JAX-RS
 For implementing REST services we use the https://jax-rs-spec.java.net/[JAX-RS] standard. As an implementation we recommend http://cxf.apache.org/[CXF]. For link:guide-json[JSON] bindings we use http://wiki.fasterxml.com/JacksonHome[Jackson] while link:guide-xml[XML] binding works out-of-the-box with http://www.oracle.com/technetwork/articles/javase/index-140168.html[JAXB].
@@ -145,7 +94,6 @@ To implement a service you simply write a regular class and use JAX-RS annotatio
 --------
 @Path("/tablemanagement")
 @Named("TableManagementRestService")
-@Transactional
 public class TableManagementRestServiceImpl implements RestService {
   // ...
   @Produces(MediaType.APPLICATION_JSON)
@@ -169,7 +117,7 @@ public class TableManagementRestServiceImpl implements RestService {
   // ...
 }
 --------
-Here we can see a REST service for the link:architecture#business-architecture[business component] +tablemanagement+. The method +getTable+ can be accessed via HTTP GET (see +@GET+) under the URL path +tablemanagement/table/{id}+ (see +@Path+ annotations) where +{id}+ is the ID of the requested table and will be extracted from the URL and provided as parameter +id+ to the method +getTable+. It will return its result (+TableBo+) as link:guide-json[JSON] (see +@Produces+). As you can see it delegates to the link:guide-logic-layer[logic] component +tableManagement+ that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the +@Transactional+ annotation for link:guide-transactions[transaction handling] and +@RolesAllowed+ for link:guide-security[security]. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
+Here we can see a REST service for the link:architecture#business-architecture[business component] +tablemanagement+. The method +getTable+ can be accessed via HTTP GET (see +@GET+) under the URL path +tablemanagement/table/{id}+ (see +@Path+ annotations) where +{id}+ is the ID of the requested table and will be extracted from the URL and provided as parameter +id+ to the method +getTable+. It will return its result (+TableBo+) as link:guide-json[JSON] (see +@Produces+). As you can see it delegates to the link:guide-logic-layer[logic] component +tableManagement+ that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the +@RolesAllowed+ for link:guide-security[security]. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
 
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (+@GET+,+@POST+,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
@@ -442,6 +390,61 @@ For manual testing REST services there are browser plugins:
 * Firefox: https://addons.mozilla.org/en-US/firefox/addon/httprequester/[httprequester] (or https://addons.mozilla.org/en-US/firefox/addon/poster/[poster])
 * Chrome: http://www.getpostman.com/[postman] (https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo[advanced-rest-client])
 
+
+=== SOAP
+SOAP is a common protocol that is rather complex and heavy. It allows to build inter-operable and well specified services (see WSDL). SOAP is transport neutral what is not only an advantage. We strongly recommend to use HTTPS transport and ignore additional complex standards like WS-Security and use established HTTP-Standards such as RFC2617 (and RFC5280).
+
+==== JAX-WS
+For building web-services with Java we use the https://jcp.org/en/jsr/detail?id=224[JAX-WS] standard.
+There are two approaches:
+
+* code first
+* contract first
+
+Here is an example in case you define a code-first service.
+We define a regular interface to define the API of the service and annotate it with JAX-WS annotations:
+[source,java]
+--------
+@WebService
+public interface TablemanagmentWebService {
+
+  @WebMethod
+  @WebResult(name = "message")
+  TableEto getTable(@WebParam(name = "id") String id);
+
+}
+--------
+And here is a simple implementation of the service:
+[source,java]
+--------
+@Named("TablemanagementWebService")
+@WebService(endpointInterface = "io.oasp.gastronomy.restaurant.tablemanagement.service.api.ws.TablemanagmentWebService")
+public class TablemanagementWebServiceImpl implements TablemanagmentWebService {
+
+  private Tablemanagement tableManagement;
+
+  @Override
+  public TableEto getTable(String id) {
+
+    return this.tableManagement.findTable(id);
+  }
+--------
+Finally we have to register our service implementation in the spring configuration file +beans-service.xml+:
+[source,xml]
+--------
+  <jaxws:endpoint id="tableManagement" implementor="#TablemanagementWebService" address="/ws/Tablemanagement/v1_0"/>
+--------
+
+The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see link:guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
+
+==== SOAP Custom Mapping
+In order to map custom link:guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see link:guide-xml[XML]).
+
+==== SOAP Testing
+For testing SOAP services in general consult the link:guide-testing[testing guide].
+
+For testing SOAP services manually we strongly recommend http://www.soapui.org/[SoapUI].
+
 == Service Considerations
 The term _service_ is quite generic and therefore easily misunderstood. It is a unit exposing coherent functionality via a well-defined interface over a network. For the design of a service we consider the following aspects:
 
@@ -461,6 +464,9 @@ Process individual entities (for processing large sets of data use a link:guide-
 avoid polymorphism, RPC methods with unique name per signature and no overloading, avoid attachments (consider separate download service), etc.
 
 == Security
+Your services are the major entry point to your application. Hence security considerations are important here.
+
+=== CSRF
 A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks. In OASP4J we are using spring-security that already solves CSRF token generation and verification. The integration is part of the application template as well as the sample-application.
 
 For testing in development environment the CSRF protection can be disabled using the JVM option +-DCsrfDisabled=true+ when starting the application.

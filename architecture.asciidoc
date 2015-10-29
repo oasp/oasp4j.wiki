@@ -1,4 +1,4 @@
-:toc:
+:toc: macro
 toc::[]
 :idprefix:
 :idseparator: -
@@ -56,6 +56,7 @@ It defines the following layers visualized as horizontal boxes:
 * link:guide-client-layer[client layer] for the front-end (GUI).
 * link:guide-service-layer[service layer] for the services used to expose functionality of the 
 back-end to the client or other consumers.
+* link:guide-batch-layer[batch layer] for exposing functionality in batch-processes (e.g. mass imports).
 * link:guide-logic-layer[logic layer] for the business logic.
 * link:guide-dataaccess-layer[data-access layer] for the data access (esp. persistence).
 
