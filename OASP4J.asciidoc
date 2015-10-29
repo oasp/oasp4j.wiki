@@ -1,6 +1,6 @@
 = Open Application Standard Platform for Java V1.5.0
 Jörg Hohwiller <joerg.hohwiller@capgemini.com>
-v1.4.0
+v1.5.0
 :imagesdir: ./
 :footnote: test footnote from asciidoc
 :productname: test productname from asciidoc
