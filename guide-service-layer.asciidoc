@@ -3,10 +3,7 @@ toc::[]
 
 = Service Layer
 
-The service layer is responsible to expose functionality of the link:guide-logic-layer[logical layer] to external consumers over a network. It is responsible for the following aspects:
-
-* link:guide-security#authorization[authorization]
-* transformation of functionality to xref:protocol[technical protocols]
+The service layer is responsible to expose functionality of the link:guide-logic-layer[logical layer] to external consumers over a network via xref:protocol[technical protocols].
 
 == Types of Services
 If you want to create a service please distinguish the following types of services:
