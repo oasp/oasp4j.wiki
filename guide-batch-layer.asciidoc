@@ -136,12 +136,13 @@ Per default, setting this attribute to false means that the batch is not restart
 ... explanation ...
 
 The most important advantages of chunk processing are:
+
 * short running transactions
 * transaction timeouts that do not have to be adapted for larger amounts of data that needs to be processed (as there is one transaction for a fixed number of items)
 * an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see <<exception-handling>>)
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
-Note that you could actually achieve similar using a <<tasklet>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config>>).
+Note that you could actually achieve similar using <<tasklet>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config>>).
 
 (note: items should not be too 'big', e.g. there should not be one item for all bills from one month)
 
@@ -161,7 +162,7 @@ Note that you could actually achieve similar using a <<tasklet>> as described be
 
 (ItemStream, ExecutionContext)
 
-<<tasklet>>
+[[tasklet]]
 === Tasket-based Processing
 
 [[exception-handling]]
