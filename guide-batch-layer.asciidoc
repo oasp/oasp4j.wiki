@@ -3,7 +3,7 @@ toc::[]
 
 = Batch Layer
 
-We undertand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks.
+We understand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks.
 To keep things easy we call those task batches in the following documentation.
 
 == Batch architecture
@@ -75,11 +75,14 @@ For processing request made by clients there is usually one transaction for each
 
 A naive approach for batches would be to execute a whole batch in one single transaction so that if anything goes wrong, all changes are reverted and the batch could start from scratch. For processing large amounts of data, this is technically not feasible, because the database system would have to be able to undo every action made within this transaction. And the space for storing the undo information needed for this (the so called "undo tablespace") is usually quite limited.
 
-So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in (TODO).
+So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in link:chunk-processing[Chunk Processing].
 
 * Restarts:
+
+In client processing mode, when an exception occurs, the transaction 
+
 * Exception handling:
-(batch should not fail bacause of a single item - another reason why there should not be one transaction for a whole batch execution - 'solution': Skipping and Retry)
+(batch should not fail because of a single item - another reason why there should not be one transaction for a whole batch execution - 'solution': Skipping and Retry)
 * Performance:
 
 === Database Setup
@@ -98,6 +101,11 @@ So there is a need of short running transactions. To help programmers to do so, 
 
 (restart by continuing at the step executed where the fail occured (best practice, supported by standard implementations) vs. restart at beginning vs. not restartable at all (should not happen))
 
+==== Saving and restoring State
+
+(ItemStream, ExecutionContext)
+
+[[chunk-processing]]
 === Chunk Processing
 
 (note: items should not be too 'big', e.g. there should not be one item for all bills from one month)
