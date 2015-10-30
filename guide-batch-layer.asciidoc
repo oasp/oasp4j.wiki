@@ -75,11 +75,17 @@ For processing request made by clients there is usually one transaction for each
 
 A naive approach for batches would be to execute a whole batch in one single transaction so that if anything goes wrong, all changes are reverted and the batch could start from scratch. For processing large amounts of data, this is technically not feasible, because the database system would have to be able to undo every action made within this transaction. And the space for storing the undo information needed for this (the so called "undo tablespace") is usually quite limited.
 
-So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in link:chunk-processing[Chunk Processing].
+So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in <<chunk-processing>>.
 
 * Restarts:
 
-In client processing mode, when an exception occurs, the transaction 
+In client processing mode, when an exception occurs, the transaction is rolled back and there is no need to worry about data inconsistencies.
+
+This is not true for batches however, due to the fact that you usually can't have just one transaction. When an unexpected error occurs and the batch aborts, the system is in a state where the data is partly processed and party not and there needs to be some sort of plan how to continue from there.
+
+Even if a batch was perfectly reliable, there might be errors that are not under the control of the application, e.g. lost connection to the database so that there is always a need for being able to restart.
+
+The section on <<restarts>> describes how to design a batch that is restartable. What's important is that a programmer has to invest some time upfront for a batch to be able restart after aborts.
 
 * Exception handling:
 (batch should not fail because of a single item - another reason why there should not be one transaction for a whole batch execution - 'solution': Skipping and Retry)
@@ -89,23 +95,42 @@ In client processing mode, when an exception occurs, the transaction
 
 (needed meta data tables, e.g. BATCH_JOB_INSTANCE)
 
+[[config]]
 === General Configration
 
 (JobRepository, JobOperator, standard listeners, e.g. for logging exceptions and corresponding items (-> toString-Method needed) etc.)
+(own JobLauncher that inherits from SimpleJobLauncher: for 'non restartable' batches, always create a new instnace)
 
 === Example-Batch
 
 (read e.g. bills from database and write to file)
 
+[[restarts]]
 === Restarts
 
-(restart by continuing at the step executed where the fail occured (best practice, supported by standard implementations) vs. restart at beginning vs. not restartable at all (should not happen))
+There are basically two ways how to restart a batch:
 
-==== Saving and restoring State
+* Undo all changes and restart at the beginning.
+* Restore the state of that batch at the time the error occurred and continue processing.
 
-(ItemStream, ExecutionContext)
+The first approach has two major disadvantages:
+One is that depending on what the batch does, reverting all of it's changes can get quite complex. And you easily end up having implemented a batch that is restartable, but not if it fails in the wrong step.
 
-[[chunk-processing]]
+The second disadvantage is that if a batch runs for several hours and then it fails it has to start all over again. And as the time for executing batches is usually quite limited, this can be problematic.
+
+If reverting all changes is as easy as deleting all files in a given directory or something like that and the expected duration for an execution of the batch is rather short, you might consider the option of always starting at the beginning, otherwise you should't.
+
+Spring Batch supports at implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete, an exception is raised.
+
+The step itself has to be implemented in a way so that it can restore it's internal state, which is the main drawback of this second option.
+
+However, there are 'standard implementations' that are capable of doing so and these can easily be adapted to your needs. They are introduced in the section on <<chunk-processing>>.
+
+For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the +restartable+ attribute of the +Job+ element to false.
+
+Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<config>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
+
+[[chunk-processing]] 
 === Chunk Processing
 
 (note: items should not be too 'big', e.g. there should not be one item for all bills from one month)
@@ -121,6 +146,10 @@ In client processing mode, when an exception occurs, the transaction
 ==== ItemWriter
 
 (flush in the write method, as exception occuring at commit are considered critical, actions for skipped items, ...)
+
+==== Saving and restoring State
+
+(ItemStream, ExecutionContext)
 
 === Tasket-based Processing
 
@@ -157,6 +186,10 @@ In client processing mode, when an exception occurs, the transaction
 === Testing
 
 ==== Testing Restarts
+
+Simulating an exception at an arbitrary method in the code can be done relatively easy using https://eclipse.org/aspectj/[AspectJ]. Afterwards you should restart the batch and check if the outcome is still correct.
+
+Test your code thoroughly. There should be at least one restart test for every step of the batch job.
 
 TODO Rework the following chapters
 
