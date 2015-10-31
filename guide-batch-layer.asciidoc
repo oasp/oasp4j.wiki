@@ -42,7 +42,7 @@ It is a typical design decision you have to take when designing your specific ba
 
 ==== Scheduling
 
-In real world executing of batches is not as simple as it first might look like.
+In real world scheduling of batches is not as simple as it first might look like.
 
 * Multiple batches have to be executed in order to achieve complex tasks. If one of those batches fails the further execution has to be stopped and operations should be notified for example.
 * Input files or those created by batches have to be copied from one node to another.
@@ -58,8 +58,9 @@ This gives full control to operations to choose the solution which fits best int
 
 ==== Starting and Stopping Batches
 
-Spring Batch provides a simple command line api for execution and parametrization.
-Each batch runs as a "simple" standalone process (instantiating a new JVM and creating a new application context). This is done via Spring Batch's `CommandLineJobRunner`.
+Spring Batch provides a simple command line api for execution and parametrization of batches, the `CommandLineJobRunner`.
+
+Each batch runs as a "simple" standalone process (instantiating a new JVM and creating a new ApplicationContext).
 
 ==== Starting a Batch Job
 
@@ -85,13 +86,13 @@ The command line option to stop a running execution is as follows:
 
 +bash$ java CommandLineJobRunner beans-batch.xml –stop productImportJob+
 
-Note that the job is not shutdown immediately, but might actually take some time to actually stop.
+Note that the job is not shutdown immediately, but might actually take some time to stop.
 
 ==== Aborting a Job
 
-To avoid that a batch job is restarted, you can +ABANDONED+ it. 
+To avoid that a batch job is restarted, you can abandon it. 
 
-The command line option to  abandon a stopped execution is as follows:
+The command line option to abandon a stopped execution is as follows:
 
 +bash$ java CommandLineJobRunner beans-batch.xml – abandon productImportJob+
 
@@ -135,8 +136,6 @@ An other way of handling exceptions in batches is retrying: Simply try to proces
 The section on <<exception-handling>> explains skipping and retrying in more detail.
 
 Note that exceptions are another reason why you should not execution a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
-
-(batch should not fail because of a single item - another reason why there should not be one transaction for a whole batch execution - 'solution': Skipping and Retry)
 
 * Performance:
 
@@ -239,6 +238,7 @@ persist/update entities directly
 (exceptions often ignored ...)
 (listener for sending messages for skipped items)
 
+[[performance]]
 === Performance Tuning
 
 ==== Mulithreaded Processing
@@ -344,9 +344,6 @@ Simulating an exception at an arbitrary method in the code can be done relativel
 Note that when using the +launchJob()+ method, the batch is always started from the beginning. Use the +launchJob(JobParameters)+ instead with the same parameters for the initial (failing) execution and for the restart.
 
 Test your code thoroughly. There should be at least one restart test for every step of the batch job.
-
-[[performance]]
-=== Perfomance tuning
 
 TODO Rework the following chapters
 
