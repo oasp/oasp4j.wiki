@@ -40,7 +40,7 @@ It is a typical design decision you have to take when designing your specific ba
 
 === Batch administration and execution
 
-TODO: rework, e.g. parameters
+==== Scheduling
 
 In real world executing of batches is not as simple as it first might look like.
 
@@ -56,16 +56,48 @@ This service could be a complex product or a simple tool like cron. We propose l
  
 This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
 
-To allow batches to be administrated easily we propose the following solution in oasp.
+==== Starting and Stopping Batches
 
-Batches provide a simple command line api for execution and parametrization.
-Each batch runs as a "simple" standalone process. This is done via spring batchs `CommandLineJobRunner`
+Spring Batch provides a simple command line api for execution and parametrization.
+Each batch runs as a "simple" standalone process (instantiating a new JVM and creating a new application context). This is done via Spring Batch's `CommandLineJobRunner`.
 
-You find concrete examples for execution of the sample batches in the `oasp4j-sample-batch` project.
+==== Starting a Batch Job
+
+For starting a batch job, the following parameters are required:
+
+===== jobPath
+
+The location of the XML file that will be used to create an +ApplicationContext+. This file should contain everything needed to run the Job.
+
+===== jobName
+
+The name of the job to be run.
+
+These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
+
++bash$ java CommandLineJobRunner beans-batch.xml productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
+
+Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts>> for further details.
+
+==== Stopping a Job
+
+The command line option to stop a running execution is as follows:
+
++bash$ java CommandLineJobRunner beans-batch.xml –stop productImportJob+
+
+Note that the job is not shutdown immediately, but might actually take some time to actually stop.
+
+==== Aborting a Job
+
+To avoid that a batch job is restarted, you can +ABANDONED+ it. 
+
+The command line option to  abandon a stopped execution is as follows:
+
++bash$ java CommandLineJobRunner beans-batch.xml – abandon productImportJob+
 
 == Implementation
 
-At a first glimps, implementing batches is much like implementing a backend for client processing.
+At a first glimpse, implementing batches is much like implementing a backend for client processing.
 There are, however, some points at which batches have to be implemented totally different. This is especially true if large data volumes are to be processed.
 
 The most important points are:
@@ -89,8 +121,32 @@ Even if a batch was perfectly reliable, there might be errors that are not under
 The section on <<restarts>> describes how to design a batch that is restartable. What's important is that a programmer has to invest some time upfront for a batch to be able restart after aborts.
 
 * Exception handling:
+
+The problem with exception handling is that e.g. a single record can cause a whole batch to fail and all records will remain unprocessed. In contrast to this, in client processing mode when processing fails this usually affects only one user.
+
+To prevent this situation, Spring Batch allows to skip data when certain exceptions occur. However, the feature should not be misused in a way that you just skip all exceptions independently of their cause.
+
+So when implementing a batch, you should think about what exceptional situations might occur and how to deal with that and weather it is OK to skip those exceptions or not. When an unexpected exception occurs, the batch should still fail so that this exception is not ignored but it's causes are analyzed.
+
+TODO for later releases: configure skips via database update -> no need to deploy a new version
+
+An other way of handling exceptions in batches is retrying: Simply try to process the data once more and hope that everything works well this time. This approach often works for database problems, e.g. timeouts.
+
+The section on <<exception-handling>> explains skipping and retrying in more detail.
+
+Note that exceptions are another reason why you should not execution a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
+
 (batch should not fail because of a single item - another reason why there should not be one transaction for a whole batch execution - 'solution': Skipping and Retry)
+
 * Performance:
+
+In client processing mode, optimizing throughput (and response times) is an important topic as well, of course.
+
+However, a performance that is still considered OK for client processing might be problematic for batches as these usually have to process large volumes of data and the time for their execution is usually quite limited (batches are often executed at night when no one is using the application).
+
+An example: If processing the data of one person takes a second, this is usually still considered OK for client processing (even though performance could be better). However if a batch has to process the data of 100.000 persons in one night and is not executed multithreaded, this takes roughly 28 hours, which is by far too much.
+
+The section on <<performance>> contains some tips how to deal with performance problems.
 
 === Database Setup
 
@@ -181,6 +237,7 @@ persist/update entities directly
 === Listeners
 
 (exceptions often ignored ...)
+(listener for sending messages for skipped items)
 
 === Performance Tuning
 
@@ -287,6 +344,9 @@ Simulating an exception at an arbitrary method in the code can be done relativel
 Note that when using the +launchJob()+ method, the batch is always started from the beginning. Use the +launchJob(JobParameters)+ instead with the same parameters for the initial (failing) execution and for the restart.
 
 Test your code thoroughly. There should be at least one restart test for every step of the batch job.
+
+[[performance]]
+=== Perfomance tuning
 
 TODO Rework the following chapters
 
