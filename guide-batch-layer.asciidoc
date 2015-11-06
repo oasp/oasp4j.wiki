@@ -157,7 +157,10 @@ There are some columns in Meta-Data tables used to store debug information.
 BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store more detailed description of how the job exited. In the case of failure, this might include as much of the stack trace as is possible. 
 BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores string version of the step context. 
 The default length of those columns in the sample schema scripts is 2500. 
-It is good to increase the length of those columns if the database allows it.
+It is good to increase the length of those columns if the database and JDBC Driver allows it.
+
+==== Additional Meta-Data tables
+It is not recommended to use additional own Meta-Data tables. Spring batch contains the right amount of tables to monitor a batch execution.
 
 [[config]]
 === General Configuration
