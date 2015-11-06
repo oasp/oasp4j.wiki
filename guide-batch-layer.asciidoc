@@ -155,7 +155,7 @@ The section on <<performance>> contains some tips how to deal with performance p
 === General Configuration
 
 ==== Database Setup
-The Spring Batch needs some Meta-Data tables for monitoring batch execution. Detailed description can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
+The Spring Batch needs some Meta-Data tables for monitoring batch execution. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
 
 (JobRepository, JobOperator, standard listeners, e.g. for logging exceptions and corresponding items (-> toString-Method needed) etc.)
 (own JobLauncher that inherits from SimpleJobLauncher: for 'non restartable' batches, always create a new instnace)
