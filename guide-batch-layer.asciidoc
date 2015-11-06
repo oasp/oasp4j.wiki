@@ -149,13 +149,21 @@ The section on <<performance>> contains some tips how to deal with performance p
 
 === Database Setup
 
-(needed meta data tables, e.g. BATCH_JOB_INSTANCE)
+==== Meta-Data tables
+The Spring Batch needs some Meta-Data tables for monitoring batch execution. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
 
+==== Long string columns in Meta-Data tables
+There are some columns in Meta-Data tables used to store debug information. 
+BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store more detailed description of how the job exited. In the case of failure, this might include as much of the stack trace as is possible. 
+BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT store string version of the step context. 
+The default length of those columns in the sample schema scripts is 2500. 
+It is good to increase the length if the database allows it.
+
+
+There is some columns in Meta-Data tables which 
 [[config]]
 === General Configuration
 
-==== Database Setup
-The Spring Batch needs some Meta-Data tables for monitoring batch execution. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
 
 (JobRepository, JobOperator, standard listeners, e.g. for logging exceptions and corresponding items (-> toString-Method needed) etc.)
 (own JobLauncher that inherits from SimpleJobLauncher: for 'non restartable' batches, always create a new instnace)
