@@ -189,7 +189,11 @@ Per default, setting this attribute to false means that the batch is not restart
 [[chunk-processing]] 
 === Chunk Processing
 
-... explanation ...
+Chunk processing is item based processing. Items can be bills, persons or whatever needs to be processed. Those items are grouped into chunks of a fixed size and all items within such a chunk are processed in one transaction. There is not one transaction for every single (small) item because there would be too many commits which degrades performance.
+
+All items of a chunk are read by an ItemReader (e.g. from a file or from database), processed by an ItemProcessor (e.g. modified or converted) and written out as a whole by an ItemWriter (e.g. to a file or to database).
+
+The size of a chunk is also called commit intervall. Careful when choosing a large chunk size: When a skip or retry occurs for a single item (see <<exception-handling>>), the current transaction has to be rolled back and all items of the chunk have to be reprocessed. This is especially a problem when skips and retries occur more often and results in long runtimes. 
 
 The most important advantages of chunk processing are:
 
@@ -200,7 +204,11 @@ The most important advantages of chunk processing are:
 
 Note that you could actually achieve similar using <<tasklet>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config>>).
 
-(note: items should not be too 'big', e.g. there should not be one item for all bills from one month)
+Also note that items should not be too "big". For example, instead of processing each individual bill, one could consider all bills within one month or all bills payed with a certain payment method as an item.
+
+However, you would not have those advantages any more. For instance, you would not have short running transaction, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception.
+
+Nevertheless, there are sometimes situations where you cannot further "divide" items, e.g. when these are needed for one single call to an external system (e.g. for creating a PDF of all bills within a certain month). In this case you should do as much of the processing as possible on the basis of "small" items and then add an extra step to do what cannot be done based on these "small" items.
 
 ==== ItemReader
 
