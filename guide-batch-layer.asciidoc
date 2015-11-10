@@ -246,6 +246,8 @@ persist/update entities directly
 [[tasklet]]
 === Tasket-based Processing
 
++public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception;+
+
 === Parameters
 
 [[exception-handling]]
@@ -253,7 +255,29 @@ persist/update entities directly
 
 ==== Skipping
 
+      <chunk ...>
+         <skippable-exception-classes>
+            <include class="..."/>
+         </skippable-exception-classes>
+      </chunk>
+
+<batch:chunk ... skip-policy="mySkipPolicy">
+
+SkipPolicy
+
+boolean shouldSkip(java.lang.Throwable t,
+                   int skipCount)
+            throws SkipLimitExceededException
+
 ==== Retrying
+
+      <chunk ...>
+         <retryable-exception-classes>
+            <include class="..."/>
+         </retryable-exception-classes>
+      </chunk>
+
+RetryPolicy
 
 === Listeners
 
