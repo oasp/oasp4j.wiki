@@ -169,6 +169,7 @@ It is not recommended to use additional own Meta-Data tables. Spring batch conta
 (JobRepository, JobOperator, standard listeners, e.g. for logging exceptions and corresponding items (-> toString-Method needed) etc.)
 (own JobLauncher that inherits from SimpleJobLauncher: for 'non restartable' batches, always create a new instnace)
 
+[[example-batch]]
 === Example-Batch
 
 (read e.g. bills from database and write to file)
@@ -246,16 +247,50 @@ persist/update entities directly
 [[tasklet]]
 === Tasket-based Processing
 
+Tasklets are the alternative to chunk processing. They have to implement the interface with the same name, which has the following method:
+
 +public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception;+
+
+This method might be called several times. Every call is exeuted inside a new transaction automatically. If processing is not finished yet and the execute method sould be called once more, just RepeatStatus.CONTINUABLE as return value and RepeatStatus.FINISHED otherwise.
+
+The StepContribution parameter can be used to set how many items have been processed manually (which is done automatically using chunk processing), there is, however, usually no need to do so.
+
+The ChunkContext is similar to the ExecutionContext, but is only used within one chunk. If there is a retry in chunk processing, the same context should be used (with the same state that this context had when the exception occured). You usually do not use this context directly, but only the objects that it references.
+
+For accessing the ExecutionContext from a tasklet, you have to do the following calls:
+
+chunkContext.getStepContext().getStepExecution().getExecutionContext()
+
+Note that tasklets serve as the basis for chunk processing internally. For chunk processing there is a Spring Batch internal tasklet, which has an execute method that is called for every chunk and itself calls ItemReader, ItemProcessor and ItemWriter.
+
+That is the reason why a StepContribution and a ChunkContext are passed to tasklets as parameters, even though they are more useful in chunk processing. Moreover this is also the reason why you have to use the tasklet element in the XML even though you want to specify a step that uses chunk processing (see <<example-batch>>).
+
+In the chapter on <<chunk-processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. 
 
 === Parameters
 
 [[exception-handling]]
 === Exception Handling
 
+As already mentioned, in chunk processing you can configure a step so that items are skipped or retried when certain exceptions occur.
+
+If reties are exhauted (per default, there is no retry) and the exception that occured cannot be skipped (per default, no exception can be skipped), the batch will fail (i.e. stop executing).
+
+In tasklet based processing this cannot be done, the only chance is to implement the needed logic yourself.
+
 ==== Skipping
 
-      <chunk ...>
+Before skipping items you should think about what to do if a skip occurs. If a skip occurs, the exception will be logged in the server log. However if no one evaluates those logs on a regular basis and informs those who are affected further actions need to take place when implementing the batch.
+
+Implement the SkipListener interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occured in ItemReader's there is no information available about the item that was skipped (as it has not been read jet) which is why there should be as little processing logic as possible in an ItemReader. It might also be a reson why you might want to forbid  to skip exceptions that might occur in readers.
+
+Do not try to catch skipped exceptions and write something into the database in a new transaction (e.g. a notification) instead of using a SkipListener, bacause a skipped item might be processed several times before actually being skipeed (see <<chunk-processing>>).
+
+
+
+Not skip everything
+
+      <chunk ... skip-limit="">
          <skippable-exception-classes>
             <include class="..."/>
          </skippable-exception-classes>
@@ -268,6 +303,10 @@ SkipPolicy
 boolean shouldSkip(java.lang.Throwable t,
                    int skipCount)
             throws SkipLimitExceededException
+
+You could of course skip every exception (using java.lang.Exception as skippable exception class). This is, however, not a good practise as it might easily result in an error in the code that is ignored as the batch still completes successfully and everything seems to be fine. Instead, you should think about what kind of exceptions might actually occur, what to do if they occur and if it is OK to skip them. If an unexpected exception occurs, it is usually better to fail the batch execution and analyse the cause of the exeception before restarting the batch.
+
+Exceptions that can occur in ItemWriter's that write something to file should not be skipped unless the ItemWriter can properly deal with that. Otherwise there might be data written out even though the according item is skipped, because operations in the file systems are not transactional.
 
 ==== Retrying
 
