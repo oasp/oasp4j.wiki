@@ -9,6 +9,8 @@ For simplicity we use the term batch or batch job for such tasks in the followin
 
 == Batch architecture
 
+In this chapter we will describe the overall architecture (especially concerning layering) and how to administer batches. 
+
 === Layering
 
 Batches are implemented in the batch layer. The batch layer is responsible for providing the business logic which is implemented in the logic layer in batch process. Compared to the link:guide-service-layer[service layer] you may understand the batch layer just as a different way of accessing the business logic.
@@ -32,29 +34,13 @@ The batch calls the use case "create product" in the logic layer for actually cr
 
 
 ==== Accessing data access layer
-In practices it is not always appropiate to create use cases for every bit of work a batch should do.
+In practices it is not always appropriate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
 Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data acces layer.
 But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainabillity of your application.
 It is a typical design decision you have to take when designing your specific batches.
 
 === Batch administration and execution
-
-==== Scheduling
-
-In real world scheduling of batches is not as simple as it first might look like.
-
-* Multiple batches have to be executed in order to achieve complex tasks. If one of those batches fails the further execution has to be stopped and operations should be notified for example.
-* Input files or those created by batches have to be copied from one node to another.
-* Scheduling batch executing could get complex easily (quarterly jobs, run job on first workday of a month, ...)
-
-For OASP we propose the batches themselves should not mess around with details of batch administration.
-Likewise your application should not do so.
-
-Batch administration should be externalized to a dedicated batch administration service or scheduler.
-This service could be a complex product or a simple tool like cron. We propose link:http://rundeck.org[Rundeck] as an open source job scheduler.
- 
-This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
 
 ==== Starting and Stopping Batches
 
@@ -78,7 +64,7 @@ These arguments must be passed in with the +path+ first and the +name+ second. A
 
 +bash$ java CommandLineJobRunner beans-batch.xml productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
 
-Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts>> for further details.
+Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters). 
 
 ==== Stopping a Job
 
@@ -96,14 +82,34 @@ The command line option to abandon a stopped execution is as follows:
 
 +bash$ java CommandLineJobRunner beans-batch.xml – abandon productImportJob+
 
+==== Scheduling
+
+In real world scheduling of batches is not as simple as it first might look like.
+
+* Multiple batches have to be executed in order to achieve complex tasks. If one of those batches fails the further execution has to be stopped and operations should be notified for example.
+* Input files or those created by batches have to be copied from one node to another.
+* Scheduling batch executing could get complex easily (quarterly jobs, run job on first workday of a month, ...)
+
+For OASP we propose the batches themselves should not mess around with details of batch administration.
+Likewise your application should not do so.
+
+Batch administration should be externalized to a dedicated batch administration service or scheduler.
+This service could be a complex product or a simple tool like cron. We propose link:http://rundeck.org[Rundeck] as an open source job scheduler.
+ 
+This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
+
 == Implementation
+
+In this chapter we will describe how to properly setup and implement batches.
+
+=== Main Challenges
 
 At a first glimpse, implementing batches is much like implementing a backend for client processing.
 There are, however, some points at which batches have to be implemented totally different. This is especially true if large data volumes are to be processed.
 
 The most important points are:
 
-* Transaction handling:
+==== Transaction handling:
 
 For processing request made by clients there is usually one transaction for each request. If anything goes wrong, the transaction is rolled back and all changes are reverted.
 
@@ -111,7 +117,7 @@ A naive approach for batches would be to execute a whole batch in one single tra
 
 So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in <<chunk-processing>>.
 
-* Restarts:
+==== Restarts:
 
 In client processing mode, when an exception occurs, the transaction is rolled back and there is no need to worry about data inconsistencies.
 
@@ -121,7 +127,7 @@ Even if a batch was perfectly reliable, there might be errors that are not under
 
 The section on <<restarts>> describes how to design a batch that is restartable. What's important is that a programmer has to invest some time upfront for a batch to be able restart after aborts.
 
-* Exception handling:
+==== Exception handling:
 
 The problem with exception handling is that e.g. a single record can cause a whole batch to fail and all records will remain unprocessed. In contrast to this, in client processing mode when processing fails this usually affects only one user.
 
@@ -137,7 +143,7 @@ The section on <<exception-handling>> explains skipping and retrying in more det
 
 Note that exceptions are another reason why you should not execution a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
 
-* Performance:
+==== Performance:
 
 In client processing mode, optimizing throughput (and response times) is an important topic as well, of course.
 
@@ -251,7 +257,7 @@ Tasklets are the alternative to chunk processing. They have to implement the int
 
 +public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception;+
 
-This method might be called several times. Every call is exeuted inside a new transaction automatically. If processing is not finished yet and the execute method sould be called once more, just RepeatStatus.CONTINUABLE as return value and RepeatStatus.FINISHED otherwise.
+This method might be called several times. Every call is exeuted inside a new transaction automatically. If processing is not finished yet and the execute method should be called once more, just use RepeatStatus.CONTINUABLE as return value and RepeatStatus.FINISHED otherwise.
 
 The StepContribution parameter can be used to set how many items have been processed manually (which is done automatically using chunk processing), there is, however, usually no need to do so.
 
@@ -265,7 +271,7 @@ Note that tasklets serve as the basis for chunk processing internally. For chunk
 
 That is the reason why a StepContribution and a ChunkContext are passed to tasklets as parameters, even though they are more useful in chunk processing. Moreover this is also the reason why you have to use the tasklet element in the XML even though you want to specify a step that uses chunk processing (see <<example-batch>>).
 
-In the chapter on <<chunk-processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. 
+In the chapter on <<chunk-processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction. 
 
 === Parameters
 
@@ -274,7 +280,7 @@ In the chapter on <<chunk-processing>> we already mentioned the advantages of ch
 
 As already mentioned, in chunk processing you can configure a step so that items are skipped or retried when certain exceptions occur.
 
-If reties are exhauted (per default, there is no retry) and the exception that occured cannot be skipped (per default, no exception can be skipped), the batch will fail (i.e. stop executing).
+If reties are exhausted (per default, there is no retry) and the exception that occurred cannot be skipped (per default, no exception can be skipped), the batch will fail (i.e. stop executing).
 
 In tasklet based processing this cannot be done, the only chance is to implement the needed logic yourself.
 
@@ -284,39 +290,71 @@ Before skipping items you should think about what to do if a skip occurs. If a s
 
 Implement the SkipListener interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occured in ItemReader's there is no information available about the item that was skipped (as it has not been read jet) which is why there should be as little processing logic as possible in an ItemReader. It might also be a reson why you might want to forbid  to skip exceptions that might occur in readers.
 
-Do not try to catch skipped exceptions and write something into the database in a new transaction (e.g. a notification) instead of using a SkipListener, bacause a skipped item might be processed several times before actually being skipeed (see <<chunk-processing>>).
+Do not try to catch skipped exceptions and write something into the database in a new transaction (e.g. a notification) instead of using a SkipListener, bacause a skipped item might be processed more than once before actually being skipped (for example, if a skippable exception is thrown during a call of an ItemWriter, Spring Batch does not know which item of the current chunk actually caused the exception and therefore has to retry each item separately in order to know which item actually caused the exception).
 
+Skippable exception classes can be specified as shown below:
 
-
-Not skip everything
-
-      <chunk ... skip-limit="">
+      <chunk ... skip-limit="10">
          <skippable-exception-classes>
             <include class="..."/>
+            <include class="..."/>
+            ...
          </skippable-exception-classes>
       </chunk>
 
+The attribute skip-limit can be used to set how many items should be skipped at most. It is useful to avoid situations where very many items are skipped but the batch still completes successfully and no one notices this situation.
+
+Skippable exception classes are specified by their fully qualified name (e.g. java.lang.Exception), each of such class set in it's own include element as shown above. Subclasses of such classes are also skipped.
+
+To programmatically decide weather to skip an exception or not, you can set a skip policy as shown below:
+
 <batch:chunk ... skip-policy="mySkipPolicy">
 
-SkipPolicy
+The skip policy (here mySkipPolicy) has to be a bean that implements the interface SkipPolicy with the following method:
 
 boolean shouldSkip(java.lang.Throwable t,
                    int skipCount)
             throws SkipLimitExceededException
 
+To skip the exception and continue processing, just return true and otherwise false.
+
+The parameter skipCount can be used for a skip limit. A SkipLimitExceededException should be thrown if there should be thrown if there should be no more skips. Note that this method is sometimes called with a skipCount less than zero to test if an exception is skippable in general.
+
+When a SkipPolicy is set, the attribute skip-limit and element skippable-exception-classes are ignored.
+
 You could of course skip every exception (using java.lang.Exception as skippable exception class). This is, however, not a good practise as it might easily result in an error in the code that is ignored as the batch still completes successfully and everything seems to be fine. Instead, you should think about what kind of exceptions might actually occur, what to do if they occur and if it is OK to skip them. If an unexpected exception occurs, it is usually better to fail the batch execution and analyse the cause of the exeception before restarting the batch.
 
 Exceptions that can occur in ItemWriter's that write something to file should not be skipped unless the ItemWriter can properly deal with that. Otherwise there might be data written out even though the according item is skipped, because operations in the file systems are not transactional.
 
+Another situation where skips can be problematic is when calls to external interfaces are being made and these calls change something "on the other side", as these calls are usually not transactional. So be careful using skips here, too.
+
 ==== Retrying
 
-      <chunk ...>
+For some types of exceptions, processing should be retried independently of weather the exception can be skipped or would otherwise fail the batch execution.
+
+For example, if there was a database timeout, this might be because there were too many request at the time the item was processed. And it is not unlikely that retrying to successfully complete the chunk would succeed.
+
+There are, of course, also exceptions where retrying does not make much sense. E.g. exceptions caused by the business logic should be deterministic and therefore retrying does not make much sense in this case.
+
+Nevertheless, retrying every exception results in longer runtime but should in general be considered OK if you do not know which exceptions might occur or do not have the time to think about it.
+
+Retryable exception classes can be set similarly to setting skippable exception classes:
+
+      <chunk ... retry-limit="3">
          <retryable-exception-classes>
             <include class="..."/>
+            <include class="..."/>
+            ...
          </retryable-exception-classes>
       </chunk>
 
-RetryPolicy
+The retry-limit attribute specifies how many times one individual item can be retried, as long as the exception thrown is "retryable".
+
+As with skippable exception classes, retryable exception classes are set in include elements and their subclasses are retried, too.
+
+To programmatically decide, weather to retry an exception or not, you can use a RetryPolicy, which is not covered in more detail here.
+
+Note that even if no retry is configured, an item might nevertheless be processed more than once. This is because if a skippable exception occurs in a chunk, all items of the chunk that did not cause the exception have to reprocessed, which is done in a separate transaction for every item, as the transaction in which these items were processed in the first place was rolled back. And even if the exception is not skippable, there is no guarantee that Spring Batch will not attempt to reprocess each item separately.
 
 === Listeners
 
