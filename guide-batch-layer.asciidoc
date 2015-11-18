@@ -241,13 +241,29 @@ The method returns all items that need to be processed or null if there are no m
 
 If an exception occurs during read, Spring Batch cannot tell with item caused the exception (as it has not been read jet). That is why a reader should contain as little processing logic as possible, minimizing the potential for failures.
 
+===== Caching
+
 Per default, all items read by an ItemReader are cached by Spring Batch. This is because when a skippable exception occurs during processing of a chunk, all items (or at least those, that did not cause the exception) have to be reprocessed.
 
-This is useful, because if a reader saves it current state in member variables (e.g. the current position within a file) or uses some sort of cursor, these will be updated already and the next call of the read method would deliver the next items already and not those that have to be reprocessed.
+This is useful, because if a reader saves it current state in member variables (e.g. the current position within a list of items) or uses some sort of cursor, these will be updated already and the next call of the read method would deliver the next items already and not those that have to be reprocessed.
 
 However this also means that when the items read by an ItemReader are entities, these might be detached, because these might have been read in a different transaction. In some standard implementations Spring Batch even manually detaches entities in ItemReaders.
 
-In case these entities are to be modified ...
+In case these entities are to be modified it is a good practice that the ItemReader only reads IDs and the ItemProcessor loads the entities for these IDs to avoid the problem. If entities are not to be modified, you should detach them to avoid problems when someone changes your code and tries to modify the entities, which sometimes works and sometimes not.
+
+===== Reading from Transactional Queues
+
+In case the reader reads from a transactional queue (e.g using JMS), you must not use caching, because then an item might get processed twice: Once from cache and once from queue to where it has been returned after the rollback. To archive this, set reader-transactional-queue="true" in the chunk element in the step definition.
+
+===== Reading from the Database
+
+When selecting data from a database, there is usually some sort of cursor used. One challenge is to make this cursor not participate in the chunk's transaction, because it would be closed after the first chunk.
+
+We will show how to use JDBC based cursors for ItemReaders in later releases of this documentation.
+
+For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports paging, where one can specify the start and end position of the items to be returned from the overall result set. Just use the setFirstResult and setMaxResults methods on a Query object. Note that paging requires the overall result set to be sorted in an unambiguous order (e.g. to be sorted by their primary key) to work reliably.
+
+
 
 (a query that lives beyond the chunk's transaction boundaries, caching, detached entities, restoring state after restart, no business logic ...)
 
