@@ -109,7 +109,7 @@ There are, however, some points at which batches have to be implemented totally 
 
 The most important points are:
 
-==== Transaction handling:
+==== Transaction handling
 
 For processing request made by clients there is usually one transaction for each request. If anything goes wrong, the transaction is rolled back and all changes are reverted.
 
@@ -117,7 +117,7 @@ A naive approach for batches would be to execute a whole batch in one single tra
 
 So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in <<chunk-processing>>.
 
-==== Restarts:
+==== Restarts
 
 In client processing mode, when an exception occurs, the transaction is rolled back and there is no need to worry about data inconsistencies.
 
@@ -127,7 +127,7 @@ Even if a batch was perfectly reliable, there might be errors that are not under
 
 The section on <<restarts>> describes how to design a batch that is restartable. What's important is that a programmer has to invest some time upfront for a batch to be able restart after aborts.
 
-==== Exception handling:
+==== Exception handling
 
 The problem with exception handling is that e.g. a single record can cause a whole batch to fail and all records will remain unprocessed. In contrast to this, in client processing mode when processing fails this usually affects only one user.
 
@@ -143,7 +143,7 @@ The section on <<exception-handling>> explains skipping and retrying in more det
 
 Note that exceptions are another reason why you should not execution a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
 
-==== Performance:
+==== Performance
 
 In client processing mode, optimizing throughput (and response times) is an important topic as well, of course.
 
@@ -231,11 +231,28 @@ Nevertheless, there are sometimes situations where you cannot further "divide" i
 
 ==== ItemReader
 
+A reader has to implement the ItemReader interface, which has the following method:
+
+    T read() throws java.lang.Exception
+
+T is a type parameter of the ItemReader interface to be replaced with the type of items to be read.
+
+The method returns all items that need to be processed or null if there are no more items.
+
+If an exception occurs during read, Spring Batch cannot tell with item caused the exception (as it has not been read jet). That is why a reader should contain as little processing logic as possible, minimizing the potential for failures.
+
+Per default, all items read by an ItemReader are cached by Spring Batch. This is because when a skippable exception occurs during processing of a chunk, all items (or at least those, that did not cause the exception) have to be reprocessed.
+
+This is useful, because if a reader saves it current state in member variables (e.g. the current position within a file) or uses some sort of cursor, these will be updated already and the next call of the read method would deliver the next items already and not those that have to be reprocessed.
+
+However this also means that when the items read by an ItemReader are entities, these might be detached, because these might have been read in a different transaction. In some standard implementations Spring Batch even manually detaches entities in ItemReaders.
+
+In case these entities are to be modified ...
+
 (a query that lives beyond the chunk's transaction boundaries, caching, detached entities, restoring state after restart, no business logic ...)
 
 standard implementations: JpaPagingItemReader, JdbcCursorItemReader, FlatFileItemWriter
 
-===== Reading from Queues
 
 ==== ItemProcessor
 
@@ -246,6 +263,7 @@ standard implementations: JpaPagingItemReader, JdbcCursorItemReader, FlatFileIte
 standard implementations: FlatFileItemWriter,
 persist/update entities directly
 
+[[save-restore-state]]
 ==== Saving and restoring State
 
 (ItemStream, ExecutionContext)
