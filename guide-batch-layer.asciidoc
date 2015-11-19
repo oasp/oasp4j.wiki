@@ -261,20 +261,29 @@ When selecting data from a database, there is usually some sort of cursor used. 
 
 We will show how to use JDBC based cursors for ItemReaders in later releases of this documentation.
 
-For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports paging, where one can specify the start and end position of the items to be returned from the overall result set. Just use the setFirstResult and setMaxResults methods on a Query object. Note that paging requires the overall result set to be sorted in an unambiguous order (e.g. to be sorted by their primary key) to work reliably.
+For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports paging, where one can specify the start and end position of the items to be returned from the overall result set. Just use the setFirstResult(int) and setMaxResults(int) methods on a Query object. Note that paging requires the overall result set to be sorted in an unambiguous order (e.g. sorted by their primary key) to work reliably.
 
-...
+ItemReader's using paging should inherit from the AbstractPagingItemReader, which already provides most of the needed functionality. It manages the internal state, i.e. the current 'page' of the result set, which can be correctly restored after a restart (when using an unambiguous order for the result set).
 
-AbstractPagingItemReader: method implementation (DAO call) + parameters
+Classes inheriting from AbstractPagingItemReader must implement two methods. 
 
-Do not use when order can change during batch step, e.g. online operations or new records created -> mark entities processed instead
+The method doReadPage() performs the actual read of one read. Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query here, but call a DAO, which itself executes the query (using paging). AbstractPagingItemReader provides methods for finding out the current position: use getPage() * getPageSize() for the first item to be returned and getPageSize() for the (max.) result size. These values should be passed to the DAO as parameters.
 
-most standard implementations not suitable because they would break the layering concept
+The second method is doJumpToPage(int), which usually only requires an empty implementation.
 
-FlatFileItemWriter
+Furthermore, you need to set the property pageSize, which specifies how many items should be read at once. A page size that is as big as the commit interval usually results in the best performance.
 
-if standard readers not suitable: <<save-restore-state>>
+The approach of using paging for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
 
+A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option. The query query should be rewritten then so that only unprocessed items are read (and setMaxResults(int) for reading all items to be processed in the current chunk, but not more).
+
+Note that most of the standard implementations provided by Spring Batch are not suitable to be used by applications built based on OASP, as these mostly require direct access to an EntityManager or a JDBC connection for example. As mentioned already, these objects should only be used in the persistence layer.
+
+===== Reading from Files
+
+For reading simply structured files, in which every line corresponds to an item to be processed by the batch, the FlatFileItemReader can be used. It requires two properties to be set: The first one the LineMapper (property lineMapper), which is used to convert a line (i.e. a String) to an item. It is a very simple interface which will not be discussed in more detail here. The second one is the resource, which is actually the file to be read. When set in the XML, it is sufficient to specify the path. The FlatFileItemReader can restore it's state after restarts.
+
+In case the standard implementations introduces here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state, which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
 
 ==== ItemProcessor
 
@@ -289,6 +298,8 @@ persist/update entities directly
 ==== Saving and restoring State
 
 (ItemStream, ExecutionContext)
+
+restart at beginning: will not work
 
 [[tasklet]]
 === Tasket-based Processing
