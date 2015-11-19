@@ -263,11 +263,17 @@ We will show how to use JDBC based cursors for ItemReaders in later releases of 
 
 For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports paging, where one can specify the start and end position of the items to be returned from the overall result set. Just use the setFirstResult and setMaxResults methods on a Query object. Note that paging requires the overall result set to be sorted in an unambiguous order (e.g. to be sorted by their primary key) to work reliably.
 
+...
 
+AbstractPagingItemReader: method implementation (DAO call) + parameters
 
-(a query that lives beyond the chunk's transaction boundaries, caching, detached entities, restoring state after restart, no business logic ...)
+Do not use when order can change during batch step, e.g. online operations or new records created -> mark entities processed instead
 
-standard implementations: JpaPagingItemReader, JdbcCursorItemReader, FlatFileItemWriter
+most standard implementations not suitable because they would break the layering concept
+
+FlatFileItemWriter
+
+if standard readers not suitable: <<save-restore-state>>
 
 
 ==== ItemProcessor
