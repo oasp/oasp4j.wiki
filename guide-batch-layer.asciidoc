@@ -227,13 +227,13 @@ Also note that items should not be too "big". For example, instead of processing
 
 However, you would not have those advantages any more. For instance, you would not have short running transaction, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception.
 
-Nevertheless, there are sometimes situations where you cannot further "divide" items, e.g. when these are needed for one single call to an external system (e.g. for creating a PDF of all bills within a certain month). In this case you should do as much of the processing as possible on the basis of "small" items and then add an extra step to do what cannot be done based on these "small" items.
+Nevertheless, there are sometimes situations where you cannot further "divide" items, e.g. when these are needed for one single call to an external system (e.g. for creating a PDF of all bills within a certain month, if PDFs are created by an external system). In this case you should do as much of the processing as possible on the basis of "small" items and then add an extra step to do what cannot be done based on these "small" items.
 
 ==== ItemReader
 
 A reader has to implement the ItemReader interface, which has the following method:
 
-    T read() throws java.lang.Exception
+    public T read() throws Exception
 
 T is a type parameter of the ItemReader interface to be replaced with the type of items to be read.
 
@@ -267,7 +267,7 @@ ItemReader's using paging should inherit from the AbstractPagingItemReader, whic
 
 Classes inheriting from AbstractPagingItemReader must implement two methods. 
 
-The method doReadPage() performs the actual read of one read. Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query here, but call a DAO, which itself executes the query (using paging). AbstractPagingItemReader provides methods for finding out the current position: use getPage() * getPageSize() for the first item to be returned and getPageSize() for the (max.) result size. These values should be passed to the DAO as parameters.
+The method doReadPage() performs the actual read of one item. Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query here, but call a DAO, which itself executes the query (using paging). AbstractPagingItemReader provides methods for finding out the current position: use getPage() * getPageSize() for the first item to be returned and getPageSize() for the (max.) result size. These values should be passed to the DAO as parameters.
 
 The second method is doJumpToPage(int), which usually only requires an empty implementation.
 
@@ -286,6 +286,20 @@ For reading simply structured files, in which every line corresponds to an item 
 In case the standard implementations introduces here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state, which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
 
 ==== ItemProcessor
+
+A processor must implement the ItemProcessor interface, which has the following method:
+
+    public O process(I item) throws Exception
+
+As you can see, there are two type parameters involved: one for the type of items received from the ItemReader and one for the type of items passed to the ItemWriter. These can be the same.
+
+If an item has been selected by the ItemReader, but there is no need to further process this item (i.e. it should not be passed to the ItemWriter), the ItemProcessor can return null instead of an item.
+
+Strictly interpreting chunk processing, the ItemProcessor should not modify anything but should only give instructions to the ItemWriter how to do modifications. For entities however this is not really practical and as it requires not special logic in case of rollbacks/restarts (as all modifications are transactional), it is usually OK.
+
+In contrast to this, performing accesses to files or calling external systems should only be done in ItemReader's/ItemWriter's and the code needed for properly handling failures (restarts for example) should be encapsulated there.
+
+It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <<save-restore-state>> on how to save and restore the state for restarts.
 
 ==== ItemWriter
 
