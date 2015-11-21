@@ -281,7 +281,9 @@ Note that most of the standard implementations provided by Spring Batch are not 
 
 ===== Reading from Files
 
-For reading simply structured files, in which every line corresponds to an item to be processed by the batch, the FlatFileItemReader can be used. It requires two properties to be set: The first one the LineMapper (property lineMapper), which is used to convert a line (i.e. a String) to an item. It is a very simple interface which will not be discussed in more detail here. The second one is the resource, which is actually the file to be read. When set in the XML, it is sufficient to specify the path with a "file:" in front of it if it is a normal file from the file system. In addition to that, the property linesToSkip can be set to skip headers for example. The FlatFileItemReader can restore it's state after restarts.
+For reading simply structured files, e.g. for those in which every line corresponds to an item to be processed by the batch, the FlatFileItemReader can be used. It requires two properties to be set: The first one the LineMapper (property lineMapper), which is used to convert a line (i.e. a String) to an item. It is a very simple interface which will not be discussed in more detail here. The second one is the resource, which is actually the file to be read. When set in the XML, it is sufficient to specify the path with a "file:" in front of it if it is a normal file from the file system. 
+
+In addition to that, the property linesToSkip (integer) can be set to skip headers for example. For reading more than one line before for creating an item a RecordSeparatorPolicy can be used, which will not be discussed in more detail here, too. Per default, all lines starting with a '#' will be considered to be a comment, which can be changed by changing the comment property (string array). The encoding property can be used to set the encoding. A FlatFileItemReader can restore it's state after restarts.
 
 In case the standard implementations introduces here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state, which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
 
@@ -315,7 +317,7 @@ Note that is method might also be called more than once for one item (see the se
 
 At the end of the write method, there should always be a flush.
 
-When writing to files, this should be obvious, because when a chunks completes, it is expected that all changes are already made in case of restarts, which is not the case if these changes were only buffered but not jet written out.
+When writing to files, this should be obvious, because when a chunks completes, it is expected that all changes are already there in case of restarts, which is not true if these changes were only buffered but have not been written out.
 
 When modifying the database, the flush method on the EntityManager should be called, too (via a DAO), because otherwise there might be changes not written out jet and therefore constraints not jet checked. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped.
 
@@ -323,11 +325,17 @@ When modifying the database, the flush method on the EntityManager should be cal
 
 All changes made which are transactional can be conducted directly, there is no special logic needed for restarts, because these changes are applied if and only if the chunk succeeds.
 
-See <<save-restore-state>> in case the ItemWriter has some internal state.
-
 ===== Writing to Files
 
-(flush in the write method, as exception occurring at commit are considered critical)
+For writing simply structured files, the FlatFileItemWriter can be used. Similar to the FlatFileItemReader it requires the resource (i.e. the file) and a LineAggregator (property lineAggregator; instead of the lineMapper) to be set.
+
+There are various properties that can be used of which we will only present the most important ones here. As with the FlatFileItemReader, the encoding property is used to set the encoding. A FlatFileHeaderCallback (property headerCallback) can be used to write a header.
+
+The FlatFileItemWriter can restore it's state correctly after restarts. In case the files contains too many line (written out in chunks that did not complete successfully), these lines are removed before continuing execution.
+
+Attention should be paid to the property transactional. If it is set to true, which is the default, ...
+
+Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <<save-restore-state>> on how to make your implementation restartable (restart by restoring the internal state).
 
 standard implementations: FlatFileItemWriter,
 persist/update entities directly
@@ -350,7 +358,7 @@ This method might be called several times. Every call is exeuted inside a new tr
 
 The StepContribution parameter can be used to set how many items have been processed manually (which is done automatically using chunk processing), there is, however, usually no need to do so.
 
-The ChunkContext is similar to the ExecutionContext, but is only used within one chunk. If there is a retry in chunk processing, the same context should be used (with the same state that this context had when the exception occured). You usually do not use this context directly, but only the objects that it references.
+The ChunkContext is similar to the ExecutionContext, but is only used within one chunk. If there is a retry in chunk processing, the same context should be used (with the same state that this context had when the exception occurred). You usually do not use this context directly, but only the objects that it references.
 
 For accessing the ExecutionContext from a tasklet, you have to do the following calls:
 
