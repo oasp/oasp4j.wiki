@@ -217,11 +217,11 @@ The size of a chunk is also called commit intervall. Careful when choosing a lar
 The most important advantages of chunk processing are:
 
 * short running transactions
-* transaction timeouts that do not have to be adapted for larger amounts of data that needs to be processed (as there is one transaction for a fixed number of items)
+* transaction timeouts that do not have to be adapted for larger amounts of data that needs to be processed (as there is always one transaction for a fixed number of items)
 * an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see <<exception-handling>>)
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
-Note that you could actually achieve similar using <<tasklet>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config>>).
+Note that you could actually achieve similar results using <<tasklet>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config>>).
 
 Also note that items should not be too "big". For example, instead of processing each individual bill, one could consider all bills within one month or all bills payed with a certain payment method as an item.
 
@@ -246,17 +246,17 @@ If an exception occurs during read, Spring Batch cannot tell with item caused th
 
 ===== Caching
 
-Per default, all items read by an ItemReader are cached by Spring Batch. This is because when a skippable exception occurs during processing of a chunk, all items (or at least those, that did not cause the exception) have to be reprocessed.
+Per default, all items read by an ItemReader are cached by Spring Batch. This is useful because when a skippable exception occurs during processing of a chunk, all items (or at least those, that did not cause the exception) have to be reprocessed. These items are not read twice but taken from the cache then.
 
-This is useful, because if a reader saves it current state in member variables (e.g. the current position within a list of items) or uses some sort of cursor, these will be updated already and the next call of the read method would deliver the next items already and not those that have to be reprocessed.
+This is often necessary, because if a reader saves it current state in member variables (e.g. the current position within a list of items) or uses some sort of cursor, these will be updated already and the next calls of the read method would deliver the next items already and not those that have to be reprocessed.
 
 However this also means that when the items read by an ItemReader are entities, these might be detached, because these might have been read in a different transaction. In some standard implementations Spring Batch even manually detaches entities in ItemReaders.
 
-In case these entities are to be modified it is a good practice that the ItemReader only reads IDs and the ItemProcessor loads the entities for these IDs to avoid the problem. If entities are not to be modified, you should detach them to avoid problems when someone changes your code and tries to modify the entities, which sometimes works and sometimes not.
+In case these entities are to be modified it is a good practice that the ItemReader only reads IDs and the ItemProcessor loads the entities for these IDs to avoid the problem. If entities are not to be modified, you should detach them to avoid problems when someone changes your code and tries to modify the entities, which will sometimes work and sometimes not.
 
 ===== Reading from Transactional Queues
 
-In case the reader reads from a transactional queue (e.g using JMS), you must not use caching, because then an item might get processed twice: Once from cache and once from queue to where it has been returned after the rollback. To archive this, set reader-transactional-queue="true" in the chunk element in the step definition.
+In case the reader reads from a transactional queue (e.g. using JMS), you must not use caching, because then an item might get processed twice: Once from cache and once from queue to where it has been returned after the rollback. To archive this, set reader-transactional-queue="true" in the chunk element in the step definition.
 
 ===== Reading from the Database
 
@@ -270,7 +270,7 @@ ItemReader's using pagination should inherit from the AbstractPagingItemReader, 
 
 Classes inheriting from AbstractPagingItemReader must implement two methods. 
 
-The method doReadPage() performs the actual read of one item. Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query here, but call a DAO, which itself executes the query (using pagination). AbstractPagingItemReader provides methods for finding out the current position: use getPage() for the current page and getPageSize() for the (max.) page size. These values should be passed to the DAO as parameters. Note that the AbstractPagingItemReader starts counting pages from zero, whereas the PagingationTO used for pagination starts counting from one, which is why you always have to increment the page number by one.
+The method doReadPage() performs the actual read of a page. Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query here, but call a DAO, which itself executes the query (using pagination). AbstractPagingItemReader provides methods for finding out the current position: use getPage() for the current page and getPageSize() for the (max.) page size. These values should be passed to the DAO as parameters. Note that the AbstractPagingItemReader starts counting pages from zero, whereas the PagingationTO used for pagination starts counting from one, which is why you always have to increment the page number by one.
 
 The second method is doJumpToPage(int), which usually only requires an empty implementation.
 
@@ -288,9 +288,7 @@ For reading simply structured files, e.g. for those in which every line correspo
 
 In addition to that, the property linesToSkip (integer) can be set to skip headers for example. For reading more than one line before for creating an item a RecordSeparatorPolicy can be used, which will not be discussed in more detail here, too. Per default, all lines starting with a '#' will be considered to be a comment, which can be changed by changing the comment property (string array). The encoding property can be used to set the encoding. A FlatFileItemReader can restore it's state after restarts.
 
-In case the standard implementations introduces here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state, which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
-
-Do not forget to implement use cases instead of implementing everything directly in the ItemReader if the processing logic gets more complex.
+In case the standard implementations introduced here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state (usually stored in member variables), which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
 
 ==== ItemProcessor
 
@@ -305,11 +303,13 @@ As you can see, there are two type parameters involved: one for the type of item
 
 If an item has been selected by the ItemReader, but there is no need to further process this item (i.e. it should not be passed to the ItemWriter), the ItemProcessor can return null instead of an item.
 
-Strictly interpreting chunk processing, the ItemProcessor should not modify anything but should only give instructions to the ItemWriter how to do modifications. For entities however this is not really practical and as it requires no special logic in case of rollbacks/restarts (as all modifications are transactional), it is usually OK.
+Strictly interpreting chunk processing, the ItemProcessor should not modify anything but should only give instructions to the ItemWriter how to do modifications. For entities however this is not really practical and as it requires no special logic in case of rollbacks/restarts (as all modifications are transactional), it is usually OK to modify them directly.
 
 In contrast to this, performing accesses to files or calling external systems should only be done in ItemReader's/ItemWriter's and the code needed for properly handling failures (restarts for example) should be encapsulated there.
 
 It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <<save-restore-state>> on how to save and restore the state for restarts.
+
+Do not forget to implement use cases instead of implementing everything directly in the ItemProcessor if the processing logic gets more complex.
 
 ==== ItemWriter
 
@@ -320,7 +320,7 @@ A writer has to implement the ItemWriter interface, which has the following meth
 public void write(List<? extends T> items) Exception;
 ----
 
-This method is called once at the end of each chunk with a list of all (processed) items. As already mentioned, it is not called once for every item, because it is often more efficient doing 'bulk writes', e.g. when writing to files. 
+This method is called at the end of each chunk with a list of all (processed) items. As already mentioned, it is not called once for every item, because it is often more efficient doing 'bulk writes', e.g. when writing to files. 
 
 Note that is method might also be called more than once for one item (see the section on ItemReader's why).
 
@@ -328,7 +328,7 @@ At the end of the write method, there should always be a flush.
 
 When writing to files, this should be obvious, because when a chunks completes, it is expected that all changes are already there in case of restarts, which is not true if these changes were only buffered but have not been written out.
 
-When modifying the database, the flush method on the EntityManager should be called, too (via a DAO), because otherwise there might be changes not written out jet and therefore constraints not jet checked. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped.
+When modifying the database, the flush method on the EntityManager should be called, too (via a DAO), because otherwise there might be changes not written out jet and therefore constraints were not checked jet. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped.
 
 ===== Writing to Database or Transactional Queues
 
@@ -347,7 +347,7 @@ Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some 
 [[save-restore-state]]
 ==== Saving and Restoring State
 
-For saving and restoring (in case of restarts) state, e.g. values of member variables, the ItemStream interface should be implemented by the ItemReader/ItemProcessor/ItemWriter, which has the following methods:
+For saving and restoring (in case of restarts) state, e.g. saving and restoring values of member variables, the ItemStream interface should be implemented by the ItemReader/ItemProcessor/ItemWriter, which has the following methods:
 
 [source,java]
 ----
@@ -356,13 +356,13 @@ public void update(ExecutionContext executionContext) throws ItemStreamException
 public void close() throws ItemStreamException;
 ----
 
-The open method is always called before the actual processing starts for the current step and can be used to restore state when restarting, e.g. restore member variable values. 
+The open method is always called before the actual processing starts for the current step and can be used to restore state when restarting. 
 
 The ExecutionContext passed in as parameter is basically a map to be used to retrieve values set before the failure. The method containsKey(String) can be used to check if a value for a given key is set. If it is not set, this might be because the current batch execution is no restart or no value has been set before the failure.
 
-There are several getter methods for actually retrieving a value for a given key: get(String) for objects, getInt(String), getLong(String), getDouble(String) and getString(String). These values will be the same as after the subsequent call to the update method after the last chunk that completed successfully. Note that if you update the ExecutionContext outside of the update method (e.g. in the read method of an ItemReader), it might contain values set in chunks that did not finish successfully after restarts, which is why you should not do that.
+There are several getter methods for actually retrieving a value for a given key: get(String) for objects (must be serializable), getInt(String), getLong(String), getDouble(String) and getString(String). These values will be the same as after the subsequent call to the update method after the last chunk completed successfully. Note that if you update the ExecutionContext outside of the update method (e.g. in the read method of an ItemReader), it might contain values set in chunks that did not finish successfully after restarts, which is why you should not do that.
 
-So the update method is the right place to update the current state (e.g. the values of member variables). It is called after each chunk (and before and after each step).
+So the update method is the right place to update the current state. It is called after each chunk (and before and after each step).
 
 For setting values, there are several put methods: put(String, Object), putInt(String, int), putLong(String, long), putDouble(String, double) and putString(String, String). You can choose keys (String) freely as long as these are unique within the current step.
 
