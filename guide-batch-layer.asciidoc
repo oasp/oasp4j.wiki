@@ -424,7 +424,7 @@ Skippable exception classes can be specified as shown below:
          </skippable-exception-classes>
       </chunk>
 
-The attribute skip-limit can be used to set how many items should be skipped at most. It is useful to avoid situations where very many items are skipped but the batch still completes successfully and no one notices this situation.
+The attribute skip-limit, which has to be set in case there is any skippable exception class configured, is used to set how many items should be skipped at most. It is useful to avoid situations where very many items are skipped but the batch still completes successfully and no one notices this situation.
 
 Skippable exception classes are specified by their fully qualified name (e.g. java.lang.Exception), each of such class set in it's own include element as shown above. Subclasses of such classes are also skipped.
 
@@ -481,8 +481,56 @@ Note that even if no retry is configured, an item might nevertheless be processe
 [[listeners]]
 === Listeners
 
-(exceptions often ignored ...)
-(listener for sending messages for skipped items)
+Spring Batch provides various listeners for various events to be notified about.
+
+For every listener there is an interface which can either be implemented by an ItemReader, ItemProcessor, ItemWriter or Tasklet or by a separate listener class, which can be registered for a step like this:
+
+    <tasklet>
+        <chunk .../>
+        <listeners merge="true">
+            <listener class="..."/>
+            <listener class="..."/>
+            ....
+        </listeners>
+    </tasklet>
+
+Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in <<config>> will not be active any more.
+
+The most commonly use listener is probably the StepExecutionListener, which has methods that are called before and after the execution of the step. It can be utilized e.g. for opening and closing files.
+
+The following example shows how to use the listener:
+
+[source,java]
+----
+public class MyListener implements StepExecutionListener {
+
+	public void beforeStep(StepExecution stepExecution) {
+		// take actions before processing of the step starts
+	}
+
+	public ExitStatus afterStep(StepExecution stepExecution) {
+		try {
+			// take actions after processing is finished
+		} catch (Exception e) {
+			stepExecution.addFailureException(e);
+			stepExecution.setStatus(BatchStatus.FAILED);
+			return ExitStatus.FAILED.addExitDescription(e);
+		}
+		return null;
+	}
+
+}
+----
+
+In the afterStep(StepExecution) method, you can check the outcome of the batch execution (completed, failed, stopped etc.) checking the ExitStatus, which can be accessed via StepExecution#getExitStatus(). You can even modify the ExitStatus by returning a new ExitStatus, which is something we will not discuss in further detail here. If you do not want to modify the ExitStatus, just return null.
+
+Throwing an exception in this method has no effect. If you want to fail the whole batch in case an exception occurs, you have to do an exception handling as shown above. This does not apply to the beforeStep method.
+
+For other types of listeners (among others the SkipListener mentioned already) see http://docs.spring.io/spring-batch/reference/html/configureStep.html#interceptingStepExecution[Spring Batch Reference Documentation - 5. Configuring a Step - Intercepting Step Execution].
+
+Note that exception handling for listeners is often a problem, because exceptions are mostly ignored, which is not always documented very well. If an important part of a batch is implemented in listener methods, you should always test what happens when exceptions occur.
+
+If you want an exception to fail the whole batch, you can always wrap it in an FatalStepExecutionException, which will stop the execution.
 
 [[performance]]
 === Performance Tuning
