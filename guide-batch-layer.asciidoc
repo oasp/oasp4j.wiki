@@ -261,21 +261,21 @@ When selecting data from a database, there is usually some sort of cursor used. 
 
 We will show how to use JDBC based cursors for ItemReaders in later releases of this documentation.
 
-For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports paging, where one can specify the start and end position of the items to be returned from the overall result set. Just use the setFirstResult(int) and setMaxResults(int) methods on a Query object. Note that paging requires the overall result set to be sorted in an unambiguous order (e.g. sorted by their primary key) to work reliably.
+For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order (e.g. sorted by their primary key) to work reliably.
 
-ItemReader's using paging should inherit from the AbstractPagingItemReader, which already provides most of the needed functionality. It manages the internal state, i.e. the current 'page' of the result set, which can be correctly restored after a restart (when using an unambiguous order for the result set).
+ItemReader's using pagination should inherit from the AbstractPagingItemReader, which already provides most of the needed functionality. It manages the internal state, i.e. the current position, which can be correctly restored after a restart (when using an unambiguous order for the result set).
 
 Classes inheriting from AbstractPagingItemReader must implement two methods. 
 
-The method doReadPage() performs the actual read of one item. Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query here, but call a DAO, which itself executes the query (using paging). AbstractPagingItemReader provides methods for finding out the current position: use getPage() * getPageSize() for the first item to be returned and getPageSize() for the (max.) result size. These values should be passed to the DAO as parameters.
+The method doReadPage() performs the actual read of one item. Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query here, but call a DAO, which itself executes the query (using pagination). AbstractPagingItemReader provides methods for finding out the current position: use getPage() for the current page and getPageSize() for the (max.) page size. These values should be passed to the DAO as parameters. Note that the AbstractPagingItemReader starts counting pages from zero, whereas the PagingationTO used for pagination starts counting from one, which is why you always have to increment the page number by one.
 
 The second method is doJumpToPage(int), which usually only requires an empty implementation.
 
 Furthermore, you need to set the property pageSize, which specifies how many items should be read at once. A page size that is as big as the commit interval usually results in the best performance.
 
-The approach of using paging for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
+The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
 
-A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option. The query query should be rewritten then so that only unprocessed items are read (and setMaxResults(int) for reading all items to be processed in the current chunk, but not more).
+A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option. The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
 Note that most of the standard implementations provided by Spring Batch are not suitable to be used by applications built based on OASP, as these mostly require direct access to an EntityManager or a JDBC connection for example. As mentioned already, these objects should only be used in the persistence layer.
 
