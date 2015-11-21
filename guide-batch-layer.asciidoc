@@ -366,19 +366,13 @@ So the update method is the right place to update the current state (e.g. the va
 
 For setting values, there are several put methods: put(String, Object), putInt(String, int), putLong(String, long), putDouble(String, double) and putString(String, String). You can choose keys (String) freely as long as these are unique within the current step.
 
-Note that when a skip occurs, the update method is sometimes but not always called, so you should design your code in a way that it can deal with both situations...
+Note that when a skip occurs, the update method is sometimes but not always called, so you should design your code in a way that it can deal with both situations.
 
 The close method is usually not needed.
 
-To update the current stage
+Do not misuse the ItemStream interface for purposes other than storing/restoring state. For instance, do not use the update method for flushing, because you will not have the chance to properly handle failure (e.g. skipping). For opening or closing a file handle, you should rather use a StepExecutionListener as introduced in the section on <<listeners>>. The state can also be restored in the beforeStep(ExecutionListener) method (instead of the open method).
 
-restart: only consistent values if state updated in update method
-
-do not misuse (can restore state in beforeStep)
-
-restart at beginning: will not work
-
-skips, bsp. ItemReader
+Note that when a batch that always starts from scratch (i.e. the restartable attribute has been set to false for the batch job) is restarted, the ExecutionContext will not contain any state from the previous (failed) execution, so there is no use in storing the state in this case and usually no need to, of course, because the batch will start all over again.
 
 [[tasklet]]
 === Tasket-based Processing
@@ -484,6 +478,7 @@ To programmatically decide, weather to retry an exception or not, you can use a 
 
 Note that even if no retry is configured, an item might nevertheless be processed more than once. This is because if a skippable exception occurs in a chunk, all items of the chunk that did not cause the exception have to reprocessed, which is done in a separate transaction for every item, as the transaction in which these items were processed in the first place was rolled back. And even if the exception is not skippable, there is no guarantee that Spring Batch will not attempt to reprocess each item separately.
 
+[[listeners]]
 === Listeners
 
 (exceptions often ignored ...)
