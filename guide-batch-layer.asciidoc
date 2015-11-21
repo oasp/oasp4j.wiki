@@ -233,7 +233,7 @@ Nevertheless, there are sometimes situations where you cannot further "divide" i
 
 A reader has to implement the ItemReader interface, which has the following method:
 
-    public T read() throws Exception
+    public T read() throws Exception;
 
 T is a type parameter of the ItemReader interface to be replaced with the type of items to be read.
 
@@ -281,15 +281,17 @@ Note that most of the standard implementations provided by Spring Batch are not 
 
 ===== Reading from Files
 
-For reading simply structured files, in which every line corresponds to an item to be processed by the batch, the FlatFileItemReader can be used. It requires two properties to be set: The first one the LineMapper (property lineMapper), which is used to convert a line (i.e. a String) to an item. It is a very simple interface which will not be discussed in more detail here. The second one is the resource, which is actually the file to be read. When set in the XML, it is sufficient to specify the path with a "file:" in front of it if it is a normal file from the file system. The FlatFileItemReader can restore it's state after restarts.
+For reading simply structured files, in which every line corresponds to an item to be processed by the batch, the FlatFileItemReader can be used. It requires two properties to be set: The first one the LineMapper (property lineMapper), which is used to convert a line (i.e. a String) to an item. It is a very simple interface which will not be discussed in more detail here. The second one is the resource, which is actually the file to be read. When set in the XML, it is sufficient to specify the path with a "file:" in front of it if it is a normal file from the file system. In addition to that, the property linesToSkip can be set to skip headers for example. The FlatFileItemReader can restore it's state after restarts.
 
 In case the standard implementations introduces here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state, which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
+
+Do not forget to implement use cases instead of implementing everything directly in the ItemReader if the processing logic gets more complex.
 
 ==== ItemProcessor
 
 A processor must implement the ItemProcessor interface, which has the following method:
 
-    public O process(I item) throws Exception
+    public O process(I item) throws Exception;
 
 As you can see, there are two type parameters involved: one for the type of items received from the ItemReader and one for the type of items passed to the ItemWriter. These can be the same.
 
