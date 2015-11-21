@@ -305,7 +305,29 @@ It is usually a good practice to make ItemProcessor's stateless, as the process 
 
 ==== ItemWriter
 
-(flush in the write method, as exception occurring at commit are considered critical, actions for skipped items, ...)
+A writer has to implement the ItemWriter interface, which has the following method:
+
+    public void write(List<? extends T> items) Exception;
+
+This method is called once at the end of each chunk with a list of all (processed) items. As already mentioned, it is not called once for every item, because it is often more efficient doing 'bulk writes', e.g. when writing to files. 
+
+Note that is method might also be called more than once for one item (see the section on ItemReader's why).
+
+At the end of the write method, there should always be a flush.
+
+When writing to files, this should be obvious, because when a chunks completes, it is expected that all changes are already made in case of restarts, which is not the case if these changes were only buffered but not jet written out.
+
+When modifying the database, the flush method on the EntityManager should be called, too (via a DAO), because otherwise there might be changes not written out jet and therefore constraints not jet checked. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped.
+
+===== Writing to Database or Transactional Queues
+
+All changes made which are transactional can be conducted directly, there is no special logic needed for restarts, because these changes are applied if and only if the chunk succeeds.
+
+See <<save-restore-state>> in case the ItemWriter has some internal state.
+
+===== Writing to Files
+
+(flush in the write method, as exception occurring at commit are considered critical)
 
 standard implementations: FlatFileItemWriter,
 persist/update entities directly
