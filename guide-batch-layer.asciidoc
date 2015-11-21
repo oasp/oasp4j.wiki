@@ -183,7 +183,7 @@ It is not recommended to use additional own Meta-Data tables. Spring batch conta
 [[restarts]]
 === Restarts
 
-There are basically two ways how to restart a batch:
+There are basically two ways how to restart a batch after a (non skippable) failure:
 
 * Undo all changes and restart at the beginning.
 * Restore the state of that batch at the time the error occurred and continue processing.
@@ -232,9 +232,9 @@ Nevertheless, there are sometimes situations where you cannot further "divide" i
 ==== ItemReader
 
 A reader has to implement the ItemReader interface, which has the following method:
-
+----
     public T read() throws Exception;
-
+----
 T is a type parameter of the ItemReader interface to be replaced with the type of items to be read.
 
 The method returns all items that need to be processed or null if there are no more items.
@@ -333,19 +333,43 @@ There are various properties that can be used of which we will only present the 
 
 The FlatFileItemWriter can restore it's state correctly after restarts. In case the files contains too many line (written out in chunks that did not complete successfully), these lines are removed before continuing execution.
 
-Attention should be paid to the property transactional. If it is set to true, which is the default, ...
-
 Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <<save-restore-state>> on how to make your implementation restartable (restart by restoring the internal state).
 
-standard implementations: FlatFileItemWriter,
-persist/update entities directly
-
 [[save-restore-state]]
-==== Saving and restoring State
+==== Saving and Restoring State
 
-(ItemStream, ExecutionContext)
+For saving and restoring (in case of restarts) state, e.g. values of member variables, the ItemStream interface should be implemented by the ItemReader/ItemProcessor/ItemWriter, which has the following methods:
+
+[source,java]
+----
+public void open(ExecutionContext executionContext) throws ItemStreamException;
+public void update(ExecutionContext executionContext) throws ItemStreamException;
+public void close() throws ItemStreamException;
+----
+
+The open method is always called before the actual processing starts for the current step and can be used to restore state when restarting, e.g. restore member variable values. 
+
+The ExecutionContext passed in as parameter is basically a map to be used to retrieve values set before the failure. The method containsKey(String) can be used to check if a value for a given key is set. If it is not set, this might be because the current batch execution is no restart or no value has been set before the failure.
+
+There are several getter methods for actually retrieving a value for a given key: get(String) for objects, getInt(String), getLong(String), getDouble(String) and getString(String). These values will be the same as after the subsequent call to the update method after the last chunk that completed successfully. Note that if you update the ExecutionContext outside of the update method (e.g. in the read method of an ItemReader), it might contain values set in chunks that did not finish successfully after restarts, which is why you should not do that.
+
+So the update method is the right place to update the current state (e.g. the values of member variables). It is called after each chunk (and before and after each step).
+
+For setting values, there are several put methods: put(String, Object), putInt(String, int), putLong(String, long), putDouble(String, double) and putString(String, String). You can choose keys (String) freely as long as these are unique within the current step.
+
+Note that when a skip occurs, the update method is sometimes but not always called, so you should design your code in a way that it can deal with both situations...
+
+The close method is usually not needed.
+
+To update the current stage
+
+restart: only consistent values if state updated in update method
+
+do not misuse (can restore state in beforeStep)
 
 restart at beginning: will not work
+
+skips, bsp. ItemReader
 
 [[tasklet]]
 === Tasket-based Processing
@@ -358,11 +382,7 @@ This method might be called several times. Every call is exeuted inside a new tr
 
 The StepContribution parameter can be used to set how many items have been processed manually (which is done automatically using chunk processing), there is, however, usually no need to do so.
 
-The ChunkContext is similar to the ExecutionContext, but is only used within one chunk. If there is a retry in chunk processing, the same context should be used (with the same state that this context had when the exception occurred). You usually do not use this context directly, but only the objects that it references.
-
-For accessing the ExecutionContext from a tasklet, you have to do the following calls:
-
-chunkContext.getStepContext().getStepExecution().getExecutionContext()
+The ChunkContext is similar to the ExecutionContext, but is only used within one chunk. If there is a retry in chunk processing, the same context should be used (with the same state that this context had when the exception occurred). 
 
 Note that tasklets serve as the basis for chunk processing internally. For chunk processing there is a Spring Batch internal tasklet, which has an execute method that is called for every chunk and itself calls ItemReader, ItemProcessor and ItemWriter.
 
@@ -371,6 +391,8 @@ That is the reason why a StepContribution and a ChunkContext are passed to taskl
 In the chapter on <<chunk-processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction. 
 
 === Parameters
+
+how to set, how to retrieve, date parameter
 
 [[exception-handling]]
 === Exception Handling
