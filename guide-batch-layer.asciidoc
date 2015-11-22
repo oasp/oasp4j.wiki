@@ -328,7 +328,7 @@ At the end of the write method, there should always be a flush.
 
 When writing to files, this should be obvious, because when a chunks completes, it is expected that all changes are already there in case of restarts, which is not true if these changes were only buffered but have not been written out.
 
-When modifying the database, the flush method on the EntityManager should be called, too (via a DAO), because otherwise there might be changes not written out jet and therefore constraints were not checked jet. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped.
+When modifying the database, the flush method on the EntityManager should be called, too (via a DAO), because otherwise there might be changes not written out jet and therefore constraints were not checked jet. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped. You should be careful using deferred constraints for the same reason.
 
 ===== Writing to Database or Transactional Queues
 
@@ -488,11 +488,14 @@ For every listener there is an interface which can either be implemented by an I
     <tasklet>
         <chunk .../>
         <listeners merge="true">
-            <listener class="..."/>
-            <listener class="..."/>
+            <listener ref="listener1"/>
+            <listener ref="listener2"/>
             ....
         </listeners>
     </tasklet>
+    <beans:bean id="listener1" class=".."/>
+    <beans:bean id="listener2" class=".."/>
+    ...
 
 Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in <<config>> will not be active any more.
 
