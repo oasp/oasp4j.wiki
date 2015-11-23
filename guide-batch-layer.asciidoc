@@ -288,6 +288,8 @@ For reading simply structured files, e.g. for those in which every line correspo
 
 In addition to that, the property linesToSkip (integer) can be set to skip headers for example. For reading more than one line before for creating an item a RecordSeparatorPolicy can be used, which will not be discussed in more detail here, too. Per default, all lines starting with a '#' will be considered to be a comment, which can be changed by changing the comment property (string array). The encoding property can be used to set the encoding. A FlatFileItemReader can restore it's state after restarts.
 
+For reading XML files, you can use the StaxEventItemReader (StAX is an alternative to DOM and SAX), which will not be discussed in further detail here.
+
 In case the standard implementations introduced here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state (usually stored in member variables), which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
 
 ==== ItemProcessor
@@ -341,6 +343,8 @@ For writing simply structured files, the FlatFileItemWriter can be used. Similar
 There are various properties that can be used of which we will only present the most important ones here. As with the FlatFileItemReader, the encoding property is used to set the encoding. A FlatFileHeaderCallback (property headerCallback) can be used to write a header.
 
 The FlatFileItemWriter can restore it's state correctly after restarts. In case the files contains too many line (written out in chunks that did not complete successfully), these lines are removed before continuing execution.
+
+For writing XML files, you can use the StaxEventItemWriter, which will not be discussed in further detail here.
 
 Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <<save-restore-state>> on how to make your implementation restartable (restart by restoring the internal state).
 
