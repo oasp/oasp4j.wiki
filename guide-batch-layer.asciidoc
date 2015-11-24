@@ -179,7 +179,14 @@ It is not recommended to use additional own Meta-Data tables. Spring batch conta
 If the size of debug information columns in Meta-Data tables (see <<database-setup-debug-information>>) was modified or multi-byte characters debug information will be used, the property max-varchar-length in Job Repository should be adjusted.
 The property max-varchar-length should be the maximum length for a Java String that will fit in the long VARCHAR columns in the database. 
 It can be less than the declared length in the DDL if the database supports multi-byte characters.
-It can be set as bean property maxVarCharLength.
+The property max-varchar-length in Job Repository can be set as bean property maxVarCharLength, e.g.
+[source,xml]
+----
+<bean id="jobRepository" class="org.springframework.batch.core.repository.support.JobRepositoryFactoryBean">
+   <!-- ... -->
+   <property name="maxVarCharLength" value="4000"/>
+</bean>
+----
 
 [[example-batch]]
 === Example-Batch
