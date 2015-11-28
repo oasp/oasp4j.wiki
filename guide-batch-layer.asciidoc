@@ -38,8 +38,8 @@ The batch calls the use case "create product" in the logic layer for actually cr
 ==== Accessing data access layer
 In practices it is not always appropriate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
-Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data acces layer.
-But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainability of your application.
+Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data access layer.
+But be careful that this pattern is a simplification which could lead to business logic cluttered in different layers which reduces maintainability of your application.
 It is a typical design decision you have to take when designing your specific batches.
 
 === Batch administration and execution
@@ -109,7 +109,7 @@ Likewise your application should not do so.
 Batch administration should be externalized to a dedicated batch administration service or scheduler.
 This service could be a complex product or a simple tool like cron. We propose link:http://rundeck.org[Rundeck] as an open source job scheduler.
  
-This gives full control to operations to choose the solution which fits best into existing adminsitration procedures.
+This gives full control to operations to choose the solution which fits best into existing administration procedures.
 
 == Implementation
 
@@ -185,32 +185,78 @@ It is good to increase the length of those columns as far as the database allows
 [[config]]
 ==== General Configuration
 
-Although OASP tries to be bean container independent and encourages application configuration with annotations, OASP batch layer bases on Spring-batch and therefore uses its XML configuration files extensively. This makes the whole batch configuration more transparent, because its structure and implementing beans are immediately visible. Usually there is no "main" class for batch - it is crafted from readers, processors, writers or tasklet implementations and other beans, so there's no place to use recommended annotations for dependency injection.
+As the configuration needed for batches is usually rather complex, we rarely use annotations. Instead, XML is used.
 
-===== Configuration files
+For explanations on how these XML files are build, have a look at the http://docs.spring.io/spring-framework/docs/current/spring-framework-reference/html/beans.html#beans-factory-metadata[spring documentation]. 
 
-We recommend using one main configuration file (for example beans-batch.xml) in project resources directory, where the main spring-batch artifacts like JobOperator, JobRepository, JobRegistry etc. are defined. Batch definitions should be placed in separate XML files, which can be imported in the main XML file.
+In order to control and monitor batch executions, there are some general beans needed, which should be configured in a file called beans-batch.xml located in the src/main/resources/config/app/batch folder. It should look like the following:
 
 [source,xml]
 ----
-  <import resource="batch1-definition.xml"/>
-  ...
-  <import resource="batchN-definition.xml"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:batch="http://www.springframework.org/schema/batch"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation=
+		"http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/batch 			
+		http://www.springframework.org/schema/batch/spring-batch.xsd
+		http://www.springframework.org/schema/context
+		http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<import resource="../dataaccess/beans-db-server.xml"/>
+	<!-- should contain the appDataSource -->
+
+	<import resource="../dataaccess/beans-jpa.xml"/>
+	<!-- should contain the transactionManager -->
+
+	<bean id="jobRepository"
+		class="org.springframework.batch.core.repository.support.JobRepositoryFactoryBean">
+		<property name="dataSource" ref="appDataSource" />
+		<property name="transactionManager" ref="transactionManager" />
+		<property name="databaseType" value="..." />
+		<property name="maxVarCharLength" value="4000"></property>
+	</bean>
+	
+	<bean id="jobLauncher"
+		class="...JobLauncherWithAdditionalRestartCapabilities">
+		<property name="jobRepository" ref="jobRepository" />
+	</bean>
+	
+	<bean id="jobExplorer" 
+		class="org.springframework.batch.core.explore.support.JobExplorerFactoryBean">
+		<property name="dataSource" ref="appDataSource" />
+	</bean>
+	
+	<bean id="jobRegistry"
+		class="org.springframework.batch.core.configuration.support.MapJobRegistry">	
+	</bean>
+
+	<bean id="registerBatchJobs"
+		class="org.springframework.batch.core.configuration.support.JobRegistryBeanPostProcessor">
+		<property name="jobRegistry" ref="jobRegistry"/>
+	</bean>
+
+	<bean id="incrementer"
+		class="org.springframework.batch.core.launch.support.RunIdIncrementer" />
+
+	
+</beans>
 ----
 
+The jobRepository is used to update the meta data tables.
 
-===== Debug information in Meta-Data
-If the size of debug information columns in Meta-Data tables (see <<debug-information-columns-in-meta-data-tables>>) was modified or multi-byte characters debug information will be used, the property max-varchar-length in Job Repository should be adjusted.
-The property max-varchar-length should be the maximum length for a Java String that will fit in the long VARCHAR columns in the database. 
-It can be less than the declared length in the DDL if the database supports multi-byte characters.
-The property max-varchar-length in Job Repository can be set as bean property maxVarCharLength, e.g.
-[source,xml]
-----
-<bean id="jobRepository" class="org.springframework.batch.core.repository.support.JobRepositoryFactoryBean">
-   <!-- ... -->
-   <property name="maxVarCharLength" value="4000"/>
-</bean>
-----
+Note that the job repository itself has no direct access to the appDataSource, but only to DAOs have, which is why setting the data source directly here does not break our layering concept. The DAOs and the job repository are instantiated by the JobRepositoryFactoryBean, which is, as the name suggests, actually a factory.
+
+The transactionManager is needed for transaction management (instead of using annotation based transaction handling).
+
+The database type needs to be set for correctly handling database specific things. Possible values are oracle, mysql, postgres, ...
+
+If the size of all three columns, which per default have a length limitation of 2500 has been increased as purposed in <<debug-information-columns-in-meta-data-tables>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
+
+
 
 [[example-batch]]
 === Example-Batch
