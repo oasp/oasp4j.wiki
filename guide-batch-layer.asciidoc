@@ -39,7 +39,7 @@ The batch calls the use case "create product" in the logic layer for actually cr
 In practices it is not always appropriate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
 Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data acces layer.
-But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainabillity of your application.
+But be carefull that this pattern is a simplicifaction which could lead to business logic cluttered in different layers which reduces maintainability of your application.
 It is a typical design decision you have to take when designing your specific batches.
 
 === Batch administration and execution
@@ -65,15 +65,25 @@ The name of the job to be run.
 
 These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
 
-+bash$ java CommandLineJobRunner beans-batch.xml productImportJob drinks.file=classpath:drinks.csv  meals.file=classpath:meals.csv+
++bash$ java CommandLineJobRunner billexport.xml billexportJob outputFile=file:~/out.csv date(date)=2015/12/20
+
+The date parameter will be explained in the section on <<parameters>>.
 
 Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters). 
+
+==== Restarting a Job
+
+As an alternative to starting the batch with the same parameters once more for restarting, the following command can be used, which will automatically determine the parameters of the last failed execution of the batch:
+
+bash$ java CommandLineJobRunner billexport.xml –restart billexportJob
+
+Note that this command might not work as expected when marking a batch job with restartable="false" (see <<restarts>>), which is why you should rather use the start operation instead.
 
 ==== Stopping a Job
 
 The command line option to stop a running execution is as follows:
 
-+bash$ java CommandLineJobRunner beans-batch.xml –stop productImportJob+
++bash$ java CommandLineJobRunner billexport.xml –stop billexportJob+
 
 Note that the job is not shutdown immediately, but might actually take some time to stop.
 
@@ -83,7 +93,7 @@ To avoid that a batch job is restarted, you can abandon it.
 
 The command line option to abandon a stopped execution is as follows:
 
-+bash$ java CommandLineJobRunner beans-batch.xml – abandon productImportJob+
++bash$ java CommandLineJobRunner billexport.xml – abandon billexportJob+
 
 ==== Scheduling
 
@@ -138,8 +148,6 @@ To prevent this situation, Spring Batch allows to skip data when certain excepti
 
 So when implementing a batch, you should think about what exceptional situations might occur and how to deal with that and weather it is OK to skip those exceptions or not. When an unexpected exception occurs, the batch should still fail so that this exception is not ignored but it's causes are analyzed.
 
-TODO for later releases: configure skips via database update -> no need to deploy a new version
-
 An other way of handling exceptions in batches is retrying: Simply try to process the data once more and hope that everything works well this time. This approach often works for database problems, e.g. timeouts.
 
 The section on <<exception-handling>> explains skipping and retrying in more detail.
@@ -156,29 +164,32 @@ An example: If processing the data of one person takes a second, this is usually
 
 The section on <<performance>> contains some tips how to deal with performance problems.
 
-=== Database Setup
+=== Setup
 
-==== Meta-Data tables
-The Spring Batch needs some Meta-Data tables for monitoring batch execution. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
+==== Database
+
+The Spring Batch needs some meta data tables for monitoring batch executions and for restoring state for <<restarts>>. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
+
+It is not recommended to add additional meta data tables, because this easily leads to inconsistencies with what is stored in those tables maintained by Spring Batch. You should rather try to extract all needed information out of the standard tables.
+
 
 [[debug-information-columns-in-meta-data-tables]]
-==== Debug information columns in Meta-Data tables
-There are some columns in Meta-Data tables used to store debug information. 
-BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store more detailed description of how the job exited. In the case of failure, this might include as much of the stack trace as is possible. 
-BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores string version of the step context. 
-The default length of those columns in the sample schema scripts is 2500. 
-It is good to increase the length of those columns if the database and JDBC Driver allows it.
+===== Failure information
 
-==== Additional Meta-Data tables
-It is not recommended to use additional own Meta-Data tables. Spring batch contains the right amount of tables to monitor a batch execution.
+BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store a detailed description of how the job exited. In the case of failure, this might include as much of the stack trace as is possible. 
+BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <<save-restore-state>>, the rest is stored in a BLOB if needed). 
+The default length of those columns in the sample schema scripts is 2500. 
+
+It is good to increase the length of those columns as far as the database allows it to make it easier to find out which exception failed a batch (not every exception causes a failure, see <<exception-handling>>). Some JDBC drivers cast CLOB's to string automatically. If this is the case, you can use CLOB's instead.
 
 [[config]]
-=== General Configuration
+==== General Configuration
 
-(JobRepository, JobOperator, standard listeners, e.g. for logging exceptions and corresponding items (-> toString-Method needed) etc.)
-(own JobLauncher that inherits from SimpleJobLauncher: for 'non restartable' batches, always create a new instnace)
+explain why we use XML here...
 
-==== Debug information in Meta-Data
+beans-batch.xml
+
+===== Debug information in Meta-Data
 If the size of debug information columns in Meta-Data tables (see <<debug-information-columns-in-meta-data-tables>>) was modified or multi-byte characters debug information will be used, the property max-varchar-length in Job Repository should be adjusted.
 The property max-varchar-length should be the maximum length for a Java String that will fit in the long VARCHAR columns in the database. 
 It can be less than the declared length in the DDL if the database supports multi-byte characters.
