@@ -682,7 +682,7 @@ public abstract class AbstractSpringBatchIntegrationTest {..}
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {..}
 ---- 
 
-=== Testing Batch Jobs
+==== Testing Batch Jobs
 
 For testing the complete run of a batch job from beginning to end involves following steps: 
 
@@ -714,7 +714,7 @@ public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 
 TODO: testing with JobParameters - cannot restart with same parameters twice
 
-==== Testing Individual Steps
+===== Testing Individual Steps
 
 // Review: Warum gibt es einen ReadFile Step? Das Lesen von Daten ist doch Teil eines Steps.
 
@@ -725,9 +725,9 @@ For complex batch jobs individual steps can be tested. For example to test a +dr
 JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchStep(“drinkImportStep”);
 ---- 
 
-==== Validating Output Files
+===== Validating Output Files
 
-When a batch job writes to the database, it is easy to query the database to verify the output. To facilitate the verification of output files spring batch provides a class AssertFile. The method assertFileEquals takes two File objects and asserts, line by line, that the two files have the same content. Therefore, it is possible to create a file with the expected output and to compare it to the actual result:
+When a batch job writes to the database, it is easy to query the database to verify the output. To facilitate the verification of output files Spring Batch provides a class AssertFile. The method assertFileEquals takes two File objects and asserts, line by line, that the two files have the same content. Therefore, it is possible to create a file with the expected output and to compare it to the actual result:
 
 [source,java]
 ----
@@ -736,7 +736,7 @@ private static final String OUTPUT_FILE = " file:./temp/output.csv";
 AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSystemResource(OUTPUT_FILE));
 ---- 
 
-==== Testing Restarts
+===== Testing Restarts
 
 Simulating an exception at an arbitrary method in the code can be done relatively easy using https://eclipse.org/aspectj/[AspectJ]. Afterwards you should restart the batch and check if the outcome is still correct.
 
