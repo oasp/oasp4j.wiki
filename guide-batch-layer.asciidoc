@@ -7,7 +7,7 @@ We understand batch processing as bulk-oriented, non-interactive, typically long
 
 For simplicity we use the term batch or batch job for such tasks in the following documentation.
 
-Please note that this documentation is not jet fully consistent concerning batches with the examples provided by OASP.
+Please note that this documentation is not jet fully consistent concerning batches with the sample application.
 
 == Batch architecture
 
@@ -279,9 +279,49 @@ We use our own implementation here, which also enables to restart at the beginni
 
 [source,java]
 ----
+public class JobLauncherWithAdditionalRestartCapabilities extends
+		SimpleJobLauncher {
+
+	private JobRepository jobRepository;
+
+	@Override
+	public JobExecution run(final Job job, JobParameters jobParameters)
+			throws JobExecutionAlreadyRunningException, JobRestartException,
+			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
+
+		... // additional modifications of the parameters if necessary
+
+		if (!job.isRestartable()) {
+
+			while (jobRepository.isJobInstanceExists(job.getName(),
+					jobParameters)) {
+
+				jobParameters = job.getJobParametersIncrementer().getNext(
+						jobParameters);
+			}
+		}
+
+		return super.run(job, jobParameters);
+	}
+
+	public void setJobRepository(JobRepository jobRepository) {
+		this.jobRepository = jobRepository;
+	}
+
+}
 ----
 
 There is no need to understand this implementation in detail.
+
+The jobRegistry is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
+
+A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts>> and <<paramters>> for further details.
+
+The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing>>) where these exceptions occurred. It's implementation is also not jet part of any library provided by OASP jet. It has to be implemented like this:
+
+[source,java]
+----
+----
 
 [[example-batch]]
 === Example-Batch
@@ -522,7 +562,7 @@ In tasklet based processing this cannot be done, the only chance is to implement
 
 Before skipping items you should think about what to do if a skip occurs. If a skip occurs, the exception will be logged in the server log. However if no one evaluates those logs on a regular basis and informs those who are affected further actions need to take place when implementing the batch.
 
-Implement the SkipListener interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occurred in ItemReader's there is no information available about the item that was skipped (as it has not been read jet) which is why there should be as little processing logic as possible in an ItemReader. It might also be a raeson why you might want to forbid  to skip exceptions that might occur in readers.
+Implement the SkipListener interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occurred in ItemReader's there is no information available about the item that was skipped (as it has not been read jet) which is why there should be as little processing logic as possible in an ItemReader. It might also be a reason why you might want to forbid  to skip exceptions that might occur in readers.
 
 Do not try to catch skipped exceptions and write something into the database in a new transaction (e.g. a notification) instead of using a SkipListener, because a skipped item might be processed more than once before actually being skipped (for example, if a skippable exception is thrown during a call of an ItemWriter, Spring Batch does not know which item of the current chunk actually caused the exception and therefore has to retry each item separately in order to know which item actually caused the exception).
 
@@ -703,6 +743,8 @@ if (jobParameters.getDate("DATE_PARAMETER") == null) {
 
 	jobParameters = new JobParametersBuilder(jobParameters).addDate(
 		DATE_PARAMETER, dateWithoutTime).toJobParameters();
+
+	... // using the jobParametersIncrementer as shown above
 }
 ----
 
