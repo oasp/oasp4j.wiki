@@ -7,6 +7,8 @@ We understand batch processing as bulk-oriented, non-interactive, typically long
 
 For simplicity we use the term batch or batch job for such tasks in the following documentation.
 
+Please note that this documentation is not jet fully consistent concerning batches with the examples provided by OASP.
+
 == Batch architecture
 
 In this chapter we will describe the overall architecture (especially concerning layering) and how to administer batches. 
@@ -243,6 +245,7 @@ However, you would not have those advantages any more. For instance, you would n
 
 Nevertheless, there are sometimes situations where you cannot further "divide" items, e.g. when these are needed for one single call to an external system (e.g. for creating a PDF of all bills within a certain month, if PDFs are created by an external system). In this case you should do as much of the processing as possible on the basis of "small" items and then add an extra step to do what cannot be done based on these "small" items.
 
+[[itemreader]]
 ==== ItemReader
 
 A reader has to implement the ItemReader interface, which has the following method:
@@ -424,9 +427,9 @@ In tasklet based processing this cannot be done, the only chance is to implement
 
 Before skipping items you should think about what to do if a skip occurs. If a skip occurs, the exception will be logged in the server log. However if no one evaluates those logs on a regular basis and informs those who are affected further actions need to take place when implementing the batch.
 
-Implement the SkipListener interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occured in ItemReader's there is no information available about the item that was skipped (as it has not been read jet) which is why there should be as little processing logic as possible in an ItemReader. It might also be a reson why you might want to forbid  to skip exceptions that might occur in readers.
+Implement the SkipListener interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occurred in ItemReader's there is no information available about the item that was skipped (as it has not been read jet) which is why there should be as little processing logic as possible in an ItemReader. It might also be a raeson why you might want to forbid  to skip exceptions that might occur in readers.
 
-Do not try to catch skipped exceptions and write something into the database in a new transaction (e.g. a notification) instead of using a SkipListener, bacause a skipped item might be processed more than once before actually being skipped (for example, if a skippable exception is thrown during a call of an ItemWriter, Spring Batch does not know which item of the current chunk actually caused the exception and therefore has to retry each item separately in order to know which item actually caused the exception).
+Do not try to catch skipped exceptions and write something into the database in a new transaction (e.g. a notification) instead of using a SkipListener, because a skipped item might be processed more than once before actually being skipped (for example, if a skippable exception is thrown during a call of an ItemWriter, Spring Batch does not know which item of the current chunk actually caused the exception and therefore has to retry each item separately in order to know which item actually caused the exception).
 
 Skippable exception classes can be specified as shown below:
 
@@ -614,7 +617,19 @@ The date parameters can also be useful for controlling the business logic, e.g. 
 [[performance]]
 === Performance Tuning
 
-==== Mulithreaded Processing
+Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which is the same as for client processing.
+
+Apart from that, the performance of batches is usually closely related to the performance of the database system.
+
+If you are retrieving information from the database, you can have one complex query executed in the ItemReader (via a DAO) retrieving all the information needed for the current set of items, or you can execute further queries in the ItemProcessor (or ItemWriter) on a per item basis to retrieve further information.
+
+The first approach is usually by far more performant, because there is an overhead for every query being executed and this approach results in less queries being executed. Note that there is a tradeoff between performance and maintainability here. If you put everything into the query executed by an ItemReader, this query can get quite complex.
+
+Using cursors instead of pagination as described in the section on <<itemreader>>'s can result in a better performance for the same reason: When using a cursor, the query is only executed once, when using pagination, the query is usually executed once per chunk. You could of course manually cache items, however this easily leads to a high memory consumption.
+
+Further possibilities for optimizations are query (plan) optimization and adding missing database indexes.
+
+==== Multithreaded Processing
 
 === Advanced staff
 
