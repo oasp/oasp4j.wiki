@@ -42,6 +42,7 @@ It is a typical design decision you have to take when designing your specific ba
 
 === Batch administration and execution
 
+[[start-and-stop-batch]]
 ==== Starting and Stopping Batches
 
 Spring Batch provides a simple command line api for execution and parametrization of batches, the `CommandLineJobRunner`.
@@ -398,7 +399,7 @@ Tasklets are the alternative to chunk processing. They have to implement the int
 
 +public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception;+
 
-This method might be called several times. Every call is exeuted inside a new transaction automatically. If processing is not finished yet and the execute method should be called once more, just use RepeatStatus.CONTINUABLE as return value and RepeatStatus.FINISHED otherwise.
+This method might be called several times. Every call is executed inside a new transaction automatically. If processing is not finished yet and the execute method should be called once more, just use RepeatStatus.CONTINUABLE as return value and RepeatStatus.FINISHED otherwise.
 
 The StepContribution parameter can be used to set how many items have been processed manually (which is done automatically using chunk processing), there is, however, usually no need to do so.
 
@@ -409,10 +410,6 @@ Note that tasklets serve as the basis for chunk processing internally. For chunk
 That is the reason why a StepContribution and a ChunkContext are passed to tasklets as parameters, even though they are more useful in chunk processing. Moreover this is also the reason why you have to use the tasklet element in the XML even though you want to specify a step that uses chunk processing (see <<example-batch>>).
 
 In the chapter on <<chunk-processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction. 
-
-=== Parameters
-
-how to set, how to retrieve, date parameter
 
 [[exception-handling]]
 === Exception Handling
@@ -551,6 +548,68 @@ For other types of listeners (among others the SkipListener mentioned already) s
 Note that exception handling for listeners is often a problem, because exceptions are mostly ignored, which is not always documented very well. If an important part of a batch is implemented in listener methods, you should always test what happens when exceptions occur.
 
 If you want an exception to fail the whole batch, you can always wrap it in an FatalStepExecutionException, which will stop the execution.
+
+=== Parameters
+
+The section on <<start-and-stop-batch>> already showed how to start a batch with parameters.
+
+One way to get access to the values set is using the StepExecutionListener introduced in the section on <<listeners>> like this:
+
+[source,java]
+----
+public void beforeStep(StepExecution stepExecution) {
+
+	String parameterValue = stepExecution.getJobExecution().getJobParameters().
+		getString("parameterKey");
+}
+----
+
+There are getter methods for strings, doubles, longs and dates. Note that when set via the CommandLineJobRunner, all parameters will be of type string unless the type is specified in brackets after the parameter key, e.g. processUntil(date)=2015/12/31. The parameter key here is "processUntil".
+
+Another way is to inject values. In order for this to work, the bean has to have step scope, which means there there is a new object created for every execution of a batch step. It works like this:
+
+[source,xml]
+----
+<bean id="myProcessor" class="...MyItemProcessor" scope="step">
+	<property name="parameter" value="#{jobParameters['parameterKey']}" />
+<bean>
+----
+
+There has to be an appropriate setter method for the parameter of course.
+
+As already mentioned in the section on <<restarts>>, a batch that successfully completed with a certain set of parameters cannot be started once more with the same parameters as this would be considered a restart, which is not necessary, because the batch was already finished.
+
+So using no parameters for a batch would mean that it can be started until it completes successfully once, which usually does not make much sense.
+
+As batches are usually not executed more than once a day, we purpose introducing a general "date" parameter (without time) for all batch executions.
+
+It is advisable to add the date parameter automatically in the JobLauncher if it has note been set manually, which can be done as shown below:
+
+[source,java]
+----
+private static final String DATE_PARAMETER = "date";
+
+...
+
+if (jobParameters.getDate("DATE_PARAMETER") == null) {
+
+	Date dateWithoutTime = new Date();
+	Calendar cal = Calendar.getInstance();
+	cal.setTime(dateWithoutTime);
+	cal.set(Calendar.HOUR_OF_DAY, 0);
+	cal.set(Calendar.MINUTE, 0);
+	cal.set(Calendar.SECOND, 0);
+	cal.set(Calendar.MILLISECOND, 0);
+	dateWithoutTime = cal.getTime();
+
+	jobParameters = new JobParametersBuilder(jobParameters).addDate(
+		DATE_PARAMETER, dateWithoutTime).toJobParameters();
+}
+----
+
+Keep in mind that you might need to set the date parameter explicitly for restarts. Also note that automatically setting the date parameter can be problematic if a batch is sometimes started before and sometimes after midnight, which might result in a batch not being executed (as it has already been executed with the same parameters), so at least for productive systems you should always set it explicitly.
+
+The date parameters can also be useful for controlling the business logic, e.g. a batch can process all data that was created until the current date (as set in the date parameter), thereby giving a chance to control how much is actually processed.
 
 [[performance]]
 === Performance Tuning
