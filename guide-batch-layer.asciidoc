@@ -185,7 +185,9 @@ It is good to increase the length of those columns as far as the database allows
 [[config]]
 ==== General Configuration
 
-explain why we use XML here...
+Although OASP tries to be bean container independent and encourages application configuration with annotations, OASP-Batch bases on Spring-batch and therefore uses its XML configuration files extensively. This makes the whole batch configuration more transparent, because its structure is immediately visible. Usually there is no "main" class for batch - it is crafted from readers, processors, writers or tasklet implementations, so there's no place to use recommended annotations for dependency injection.
+
+
 
 beans-batch.xml
 
