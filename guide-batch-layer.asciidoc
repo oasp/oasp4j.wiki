@@ -232,7 +232,7 @@ For telling Spring Batch to always restart a batch at the very beginning even th
 
 Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<config>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
 
-Note that if a batch is restartable by restoring it's internal state, it might not work correctly if the batch is restarted with different parameters, which is usually the same as restarting it from scratch...
+Note that if a batch is restartable by restoring it's internal state, it might not work correctly if the batch is started with different parameters after it failed, which is usually the same as restarting it from scratch. So when scheduling batches, you should make sure that this will never happen.
 
 [[chunk-processing]] 
 === Chunk Processing
