@@ -65,8 +65,11 @@ The name of the job to be run.
 
 These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
 
-+bash$ java CommandLineJobRunner /batch/beans-billexport.xml billExportJob 
+----
+bash$ java CommandLineJobRunner /batch/beans-billexport.xml billExportJob 
 	-outputFile=file:/.../out.csv date(date)=2015/12/20
+----
+
 
 The date parameter will be explained in the section on <<parameters,parameters>>.
 
@@ -78,7 +81,9 @@ When trying to restart a batch that was already complete (or has been abandon), 
 
 As an alternative to starting the batch with the same parameters once more for restarting, the following command can be used, which will automatically determine the parameters of the last failed execution of the batch:
 
+----
 bash$ java CommandLineJobRunner /batch/beans-billexport.xml –restart billExportJob
+----
 
 Note that this command might not work as expected when marking a batch job with restartable="false" (see <<restarts,restarts>>), which is why you should rather use the start operation instead.
 
@@ -86,7 +91,9 @@ Note that this command might not work as expected when marking a batch job with 
 
 The command line option to stop a running execution is as follows:
 
-+bash$ java CommandLineJobRunner /batch/beans-billexport.xml –stop billExportJob+
+----
+bash$ java CommandLineJobRunner /batch/beans-billexport.xml –stop billExportJob
+----
 
 Note that the job is not shutdown immediately, but might actually take some time to stop.
 
@@ -96,7 +103,9 @@ To avoid that a batch job is restarted, you can abandon it.
 
 The command line option to abandon a stopped execution is as follows:
 
-+bash$ java CommandLineJobRunner /batch/beans-billexport.xml – abandon billExportJob+
+----
+bash$ java CommandLineJobRunner /batch/beans-billexport.xml – abandon billExportJob
+----
 
 ==== Scheduling
 
@@ -986,7 +995,7 @@ Verify the end result.
 
 In the example below, the +billExportJob+ reads from the database and writes to a flat file. The test method begins by setting up the database with test data. The test then launches the Job using the +launchJob()+ method. The +launchJob()+ method is provided by the +JobLauncherTestUtils+ class. 
 
-Also provided by the utils class is +launchJob(JobParameters)+, which allows the test to give particular parameters. The +launchJob()+ method returns the +JobExecution+ object which is useful for asserting particular information about the Job run. In the case below, the test verifies that the Job ended with status "COMPLETED".
+Also provided by the utils class is +launchJob(JobParameters)+, which allows the test to give particular parameters. The +launchJob()+ method returns the +JobExecution+ object which is useful for asserting particular information about the Job run. In the case below, the test verifies that the Job ended with ExitStatus "COMPLETED".
 
 [source,java]
 ----
