@@ -65,19 +65,19 @@ The name of the job to be run.
 
 These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
 
-+bash$ java CommandLineJobRunner beans-billexport.xml billExportJob outputFile=file:~/out.csv date(date)=2015/12/20
++bash$ java CommandLineJobRunner /batch/beans-billexport.xml billExportJob -outputFile=file:/.../out.csv date(date)=2015/12/20
 
 The date parameter will be explained in the section on <<parameters,parameters>>.
 
-Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts,restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters). 
+Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts,restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters).
 
-TODO: show error message
+When trying to restart a batch that was already complete (or has been abandon), there will either be an exception (message: "A job instance already exists and is complete for parameters={...}.  If you want to run this job again, change the parameters.") or the batch will simply do nothing (might happen when no or only non identifying parameters are set; in this case the console log contains the following message for every step: "Step already complete or not restartable, so no action to execute: ...").
 
 ==== Restarting a Job
 
 As an alternative to starting the batch with the same parameters once more for restarting, the following command can be used, which will automatically determine the parameters of the last failed execution of the batch:
 
-bash$ java CommandLineJobRunner beans-billexport.xml –restart billExportJob
+bash$ java CommandLineJobRunner /batch/beans-billexport.xml –restart billExportJob
 
 Note that this command might not work as expected when marking a batch job with restartable="false" (see <<restarts,restarts>>), which is why you should rather use the start operation instead.
 
@@ -85,7 +85,7 @@ Note that this command might not work as expected when marking a batch job with 
 
 The command line option to stop a running execution is as follows:
 
-+bash$ java CommandLineJobRunner beans-billexport.xml –stop billExportJob+
++bash$ java CommandLineJobRunner /batch/beans-billexport.xml –stop billExportJob+
 
 Note that the job is not shutdown immediately, but might actually take some time to stop.
 
@@ -95,7 +95,7 @@ To avoid that a batch job is restarted, you can abandon it.
 
 The command line option to abandon a stopped execution is as follows:
 
-+bash$ java CommandLineJobRunner beans-billexport.xml – abandon billExportJob+
++bash$ java CommandLineJobRunner /batch/beans-billexport.xml – abandon billExportJob+
 
 ==== Scheduling
 
@@ -205,7 +205,7 @@ In order to control and monitor batch executions, there are some general beans n
 		http://www.springframework.org/schema/batch 			
 		http://www.springframework.org/schema/batch/spring-batch.xsd">
 
-	<import resource="../logic/beans-logic.xml"/>
+	<import resource="classpath:/logic/beans-logic.xml"/>
 	<!-- should contain the appDataSource and transactionManager (via other imports) -->
 
 	<bean id="jobRepository"
@@ -213,7 +213,7 @@ In order to control and monitor batch executions, there are some general beans n
 		<property name="dataSource" ref="appDataSource" />
 		<property name="transactionManager" ref="transactionManager" />
 		<property name="databaseType" value="..." />
-		<property name="maxVarCharLength" value="4000"></property>
+		<property name="maxVarCharLength" value="4000" />
 	</bean>
 
 	<bean id="jobExplorer" 
@@ -227,8 +227,7 @@ In order to control and monitor batch executions, there are some general beans n
 	</bean>
 		
 	<bean id="jobRegistry"
-		class="org.springframework.batch.core.configuration.support.MapJobRegistry">	
-	</bean>
+		class="org.springframework.batch.core.configuration.support.MapJobRegistry" />	
 
 	<bean id="registerBatchJobs"
 		class="org.springframework.batch.core.configuration.support.JobRegistryBeanPostProcessor">
@@ -244,9 +243,9 @@ In order to control and monitor batch executions, there are some general beans n
 	<batch:job id="abstractJob" abstract="true" incrementer="incrementer" />
 
 	<batch:step id="abstractChunkStep" abstract="true">
-		<listeners merge="true">
-			<listener ref="chunkLoggingListener"/>
-		</listeners>
+		<batch:listeners merge="true">
+			<batch:listener ref="chunkLoggingListener"/>
+		</batch:listeners>
 	</batch:step>
 
 	<batch:step id="abstractTaskletStep" abstract="true" />
@@ -316,6 +315,7 @@ public class JobLauncherWithAdditionalRestartCapabilities extends
 	}
 
 	public void setJobRepository(JobRepository jobRepository) {
+		super.setJobRepository(jobRepository);
 		this.jobRepository = jobRepository;
 	}
 
@@ -418,11 +418,11 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 	xmlns:batch="http://www.springframework.org/schema/batch"
 	xsi:schemaLocation=
 	   "http://www.springframework.org/schema/beans
-		http://www.springframework.org/schema/beans/spring-beans.xsd
-        http://www.springframework.org/schema/batch
-        http://www.springframework.org/schema/batch/spring-batch.xsd">
+	    http://www.springframework.org/schema/beans/spring-beans.xsd
+	    http://www.springframework.org/schema/batch
+	    http://www.springframework.org/schema/batch/spring-batch.xsd">
 
-	<import resource="beans-batch.xml"/>
+	<import resource="classpath:/batch/beans-batch.xml"/>
 	
 	<batch:job id="billExportJob" parent="abstractJob">
 	
