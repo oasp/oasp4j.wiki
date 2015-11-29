@@ -390,7 +390,7 @@ public class ChunkLoggingListener<S, T> implements SkipListener<T, S>,
 }
 ----
 
-Note that classes use for items have to have an appropriate toString method in order for this listener to be useful.
+Note that classes use for items have to have an appropriate toString() method in order for this listener to be useful.
 
 The beans-batch.xml also contains abstract definitions for batch jobs, for batch steps (a job consists of steps) based on chunk processing and those based on tasklet processing from which concrete jobs and steps should inherit.
 
@@ -475,7 +475,7 @@ In the example above the ItemReader unprocessedBillsReader always reads 1000 ids
 
 The Tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
 
-[[restarts]]
+[[restarts,restarts]]
 === Restarts
 
 There are basically two ways how to restart a batch after a (non skippable) failure:
