@@ -403,9 +403,9 @@ As already mentioned, every batch job consists of one or more batch steps, which
 
 Our bill export batch job consists of the following to steps:
 
-1. Read all (none processed) bills from the database, mark them as processed (additional attribute) and write them into a csv file (to be further processed by other systems). This step is implemented using chunk processing.
+1. Read all (none processed) bills from the database, mark them as processed (additional attribute) and write them into a csv file (to be further processed by other systems). This step is implemented using chunk processing (see <<chunk-processing,chunk processing>>).
 
-2. Delete all bill from the database which are marked as processed. This step is implemented in a tasklet.
+2. Delete all bill from the database which are marked as processed. This step is implemented in a tasklet (see <<tasklet,tasklet based processing>>).
 
 Note that you could also delete the bills directly. However, for being able to demonstrate tasklet based processing, we have created a separate step here.
 
@@ -513,7 +513,7 @@ Chunk processing is item based processing. Items can be bills, persons or whatev
 
 All items of a chunk are read by an ItemReader (e.g. from a file or from database), processed by an ItemProcessor (e.g. modified or converted) and written out as a whole by an ItemWriter (e.g. to a file or to database).
 
-The size of a chunk is also called commit intervall. Careful when choosing a large chunk size: When a skip or retry occurs for a single item (see <<exception-handling,exception handling>>), the current transaction has to be rolled back and all items of the chunk have to be reprocessed. This is especially a problem when skips and retries occur more often and results in long runtimes. 
+The size of a chunk is also called commit interval. Careful when choosing a large chunk size: When a skip or retry occurs for a single item (see <<exception-handling,exception handling>>), the current transaction has to be rolled back and all items of the chunk have to be reprocessed. This is especially a problem when skips and retries occur more often and results in long runtimes. 
 
 The most important advantages of chunk processing are:
 
