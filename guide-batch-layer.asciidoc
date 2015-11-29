@@ -295,6 +295,7 @@ public class JobLauncherWithAdditionalRestartCapabilities extends
 
 		if (!job.isRestartable()) {
 
+			JobParameters originalParameters = jobParameters;
 			while (jobRepository.isJobInstanceExists(job.getName(),
 					jobParameters)) {
 
@@ -312,10 +313,12 @@ public class JobLauncherWithAdditionalRestartCapabilities extends
 						|| status == BatchStatus.ABANDONED) {
 					throw new JobInstanceAlreadyCompleteException(
 							"A job instance already exists and is complete for parameters="
-									+ jobParameters
+									+ originalParameters
 									+ ".  If you want to run this job again, change the parameters.");
 				}
 
+				// if there is a NullPointerException executing the following statement
+				// there has not been a JobParametersIncrementer set for the job
 				jobParameters = job.getJobParametersIncrementer().getNext(
 						jobParameters);
 			}
@@ -459,7 +462,9 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 	</bean>
 	
 	<bean id="processedMarker" 
-		class="io.oasp.salesmanagement.batch.impl.billexport.ProcessedMarker" />
+		class="io.oasp.salesmanagement.batch.impl.billexport.ProcessedMarker">
+		<property name="billDao" ref="billDao" />
+	</bean>
 	
 	<bean id="csvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
 		<property name="resource" value="#{jobParameters['outputFile']}"/>
