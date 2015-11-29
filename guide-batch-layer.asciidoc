@@ -38,7 +38,7 @@ The batch calls the use case "create product" in the logic layer for actually cr
 ==== Accessing data access layer
 In practices it is not always appropriate to create use cases for every bit of work a batch should do.
 A example for that is a typical batch for data rentention which deletes out-of-time data.
-Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the dao from the data access layer.
+Often deleting out-dated data is done by invoking a single sql statement. It is appriopiate to implement that sql in a link:guide-data-acces-layer[dao] method call it from the batch directly uses the DAO from the data access layer.
 But be careful that this pattern is a simplification which could lead to business logic cluttered in different layers which reduces maintainability of your application.
 It is a typical design decision you have to take when designing your specific batches.
 
@@ -189,7 +189,7 @@ It is not recommended to add additional meta data tables, because this easily le
 ===== Failure information
 
 BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store a detailed description of how the job exited. In the case of failure, this might include as much of the stack trace as is possible. 
-BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <<save-restore-state,saving and restoring state>>, the rest is stored in a BLOB if needed). 
+BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <saving-and-restoring-state,saving and restoring state>>, the rest is stored in a BLOB if needed). 
 The default length of those columns in the sample schema scripts is 2500. 
 
 It is good to increase the length of those columns as far as the database allows it to make it easier to find out which exception failed a batch (not every exception causes a failure, see <<exception-handling,exception handling>>). Some JDBC drivers cast CLOB's to string automatically. If this is the case, you can use CLOB's instead.
@@ -607,7 +607,7 @@ In addition to that, the property linesToSkip (integer) can be set to skip heade
 
 For reading XML files, you can use the StaxEventItemReader (StAX is an alternative to DOM and SAX), which will not be discussed in further detail here.
 
-In case the standard implementations introduced here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state (usually stored in member variables), which needs to be restored in case of restarts, see the section on <<save-restore-state,saving and restoring state>> for information on how to do this.
+In case the standard implementations introduced here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state (usually stored in member variables), which needs to be restored in case of restarts, see the section on <<saving-and-restoring-state,saving and restoring state>> for information on how to do this.
 
 ==== ItemProcessor
 
@@ -626,7 +626,7 @@ Strictly interpreting chunk processing, the ItemProcessor should not modify anyt
 
 In contrast to this, performing accesses to files or calling external systems should only be done in ItemReader's/ItemWriter's and the code needed for properly handling failures (restarts for example) should be encapsulated there.
 
-It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <<save-restore-state,saving and restoring state>> on how to save and restore the state for restarts.
+It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <saving-and-restoring-state,saving and restoring state>> on how to save and restore the state for restarts.
 
 Do not forget to implement use cases instead of implementing everything directly in the ItemProcessor if the processing logic gets more complex.
 
@@ -663,7 +663,7 @@ The FlatFileItemWriter can restore it's state correctly after restarts. In case 
 
 For writing XML files, you can use the StaxEventItemWriter, which will not be discussed in further detail here.
 
-Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <<save-restore-state,saving and restoring state>> on how to make your implementation restartable (restart by restoring the internal state).
+Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <saving-and-restoring-state,saving and restoring state>> on how to make your implementation restartable (restart by restoring the internal state).
 
 [[save-restore-state]]
 ==== Saving and Restoring State
