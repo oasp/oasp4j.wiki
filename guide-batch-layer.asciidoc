@@ -174,7 +174,7 @@ However, a performance that is still considered OK for client processing might b
 
 An example: If processing the data of one person takes a second, this is usually still considered OK for client processing (even though performance could be better). However if a batch has to process the data of 100.000 persons in one night and is not executed with multiple threads, this takes roughly 28 hours, which is by far too much.
 
-The section on <<performance,performance>> contains some tips how to deal with performance problems.
+The section on <<performance-tuning,performance>> contains some tips how to deal with performance problems.
 
 === Setup
 
@@ -271,7 +271,7 @@ The transactionManager is needed for transaction management (instead of using an
 
 The database type needs to be set for correctly handling database specific things. Possible values are oracle, mysql, postgres, ...
 
-If the size of all three columns, which per default have a length limitation of 2500, has been increased as purposed <<debug-information-columns-in-meta-data-tables,here>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
+If the size of all three columns, which per default have a length limitation of 2500, has been increased as purposed <<failure-information,here>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
 
 The jobExplorer offers methods for reading from the meta data tables in addition to those methods provided by the jobRepository, e.g. getting the last executions of a batch. It is also created by a factory, which creates DAOs, too.
 
@@ -415,7 +415,7 @@ Our bill export batch job consists of the following to steps:
 
 1. Read all (not processed) bills from the database, mark them as processed (additional attribute) and write them into a csv file (to be further processed by other systems). This step is implemented using chunk processing (see <<chunk-processing,chunk processing>>).
 
-2. Delete all bill from the database which are marked as processed. This step is implemented in a tasklet (see <<tasklet,tasklet based processing>>).
+2. Delete all bill from the database which are marked as processed. This step is implemented in a tasklet (see <<tasklet-based-processing,tasklet based processing>>).
 
 Note that you could also delete the bills directly. However, for being able to demonstrate tasklet based processing, we have created a separate step here.
 
@@ -537,7 +537,7 @@ The most important advantages of chunk processing are:
 * an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see <<exception-handling,exception handling>>)
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
-Note that you could actually achieve similar results using <<tasklet,tasklets>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<general-configuration,general configuration>>).
+Note that you could actually achieve similar results using <<tasklet-based-processing,tasklets>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<general-configuration,general configuration>>).
 
 Also note that items should not be too "big". For example, instead of processing each individual bill, one could consider all bills within one month or all bills payed with a certain payment method as an item.
 
@@ -873,7 +873,7 @@ If you want an exception to fail the whole batch, you can always wrap it in an F
 [[parameters]]
 === Parameters
 
-The section on <<start-and-stop-batch,starting and stopping batches>> already showed how to start a batch with parameters.
+The section on <<starting-and-stoping-batches,starting and stopping batches>> already showed how to start a batch with parameters.
 
 One way to get access to the values set is using the StepExecutionListener introduced in the section on <<listeners,listeners>> like this:
 
