@@ -66,8 +66,7 @@ The name of the job to be run.
 These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
 
 ----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml billExportJob 
-	-outputFile=file:/.../out.csv date(date)=2015/12/20
+bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml billExportJob -outputFile=file:/.../out.csv date(date)=2015/12/20
 ----
 
 
