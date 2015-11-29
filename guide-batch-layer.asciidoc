@@ -206,11 +206,9 @@ In order to control and monitor batch executions, there are some general beans n
 		http://www.springframework.org/schema/context
 		http://www.springframework.org/schema/context/spring-context.xsd">
 
-	<import resource="../dataaccess/beans-db-server.xml"/>
-	<!-- should contain the appDataSource -->
-
-	<import resource="../dataaccess/beans-jpa.xml"/>
-	<!-- should contain the transactionManager -->
+	<import resource="../logic/beans-logic.xml"/>
+	<!-- should contain the appDataSource and transactionManager (
+	via other imports) -->
 
 	<bean id="jobRepository"
 		class="org.springframework.batch.core.repository.support.JobRepositoryFactoryBean">
@@ -295,6 +293,24 @@ public class JobLauncherWithAdditionalRestartCapabilities extends
 
 			while (jobRepository.isJobInstanceExists(job.getName(),
 					jobParameters)) {
+
+				// check if batch job is still running or was completed already
+				// analogous to SimpleJobRepository#createJobExecution
+				JobExecution jobExecution = jobRepository.getLastJobExecution(
+						job.getName(), jobParameters);
+				if (jobExecution.isRunning()) {
+					throw new JobExecutionAlreadyRunningException(
+							"A job execution for this job is already running: "
+									+ jobExecution.getJobInstance());
+				}
+				BatchStatus status = jobExecution.getStatus();
+				if (status == BatchStatus.COMPLETED
+						|| status == BatchStatus.ABANDONED) {
+					throw new JobInstanceAlreadyCompleteException(
+							"A job instance already exists and is complete for parameters="
+									+ jobParameters
+									+ ".  If you want to run this job again, change the parameters.");
+				}
 
 				jobParameters = job.getJobParametersIncrementer().getNext(
 						jobParameters);
