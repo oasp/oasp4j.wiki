@@ -65,17 +65,19 @@ The name of the job to be run.
 
 These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
 
-+bash$ java CommandLineJobRunner billexport.xml billexportJob outputFile=file:~/out.csv date(date)=2015/12/20
++bash$ java CommandLineJobRunner beans-billexport.xml billExportJob outputFile=file:~/out.csv date(date)=2015/12/20
 
 The date parameter will be explained in the section on <<parameters>>.
 
 Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters). 
 
+TODO: show error message
+
 ==== Restarting a Job
 
 As an alternative to starting the batch with the same parameters once more for restarting, the following command can be used, which will automatically determine the parameters of the last failed execution of the batch:
 
-bash$ java CommandLineJobRunner billexport.xml –restart billexportJob
+bash$ java CommandLineJobRunner beans-billexport.xml –restart billExportJob
 
 Note that this command might not work as expected when marking a batch job with restartable="false" (see <<restarts>>), which is why you should rather use the start operation instead.
 
@@ -83,7 +85,7 @@ Note that this command might not work as expected when marking a batch job with 
 
 The command line option to stop a running execution is as follows:
 
-+bash$ java CommandLineJobRunner billexport.xml –stop billexportJob+
++bash$ java CommandLineJobRunner beans-billexport.xml –stop billExportJob+
 
 Note that the job is not shutdown immediately, but might actually take some time to stop.
 
@@ -93,7 +95,7 @@ To avoid that a batch job is restarted, you can abandon it.
 
 The command line option to abandon a stopped execution is as follows:
 
-+bash$ java CommandLineJobRunner billexport.xml – abandon billexportJob+
++bash$ java CommandLineJobRunner beans-billexport.xml – abandon billExportJob+
 
 ==== Scheduling
 
@@ -197,18 +199,14 @@ In order to control and monitor batch executions, there are some general beans n
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:batch="http://www.springframework.org/schema/batch"
-	xmlns:context="http://www.springframework.org/schema/context"
 	xsi:schemaLocation=
 		"http://www.springframework.org/schema/beans 
 		http://www.springframework.org/schema/beans/spring-beans.xsd
 		http://www.springframework.org/schema/batch 			
-		http://www.springframework.org/schema/batch/spring-batch.xsd
-		http://www.springframework.org/schema/context
-		http://www.springframework.org/schema/context/spring-context.xsd">
+		http://www.springframework.org/schema/batch/spring-batch.xsd">
 
 	<import resource="../logic/beans-logic.xml"/>
-	<!-- should contain the appDataSource and transactionManager (
-	via other imports) -->
+	<!-- should contain the appDataSource and transactionManager (via other imports) -->
 
 	<bean id="jobRepository"
 		class="org.springframework.batch.core.repository.support.JobRepositoryFactoryBean">
@@ -404,15 +402,78 @@ It makes sense to have an JobParametersIncrementer for every job and to use the 
 As already mentioned, every batch job consists of one or more batch steps, which internally either use chunk processing or tasklet based processing.
 
 Our bill export batch job consists of the following to steps:
-. Read all bills from the database, mark them as processed (additional attribute) and write them into a csv file (to be further processed by other systems). This step is implemented using chunk processing.
-. Delete all bill from the database which are marked as processed. This step is implemented in a tasklet.
+
+1. Read all (none processed) bills from the database, mark them as processed (additional attribute) and write them into a csv file (to be further processed by other systems). This step is implemented using chunk processing.
+
+2. Delete all bill from the database which are marked as processed. This step is implemented in a tasklet.
 
 Note that you could also delete the bills directly. However, for being able to demonstrate tasklet based processing, we have created a separate step here.
 
-Also note that in real systems you would usually create a backup of data as important as bills, which is note done here.
+Also note that in real systems you would usually create a backup of data as important as bills, which is not done here.
 
-(read e.g. bills from database and write to file)
-consider inheritance
+The beans-billexport.xml (located in src/main/resources/config/app/batch) has to look like this to implement the batch:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:batch="http://www.springframework.org/schema/batch"
+	xsi:schemaLocation=
+	   "http://www.springframework.org/schema/beans
+		http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/batch
+        http://www.springframework.org/schema/batch/spring-batch.xsd">
+	
+	<batch:job id="billExportJob" parent="abstractJob">
+	
+		<batch:step id="createCSVFile" next="deleteBills" parent="abstractChunkStep">
+			<batch:tasklet>
+				<batch:transaction-attributes timeout="180"/>
+				<batch:chunk reader="unprocessedBillsReader" processor="processedMarker" 
+					writer="csvFileWriter" commit-interval="1000" />
+			</batch:tasklet>
+		</batch:step>
+		
+		<batch:step id="deleteBills" parent="abstractTaskletStep">
+			<batch:tasklet ref="billsDeleter">
+				<batch:transaction-attributes timeout="180"/>
+			</batch:tasklet>
+		</batch:step>
+		
+	</batch:job>	
+	
+	<bean id="unprocessedBillsReader" class="...UnprocessedBillsReader">
+		<property name="pageSize" value="1000" />
+	</bean>
+	
+	<bean id="processedMarker" class="...ProcessedMarker" />
+	
+	<bean id="csvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
+		<property name="resource" value="#{jobParameters['outputFile']}"/>
+		<property name="encoding" value="UTF-8" />
+		<property name="headerCallback">
+			<bean class="...BillHeaderCallback"/>
+		</property>
+		<property name="lineAggregator">
+			<bean class="...BillLineAggregator"/>
+		</property>
+	</bean>
+	
+	<bean id="billsDeleter" class="...BillsDeleter">
+		<property name="billsToDeleteInTransaction" value="10000" />
+	</bean>
+
+</beans>
+----
+
+As you can see, there is a job element (billExportJob), which contains the two step elements (createCSVFile and deleteBills). Note that for every step you have to explicitly specify which step comes next (using the next attribute), unless it is the last step.
+
+The step elements always contains a tasklet element, even if chunk processing is used
+
+In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO, which is injected using the @Inject annotation) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
+
+The Tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
 
 [[restarts]]
 === Restarts
@@ -515,7 +576,7 @@ Furthermore, you need to set the property pageSize, which specifies how many ite
 
 The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
 
-A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option. The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
+A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option (as it is also done in the example batch). The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
 Note that most of the standard implementations provided by Spring Batch are not suitable to be used by applications built based on OASP, as these mostly require direct access to an EntityManager or a JDBC connection for example. As mentioned already, these objects should only be used in the persistence layer.
 
