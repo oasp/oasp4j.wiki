@@ -411,7 +411,7 @@ Note that you could also delete the bills directly. However, for being able to d
 
 Also note that in real systems you would usually create a backup of data as important as bills, which is not done here.
 
-The beans-billexport.xml (located in src/main/resources/config/app/batch) has to look like this to implement the batch:
+The beans-billexport.xml (located in src/main/resources/config/app/batch) has to look like this to implement the batch. Note that you might not fully understand this example by now, but you should after reading the whole chapter on batches.
 
 [source,xml]
 ----
@@ -424,6 +424,8 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 		http://www.springframework.org/schema/beans/spring-beans.xsd
         http://www.springframework.org/schema/batch
         http://www.springframework.org/schema/batch/spring-batch.xsd">
+
+	<import resource="beans-batch.xml"/>
 	
 	<batch:job id="billExportJob" parent="abstractJob">
 	
