@@ -243,16 +243,13 @@ In order to control and monitor batch executions, there are some general beans n
 
 	<batch:job id="abstractJob" abstract="true" incrementer="incrementer" />
 
-	<batch:step id="abstractChunkStep" abtract="true">
+	<batch:step id="abstractChunkStep" abstract="true">
 		<listeners merge="true">
 			<listener ref="chunkLoggingListener"/>
-		<listeners>
+		</listeners>
 	</batch:step>
 
-	<batch:step id="abstractTaskletStep" abtract="true" />
-
-</batch:step>
-
+	<batch:step id="abstractTaskletStep" abstract="true" />
 
 </beans>
 ----
