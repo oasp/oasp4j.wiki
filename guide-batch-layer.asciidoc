@@ -469,7 +469,9 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 
 As you can see, there is a job element (billExportJob), which contains the two step elements (createCSVFile and deleteBills). Note that for every step you have to explicitly specify which step comes next (using the next attribute), unless it is the last step.
 
-The step elements always contains a tasklet element, even if chunk processing is used
+The step elements always contains a tasklet element, even if chunk processing is used. The transaction-attributes element is especially used to set timeouts of transactions. Note that there is usually more than one transaction per step (see below).
+
+What follows is either a chunk element with ItemReader, ItemProcessor, ItemWriter and a commit intervall (see <<chunk-processing>>) or the tasklet element contains a reference to a tasklet.
 
 In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO, which is injected using the @Inject annotation) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
 
