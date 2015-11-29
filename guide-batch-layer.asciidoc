@@ -142,7 +142,7 @@ Even if a batch was perfectly reliable, there might be errors that are not under
 
 The section on <<restarts,restarts>> describes how to design a batch that is restartable. What's important is that a programmer has to invest some time upfront for a batch to be able restart after aborts.
 
-==== Exception handling
+==== Exception handling in Batches
 
 The problem with exception handling is that e.g. a single record can cause a whole batch to fail and all records will remain unprocessed. In contrast to this, in client processing mode when processing fails this usually affects only one user.
 
@@ -156,7 +156,7 @@ The section on <<exception-handling,exception handling>> explains skipping and r
 
 Note that exceptions are another reason why you should not execution a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
 
-==== Performance
+==== Performance issues
 
 In client processing mode, optimizing throughput (and response times) is an important topic as well, of course.
 
