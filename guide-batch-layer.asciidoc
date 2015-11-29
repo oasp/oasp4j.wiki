@@ -132,7 +132,7 @@ A naive approach for batches would be to execute a whole batch in one single tra
 
 So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained <<chunk-processing, here>>.
 
-==== Restarts
+==== Restarting Batches
 
 In client processing mode, when an exception occurs, the transaction is rolled back and there is no need to worry about data inconsistencies.
 
