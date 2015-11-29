@@ -189,7 +189,7 @@ It is not recommended to add additional meta data tables, because this easily le
 ===== Failure information
 
 BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store a detailed description of how the job exited. In the case of failure, this might include as much of the stack trace as is possible. 
-BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <saving-and-restoring-state,saving and restoring state>>, the rest is stored in a BLOB if needed). 
+BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <<saving-and-restoring-state,saving and restoring state>>, the rest is stored in a BLOB if needed). 
 The default length of those columns in the sample schema scripts is 2500. 
 
 It is good to increase the length of those columns as far as the database allows it to make it easier to find out which exception failed a batch (not every exception causes a failure, see <<exception-handling,exception handling>>). Some JDBC drivers cast CLOB's to string automatically. If this is the case, you can use CLOB's instead.
@@ -517,7 +517,7 @@ However, there are 'standard implementations' that are capable of doing so and t
 
 For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the +restartable+ attribute of the +Job+ element to false.
 
-Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<config,general configuration>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
+Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<general-configuration,general configuration>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
 
 Note that if a batch is restartable by restoring it's internal state, it might not work correctly if the batch is started with different parameters after it failed, which is usually the same as restarting it from scratch. So when scheduling batches, you should make sure that this will never happen.
 
@@ -537,7 +537,7 @@ The most important advantages of chunk processing are:
 * an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see <<exception-handling,exception handling>>)
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
-Note that you could actually achieve similar results using <<tasklet,tasklets>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config,general configuration>>).
+Note that you could actually achieve similar results using <<tasklet,tasklets>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<general-configuration,general configuration>>).
 
 Also note that items should not be too "big". For example, instead of processing each individual bill, one could consider all bills within one month or all bills payed with a certain payment method as an item.
 
@@ -626,7 +626,7 @@ Strictly interpreting chunk processing, the ItemProcessor should not modify anyt
 
 In contrast to this, performing accesses to files or calling external systems should only be done in ItemReader's/ItemWriter's and the code needed for properly handling failures (restarts for example) should be encapsulated there.
 
-It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <saving-and-restoring-state,saving and restoring state>> on how to save and restore the state for restarts.
+It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <<saving-and-restoring-state,saving and restoring state>> on how to save and restore the state for restarts.
 
 Do not forget to implement use cases instead of implementing everything directly in the ItemProcessor if the processing logic gets more complex.
 
@@ -663,7 +663,7 @@ The FlatFileItemWriter can restore it's state correctly after restarts. In case 
 
 For writing XML files, you can use the StaxEventItemWriter, which will not be discussed in further detail here.
 
-Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <saving-and-restoring-state,saving and restoring state>> on how to make your implementation restartable (restart by restoring the internal state).
+Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <<saving-and-restoring-state,saving and restoring state>> on how to make your implementation restartable (restart by restoring the internal state).
 
 [[save-restore-state]]
 ==== Saving and Restoring State
@@ -832,7 +832,7 @@ For every listener there is an interface which can either be implemented by an I
     ...
 ----
 
-Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in <<config,general configuration>> will not be active any more.
+Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in <<general-configuration,general configuration>> will not be active any more.
 
 The most commonly use listener is probably the StepExecutionListener, which has methods that are called before and after the execution of the step. It can be utilized e.g. for opening and closing files.
 
