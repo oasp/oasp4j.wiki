@@ -44,7 +44,7 @@ It is a typical design decision you have to take when designing your specific ba
 
 === Batch administration and execution
 
-[[start-and-stop-batch, starting and stopping batches]]
+[[start-and-stop-batch]]
 ==== Starting and Stopping Batches
 
 Spring Batch provides a simple command line api for execution and parametrization of batches, the `CommandLineJobRunner`.
@@ -67,9 +67,9 @@ These arguments must be passed in with the +path+ first and the +name+ second. A
 
 +bash$ java CommandLineJobRunner beans-billexport.xml billExportJob outputFile=file:~/out.csv date(date)=2015/12/20
 
-The date parameter will be explained in the section on <<parameters>>.
+The date parameter will be explained in the section on <<parameters,parameters>>.
 
-Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters). 
+Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts,restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters). 
 
 TODO: show error message
 
@@ -79,7 +79,7 @@ As an alternative to starting the batch with the same parameters once more for r
 
 bash$ java CommandLineJobRunner beans-billexport.xml –restart billExportJob
 
-Note that this command might not work as expected when marking a batch job with restartable="false" (see <<restarts>>), which is why you should rather use the start operation instead.
+Note that this command might not work as expected when marking a batch job with restartable="false" (see <<restarts,restarts>>), which is why you should rather use the start operation instead.
 
 ==== Stopping a Job
 
@@ -130,7 +130,7 @@ For processing request made by clients there is usually one transaction for each
 
 A naive approach for batches would be to execute a whole batch in one single transaction so that if anything goes wrong, all changes are reverted and the batch could start from scratch. For processing large amounts of data, this is technically not feasible, because the database system would have to be able to undo every action made within this transaction. And the space for storing the undo information needed for this (the so called "undo tablespace") is usually quite limited.
 
-So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained in <<chunk-processing>>.
+So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained <<chunk-processing, here>>.
 
 ==== Restarts
 
@@ -140,7 +140,7 @@ This is not true for batches however, due to the fact that you usually can't hav
 
 Even if a batch was perfectly reliable, there might be errors that are not under the control of the application, e.g. lost connection to the database so that there is always a need for being able to restart.
 
-The section on <<restarts>> describes how to design a batch that is restartable. What's important is that a programmer has to invest some time upfront for a batch to be able restart after aborts.
+The section on <<restarts,restarts>> describes how to design a batch that is restartable. What's important is that a programmer has to invest some time upfront for a batch to be able restart after aborts.
 
 ==== Exception handling
 
@@ -152,7 +152,7 @@ So when implementing a batch, you should think about what exceptional situations
 
 An other way of handling exceptions in batches is retrying: Simply try to process the data once more and hope that everything works well this time. This approach often works for database problems, e.g. timeouts.
 
-The section on <<exception-handling>> explains skipping and retrying in more detail.
+The section on <<exception-handling,exception handling>> explains skipping and retrying in more detail.
 
 Note that exceptions are another reason why you should not execution a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
 
@@ -164,27 +164,27 @@ However, a performance that is still considered OK for client processing might b
 
 An example: If processing the data of one person takes a second, this is usually still considered OK for client processing (even though performance could be better). However if a batch has to process the data of 100.000 persons in one night and is not executed multithreaded, this takes roughly 28 hours, which is by far too much.
 
-The section on <<performance>> contains some tips how to deal with performance problems.
+The section on <<performance,performance>> contains some tips how to deal with performance problems.
 
 === Setup
 
 ==== Database
 
-The Spring Batch needs some meta data tables for monitoring batch executions and for restoring state for <<restarts>>. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
+The Spring Batch needs some meta data tables for monitoring batch executions and for restoring state for <<restarts,restarts>>. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
 
 It is not recommended to add additional meta data tables, because this easily leads to inconsistencies with what is stored in those tables maintained by Spring Batch. You should rather try to extract all needed information out of the standard tables.
 
 
-[[debug-information-columns-in-meta-data-tables, failure information]]
+[[debug-information-columns-in-meta-data-tables]]
 ===== Failure information
 
 BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store a detailed description of how the job exited. In the case of failure, this might include as much of the stack trace as is possible. 
-BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <<save-restore-state>>, the rest is stored in a BLOB if needed). 
+BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <<save-restore-state,saving and restoring state>>, the rest is stored in a BLOB if needed). 
 The default length of those columns in the sample schema scripts is 2500. 
 
-It is good to increase the length of those columns as far as the database allows it to make it easier to find out which exception failed a batch (not every exception causes a failure, see <<exception-handling>>). Some JDBC drivers cast CLOB's to string automatically. If this is the case, you can use CLOB's instead.
+It is good to increase the length of those columns as far as the database allows it to make it easier to find out which exception failed a batch (not every exception causes a failure, see <<exception-handling,exception handling>>). Some JDBC drivers cast CLOB's to string automatically. If this is the case, you can use CLOB's instead.
 
-[[config, general configuration]]
+[[config]]
 ==== General Configuration
 
 As the configuration needed for batches is usually rather complex, we rarely use annotations. Instead, XML is used.
@@ -265,13 +265,13 @@ The transactionManager is needed for transaction management (instead of using an
 
 The database type needs to be set for correctly handling database specific things. Possible values are oracle, mysql, postgres, ...
 
-If the size of all three columns, which per default have a length limitation of 2500 has been increased as purposed in <<debug-information-columns-in-meta-data-tables>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
+If the size of all three columns, which per default have a length limitation of 2500 has been increased as purposed <<debug-information-columns-in-meta-data-tables,here>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
 
 The jobExplorer offers methods for reading from those meta data tables in addition to those  methods provided by the jobRepository, e.g. getting the last executions of a batch. It is also created by a factory, which creates DAOs, too.
 
 The jobLauncher is used to actually start batches.
 
-We use our own implementation here, which also enables to restart at the beginning (see the section on <<restarts>> for further details). Note that this implementation is not jet part of any library provided by OASP jet, so you will have to implement it yourself like this:
+We use our own implementation here, which also enables to restart at the beginning (see the section on <<restarts,restarts>> for further details). Note that this implementation is not jet part of any library provided by OASP jet, so you will have to implement it yourself like this:
 
 [source,java]
 ----
@@ -329,9 +329,9 @@ There is no need to understand this implementation in detail.
 
 The jobRegistry is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
 
-A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts>> and <<parameters>> for further details.
+A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts>> and <<parameters,parameters>> for further details.
 
-The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing>>) where these exceptions occurred. It's implementation is also not jet part of any library provided by OASP jet. It has to be implemented like this:
+The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing,chunk processing>>) where these exceptions occurred. It's implementation is also not jet part of any library provided by OASP jet. It has to be implemented like this:
 
 [source,java]
 ----
@@ -396,7 +396,7 @@ The beans-batch.xml also contains abstract definitions for batch jobs, for batch
 
 It makes sense to have an JobParametersIncrementer for every job and to use the ChunkLoggingListener for every step based on chunk processing. The abstract batch step for tasklet based processing is empty by now, but might be extended in the future.
 
-[[example-batch, example batch]]
+[[example-batch]]
 === Example-Batch
 
 As already mentioned, every batch job consists of one or more batch steps, which internally either use chunk processing or tasklet based processing.
@@ -471,11 +471,11 @@ As you can see, there is a job element (billExportJob), which contains the two s
 
 The step elements always contains a tasklet element, even if chunk processing is used
 
-In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO, which is injected using the @Inject annotation) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
+In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO, which is injected using the @Inject annotation) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
 
 The Tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
 
-[[restarts,restarts]]
+[[restarts]]
 === Restarts
 
 There are basically two ways how to restart a batch after a (non skippable) failure:
@@ -494,31 +494,31 @@ Spring Batch supports at implementing the second option. Per default, if a batch
 
 The step itself has to be implemented in a way so that it can restore it's internal state, which is the main drawback of this second option.
 
-However, there are 'standard implementations' that are capable of doing so and these can easily be adapted to your needs. They are introduced in the section on <<chunk-processing>>.
+However, there are 'standard implementations' that are capable of doing so and these can easily be adapted to your needs. They are introduced in the section on <<chunk-processing,chunk processing>>.
 
 For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the +restartable+ attribute of the +Job+ element to false.
 
-Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<config>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
+Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<config,general configuration>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
 
 Note that if a batch is restartable by restoring it's internal state, it might not work correctly if the batch is started with different parameters after it failed, which is usually the same as restarting it from scratch. So when scheduling batches, you should make sure that this will never happen.
 
-[[chunk-processing, chunk processing]] 
+[[chunk-processing]] 
 === Chunk Processing
 
 Chunk processing is item based processing. Items can be bills, persons or whatever needs to be processed. Those items are grouped into chunks of a fixed size and all items within such a chunk are processed in one transaction. There is not one transaction for every single (small) item because there would be too many commits which degrades performance.
 
 All items of a chunk are read by an ItemReader (e.g. from a file or from database), processed by an ItemProcessor (e.g. modified or converted) and written out as a whole by an ItemWriter (e.g. to a file or to database).
 
-The size of a chunk is also called commit intervall. Careful when choosing a large chunk size: When a skip or retry occurs for a single item (see <<exception-handling>>), the current transaction has to be rolled back and all items of the chunk have to be reprocessed. This is especially a problem when skips and retries occur more often and results in long runtimes. 
+The size of a chunk is also called commit intervall. Careful when choosing a large chunk size: When a skip or retry occurs for a single item (see <<exception-handling,exception handling>>), the current transaction has to be rolled back and all items of the chunk have to be reprocessed. This is especially a problem when skips and retries occur more often and results in long runtimes. 
 
 The most important advantages of chunk processing are:
 
 * short running transactions
 * transaction timeouts that do not have to be adapted for larger amounts of data that needs to be processed (as there is always one transaction for a fixed number of items)
-* an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see <<exception-handling>>)
+* an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see <<exception-handling,exception handling>>)
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
-Note that you could actually achieve similar results using <<tasklet>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config>>).
+Note that you could actually achieve similar results using <<tasklet,tasklets>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<config,general configuration>>).
 
 Also note that items should not be too "big". For example, instead of processing each individual bill, one could consider all bills within one month or all bills payed with a certain payment method as an item.
 
@@ -588,7 +588,7 @@ In addition to that, the property linesToSkip (integer) can be set to skip heade
 
 For reading XML files, you can use the StaxEventItemReader (StAX is an alternative to DOM and SAX), which will not be discussed in further detail here.
 
-In case the standard implementations introduced here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state (usually stored in member variables), which needs to be restored in case of restarts, see the section on <<save-restore-state>> for information on how to do this.
+In case the standard implementations introduced here do not fit your needs, you will need to implement your own ItemReader. If this ItemReader has some internal state (usually stored in member variables), which needs to be restored in case of restarts, see the section on <<save-restore-state,saving and restoring state>> for information on how to do this.
 
 ==== ItemProcessor
 
@@ -607,7 +607,7 @@ Strictly interpreting chunk processing, the ItemProcessor should not modify anyt
 
 In contrast to this, performing accesses to files or calling external systems should only be done in ItemReader's/ItemWriter's and the code needed for properly handling failures (restarts for example) should be encapsulated there.
 
-It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <<save-restore-state>> on how to save and restore the state for restarts.
+It is usually a good practice to make ItemProcessor's stateless, as the process method might be called more than once for one item (see the section on ItemReader's why). If your ItemProcessor really needs to have some internal state, see <<save-restore-state,saving and restoring state>> on how to save and restore the state for restarts.
 
 Do not forget to implement use cases instead of implementing everything directly in the ItemProcessor if the processing logic gets more complex.
 
@@ -644,9 +644,9 @@ The FlatFileItemWriter can restore it's state correctly after restarts. In case 
 
 For writing XML files, you can use the StaxEventItemWriter, which will not be discussed in further detail here.
 
-Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <<save-restore-state>> on how to make your implementation restartable (restart by restoring the internal state).
+Just as with ItemReader's and ItemProcessor's: In case your ItemWriter has some internal state this state is not managed by a standard implementation, see <<save-restore-state,saving and restoring state>> on how to make your implementation restartable (restart by restoring the internal state).
 
-[[save-restore-state, saving and restoring state]]
+[[save-restore-state]]
 ==== Saving and Restoring State
 
 For saving and restoring (in case of restarts) state, e.g. saving and restoring values of member variables, the ItemStream interface should be implemented by the ItemReader/ItemProcessor/ItemWriter, which has the following methods:
@@ -672,11 +672,11 @@ Note that when a skip occurs, the update method is sometimes but not always call
 
 The close method is usually not needed.
 
-Do not misuse the ItemStream interface for purposes other than storing/restoring state. For instance, do not use the update method for flushing, because you will not have the chance to properly handle failure (e.g. skipping). For opening or closing a file handle, you should rather use a StepExecutionListener as introduced in the section on <<listeners>>. The state can also be restored in the beforeStep(ExecutionListener) method (instead of the open method).
+Do not misuse the ItemStream interface for purposes other than storing/restoring state. For instance, do not use the update method for flushing, because you will not have the chance to properly handle failure (e.g. skipping). For opening or closing a file handle, you should rather use a StepExecutionListener as introduced in the section on <<listeners,listeners>>. The state can also be restored in the beforeStep(ExecutionListener) method (instead of the open method).
 
 Note that when a batch that always starts from scratch (i.e. the restartable attribute has been set to false for the batch job) is restarted, the ExecutionContext will not contain any state from the previous (failed) execution, so there is no use in storing the state in this case and usually no need to, of course, because the batch will start all over again.
 
-[[tasklet, tasklet based processing]]
+[[tasklet]]
 === Tasket based Processing
 
 Tasklets are the alternative to chunk processing. They have to implement the interface with the same name, which has the following method:
@@ -691,11 +691,11 @@ The ChunkContext is similar to the ExecutionContext, but is only used within one
 
 Note that tasklets serve as the basis for chunk processing internally. For chunk processing there is a Spring Batch internal tasklet, which has an execute method that is called for every chunk and itself calls ItemReader, ItemProcessor and ItemWriter.
 
-That is the reason why a StepContribution and a ChunkContext are passed to tasklets as parameters, even though they are more useful in chunk processing. Moreover this is also the reason why you have to use the tasklet element in the XML even though you want to specify a step that uses chunk processing (see <<example-batch>>).
+That is the reason why a StepContribution and a ChunkContext are passed to tasklets as parameters, even though they are more useful in chunk processing. Moreover this is also the reason why you have to use the tasklet element in the XML even though you want to specify a step that uses chunk processing (see <<example-batch,the example batch>>).
 
-In the chapter on <<chunk-processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction. 
+In the section on <<chunk-processing,chunk processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction. 
 
-[[exception-handling, exception handling]]
+[[exception-handling]]
 === Exception Handling
 
 As already mentioned, in chunk processing you can configure a step so that items are skipped or retried when certain exceptions occur.
@@ -776,7 +776,7 @@ To programmatically decide, weather to retry an exception or not, you can use a 
 
 Note that even if no retry is configured, an item might nevertheless be processed more than once. This is because if a skippable exception occurs in a chunk, all items of the chunk that did not cause the exception have to reprocessed, which is done in a separate transaction for every item, as the transaction in which these items were processed in the first place was rolled back. And even if the exception is not skippable, there is no guarantee that Spring Batch will not attempt to reprocess each item separately.
 
-[[listeners,listeners]]
+[[listeners]]
 === Listeners
 
 Spring Batch provides various listeners for various events to be notified about.
@@ -795,7 +795,7 @@ For every listener there is an interface which can either be implemented by an I
     <beans:bean id="listener2" class=".."/>
     ...
 
-Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in <<config>> will not be active any more.
+Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in <<config,general configuration>> will not be active any more.
 
 The most commonly use listener is probably the StepExecutionListener, which has methods that are called before and after the execution of the step. It can be utilized e.g. for opening and closing files.
 
@@ -833,12 +833,12 @@ Note that exception handling for listeners is often a problem, because exception
 
 If you want an exception to fail the whole batch, you can always wrap it in an FatalStepExecutionException, which will stop the execution.
 
-[[parameters,parameters]]
+[[parameters]]
 === Parameters
 
-The section on <<start-and-stop-batch>> already showed how to start a batch with parameters.
+The section on <<start-and-stop-batch,starting and stopping batches>> already showed how to start a batch with parameters.
 
-One way to get access to the values set is using the StepExecutionListener introduced in the section on <<listeners>> like this:
+One way to get access to the values set is using the StepExecutionListener introduced in the section on <<listeners,listeners>> like this:
 
 [source,java]
 ----
@@ -862,7 +862,7 @@ Another way is to inject values. In order for this to work, the bean has to have
 
 There has to be an appropriate setter method for the parameter of course.
 
-As already mentioned in the section on <<restarts>>, a batch that successfully completed with a certain set of parameters cannot be started once more with the same parameters as this would be considered a restart, which is not necessary, because the batch was already finished.
+As already mentioned in the section on <<restarts,restarts>>, a batch that successfully completed with a certain set of parameters cannot be started once more with the same parameters as this would be considered a restart, which is not necessary, because the batch was already finished.
 
 So using no parameters for a batch would mean that it can be started until it completes successfully once, which usually does not make much sense.
 
@@ -898,7 +898,7 @@ Keep in mind that you might need to set the date parameter explicitly for restar
 
 The date parameters can also be useful for controlling the business logic, e.g. a batch can process all data that was created until the current date (as set in the date parameter), thereby giving a chance to control how much is actually processed.
 
-[[performance, performance tuning]]
+[[performance]]
 === Performance Tuning
 
 Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which is the same as for client processing.
@@ -909,7 +909,7 @@ If you are retrieving information from the database, you can have one complex qu
 
 The first approach is usually by far more performant, because there is an overhead for every query being executed and this approach results in less queries being executed. Note that there is a tradeoff between performance and maintainability here. If you put everything into the query executed by an ItemReader, this query can get quite complex.
 
-Using cursors instead of pagination as described in the section on <<itemreader>>'s can result in a better performance for the same reason: When using a cursor, the query is only executed once, when using pagination, the query is usually executed once per chunk. You could of course manually cache items, however this easily leads to a high memory consumption.
+Using cursors instead of pagination as described in the section on <<itemreader,ItemReader>>'s can result in a better performance for the same reason: When using a cursor, the query is only executed once, when using pagination, the query is usually executed once per chunk. You could of course manually cache items, however this easily leads to a high memory consumption.
 
 Further possibilities for optimizations are query (plan) optimization and adding missing database indexes.
 
@@ -985,7 +985,7 @@ Note that when using the +launchJob()+ method, the batch execution will never be
 
 This is not true for the method +launchJob(JobParameters)+ however, which will result in an exception if the test is executed twice or a batch is executed in two different tests with the same parameters.
 
-We will add methods for appropriately handling this situation in future releases of OASP. Until then you can help yourself by using the method +getUniqueJobParameters()+ and then add all required parameters to those parameters returned by the method (as shown in the section on <<parameters>>). 
+We will add methods for appropriately handling this situation in future releases of OASP. Until then you can help yourself by using the method +getUniqueJobParameters()+ and then add all required parameters to those parameters returned by the method (as shown in the section on <<parameters,parameters>>). 
 
 Also note that even if skips occurred, the ExitStatus is still COMPLETED. That is one reason why you should always checks weather the batch did what it was supposed to do or not.
 
