@@ -66,7 +66,7 @@ The name of the job to be run.
 These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
 
 ----
-bash$ java CommandLineJobRunner /batch/beans-billexport.xml billExportJob 
+bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml billExportJob 
 	-outputFile=file:/.../out.csv date(date)=2015/12/20
 ----
 
@@ -82,7 +82,7 @@ When trying to restart a batch that was already complete (or has been abandon), 
 As an alternative to starting the batch with the same parameters once more for restarting, the following command can be used, which will automatically determine the parameters of the last failed execution of the batch:
 
 ----
-bash$ java CommandLineJobRunner /batch/beans-billexport.xml –restart billExportJob
+bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml –restart billExportJob
 ----
 
 Note that this command might not work as expected when marking a batch job with restartable="false" (see <<restarts,restarts>>), which is why you should rather use the start operation instead.
@@ -92,7 +92,7 @@ Note that this command might not work as expected when marking a batch job with 
 The command line option to stop a running execution is as follows:
 
 ----
-bash$ java CommandLineJobRunner /batch/beans-billexport.xml –stop billExportJob
+bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml –stop billExportJob
 ----
 
 Note that the job is not shutdown immediately, but might actually take some time to stop.
@@ -104,7 +104,7 @@ To avoid that a batch job is restarted, you can abandon it.
 The command line option to abandon all stopped or failed executions of a batch job is as follows:
 
 ----
-bash$ java CommandLineJobRunner /batch/beans-billexport.xml – abandon billExportJob
+bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml – abandon billExportJob
 ----
 
 ==== Scheduling
@@ -215,7 +215,7 @@ In order to control and monitor batch executions, there are some general beans n
 		http://www.springframework.org/schema/batch 			
 		http://www.springframework.org/schema/batch/spring-batch.xsd">
 
-	<import resource="classpath:/logic/beans-logic.xml"/>
+	<import resource="classpath:/config/app/logic/beans-logic.xml"/>
 	<!-- should contain the appDataSource and transactionManager (via other imports) -->
 
 	<bean id="jobRepository"
@@ -435,7 +435,7 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 	    http://www.springframework.org/schema/batch
 	    http://www.springframework.org/schema/batch/spring-batch.xsd">
 
-	<import resource="classpath:/batch/beans-batch.xml"/>
+	<import resource="classpath:/config/app/batch/beans-batch.xml"/>
 	
 	<batch:job id="billExportJob" parent="abstractJob">
 	
@@ -873,7 +873,7 @@ If you want an exception to fail the whole batch, you can always wrap it in an F
 [[parameters]]
 === Parameters
 
-The section on <<starting-and-stoping-batches,starting and stopping batches>> already showed how to start a batch with parameters.
+The section on <<starting-and-stopping-batches,starting and stopping batches>> already showed how to start a batch with parameters.
 
 One way to get access to the values set is using the StepExecutionListener introduced in the section on <<listeners,listeners>> like this:
 
