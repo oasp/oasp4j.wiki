@@ -65,7 +65,8 @@ The name of the job to be run.
 
 These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
 
-+bash$ java CommandLineJobRunner /batch/beans-billexport.xml billExportJob -outputFile=file:/.../out.csv date(date)=2015/12/20
++bash$ java CommandLineJobRunner /batch/beans-billexport.xml billExportJob 
+	-outputFile=file:/.../out.csv date(date)=2015/12/20
 
 The date parameter will be explained in the section on <<parameters,parameters>>.
 
@@ -222,7 +223,7 @@ In order to control and monitor batch executions, there are some general beans n
 	</bean>	
 
 	<bean id="jobLauncher"
-		class="...JobLauncherWithAdditionalRestartCapabilities">
+		class="io.oasp.module.batch.common.impl.JobLauncherWithAdditionalRestartCapabilities">
 		<property name="jobRepository" ref="jobRepository" />
 	</bean>
 		
@@ -238,7 +239,7 @@ In order to control and monitor batch executions, there are some general beans n
 		class="org.springframework.batch.core.launch.support.RunIdIncrementer" />
 
 	<bean id="chunkLoggingListener"
-		class="...ChunkLoggingListener" />
+		class="io.oasp.module.batch.common.impl.ChunkLoggingListener" />
 
 	<batch:job id="abstractJob" abstract="true" incrementer="incrementer" />
 
@@ -436,30 +437,33 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 		
 		<batch:step id="deleteBills" parent="abstractTaskletStep">
 			<batch:tasklet ref="billsDeleter">
-				<batch:transaction-attributes timeout="180"/>
+				<batch:transaction-attributes timeout="180" />
 			</batch:tasklet>
 		</batch:step>
 		
 	</batch:job>	
 	
-	<bean id="unprocessedBillsReader" class="...UnprocessedBillsReader">
+	<bean id="unprocessedBillsReader" 
+		class="io.oasp.salesmanagement.batch.impl.billexport.UnprocessedBillsReader">
 		<property name="pageSize" value="1000" />
+		<property name="billDao" ref="billDao" />
 	</bean>
 	
-	<bean id="processedMarker" class="...ProcessedMarker" />
+	<bean id="processedMarker" 
+		class="io.oasp.salesmanagement.batch.impl.billexport.ProcessedMarker" />
 	
 	<bean id="csvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
 		<property name="resource" value="#{jobParameters['outputFile']}"/>
 		<property name="encoding" value="UTF-8" />
 		<property name="headerCallback">
-			<bean class="...BillHeaderCallback"/>
+			<bean class="io.oasp.salesmanagement.batch.impl.billexport.BillHeaderCallback"/>
 		</property>
 		<property name="lineAggregator">
-			<bean class="...BillLineAggregator"/>
+			<bean class="io.oasp.salesmanagement.batch.impl.billexport.BillLineAggregator"/>
 		</property>
 	</bean>
 	
-	<bean id="billsDeleter" class="...BillsDeleter">
+	<bean id="billsDeleter" class="io.oasp.salesmanagement.batch.impl.billexport.BillsDeleter">
 		<property name="billsToDeleteInTransaction" value="10000" />
 	</bean>
 
@@ -470,11 +474,11 @@ As you can see, there is a job element (billExportJob), which contains the two s
 
 The step elements always contains a tasklet element, even if chunk processing is used. The transaction-attributes element is especially used to set timeouts of transactions. Note that there is usually more than one transaction per step (see below).
 
-What follows is either a chunk element with ItemReader, ItemProcessor, ItemWriter and a commit intervall (see <<chunk-processing>>) or the tasklet element contains a reference to a tasklet.
+What follows is either a chunk element with ItemReader, ItemProcessor, ItemWriter and a commit interval (see <<chunk-processing>>) or the tasklet element contains a reference to a tasklet.
 
-In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO, which is injected using the @Inject annotation) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
+In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
 
-The Tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
+The tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
 
 [[restarts]]
 === Restarts
@@ -682,7 +686,10 @@ Note that when a batch that always starts from scratch (i.e. the restartable att
 
 Tasklets are the alternative to chunk processing. They have to implement the interface with the same name, which has the following method:
 
-+public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception;+
+[source,java]
+----
+public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception;
+----
 
 This method might be called several times. Every call is executed inside a new transaction automatically. If processing is not finished yet and the execute method should be called once more, just use RepeatStatus.CONTINUABLE as return value and RepeatStatus.FINISHED otherwise.
 
@@ -715,13 +722,16 @@ Do not try to catch skipped exceptions and write something into the database in 
 
 Skippable exception classes can be specified as shown below:
 
-      <chunk ... skip-limit="10">
-         <skippable-exception-classes>
-            <include class="..."/>
-            <include class="..."/>
+[source,xml]
+----
+      <batch:chunk ... skip-limit="10">
+         <batch:skippable-exception-classes>
+            <batch:include class="..."/>
+            <batch:include class="..."/>
             ...
-         </skippable-exception-classes>
-      </chunk>
+         </batch:skippable-exception-classes>
+      </batch:chunk>
+----
 
 The attribute skip-limit, which has to be set in case there is any skippable exception class configured, is used to set how many items should be skipped at most. It is useful to avoid situations where very many items are skipped but the batch still completes successfully and no one notices this situation.
 
@@ -729,13 +739,19 @@ Skippable exception classes are specified by their fully qualified name (e.g. ja
 
 To programmatically decide weather to skip an exception or not, you can set a skip policy as shown below:
 
+[source,xml]
+----
 <batch:chunk ... skip-policy="mySkipPolicy">
+----
 
 The skip policy (here mySkipPolicy) has to be a bean that implements the interface SkipPolicy with the following method:
 
-boolean shouldSkip(java.lang.Throwable t,
+[source,java]
+----
+public boolean shouldSkip(java.lang.Throwable t,
                    int skipCount)
             throws SkipLimitExceededException
+----
 
 To skip the exception and continue processing, just return true and otherwise false.
 
@@ -761,13 +777,16 @@ Nevertheless, retrying every exception results in longer runtime but should in g
 
 Retryable exception classes can be set similarly to setting skippable exception classes:
 
-      <chunk ... retry-limit="3">
-         <retryable-exception-classes>
-            <include class="..."/>
-            <include class="..."/>
+[source,xml]
+----
+      <batch:chunk ... retry-limit="3">
+         <batch:retryable-exception-classes>
+            <batch:include class="..."/>
+            <batch:include class="..."/>
             ...
-         </retryable-exception-classes>
-      </chunk>
+         </batch:retryable-exception-classes>
+      </batch:chunk>
+----
 
 The retry-limit attribute specifies how many times one individual item can be retried, as long as the exception thrown is "retryable".
 
@@ -784,17 +803,20 @@ Spring Batch provides various listeners for various events to be notified about.
 
 For every listener there is an interface which can either be implemented by an ItemReader, ItemProcessor, ItemWriter or Tasklet or by a separate listener class, which can be registered for a step like this:
 
-    <tasklet>
-        <chunk .../>
-        <listeners merge="true">
-            <listener ref="listener1"/>
-            <listener ref="listener2"/>
+[source,xml]
+----
+    <batch:tasklet>
+        <batch:chunk .../>
+        <batch:listeners merge="true">
+            <batch:listener ref="listener1"/>
+            <batch:listener ref="listener2"/>
             ....
-        </listeners>
-    </tasklet>
+        </batch:listeners>
+    </batch:tasklet>
     <beans:bean id="listener1" class=".."/>
     <beans:bean id="listener2" class=".."/>
     ...
+----
 
 Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in <<config,general configuration>> will not be active any more.
 
@@ -977,7 +999,7 @@ public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
   @Test
   public void shouldExportBills() throws Exception {
     JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchJob();
-    assertEquals(ExitStatus.COMPLETED, jobExecution.getExitStatus());
+    assertThat(jobExecution.getExitStatus()).isEqualTo(ExitStatus.COMPLETED);
   }
 }
 ---- 
