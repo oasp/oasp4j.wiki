@@ -16,7 +16,7 @@ In this chapter we will describe the overall architecture (especially concerning
 === Layering
 
 Batches are implemented in the batch layer. The batch layer is responsible for batch processes, whereas the business logic is implemented in the logic layer in. Compared to the link:guide-service-layer[service layer] you may understand the batch layer just as a different way of accessing the business logic.
-From an component point of view each batch is implemented as a subcomponent in the corresponding business component.
+From a component point of view each batch is implemented as a subcomponent in the corresponding business component.
 The business component is defined by the link:architecture[business architecture].
 
 Let's make an example for that. The sample application implements a batch for exporting bills. This bill-export-batch belongs to the salesmanagement business component.
@@ -30,15 +30,15 @@ Only "batch specific" technical aspects should be implemented in the batch layer
 
 ==========================
 Example:
-For a batch, which imports product data from a csv file this means that all code for actually reading and parsing the csv input file is implemented in the batch layer.
-The batch calls the use case "create product" in the logic layer for actually creating the products for each line read from the csv input file.
+For a batch, which imports product data from a CSV file this means that all code for actually reading and parsing the CSV input file is implemented in the batch layer.
+The batch calls the use case "create product" in the logic layer for actually creating the products for each line read from the CSV input file.
 ==========================
 
 
 ====  Accessing data access layer
 In practice it is not always appropriate to create use cases for every bit of work a batch should do. Instead, the data access layer can be used directly.
 An example for that is a typical batch for data retention which deletes out-of-time data.
-Often deleting out-dated data is done by invoking a single sql statement. It is appropriate to implement that sql in a link:guide-data-acces-layer[DAO] method and call this method it directly from the batch.
+Often deleting out-dated data is done by invoking a single SQL statement. It is appropriate to implement that SQL in a link:guide-data-access-layer[DAO] method and call this method it directly from the batch.
 But be careful that this pattern is a simplification which could lead to business logic cluttered in different layers which reduces maintainability of your application.
 It is a typical design decision you have to take when designing your specific batches.
 
@@ -47,7 +47,7 @@ It is a typical design decision you have to take when designing your specific ba
 [[start-and-stop-batch]]
 ==== Starting and Stopping Batches
 
-Spring Batch provides a simple command line api for execution and parametrization of batches, the `CommandLineJobRunner`.
+Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`.
 
 Each batch runs as a "simple" standalone process (instantiating a new JVM and creating a new ApplicationContext).
 
@@ -72,7 +72,7 @@ bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml billExpor
 
 The date parameter will be explained in the section on <<parameters,parameters>>.
 
-Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts,restarts>> for further details. Parameters starting with a "-" are ignored when deciding weather an execution is a restart or not (so called no identifying parameters).
+Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see <<restarts,restarts>> for further details. Parameters starting with a "-" are ignored when deciding whether an execution is a restart or not (so called no identifying parameters).
 
 When trying to restart a batch that was already complete (or has been abandon), there will either be an exception (message: "A job instance already exists and is complete for parameters={...}.  If you want to run this job again, change the parameters.") or the batch will simply do nothing (might happen when no or only non identifying parameters are set; in this case the console log contains the following message for every step: "Step already complete or not restartable, so no action to execute: ...").
 
@@ -159,7 +159,7 @@ To prevent this situation, Spring Batch allows to skip data when certain excepti
 
 So when implementing a batch, you should think about what exceptional situations might occur and how to deal with that and weather it is OK to skip those exceptions or not. When an unexpected exception occurs, the batch should still fail so that this exception is not ignored but it's causes are analyzed.
 
-An other way of handling exceptions in batches is retrying: Simply try to process the data once more and hope that everything works well this time. This approach often works for database problems, e.g. timeouts.
+Another way of handling exceptions in batches is retrying: Simply try to process the data once more and hope that everything works well this time. This approach often works for database problems, e.g. timeouts.
 
 The section on <<exception-handling,exception handling>> explains skipping and retrying in more detail.
 
@@ -340,7 +340,7 @@ The jobRegistry is basically a map, which contains all batch jobs. It is filled 
 
 A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts,restarts>> and <<parameters,parameters>> for further details.
 
-The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing,chunk processing>>) where these exceptions occurred. It's implementation is also not part of any library provided by OASP jet. It has to be implemented like this:
+The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing,chunk processing>>) where these exceptions occurred. Its implementation is also not part of any library provided by OASP jet. It has to be implemented like this:
 
 [source,java]
 ----
@@ -412,7 +412,7 @@ As already mentioned, every batch job consists of one or more batch steps, which
 
 Our bill export batch job consists of the following to steps:
 
-1. Read all (not processed) bills from the database, mark them as processed (additional attribute) and write them into a csv file (to be further processed by other systems). This step is implemented using chunk processing (see <<chunk-processing,chunk processing>>).
+1. Read all (not processed) bills from the database, mark them as processed (additional attribute) and write them into a CSV file (to be further processed by other systems). This step is implemented using chunk processing (see <<chunk-processing,chunk processing>>).
 
 2. Delete all bill from the database which are marked as processed. This step is implemented in a tasklet (see <<tasklet-based-processing,tasklet based processing>>).
 
@@ -438,11 +438,11 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 	
 	<batch:job id="billExportJob" parent="abstractJob">
 	
-		<batch:step id="createCSVFile" next="deleteBills" parent="abstractChunkStep">
+		<batch:step id="createCsvFile" next="deleteBills" parent="abstractChunkStep">
 			<batch:tasklet>
 				<batch:transaction-attributes timeout="180"/>
 				<batch:chunk reader="unprocessedBillsReader" processor="processedMarker" 
-					writer="csvFileWriter" commit-interval="1000" />
+					writer="CsvFileWriter" commit-interval="1000" />
 			</batch:tasklet>
 		</batch:step>
 		
@@ -465,7 +465,7 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 		<property name="billDao" ref="billDao" />
 	</bean>
 	
-	<bean id="csvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
+	<bean id="CsvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
 		<property name="resource" value="#{jobParameters['outputFile']}"/>
 		<property name="encoding" value="UTF-8" />
 		<property name="headerCallback">
@@ -483,13 +483,13 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 </beans>
 ----
 
-As you can see, there is a job element (billExportJob), which contains the two step elements (createCSVFile and deleteBills). Note that for every step you have to explicitly specify which step comes next (using the next attribute), unless it is the last step.
+As you can see, there is a job element (billExportJob), which contains the two step elements (createCsvFile and deleteBills). Note that for every step you have to explicitly specify which step comes next (using the next attribute), unless it is the last step.
 
 The step elements always contains a tasklet element, even if chunk processing is used. The transaction-attributes element is especially used to set timeouts of transactions. Note that there is usually more than one transaction per step (see below).
 
 What follows is either a chunk element with ItemReader, ItemProcessor, ItemWriter and a commit interval (see <<chunk-processing,chunk processing>>) or the tasklet element contains a reference to a tasklet.
 
-In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a csv file. The path of this file is provided as batch parameter ("outputFile").
+In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter CsvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
 
 The tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
 
@@ -502,15 +502,15 @@ There are basically two ways how to restart a batch after a (non skippable) fail
 * Restore the state of that batch at the time the error occurred and continue processing.
 
 The first approach has two major disadvantages:
-One is that depending on what the batch does, reverting all of it's changes can get quite complex. And you easily end up having implemented a batch that is restartable, but not if it fails in the wrong step.
+One is that depending on what the batch does, reverting all of its changes can get quite complex. And you easily end up having implemented a batch that is restartable, but not if it fails in the wrong step.
 
 The second disadvantage is that if a batch runs for several hours and then it fails it has to start all over again. And as the time for executing batches is usually quite limited, this can be problematic.
 
-If reverting all changes is as easy as deleting all files in a given directory or something like that and the expected duration for an execution of the batch is rather short, you might consider the option of always starting at the beginning, otherwise you should't.
+If reverting all changes is as easy as deleting all files in a given directory or something like that and the expected duration for an execution of the batch is rather short, you might consider the option of always starting at the beginning, otherwise you shouldn’t.
 
 Spring Batch supports at implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete (or has been abandoned), an exception is raised.
 
-The step itself has to be implemented in a way so that it can restore it's internal state, which is the main drawback of this second option.
+The step itself has to be implemented in a way so that it can restore its internal state, which is the main drawback of this second option.
 
 However, there are 'standard implementations' that are capable of doing so and these can easily be adapted to your needs. They are introduced in the section on <<chunk-processing,chunk processing>>.
 
@@ -518,7 +518,7 @@ For telling Spring Batch to always restart a batch at the very beginning even th
 
 Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<general-configuration,general configuration>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
 
-Note that if a batch is restartable by restoring it's internal state, it might not work correctly if the batch is started with different parameters after it failed, which is usually the same as restarting it from scratch. So when scheduling batches, you should make sure that this will never happen.
+Note that if a batch is restartable by restoring its internal state, it might not work correctly if the batch is started with different parameters after it failed, which is usually the same as restarting it from scratch. So when scheduling batches, you should make sure that this will never happen.
 
 [[chunk-processing]] 
 === Chunk Processing
@@ -602,7 +602,7 @@ Note that most of the standard implementations provided by Spring Batch are not 
 
 For reading simply structured files, e.g. for those in which every line corresponds to an item to be processed by the batch, the FlatFileItemReader can be used. It requires two properties to be set: The first one the LineMapper (property lineMapper), which is used to convert a line (i.e. a String) to an item. It is a very simple interface which will not be discussed in more detail here. The second one is the resource, which is actually the file to be read. When set in the XML, it is sufficient to specify the path with a "file:" in front of it if it is a normal file from the file system. 
 
-In addition to that, the property linesToSkip (integer) can be set to skip headers for example. For reading more than one line before for creating an item a RecordSeparatorPolicy can be used, which will not be discussed in more detail here, too. Per default, all lines starting with a '#' will be considered to be a comment, which can be changed by changing the comment property (string array). The encoding property can be used to set the encoding. A FlatFileItemReader can restore it's state after restarts.
+In addition to that, the property linesToSkip (integer) can be set to skip headers for example. For reading more than one line before for creating an item a RecordSeparatorPolicy can be used, which will not be discussed in more detail here, too. Per default, all lines starting with a '#' will be considered to be a comment, which can be changed by changing the comment property (string array). The encoding property can be used to set the encoding. A FlatFileItemReader can restore its state after restarts.
 
 For reading XML files, you can use the StaxEventItemReader (StAX is an alternative to DOM and SAX), which will not be discussed in further detail here.
 
@@ -658,7 +658,7 @@ For writing simply structured files, the FlatFileItemWriter can be used. Similar
 
 There are various properties that can be used of which we will only present the most important ones here. As with the FlatFileItemReader, the encoding property is used to set the encoding. A FlatFileHeaderCallback (property headerCallback) can be used to write a header.
 
-The FlatFileItemWriter can restore it's state correctly after restarts. In case the files contains too many line (written out in chunks that did not complete successfully), these lines are removed before continuing execution.
+The FlatFileItemWriter can restore its state correctly after restarts. In case the files contains too many line (written out in chunks that did not complete successfully), these lines are removed before continuing execution.
 
 For writing XML files, you can use the StaxEventItemWriter, which will not be discussed in further detail here.
 
@@ -748,9 +748,9 @@ Skippable exception classes can be specified as shown below:
 
 The attribute skip-limit, which has to be set in case there is any skippable exception class configured, is used to set how many items should be skipped at most. It is useful to avoid situations where very many items are skipped but the batch still completes successfully and no one notices this situation.
 
-Skippable exception classes are specified by their fully qualified name (e.g. java.lang.Exception), each of such class set in it's own include element as shown above. Subclasses of such classes are also skipped.
+Skippable exception classes are specified by their fully qualified name (e.g. java.lang.Exception), each of such class set in its own include element as shown above. Subclasses of such classes are also skipped.
 
-To programmatically decide weather to skip an exception or not, you can set a skip policy as shown below:
+To programmatically decide whether to skip an exception or not, you can set a skip policy as shown below:
 
 [source,xml]
 ----
@@ -772,7 +772,7 @@ The parameter skipCount can be used for a skip limit. A SkipLimitExceededExcepti
 
 When a SkipPolicy is set, the attribute skip-limit and element skippable-exception-classes are ignored.
 
-You could of course skip every exception (using java.lang.Exception as skippable exception class). This is, however, not a good practise as it might easily result in an error in the code that is ignored as the batch still completes successfully and everything seems to be fine. Instead, you should think about what kind of exceptions might actually occur, what to do if they occur and if it is OK to skip them. If an unexpected exception occurs, it is usually better to fail the batch execution and analyse the cause of the exeception before restarting the batch.
+You could of course skip every exception (using java.lang.Exception as skippable exception class). This is, however, not a good practice as it might easily result in an error in the code that is ignored as the batch still completes successfully and everything seems to be fine. Instead, you should think about what kind of exceptions might actually occur, what to do if they occur and if it is OK to skip them. If an unexpected exception occurs, it is usually better to fail the batch execution and analyze the cause of the exception before restarting the batch.
 
 Exceptions that can occur in ItemWriter's that write something to file should not be skipped unless the ItemWriter can properly deal with that. Otherwise there might be data written out even though the according item is skipped, because operations in the file systems are not transactional.
 
@@ -782,7 +782,7 @@ Another situation where skips can be problematic is when calls to external inter
 
 For some types of exceptions, processing should be retried independently of weather the exception can be skipped or would otherwise fail the batch execution.
 
-For example, if there was a database timeout, this might be because there were too many request at the time the chunk was processed. And it is not unlikely that retrying to successfully complete the chunk would succeed.
+For example, if there was a database timeout, this might be because there were too many requests at the time the chunk was processed. And it is not unlikely that retrying to successfully complete the chunk would succeed.
 
 There are, of course, also exceptions where retrying does not make much sense. E.g. exceptions caused by the business logic should be deterministic and therefore retrying does not make much sense in this case.
 
@@ -805,7 +805,7 @@ The retry-limit attribute specifies how many times one individual item can be re
 
 As with skippable exception classes, retryable exception classes are set in include elements and their subclasses are retried, too.
 
-To programmatically decide, weather to retry an exception or not, you can use a RetryPolicy, which is not covered in more detail here.
+To programmatically decide, whether to retry an exception or not, you can use a RetryPolicy, which is not covered in more detail here.
 
 Note that even if no retry is configured, an item might nevertheless be processed more than once. This is because if a skippable exception occurs in a chunk, all items of the chunk that did not cause the exception have to reprocessed, which is done in a separate transaction for every item, as the transaction in which these items were processed in the first place was rolled back. And even if the exception is not skippable, there is no guarantee that Spring Batch will not attempt to reprocess each item separately.
 
@@ -867,7 +867,7 @@ For other types of listeners (among others the SkipListener mentioned already) s
 
 Note that exception handling for listeners is often a problem, because exceptions are mostly ignored, which is not always documented very well. If an important part of a batch is implemented in listener methods, you should always test what happens when exceptions occur.
 
-If you want an exception to fail the whole batch, you can always wrap it in an FatalStepExecutionException, which will stop the execution.
+If you want an exception to fail the whole batch, you can always wrap it in a FatalStepExecutionException, which will stop the execution.
 
 [[parameters]]
 === Parameters
@@ -887,7 +887,7 @@ public void beforeStep(StepExecution stepExecution) {
 
 There are getter methods for strings, doubles, longs and dates. Note that when set via the CommandLineJobRunner, all parameters will be of type string unless the type is specified in brackets after the parameter key, e.g. processUntil(date)=2015/12/31. The parameter key here is "processUntil".
 
-Another way is to inject values. In order for this to work, the bean has to have step scope, which means there there is a new object created for every execution of a batch step. It works like this:
+Another way is to inject values. In order for this to work, the bean has to have step scope, which means there is a new object created for every execution of a batch step. It works like this:
 
 [source,xml]
 ----
@@ -937,7 +937,7 @@ The date parameters can also be useful for controlling the business logic, e.g. 
 [[performance]]
 === Performance Tuning
 
-Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which is the same as for client processing.
+Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which the same as for client processing is.
 
 Apart from that, the performance of batches is usually closely related to the performance of the database system.
 
@@ -1029,11 +1029,11 @@ Also note that even if skips occurred, the ExitStatus is still COMPLETED. That i
 
 // Review: Warum gibt es einen ReadFile Step? Das Lesen von Daten ist doch Teil eines Steps.
 
-For complex batch jobs individual steps can be tested. For example to test a +createCSVFile+, run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
+For complex batch jobs individual steps can be tested. For example to test a +createCsvFile+, run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
 
 [source,java]
 ----
-JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchStep(“createCSVFile”);
+JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchStep(“createCsvFile”);
 ---- 
 
 ===== Validating Output Files
@@ -1042,7 +1042,7 @@ When a batch job writes to the database, it is easy to query the database to ver
 
 [source,java]
 ----
-private static final String EXPECTED_FILE = " classpath:expected.csv";
+private static final String EXPECTED_FILE = "classpath:expected.csv";
 private static final String OUTPUT_FILE = " file:./temp/output.csv";
 AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSystemResource(OUTPUT_FILE));
 ---- 
