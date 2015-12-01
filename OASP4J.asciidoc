@@ -42,6 +42,10 @@ include::guide-logic-layer[]
 
 include::guide-dataaccess-layer[]
 
+<<<<
+
+include::guide-batch-layer[]
+
 :leveloffset: 0
 
 == Guides
