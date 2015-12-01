@@ -470,7 +470,7 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 		<property name="billDao" ref="billDao" />
 	</bean>
 	
-	<bean id="CsvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
+	<bean id="csvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
 		<property name="resource" value="#{jobParameters['outputFile']}"/>
 		<property name="encoding" value="UTF-8" />
 		<property name="headerCallback">
@@ -494,7 +494,7 @@ The step elements always contains a tasklet element, even if chunk processing is
 
 What follows is either a chunk element with ItemReader, ItemProcessor, ItemWriter and a commit interval (see <<chunk-processing,chunk processing>>) or the tasklet element contains a reference to a tasklet.
 
-In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter CsvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
+In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see <<chunk-processing, chunk processing>> why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
 
 The tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
 
