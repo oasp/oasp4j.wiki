@@ -269,7 +269,7 @@ The jobRepository is used to update the meta data tables.
 REVIEW SSP: Den folgenden Abschnitt verstehe ich nicht. Das Job Repo hat doch Zugriff auf die AppDataSource (was auch okay ist).
 Note that the job repository itself has no direct access to the appDataSource, but only to DAOs have, which is why setting the data source directly here does not break our layering concept. The DAOs and the job repository are instantiated by the JobRepositoryFactoryBean, which is, as the name suggests, actually a factory.
 
-The transactionManager is needed for transaction management which is required for chunk processing.
+The transactionManager is needed for transaction management for internal operations of the job repository (i.e. for updating the meta data tables; to find the transaction manager used to do the main processing with, Spring Batch looks for a bean with named "transactionManager" automatically).
 
 The database type needs to be set for correctly handling database specific things. Possible values are oracle, mysql, postgres, ...
 
