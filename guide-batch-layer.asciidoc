@@ -5,7 +5,7 @@ toc::[]
 
 We understand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks.
 
-For simplicity we use the term batch or batch job for such tasks in the following documentation.
+For simplicity we use the term batch or batch job for such tasks in the following documentation. OASP uses link:http://projects.spring.io/spring-batch/[Spring Batch] as batch framework. This guide explains how Spring Batch is used in OASP applications.
 
 Please note that this documentation is not jet fully consistent concerning batches with the sample application. You should adhere to this documentation by now.
 
@@ -57,7 +57,7 @@ For starting a batch job, the following parameters are required:
 
 ===== jobPath
 
-The location of the XML file that will be used to create an +ApplicationContext+. This file should contain everything needed to run the Job.
+The location of the XML file that will be used to create an +ApplicationContext+. This file should contain everything needed to run the job.
 
 ===== jobName
 
@@ -157,7 +157,7 @@ The problem with exception handling is that e.g. a single record can cause a who
 
 To prevent this situation, Spring Batch allows to skip data when certain exceptions occur. However, the feature should not be misused in a way that you just skip all exceptions independently of their cause.
 
-So when implementing a batch, you should think about what exceptional situations might occur and how to deal with that and weather it is OK to skip those exceptions or not. When an unexpected exception occurs, the batch should still fail so that this exception is not ignored but it's causes are analyzed.
+So when implementing a batch, you should think about what exceptional situations might occur and how to deal with that and weather it is okay to skip those exceptions or not. When an unexpected exception occurs, the batch should still fail so that this exception is not ignored but its causes are analyzed.
 
 Another way of handling exceptions in batches is retrying: Simply try to process the data once more and hope that everything works well this time. This approach often works for database problems, e.g. timeouts.
 
@@ -169,7 +169,7 @@ Note that exceptions are another reason why you should not execution a whole bat
 
 In client processing mode, optimizing throughput (and response times) is an important topic as well, of course.
 
-However, a performance that is still considered OK for client processing might be problematic for batches as these usually have to process large volumes of data and the time for their execution is usually quite limited (batches are often executed at night when no one is using the application).
+However, a performance that is still considered okay for client processing might be problematic for batches as these usually have to process large volumes of data and the time for their execution is usually quite limited (batches are often executed at night when no one is using the application).
 
 An example: If processing the data of one person takes a second, this is usually still considered OK for client processing (even though performance could be better). However if a batch has to process the data of 100.000 persons in one night and is not executed with multiple threads, this takes roughly 28 hours, which is by far too much.
 
@@ -179,9 +179,11 @@ The section on <<performance-tuning,performance>> contains some tips how to deal
 
 ==== Database
 
-The Spring Batch needs some meta data tables for monitoring batch executions and for restoring state for <<restarts,restarts>>. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
+Spring Batch needs some meta data tables for monitoring batch executions and for restoring state for <<restarts,restarts>>. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
 
-It is not recommended to add additional meta data tables, because this easily leads to inconsistencies with what is stored in those tables maintained by Spring Batch. You should rather try to extract all needed information out of the standard tables.
+It is not recommended to add additional meta data tables, because this easily leads to inconsistencies with what is stored in those tables maintained by Spring Batch.
+REVIEW: Gibt es dafür eine API? Hier klingt es so, als müßte man zu Fuß die Tabellen auslesen?
+You should rather try to extract all needed information out of the standard tables.
 
 
 [[debug-information-columns-in-meta-data-tables]]
@@ -191,12 +193,12 @@ BATCH_JOB_EXECUTION.EXIT_MESSAGE and BATCH_STEP_EXECUTION.EXIT_MESSAGE store a d
 BATCH_STEP_EXECUTION_CONTEXT.SHORT_CONTEXT stores a stringified version of the step's ExecutionContext (see <<saving-and-restoring-state,saving and restoring state>>, the rest is stored in a BLOB if needed). 
 The default length of those columns in the sample schema scripts is 2500. 
 
-It is good to increase the length of those columns as far as the database allows it to make it easier to find out which exception failed a batch (not every exception causes a failure, see <<exception-handling,exception handling>>). Some JDBC drivers cast CLOB's to string automatically. If this is the case, you can use CLOB's instead.
+It is good to increase the length of those columns as far as the database allows it to make it easier to find out which exception failed a batch (not every exception causes a failure, see <<exception-handling,exception handling>>). Some JDBC drivers cast CLOBs to string automatically. If this is the case, you can use CLOBs instead.
 
 [[config]]
 ==== General Configuration
 
-Although OASP tries to be bean container independent and encourages application configuration with annotations, OASP batch layer bases on Spring-batch and therefore uses its XML configuration files extensively. This makes the whole batch configuration more transparent, because its structure and implementing beans are immediately visible.
+Although OASP tries to be bean container independent and encourages application configuration with annotations, OASP batch layer bases on Spring Batch and therefore uses its XML configuration files extensively. This makes the whole batch configuration more transparent, because its structure and implementing beans are immediately visible.
 
 For explanations on how these XML files are build in general, have a look at the http://docs.spring.io/spring-framework/docs/current/spring-framework-reference/html/beans.html#beans-factory-metadata[spring documentation]. 
 
@@ -264,18 +266,20 @@ In order to control and monitor batch executions, there are some general beans n
 
 The jobRepository is used to update the meta data tables.
 
+REVIEW SSP: Den folgenden Abschnitt verstehe ich nicht. Das Job Repo hat doch Zugriff auf die AppDataSource (was auch okay ist).
 Note that the job repository itself has no direct access to the appDataSource, but only to DAOs have, which is why setting the data source directly here does not break our layering concept. The DAOs and the job repository are instantiated by the JobRepositoryFactoryBean, which is, as the name suggests, actually a factory.
 
-The transactionManager is needed for transaction management (instead of using annotation based transaction handling).
+The transactionManager is needed for transaction management which is required for chunk processing.
 
 The database type needs to be set for correctly handling database specific things. Possible values are oracle, mysql, postgres, ...
 
-If the size of all three columns, which per default have a length limitation of 2500, has been increased as purposed <<failure-information,here>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
+If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed <<failure-information,here>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
 
 The jobExplorer offers methods for reading from the meta data tables in addition to those methods provided by the jobRepository, e.g. getting the last executions of a batch. It is also created by a factory, which creates DAOs, too.
 
 The jobLauncher is used to actually start batches.
 
+REVIEW: Das Nachfolgende verstehe ich nicht. Wohfür ist die eigene Implementierung? Was ist mit "restart at the beginning" gemeint?
 We use our own implementation here, which also enables to restart at the beginning (see the section on <<restarts,restarts>> for further details). Note that this implementation is not jet part of any library provided by OASP jet, so you will have to implement it yourself like this:
 
 [source,java]
@@ -334,12 +338,14 @@ public class JobLauncherWithAdditionalRestartCapabilities extends
 }
 ----
 
+REVIEW: Ich finde den Abschnitt hier etwas verwirrend? Wofür ist das?
 There is no need to understand this implementation in detail.
 
 The jobRegistry is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
 
 A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts,restarts>> and <<parameters,parameters>> for further details.
 
+REVIEW: Ich finde diese längeren Code-Abschnitte hier ungünstig. Warum stecken wir den Code nicht in eine Library? Gibt es keine sinnvolle Default-Implementierung in Spring Batch?
 The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing,chunk processing>>) where these exceptions occurred. Its implementation is also not part of any library provided by OASP jet. It has to be implemented like this:
 
 [source,java]
