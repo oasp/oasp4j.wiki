@@ -338,10 +338,9 @@ public class JobLauncherWithAdditionalRestartCapabilities extends
 }
 ----
 
-REVIEW: Ich finde den Abschnitt hier etwas verwirrend? Wofür ist das?
-There is no need to understand this implementation in detail.
+There is no need to understand the implementation of the JobLauncherWithAdditionalRestartCapabilities in detail.
 
-The jobRegistry is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
+The jobRegistry (in the beans-batch.xml) is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
 
 A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts,restarts>> and <<parameters,parameters>> for further details.
 
