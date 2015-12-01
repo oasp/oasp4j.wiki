@@ -279,7 +279,6 @@ The jobExplorer offers methods for reading from the meta data tables in addition
 
 The jobLauncher is used to actually start batches.
 
-REVIEW: Das Nachfolgende verstehe ich nicht. Wohfür ist die eigene Implementierung? Was ist mit "restart at the beginning" gemeint?
 We use our own implementation here, which also enables to restart at the beginning (see the section on <<restarts,restarts>> for further details). Note that this implementation is not jet part of any library provided by OASP jet, so you will have to implement it yourself like this:
 
 [source,java]
@@ -513,7 +512,7 @@ The second disadvantage is that if a batch runs for several hours and then it fa
 
 If reverting all changes is as easy as deleting all files in a given directory or something like that and the expected duration for an execution of the batch is rather short, you might consider the option of always starting at the beginning, otherwise you shouldn’t.
 
-Spring Batch supports at implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete (or has been abandoned), an exception is raised.
+Spring Batch supports implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete (or has been abandoned), an exception is raised.
 
 The step itself has to be implemented in a way so that it can restore its internal state, which is the main drawback of this second option.
 
@@ -521,9 +520,15 @@ However, there are 'standard implementations' that are capable of doing so and t
 
 For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the +restartable+ attribute of the +Job+ element to false.
 
+REVIEW: Die Spring Doku sagt nach meinem Verständnis etwas anderes. Hier steht bei Restart, dass ein erneuter Lauf ab der letzten Position einfach nicht möglich ist und eine Exception geworfen wird. Es steht aber NICHT da, dass der Job deshalb von Vorne beginnt.
+
 Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<general-configuration,general configuration>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
 
+REVIEW: So paßt es, steht dann aber im Widerspruch zum obigen Absatz.
+
 Note that if a batch is restartable by restoring its internal state, it might not work correctly if the batch is started with different parameters after it failed, which is usually the same as restarting it from scratch. So when scheduling batches, you should make sure that this will never happen.
+
+REVIEW: Aber wenn es andere Parameter sind, ist es doch kein Restart, oder? Bitte besser erläutern.
 
 [[chunk-processing]] 
 === Chunk Processing
@@ -536,16 +541,14 @@ The size of a chunk is also called commit interval. Careful when choosing a larg
 
 The most important advantages of chunk processing are:
 
-* short running transactions
+* good trade-off between size and number of transactions (configurable via commit size)
 * transaction timeouts that do not have to be adapted for larger amounts of data that needs to be processed (as there is always one transaction for a fixed number of items)
 * an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see <<exception-handling,exception handling>>)
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
 Note that you could actually achieve similar results using <<tasklet-based-processing,tasklets>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<general-configuration,general configuration>>).
 
-Also note that items should not be too "big". For example, instead of processing each individual bill, one could consider all bills within one month or all bills payed with a certain payment method as an item.
-
-However, you would not have those advantages any more. For instance, you would not have short running transaction, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception.
+Also note that items should not be too "big". For example, one might consider processing all bills within one month as one item. However, doing so you would not have those advantages any more. For instance, you would not have larger transactions, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception. Additionally you would lose control of commit size, since one commit would comprsie many bills hard coded and you cannot choose smaller chuncks.
 
 Nevertheless, there are sometimes situations where you cannot further "divide" items, e.g. when these are needed for one single call to an external system (e.g. for creating a PDF of all bills within a certain month, if PDFs are created by an external system). In this case you should do as much of the processing as possible on the basis of "small" items and then add an extra step to do what cannot be done based on these "small" items.
 
@@ -573,7 +576,9 @@ This is often necessary, because if a reader saves it current state in member va
 
 However this also means that when the items read by an ItemReader are entities, these might be detached, because these might have been read in a different transaction. In some standard implementations Spring Batch even manually detaches entities in ItemReaders.
 
-In case these entities are to be modified it is a good practice that the ItemReader only reads IDs and the ItemProcessor loads the entities for these IDs to avoid the problem. If entities are not to be modified, you should detach them to avoid problems when someone changes your code and tries to modify the entities, which will sometimes work and sometimes not.
+In case these entities are to be modified it is a good practice that the ItemReader only reads IDs and the ItemProcessor loads the entities for these IDs to avoid the problem. [line-through]#If entities are not to be modified, you should detach them to avoid problems when someone changes your code and tries to modify the entities, which will sometimes work and sometimes not.#
+
+REVIEW: Detachen machen wir eigentlich nicht. Normalerweise sollte der Core ja ohnehin Transport-Objekte liefern, die detached sind. Ich würde den letzten Satz einfach streichen.
 
 ===== Reading from Transactional Queues
 
@@ -587,6 +592,8 @@ We will show how to use JDBC based cursors for ItemReader's in later releases of
 
 For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the chapter on the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order (e.g. sorted by their primary key) to work reliably.
 
+REVIEW: Das klappt im allgemeinen nicht, da auch die IDs nicht streng monoton vergeben werden. Dann würde man Items auslassen.
+
 ItemReader's using pagination should inherit from the AbstractPagingItemReader, which already provides most of the needed functionality. It manages the internal state, i.e. the current position, which can be correctly restored after a restart (when using an unambiguous order for the result set).
 
 Classes inheriting from AbstractPagingItemReader must implement two methods. 
@@ -599,9 +606,11 @@ Furthermore, you need to set the property pageSize, which specifies how many ite
 
 The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
 
+REVIEW: Siehe oben, dass klappt auch schon ohne das nicht. Weil die IDs nicht monoton vergeben werden.
+
 A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option (as it is also done in the example batch). The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
-Note that most of the standard implementations provided by Spring Batch are not suitable to be used by applications built based on OASP, as these mostly require direct access to an EntityManager or a JDBC connection for example. As mentioned already, these objects should only be used in the persistence layer.
+Note that most of the standard implementations provided by Spring Batch do not fit to the layering approach in OASP applications, as these mostly require direct access to an EntityManager or a JDBC connection for example.  You should think twice when using them an break the layering concept.
 
 ===== Reading from Files
 
@@ -701,6 +710,8 @@ Note that when a batch that always starts from scratch (i.e. the restartable att
 
 [[tasklet]]
 === Tasket based Processing
+
+REVIEW: Können wir hier einen Hinweis geben, wann es sinnvoll ist direkt ein eigenes Taskelt zu schreiben und nicht die Chunks zu verwenden?
 
 Tasklets are the alternative to chunk processing. They have to implement the interface with the same name, which has the following method:
 
@@ -872,6 +883,8 @@ For other types of listeners (among others the SkipListener mentioned already) s
 
 Note that exception handling for listeners is often a problem, because exceptions are mostly ignored, which is not always documented very well. If an important part of a batch is implemented in listener methods, you should always test what happens when exceptions occur.
 
+REVIEW: Für mich ist das grund genug die Listener nicht für kritische Dinge zu benutzen?
+
 If you want an exception to fail the whole batch, you can always wrap it in a FatalStepExecutionException, which will stop the execution.
 
 [[parameters]]
@@ -907,7 +920,7 @@ As already mentioned in the section on <<restarts,restarts>>, a batch that succe
 
 So using no parameters for a batch would mean that it can be started until it completes successfully once, which usually does not make much sense.
 
-As batches are usually not executed more than once a day, we purpose introducing a general "date" parameter (without time) for all batch executions.
+As batches are usually not executed more than once a day, we purpose introducing a general "date" parameter (without time) for all batch executions. 
 
 It is advisable to add the date parameter automatically in the JobLauncher if it has not been set manually, which can be done as shown below:
 
@@ -939,20 +952,23 @@ Keep in mind that you might need to set the date parameter explicitly for restar
 
 The date parameters can also be useful for controlling the business logic, e.g. a batch can process all data that was created until the current date (as set in the date parameter), thereby giving a chance to control how much is actually processed.
 
+If your batch has to run more than once a day you could easily adapte the concept for timestamps. If you are using an external batch scheduler, they often provide a counter for the execution and you might automatically pass this instead of the date parameter.
+
 [[performance]]
 === Performance Tuning
 
-Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which the same as for client processing is.
-
-Apart from that, the performance of batches is usually closely related to the performance of the database system.
+Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which the same as for client processing is. Apart from that, the performance of batches is usually closely related to the performance of the database system.
 
 If you are retrieving information from the database, you can have one complex query executed in the ItemReader (via a DAO) retrieving all the information needed for the current set of items, or you can execute further queries in the ItemProcessor (or ItemWriter) on a per item basis to retrieve further information.
 
 The first approach is usually by far more performant, because there is an overhead for every query being executed and this approach results in less queries being executed. Note that there is a tradeoff between performance and maintainability here. If you put everything into the query executed by an ItemReader, this query can get quite complex.
 
-Using cursors instead of pagination as described in the section on <<itemreader,ItemReader>>'s can result in a better performance for the same reason: When using a cursor, the query is only executed once, when using pagination, the query is usually executed once per chunk. You could of course manually cache items, however this easily leads to a high memory consumption.
+Using cursors instead of pagination as described in the section on <<itemreader,ItemReaders>> can result in a better performance for the same reason: When using a cursor, the query is only executed once, when using pagination, the query is usually executed once per chunk. You could of course manually cache items, however this easily leads to a high memory consumption.
 
 Further possibilities for optimizations are query (plan) optimization and adding missing database indexes.
+
+
+REVIEW: Wollen wir die leeren überschriften nicht einfach entfernen und das als Ticket aufnehmen?
 
 ==== Multithreaded Processing
 
