@@ -182,8 +182,7 @@ The section on <<performance-tuning,performance>> contains some tips how to deal
 Spring Batch needs some meta data tables for monitoring batch executions and for restoring state for <<restarts,restarts>>. Detailed description about needed tables, sequences and indexes can be found in http://docs.spring.io/spring-batch/reference/html/metaDataSchema.html[Spring Batch - Reference Documentation: Appendix B. Meta-Data Schema].
 
 It is not recommended to add additional meta data tables, because this easily leads to inconsistencies with what is stored in those tables maintained by Spring Batch.
-REVIEW: Gibt es dafür eine API? Hier klingt es so, als müßte man zu Fuß die Tabellen auslesen?
-You should rather try to extract all needed information out of the standard tables.
+You should rather try to extract all needed information out of the standard tables in case the standard API (especially JobRepository and JobExplorer, see below) does not fit your needs.
 
 
 [[debug-information-columns-in-meta-data-tables]]
@@ -266,16 +265,13 @@ In order to control and monitor batch executions, there are some general beans n
 
 The jobRepository is used to update the meta data tables.
 
-REVIEW SSP: Den folgenden Abschnitt verstehe ich nicht. Das Job Repo hat doch Zugriff auf die AppDataSource (was auch okay ist).
-Note that the job repository itself has no direct access to the appDataSource, but only to DAOs have, which is why setting the data source directly here does not break our layering concept. The DAOs and the job repository are instantiated by the JobRepositoryFactoryBean, which is, as the name suggests, actually a factory.
-
 The transactionManager is needed for transaction management for internal operations of the job repository (i.e. for updating the meta data tables; to find the transaction manager used to do the main processing with, Spring Batch looks for a bean with named "transactionManager" automatically).
 
 The database type needs to be set for correctly handling database specific things. Possible values are oracle, mysql, postgres, ...
 
 If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed <<failure-information,here>>, the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
 
-The jobExplorer offers methods for reading from the meta data tables in addition to those methods provided by the jobRepository, e.g. getting the last executions of a batch. It is also created by a factory, which creates DAOs, too.
+The jobExplorer offers methods for reading from the meta data tables in addition to those methods provided by the jobRepository, e.g. getting the last executions of a batch.
 
 The jobLauncher is used to actually start batches.
 
@@ -344,64 +340,7 @@ The jobRegistry (in the beans-batch.xml) is basically a map, which contains all 
 A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts,restarts>> and <<parameters,parameters>> for further details.
 
 REVIEW: Ich finde diese längeren Code-Abschnitte hier ungünstig. Warum stecken wir den Code nicht in eine Library? Gibt es keine sinnvolle Default-Implementierung in Spring Batch?
-The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing,chunk processing>>) where these exceptions occurred. Its implementation is also not part of any library provided by OASP jet. It has to be implemented like this:
-
-[source,java]
-----
-public class ChunkLoggingListener<T, S> implements SkipListener<T, S>,
-		ItemReadListener<T>, ItemProcessListener<T, S>, ItemWriteListener<S> {
-
-	private static final Logger LOG = LoggerFactory
-			.getLogger(ChunkLoggingListener.class);
-
-	private String itemToString(Object item) {
-		return item.toString(); // further customize if necessary
-	}
-
-	public void onReadError(Exception e) {
-		LOG.error("Failed to read item.", e);
-	}
-
-	public void onProcessError(T item, Exception e) {
-		LOG.error("Failed to process item: " + itemToString(item), e);
-	}
-
-	public void onWriteError(Exception e, List<? extends S> items) {
-		LOG.error("Failed to write items: " + itemToString(items), e);
-	}
-
-	public void onSkipInRead(Throwable t) {
-		LOG.warn("Skipped item in read.", t);
-	}
-
-	public void onSkipInProcess(T item, Throwable t) {
-		LOG.warn("Skipped item in process: " + itemToString(item), t);
-	}
-
-	public void onSkipInWrite(S item, Throwable t) {
-		LOG.warn("Skipped item in write: " + itemToString(item), t);
-	}
-
-	public void beforeRead() {
-	}
-
-	public void afterRead(T item) {
-	}
-
-	public void beforeProcess(T item) {
-	}
-
-	public void afterProcess(T item, S result) {
-	}
-
-	public void beforeWrite(List<? extends S> items) {
-	}
-
-	public void afterWrite(List<? extends S> items) {
-	}
-
-}
-----
+The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing,chunk processing>>) where these exceptions occurred. Its implementation is also not part of any library provided by OASP jet, but will be in the future. Please have a look at the <<batch-appendix-implementations,batch appendix>> to see how it has to be implemented.
 
 Note that classes used for items have to have an appropriate toString() method in order for this listener to be useful.
 
@@ -548,7 +487,7 @@ The most important advantages of chunk processing are:
 
 Note that you could actually achieve similar results using <<tasklet-based-processing,tasklets>> as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see <<general-configuration,general configuration>>).
 
-Also note that items should not be too "big". For example, one might consider processing all bills within one month as one item. However, doing so you would not have those advantages any more. For instance, you would not have larger transactions, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception. Additionally you would lose control of commit size, since one commit would comprsie many bills hard coded and you cannot choose smaller chuncks.
+Also note that items should not be too "big". For example, one might consider processing all bills within one month as one item. However, doing so you would not have those advantages any more. For instance, you would have larger transactions, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception. Additionally you would lose control of commit size, since one commit would comprsie many bills hard coded and you cannot choose smaller chuncks.
 
 Nevertheless, there are sometimes situations where you cannot further "divide" items, e.g. when these are needed for one single call to an external system (e.g. for creating a PDF of all bills within a certain month, if PDFs are created by an external system). In this case you should do as much of the processing as possible on the basis of "small" items and then add an extra step to do what cannot be done based on these "small" items.
 
@@ -957,7 +896,7 @@ If your batch has to run more than once a day you could easily adapte the concep
 [[performance]]
 === Performance Tuning
 
-Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which the same as for client processing is. Apart from that, the performance of batches is usually closely related to the performance of the database system.
+Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which is the same as for client processing. Apart from that, the performance of batches is usually closely related to the performance of the database system.
 
 If you are retrieving information from the database, you can have one complex query executed in the ItemReader (via a DAO) retrieving all the information needed for the current set of items, or you can execute further queries in the ItemProcessor (or ItemWriter) on a per item basis to retrieve further information.
 
@@ -1075,3 +1014,66 @@ Simulating an exception at an arbitrary method in the code can be done relativel
 Note that when using the +launchJob()+ method, the batch is always started from the beginning (as already mentioned). Use the +launchJob(JobParameters)+ instead with the same parameters for the initial (failing) execution and for the restart.
 
 Test your code thoroughly. There should be at least one restart test for every step of the batch job.
+
+=== Batch Appendix: Implementations
+
+The following code will be available in library in the future. For now, please manually create these classes in your project and copy/paste the code from here.
+
+ChunkLoggingListener:
+
+[source,java]
+----
+public class ChunkLoggingListener<T, S> implements SkipListener<T, S>,
+		ItemReadListener<T>, ItemProcessListener<T, S>, ItemWriteListener<S> {
+
+	private static final Logger LOG = LoggerFactory
+			.getLogger(ChunkLoggingListener.class);
+
+	private String itemToString(Object item) {
+		return item.toString(); // further customize if necessary
+	}
+
+	public void onReadError(Exception e) {
+		LOG.error("Failed to read item.", e);
+	}
+
+	public void onProcessError(T item, Exception e) {
+		LOG.error("Failed to process item: " + itemToString(item), e);
+	}
+
+	public void onWriteError(Exception e, List<? extends S> items) {
+		LOG.error("Failed to write items: " + itemToString(items), e);
+	}
+
+	public void onSkipInRead(Throwable t) {
+		LOG.warn("Skipped item in read.", t);
+	}
+
+	public void onSkipInProcess(T item, Throwable t) {
+		LOG.warn("Skipped item in process: " + itemToString(item), t);
+	}
+
+	public void onSkipInWrite(S item, Throwable t) {
+		LOG.warn("Skipped item in write: " + itemToString(item), t);
+	}
+
+	public void beforeRead() {
+	}
+
+	public void afterRead(T item) {
+	}
+
+	public void beforeProcess(T item) {
+	}
+
+	public void afterProcess(T item, S result) {
+	}
+
+	public void beforeWrite(List<? extends S> items) {
+	}
+
+	public void afterWrite(List<? extends S> items) {
+	}
+
+}
+----
