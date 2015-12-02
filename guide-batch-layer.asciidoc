@@ -275,71 +275,12 @@ The jobExplorer offers methods for reading from the meta data tables in addition
 
 The jobLauncher is used to actually start batches.
 
-We use our own implementation here, which also enables to restart at the beginning (see the section on <<restarts,restarts>> for further details). Note that this implementation is not jet part of any library provided by OASP jet, so you will have to implement it yourself like this:
-
-[source,java]
-----
-public class JobLauncherWithAdditionalRestartCapabilities extends
-		SimpleJobLauncher {
-
-	private JobRepository jobRepository;
-
-	@Override
-	public JobExecution run(final Job job, JobParameters jobParameters)
-			throws JobExecutionAlreadyRunningException, JobRestartException,
-			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
-
-		... // additional modifications of the parameters if necessary
-
-		if (!job.isRestartable()) {
-
-			JobParameters originalParameters = jobParameters;
-			while (jobRepository.isJobInstanceExists(job.getName(),
-					jobParameters)) {
-
-				// check if batch job is still running or was completed already
-				// analogous to SimpleJobRepository#createJobExecution
-				JobExecution jobExecution = jobRepository.getLastJobExecution(
-						job.getName(), jobParameters);
-				if (jobExecution.isRunning()) {
-					throw new JobExecutionAlreadyRunningException(
-							"A job execution for this job is already running: "
-									+ jobExecution.getJobInstance());
-				}
-				BatchStatus status = jobExecution.getStatus();
-				if (status == BatchStatus.COMPLETED
-						|| status == BatchStatus.ABANDONED) {
-					throw new JobInstanceAlreadyCompleteException(
-							"A job instance already exists and is complete for parameters="
-									+ originalParameters
-									+ ".  If you want to run this job again, change the parameters.");
-				}
-
-				// if there is a NullPointerException executing the following statement
-				// there has not been a JobParametersIncrementer set for the job
-				jobParameters = job.getJobParametersIncrementer().getNext(
-						jobParameters);
-			}
-		}
-
-		return super.run(job, jobParameters);
-	}
-
-	public void setJobRepository(JobRepository jobRepository) {
-		super.setJobRepository(jobRepository);
-		this.jobRepository = jobRepository;
-	}
-
-}
-----
-
-There is no need to understand the implementation of the JobLauncherWithAdditionalRestartCapabilities in detail.
+We use our own implementation here, which enables a special form of restarting a batch ("restart from scratch", see the section on <<restarts,restarts>> for further details). Note that this implementation is not jet part of any library provided by OASP jet, please have a look at the <<batch-appendix-implementations>> for information on how it has to be implemented.
 
 The jobRegistry (in the beans-batch.xml) is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
 
 A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see <<restarts,restarts>> and <<parameters,parameters>> for further details.
 
-REVIEW: Ich finde diese längeren Code-Abschnitte hier ungünstig. Warum stecken wir den Code nicht in eine Library? Gibt es keine sinnvolle Default-Implementierung in Spring Batch?
 The chunkLoggingListener is used to log exception together with the items (see <<chunk-processing,chunk processing>>) where these exceptions occurred. Its implementation is also not part of any library provided by OASP jet, but will be in the future. Please have a look at the <<batch-appendix-implementations,batch appendix>> to see how it has to be implemented.
 
 Note that classes used for items have to have an appropriate toString() method in order for this listener to be useful.
@@ -439,9 +380,11 @@ The tasklet billsDeleter deletes all processed bills (10.000 in one transaction)
 [[restarts]]
 === Restarts
 
-There are basically two ways how to restart a batch after a (non skippable) failure:
+A batch execution is considered a restart, if it was run already (with the same parameters) and there was a (non skippable) failure or the batch has been stopped.
 
-* Undo all changes and restart at the beginning.
+There are basically two ways how to do a restart:
+
+* Undo all changes and restart from scratch.
 * Restore the state of that batch at the time the error occurred and continue processing.
 
 The first approach has two major disadvantages:
@@ -459,15 +402,11 @@ However, there are 'standard implementations' that are capable of doing so and t
 
 For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the +restartable+ attribute of the +Job+ element to false.
 
-REVIEW: Die Spring Doku sagt nach meinem Verständnis etwas anderes. Hier steht bei Restart, dass ein erneuter Lauf ab der letzten Position einfach nicht möglich ist und eine Exception geworfen wird. Es steht aber NICHT da, dass der Job deshalb von Vorne beginnt.
+Per default, setting this attribute to false means that the batch is not restartable with the same paramters. It would raise an error if there was attempt to do so, so that it cannot be restarted where it left off.
 
-Per default, setting this attribute to false means that the batch is not restartable at all. However, as mentioned above, this does not make much sense. Therefore we use our own JobLauncher as described in the section on the <<general-configuration,general configuration>> that makes sure that these batches are always started from the first step on. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable but as a batch that restarts always from the first step on.
+We use our own JobLauncher as described in the section on the <<general-configuration,general configuration>> to modify this behavior that those batches are always started from the first step on by adding an extra parameter, so that you do not have to take care of that yourself. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable (as most people would normally assume just looking at the attribute) but as a batch that restarts always from the first step on.
 
-REVIEW: So paßt es, steht dann aber im Widerspruch zum obigen Absatz.
-
-Note that if a batch is restartable by restoring its internal state, it might not work correctly if the batch is started with different parameters after it failed, which is usually the same as restarting it from scratch. So when scheduling batches, you should make sure that this will never happen.
-
-REVIEW: Aber wenn es andere Parameter sind, ist es doch kein Restart, oder? Bitte besser erläutern.
+Note that if a batch is restartable by restoring its internal state, it might not work correctly if the batch is started with different parameters after it failed, which usually comes down to the same thing as restating it from scratch. So the batch has to be restarted and complete successfully before executing the next regular 'run'. When scheduling batches, you should make that sure.
 
 [[chunk-processing]] 
 === Chunk Processing
@@ -1073,6 +1012,64 @@ public class ChunkLoggingListener<T, S> implements SkipListener<T, S>,
 	}
 
 	public void afterWrite(List<? extends S> items) {
+	}
+
+}
+----
+
+JobLauncherWithAdditionalRestartCapabilities:
+
+[source,java]
+----
+public class JobLauncherWithAdditionalRestartCapabilities extends
+		SimpleJobLauncher {
+
+	private JobRepository jobRepository;
+
+	@Override
+	public JobExecution run(final Job job, JobParameters jobParameters)
+			throws JobExecutionAlreadyRunningException, JobRestartException,
+			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
+
+		... // additional modifications of the parameters if necessary
+
+		if (!job.isRestartable()) {
+
+			JobParameters originalParameters = jobParameters;
+			while (jobRepository.isJobInstanceExists(job.getName(),
+					jobParameters)) {
+
+				// check if batch job is still running or was completed already
+				// analogous to SimpleJobRepository#createJobExecution
+				JobExecution jobExecution = jobRepository.getLastJobExecution(
+						job.getName(), jobParameters);
+				if (jobExecution.isRunning()) {
+					throw new JobExecutionAlreadyRunningException(
+							"A job execution for this job is already running: "
+									+ jobExecution.getJobInstance());
+				}
+				BatchStatus status = jobExecution.getStatus();
+				if (status == BatchStatus.COMPLETED
+						|| status == BatchStatus.ABANDONED) {
+					throw new JobInstanceAlreadyCompleteException(
+							"A job instance already exists and is complete for parameters="
+									+ originalParameters
+									+ ".  If you want to run this job again, change the parameters.");
+				}
+
+				// if there is a NullPointerException executing the following statement
+				// there has not been a JobParametersIncrementer set for the job
+				jobParameters = job.getJobParametersIncrementer().getNext(
+						jobParameters);
+			}
+		}
+
+		return super.run(job, jobParameters);
+	}
+
+	public void setJobRepository(JobRepository jobRepository) {
+		super.setJobRepository(jobRepository);
+		this.jobRepository = jobRepository;
 	}
 
 }
