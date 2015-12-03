@@ -454,9 +454,7 @@ This is often necessary, because if a reader saves it current state in member va
 
 However this also means that when the items read by an ItemReader are entities, these might be detached, because these might have been read in a different transaction. In some standard implementations Spring Batch even manually detaches entities in ItemReaders.
 
-In case these entities are to be modified it is a good practice that the ItemReader only reads IDs and the ItemProcessor loads the entities for these IDs to avoid the problem. [line-through]#If entities are not to be modified, you should detach them to avoid problems when someone changes your code and tries to modify the entities, which will sometimes work and sometimes not.#
-
-REVIEW: Detachen machen wir eigentlich nicht. Normalerweise sollte der Core ja ohnehin Transport-Objekte liefern, die detached sind. Ich würde den letzten Satz einfach streichen.
+In case these entities are to be modified it is a good practice that the ItemReader only reads IDs and the ItemProcessor loads the entities for these IDs to avoid the problem.
 
 ===== Reading from Transactional Queues
 
@@ -468,9 +466,7 @@ When selecting data from a database, there is usually some sort of cursor used. 
 
 We will show how to use JDBC based cursors for ItemReader's in later releases of this documentation.
 
-For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the chapter on the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order (e.g. sorted by their primary key) to work reliably.
-
-REVIEW: Das klappt im allgemeinen nicht, da auch die IDs nicht streng monoton vergeben werden. Dann würde man Items auslassen.
+For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the chapter on the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order to work reliably. The order itself is irrelevant as long it does not change (you can e.g. sort them by their primary key).
 
 ItemReader's using pagination should inherit from the AbstractPagingItemReader, which already provides most of the needed functionality. It manages the internal state, i.e. the current position, which can be correctly restored after a restart (when using an unambiguous order for the result set).
 
@@ -482,9 +478,7 @@ The second method is doJumpToPage(int), which usually only requires an empty imp
 
 Furthermore, you need to set the property pageSize, which specifies how many items should be read at once. A page size that is as big as the commit interval usually results in the best performance.
 
-The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
-
-REVIEW: Siehe oben, dass klappt auch schon ohne das nicht. Weil die IDs nicht monoton vergeben werden.
+The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step or by the batch itself so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
 
 A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option (as it is also done in the example batch). The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
@@ -588,8 +582,6 @@ Note that when a batch that always starts from scratch (i.e. the restartable att
 
 [[tasklet]]
 === Tasket based Processing
-
-REVIEW: Können wir hier einen Hinweis geben, wann es sinnvoll ist direkt ein eigenes Taskelt zu schreiben und nicht die Chunks zu verwenden?
 
 Tasklets are the alternative to chunk processing. They have to implement the interface with the same name, which has the following method:
 
@@ -759,11 +751,9 @@ Throwing an exception in this method has no effect. If you want to fail the whol
 
 For other types of listeners (among others the SkipListener mentioned already) see http://docs.spring.io/spring-batch/reference/html/configureStep.html#interceptingStepExecution[Spring Batch Reference Documentation - 5. Configuring a Step - Intercepting Step Execution].
 
-Note that exception handling for listeners is often a problem, because exceptions are mostly ignored, which is not always documented very well. If an important part of a batch is implemented in listener methods, you should always test what happens when exceptions occur.
+Note that exception handling for listeners is often a problem, because exceptions are mostly ignored, which is not always documented very well. If an important part of a batch is implemented in listener methods, you should always test what happens when exceptions occur. Or you might think about not implementing important things in listeners ...
 
-REVIEW: Für mich ist das grund genug die Listener nicht für kritische Dinge zu benutzen?
-
-If you want an exception to fail the whole batch, you can always wrap it in a FatalStepExecutionException, which will stop the execution.
+If you want an exception to fail the whole batch, you can always wrap it in a FatalStepExecutionException, which will stop the execution. 
 
 [[parameters]]
 === Parameters
@@ -845,23 +835,6 @@ Using cursors instead of pagination as described in the section on <<itemreader,
 
 Further possibilities for optimizations are query (plan) optimization and adding missing database indexes.
 
-
-REVIEW: Wollen wir die leeren überschriften nicht einfach entfernen und das als Ticket aufnehmen?
-
-==== Multithreaded Processing
-
-=== Advanced staff
-
-==== Control flow 
-
-==== Sharing state among Steps
-
-==== Placeholders
-
-==== Folder structure
-
-==== Logging
-
 === Testing
 
 The Section link:guide-testing[Testing] covers how to unit and integration test in detail. Therefore we focus here on testing batches.
@@ -925,8 +898,6 @@ We will add methods for appropriately handling this situation in future releases
 Also note that even if skips occurred, the ExitStatus is still COMPLETED. That is one reason why you should always checks weather the batch did what it was supposed to do or not.
 
 ===== Testing Individual Steps
-
-// Review: Warum gibt es einen ReadFile Step? Das Lesen von Daten ist doch Teil eines Steps.
 
 For complex batch jobs individual steps can be tested. For example to test a +createCsvFile+, run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
 
