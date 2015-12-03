@@ -402,9 +402,9 @@ However, there are 'standard implementations' that are capable of doing so and t
 
 For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the +restartable+ attribute of the +Job+ element to false.
 
-Per default, setting this attribute to false means that the batch is not restartable with the same paramters. It would raise an error if there was attempt to do so, so that it cannot be restarted where it left off.
+Per default, setting this attribute to false means that the batch is not restartable (i.e. it cannot be started with the same parameters once more). It would raise an error if there was attempt to do so, so that it cannot be restarted where it left off.
 
-We use our own JobLauncher as described in the section on the <<general-configuration,general configuration>> to modify this behavior that those batches are always started from the first step on by adding an extra parameter, so that you do not have to take care of that yourself. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable (as most people would normally assume just looking at the attribute) but as a batch that restarts always from the first step on.
+We use our own JobLauncher as described in the section on the <<general-configuration,general configuration>> to modify this behavior so that those batches are always restarted from the first step on by adding an extra parameter (instead of raising an exception), so that you do not have to take care of that yourself. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable (as most people would probably assume just looking at the attribute) but as a batch that restarts always from the first step on.
 
 Note that if a batch is restartable by restoring its internal state, it might not work correctly if the batch is started with different parameters after it failed, which usually comes down to the same thing as restating it from scratch. So the batch has to be restarted and complete successfully before executing the next regular 'run'. When scheduling batches, you should make that sure.
 
