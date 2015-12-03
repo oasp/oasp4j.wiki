@@ -466,7 +466,7 @@ When selecting data from a database, there is usually some sort of cursor used. 
 
 We will show how to use JDBC based cursors for ItemReader's in later releases of this documentation.
 
-For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the chapter on the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order to work reliably. The order itself is irrelevant as long it does not change (you can e.g. sort them by their primary key).
+For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the chapter on the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order to work reliably. The order itself is irrelevant as long it does not change (you can e.g. sort the entities by their primary key).
 
 ItemReader's using pagination should inherit from the AbstractPagingItemReader, which already provides most of the needed functionality. It manages the internal state, i.e. the current position, which can be correctly restored after a restart (when using an unambiguous order for the result set).
 
@@ -478,7 +478,7 @@ The second method is doJumpToPage(int), which usually only requires an empty imp
 
 Furthermore, you need to set the property pageSize, which specifies how many items should be read at once. A page size that is as big as the commit interval usually results in the best performance.
 
-The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified in parallel with the execution of the batch step or by the batch itself so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
+The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified by the batch step itself or in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all.
 
 A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option (as it is also done in the example batch). The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
@@ -927,7 +927,7 @@ Test your code thoroughly. There should be at least one restart test for every s
 
 === Batch Appendix: Implementations
 
-The following code will be available in library in the future. For now, please manually create these classes in your project and copy/paste the code from here.
+The following code will be available in a library in the future. For now, please manually create these classes in your project and copy/paste the code from here.
 
 ChunkLoggingListener:
 
