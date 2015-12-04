@@ -3,11 +3,11 @@ toc::[]
 
 = Batch Layer
 
-We understand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks.
+We understand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks. For simplicity we use the term batch or batch job for such tasks in the following documentation. 
 
-For simplicity we use the term batch or batch job for such tasks in the following documentation. OASP uses link:http://projects.spring.io/spring-batch/[Spring Batch] as batch framework. This guide explains how Spring Batch is used in OASP applications.
+OASP uses link:http://projects.spring.io/spring-batch/[Spring Batch] as batch framework. 
 
-Please note that this documentation is not jet fully consistent concerning batches with the sample application. You should adhere to this documentation by now.
+This guide explains how Spring Batch is used in OASP applications. Please note that it is not jet fully consistent concerning batches with the sample application. You should adhere to this guide by now.
 
 == Batch architecture
 
@@ -369,7 +369,7 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 
 As you can see, there is a job element (billExportJob), which contains the two step elements (createCsvFile and deleteBills). Note that for every step you have to explicitly specify which step comes next (using the next attribute), unless it is the last step.
 
-The step elements always contains a tasklet element, even if chunk processing is used. The transaction-attributes element is especially used to set timeouts of transactions. Note that there is usually more than one transaction per step (see below).
+The step elements always contains a tasklet element, even if chunk processing is used. The transaction-attributes element is especially used to set timeouts of transactions (in seconds). Note that there is usually more than one transaction per step (see below).
 
 What follows is either a chunk element with ItemReader, ItemProcessor, ItemWriter and a commit interval (see <<chunk-processing,chunk processing>>) or the tasklet element contains a reference to a tasklet.
 
@@ -478,7 +478,7 @@ The second method is doJumpToPage(int), which usually only requires an empty imp
 
 Furthermore, you need to set the property pageSize, which specifies how many items should be read at once. A page size that is as big as the commit interval usually results in the best performance.
 
-The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified by the batch step itself or in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all. Be aware that due to hibernates Hi/Lo-Algorithm newer entities could get lower IDs than existing IDs and you probably will not process all entities if rely on strict ID monotony!
+The approach of using pagination for ItemReader's should not be used when items (usually entities) are added or removed or modified by the batch step itself or in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all. Be aware that due to hibernates Hi/Lo-Algorithm newer entities could get lower IDs than existing IDs and you probably will not process all entities if you rely on strict ID monotony!
 
 A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option (as it is also done in the example batch). The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
@@ -583,7 +583,9 @@ Note that when a batch that always starts from scratch (i.e. the restartable att
 [[tasklet]]
 === Tasket based Processing
 
-Tasklets are the alternative to chunk processing. They have to implement the interface with the same name, which has the following method:
+Tasklets are the alternative to chunk processing. In the section on <<chunk-processing,chunk processing>> we already mentioned the advantages of chunk processing as compared to tasklets. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction, which is possible when using tasklets, too.
+
+Tasklets have to implement the interface with the same name, which has the following method:
 
 [source,java]
 ----
@@ -599,8 +601,6 @@ The ChunkContext is similar to the ExecutionContext, but is only used within one
 Note that tasklets serve as the basis for chunk processing internally. For chunk processing there is a Spring Batch internal tasklet, which has an execute method that is called for every chunk and itself calls ItemReader, ItemProcessor and ItemWriter.
 
 That is the reason why a StepContribution and a ChunkContext are passed to tasklets as parameters, even though they are more useful in chunk processing. Moreover this is also the reason why you have to use the tasklet element in the XML even though you want to specify a step that uses chunk processing (see <<example-batch,the example batch>>).
-
-In the section on <<chunk-processing,chunk processing>> we already mentioned the advantages of chunk processing. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction. 
 
 [[exception-handling]]
 === Exception Handling
