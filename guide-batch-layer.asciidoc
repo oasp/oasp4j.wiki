@@ -139,7 +139,7 @@ For processing request made by clients there is usually one transaction for each
 
 A naive approach for batches would be to execute a whole batch in one single transaction so that if anything goes wrong, all changes are reverted and the batch could start from scratch. For processing large amounts of data, this is technically not feasible, because the database system would have to be able to undo every action made within this transaction. And the space for storing the undo information needed for this (the so called "undo tablespace") is usually quite limited.
 
-So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained link:chunk-processing[here].
+So there is a need of short running transactions. To help programmers to do so, Spring Batch offers the so called chunk processing which will be explained xref:chunk-processing[here].
 
 ==== Restarting Batches
 
