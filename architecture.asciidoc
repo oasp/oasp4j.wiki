@@ -74,7 +74,7 @@ Further, there are technical components for cross-cutting aspects grouped by the
 
 [[img-t-architecture]]
 .Technical Reference Architecture
-image::images/t-architecture.png["technical architecture", width="450", link="images/t-architecture.png"]
+image::http://oasp.github.io/oasp4j/images/T-Architecture.svg["technical architecture", width="450", link="http://oasp.github.io/oasp4j/images/T-Architecture.svg"]
 
 We reflect this architecture in our code as described in our link:coding-conventions#packages[coding conventions] allowing a traceability of business components, use-cases, layers, etc. into the code and giving
 developers a sound orientation within the project.
