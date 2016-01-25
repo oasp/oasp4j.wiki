@@ -275,15 +275,13 @@ The jobExplorer offers methods for reading from the meta data tables in addition
 
 The jobLauncher is used to actually start batches.
 
-We use our own implementation here, which enables a special form of restarting a batch ("restart from scratch", see the section on xref:restarts[restarts] for further details). Note that this implementation is not jet part of any library provided by OASP jet, please have a look at the <<batch-appendix-implementations>> for information on how it has to be implemented.
+We use our own implementation here, which can be found in the module oasp4j-batch. It enables a special form of restarting a batch ("restart from scratch", see the section on xref:restarts[restarts] for further details).
 
 The jobRegistry (in the beans-batch.xml) is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
 
 A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see xref:restarts[restarts] and xref:parameters[parameters] for further details.
 
-The chunkLoggingListener is used to log exception together with the items (see xref:chunk-processing[chunk processing]) where these exceptions occurred. Its implementation is also not part of any library provided by OASP jet, but will be in the future. Please have a look at the xref:batch-appendix-implementations[batch appendix] to see how it has to be implemented.
-
-Note that classes used for items have to have an appropriate toString() method in order for this listener to be useful.
+The chunkLoggingListener is used to log exceptions together with the items (see xref:chunk-processing[chunk processing]) where these exceptions occurred. It's implementation can be found in the module oasp4j-batch. Note that classes used for items have to have an appropriate toString() method in order for this listener to be useful.
 
 The beans-batch.xml also contains abstract definitions for batch jobs, for batch steps (a job consists of steps) based on chunk processing and those based on tasklet processing from which concrete jobs and steps should inherit.
 
@@ -930,124 +928,3 @@ Simulating an exception at an arbitrary method in the code can be done relativel
 Note that when using the +launchJob()+ method, the batch is always started from the beginning (as already mentioned). Use the +launchJob(JobParameters)+ instead with the same parameters for the initial (failing) execution and for the restart.
 
 Test your code thoroughly. There should be at least one restart test for every step of the batch job.
-
-=== Batch Appendix: Implementations
-
-The following code will be available in a library in the future. For now, please manually create these classes in your project and copy/paste the code from here.
-
-ChunkLoggingListener:
-
-[source,java]
-----
-public class ChunkLoggingListener<T, S> implements SkipListener<T, S>,
-		ItemReadListener<T>, ItemProcessListener<T, S>, ItemWriteListener<S> {
-
-	private static final Logger LOG = LoggerFactory
-			.getLogger(ChunkLoggingListener.class);
-
-	private String itemToString(Object item) {
-		return item.toString(); // further customize if necessary
-	}
-
-	public void onReadError(Exception e) {
-		LOG.error("Failed to read item.", e);
-	}
-
-	public void onProcessError(T item, Exception e) {
-		LOG.error("Failed to process item: " + itemToString(item), e);
-	}
-
-	public void onWriteError(Exception e, List<? extends S> items) {
-		LOG.error("Failed to write items: " + itemToString(items), e);
-	}
-
-	public void onSkipInRead(Throwable t) {
-		LOG.warn("Skipped item in read.", t);
-	}
-
-	public void onSkipInProcess(T item, Throwable t) {
-		LOG.warn("Skipped item in process: " + itemToString(item), t);
-	}
-
-	public void onSkipInWrite(S item, Throwable t) {
-		LOG.warn("Skipped item in write: " + itemToString(item), t);
-	}
-
-	public void beforeRead() {
-	}
-
-	public void afterRead(T item) {
-	}
-
-	public void beforeProcess(T item) {
-	}
-
-	public void afterProcess(T item, S result) {
-	}
-
-	public void beforeWrite(List<? extends S> items) {
-	}
-
-	public void afterWrite(List<? extends S> items) {
-	}
-
-}
-----
-
-JobLauncherWithAdditionalRestartCapabilities:
-
-[source,java]
-----
-public class JobLauncherWithAdditionalRestartCapabilities extends
-		SimpleJobLauncher {
-
-	private JobRepository jobRepository;
-
-	@Override
-	public JobExecution run(final Job job, JobParameters jobParameters)
-			throws JobExecutionAlreadyRunningException, JobRestartException,
-			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
-
-		... // additional modifications of the parameters if necessary
-
-		if (!job.isRestartable()) {
-
-			JobParameters originalParameters = jobParameters;
-			while (jobRepository.isJobInstanceExists(job.getName(),
-					jobParameters)) {
-
-				// check if batch job is still running or was completed already
-				// analogous to SimpleJobRepository#createJobExecution
-				JobExecution jobExecution = jobRepository.getLastJobExecution(
-						job.getName(), jobParameters);
-				if (jobExecution.isRunning()) {
-					throw new JobExecutionAlreadyRunningException(
-							"A job execution for this job is already running: "
-									+ jobExecution.getJobInstance());
-				}
-				BatchStatus status = jobExecution.getStatus();
-				if (status == BatchStatus.COMPLETED
-						|| status == BatchStatus.ABANDONED) {
-					throw new JobInstanceAlreadyCompleteException(
-							"A job instance already exists and is complete for parameters="
-									+ originalParameters
-									+ ".  If you want to run this job again, change the parameters.");
-				}
-
-				// if there is a NullPointerException executing the following statement
-				// there has not been a JobParametersIncrementer set for the job
-				jobParameters = job.getJobParametersIncrementer().getNext(
-						jobParameters);
-			}
-		}
-
-		return super.run(job, jobParameters);
-	}
-
-	public void setJobRepository(JobRepository jobRepository) {
-		super.setJobRepository(jobRepository);
-		this.jobRepository = jobRepository;
-	}
-
-}
-----
