@@ -31,6 +31,16 @@ For further explanation of the Spring XML configuration consult http://docs.spri
 
 You can find a more comprehensive example of the structure of an application configuration at the xref:configuration-files[configuration file layout example].
 
+=== Batch
+In this directory you will find the configuration settings for the background processing. The file xref:beans-batch.xml[beans-batch.xml] contains the basic configuration that is shared by all batch jobs. In addition, this file also contains references to the specific configuration of each background processes.
+
+=== WebSocket
+The file xref:websocket-context.xml[websocket-context.xml] contains the configuration for the web socket communication provided by the spring framework.
+
+The configuration consists of two parts: The first part describes the location of the package, where spring is looking for annotated class files. This part is described within the above mentioned configuration file.
+
+The second part contains the configuration for the websocket endpoint. The endpoint is normally configured via an annotated class that is usually placed in a subdirectory of the previous defined location.
+
 === Logging configuration
 The main configuration file +logback.xml+ resides directly in +src/main/resources+ and is not located in the +app+ folder. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide]. 
 
@@ -39,7 +49,7 @@ The environment configuration contains configuration parameters (port numbers, h
 As we suggest to only have one application per servlet-container (tomcat) the environment specific configuration is to be placed into +tomcat/lib/config/env/application.properties+ so it will be found by the classloader of the web-application (the deployed WAR file). In this +application.properties+ you only define the minimum properties that are environment specific and inherit everything else from the +application-default.properties+, which itself resides in the +app+ folder.
 
 === application.properties
-The file +application.properties+ and +application-default.properties+ can define various properties. The common defaults for the application shall be defined in +application-default.properties+ that is bundled and deployed with the application. The +application.properties+ file itself must NOT declare all properties of the +application-default.properties+ again.
+The file xref:application.properties[application.properties] and xref:application-default.properties[application-default.properties] can define various properties. The common defaults for the application shall be defined in +application-default.properties+ that is bundled and deployed with the application. The +application.properties+ file itself must NOT declare all properties of the +application-default.properties+ again.
 
 These properties are explained in the corresponding configuration sections of the guides for each topic:
 
@@ -74,6 +84,9 @@ The OASP defines a generic layout for configurations on the classpath in the fol
 **** xref:application.properties[+application.properties+]
 **** ...
 *** +app+
+**** +batch+
+***** xref:beans-batch.xml[+beans-batch.xml+]
+***** ...
 **** +common+
 ***** +beans-common.xml+
 ***** ...
@@ -88,6 +101,9 @@ The OASP defines a generic layout for configurations on the classpath in the fol
 **** +security+
 ***** link:https://github.com/oasp/oasp4j/wiki/guide-security#access-control-schema[+access-control-schema.xml+]
 ***** +beans-security.xml+
+***** ...
+**** +websocket+
+***** xref:websocket-context.xml[+websocket-context.xml+]
 ***** ...
 **** +beans-application.xml+
 **** xref:application.properties[+application-default.properties+]
