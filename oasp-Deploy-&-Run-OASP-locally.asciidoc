@@ -1,1 +1,21 @@
-=== Deploy & Run OASP locally
+:toc:
+
+toc::[]
+
+= Deploy & Run OASP locally
+
+This section describes the different ways to start the provided sample application.
+
+The preferred way is the standalone execution via the spring boot framework within eclipse (see link:standalone[Standalone]). In this scenario, the spring boot framework provides the sample application via an embedded tomcat server.
+
+Another way uses a Tomcat 8 instance that is provided by an internal eclipse plugin (see link:tomcat8plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed in this start configuration. The external server simply provides a runtime environment. All configuration files of the external server remain untouched.
+
+Furthermore the sample application can be started via an external standalone Tomcat 8 (see link:tomcat8standalone[Tomcat 8 standalone]) or Tomcat 7 (see xref:tomcat7standalone[Tomcat 7 standalone]) server instance. This approach is not recommend because of the heigher deployment time and the additional configuration effort.
+
+== xref:standalone[Standalone]
+
+== xref:tomcat8plugin[Tomcat 8 (eclipse plugin)]
+
+== xref:tomcat8standalone[Tomcat 8 (standalone)]
+
+== xref:tomcat7standalone[Tomcat 7 (standalone)]
