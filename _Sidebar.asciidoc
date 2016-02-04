@@ -36,6 +36,7 @@
 
 === OASP Development 
 * link:oasp-ide-setup[Setup OASP IDE]
+* link:oasp-local-run[Deploy&Run OASP locally)
 * link:oasp-issue-work[Issue creation & resolution]
 * link:oasp-code-contributions[Contribution of code]
 * link:oasp-documentation[Contribution to documentation]
