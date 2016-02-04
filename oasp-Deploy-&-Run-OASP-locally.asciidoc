@@ -10,7 +10,7 @@ The preferred way is the standalone execution via the spring boot framework with
 
 Another way uses a Tomcat 8 instance that is provided by an internal eclipse plugin (see link:oasp-Deploy-&-Run-OASP-locally#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed in this start configuration. The external server simply provides a runtime environment. All configuration files of the external server remain untouched.
 
-Furthermore the sample application can be started via an external standalone Tomcat 8 (see link:oasp-Deploy-&-Run-OASP-locally#tomcat8standalone[Tomcat 8 standalone]) or Tomcat 7 (see xref:oasp-Deploy-&-Run-OASP-locally#tomcat7standalone[Tomcat 7 standalone]) server instance. This approach is not recommend because of the heigher deployment time and the additional configuration effort.
+Furthermore the sample application can be started via an external standalone Tomcat 8 (see link:oasp-Deploy-&-Run-OASP-locally#tomcat-8-standalone[Tomcat 8 standalone]) or Tomcat 7 (see link:oasp-Deploy-&-Run-OASP-locally#tomcat-7-standalone[Tomcat 7 standalone]) server instance. This approach is not recommend because of the heigher deployment time and the additional configuration effort.
 
 == Standalone
 
