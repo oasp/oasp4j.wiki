@@ -32,7 +32,7 @@ For further explanation of the Spring XML configuration consult http://docs.spri
 You can find a more comprehensive example of the structure of an application configuration at the xref:configuration-files[configuration file layout example].
 
 === Batch
-In this directory you will find the configuration settings for the background processing. The file xref:beans-batch.xml[beans-batch.xml] contains the basic configuration that is shared by all batch jobs. In addition, this file also contains references to the specific configuration of each background processes.
+In this directory you will find the configuration settings for the background processing. Each file within this directory represents one batch job.
 
 === WebSocket
 The file xref:websocket-context.xml[websocket-context.xml] contains the configuration for the web socket communication provided by the spring framework.
@@ -85,7 +85,7 @@ The OASP defines a generic layout for configurations on the classpath in the fol
 **** ...
 *** +app+
 **** +batch+
-***** xref:beans-batch.xml[+beans-batch.xml+]
+***** +beans-[batchName].xml+
 ***** ...
 **** +common+
 ***** +beans-common.xml+
