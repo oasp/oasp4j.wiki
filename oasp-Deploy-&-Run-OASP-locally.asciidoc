@@ -6,22 +6,22 @@ toc::[]
 
 This section describes the different ways to start the provided sample application, which is part of the OASP.
 
-The preferred way is the standalone execution via the spring boot framework within eclipse (see link:oasp-Deploy-&-Run-OASP-locally#standalone[Standalone]). In this scenario, the spring boot framework provides the sample application via an embedded tomcat server.
+The preferred way is the standalone execution via the spring boot framework within eclipse (see link:"oasp-Deploy-&-Run-OASP-locally"#standalone[Standalone]). In this scenario, the spring boot framework provides the sample application via an embedded tomcat server.
 
 Another way uses a Tomcat 8 instance that is provided by an internal eclipse plugin (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed in this start configuration. The external server simply provides a runtime environment. All configuration files of the external server remain untouched.
 
-Furthermore the sample application can be started via an external standalone Tomcat 8 (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-standalone[Tomcat 8 standalone]) or Tomcat 7 (see xref:"oasp-Deploy-&-Run-OASP-locally#tomcat-7-standalone"[Tomcat 7 standalone]) server instance. This approach is not recommend because of the heigher deployment time and the additional configuration effort.
+Furthermore the sample application can be started via an external standalone Tomcat 8 (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-standalone[Tomcat 8 standalone]) or Tomcat 7 (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-7-standalone"[Tomcat 7 standalone]) server instance. This approach is not recommend because of the heigher deployment time and the additional configuration effort.
 
 The start process of the client application is already described in the section link:oasp-ide-setup#ide-setup[IDE Setup] and therefore not part of this chapter.
 
 == Standalone
 Open eclipse and search for a class called SpringBootApp. This class configures the application and contains the main-method to start the sample-application.
 
-ToDo: Screenshot
+image::images/eclipse-open-type.png[width="455", high="356", align="center"]
 
 Next, select the class and click the left mouse button. In the subsequent open context menu select the entry 'Run as => Java Application'.
 
-ToDo: Screenshot
+image::images/eclipse-run-as.png[width="813", high="390", align="center"]
 
 The application should start. Additional configuration settings are not necessary.
 
