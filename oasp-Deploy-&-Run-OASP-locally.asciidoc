@@ -4,7 +4,7 @@ toc::[]
 
 = Deploy & Run OASP locally
 
-This section describes the different ways to start the provided sample application.
+This section describes the different ways to start the provided sample application, which is part of the OASP.
 
 The preferred way is the standalone execution via the spring boot framework within eclipse (see link:oasp-Deploy-&-Run-OASP-locally#standalone[Standalone]). In this scenario, the spring boot framework provides the sample application via an embedded tomcat server.
 
@@ -15,6 +15,17 @@ Furthermore the sample application can be started via an external standalone Tom
 The start process of the client application is already described in the section link:oasp-ide-setup#ide-setup[IDE Setup] and therefore not part of this chapter.
 
 == Standalone
+Open eclipse and search for a class called SpringBootApp. This class configures the application and contains the main-method to start the sample-application.
+
+ToDo: Screenshot
+
+Next, select the class and click the left mouse button. In the subsequent open context menu select the entry 'Run as => Java Application'.
+
+ToDo: Screenshot
+
+The application should start. Additional configuration settings are not necessary.
+
+It is also possible to start the application without eclipse with the following maven command '..\samples\core\>mvn spring-boot:run', but this is not the preferred way. The command must be executed within the maven core module, otherwise the maven 'spring boot' plugin is not available.
 
 == Tomcat 8 (eclipse plugin)
 
