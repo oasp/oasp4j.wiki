@@ -25,6 +25,12 @@ image::images/eclipse-run-as.png[width="813", high="390", align="center"]
 
 The application should start. Additional configuration settings are not necessary.
 
+Once started, the OASP server applications runs on http://localhost:8081 with /oasp4j-sample-server/ as _context-root_. 
+
+Base url: http://localhost:8081/oasp4j-sample-server[http://localhost:8081/oasp4j-sample-server]
+
+Service list: http://localhost:8081/oasp4j-sample-server/services[http://localhost:8081/oasp4j-sample-server/services]
+ 
 It is also possible to start the application without eclipse with the following maven command '..\samples\core\>mvn spring-boot:run', but this is not the preferred way. The command must be executed within the core project, otherwise the maven 'spring boot' plugin is not available.
 
 == Tomcat 8 (eclipse plugin)
