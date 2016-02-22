@@ -14,7 +14,7 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 +
 . Download the IDE
 * If you are a member of Capgemini: download package from https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide
-* If you are not member of Capgemini: We cannot redistribute the package. Please consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide] to setup and configure the IDE manually. If you need help, please get in touch.
+* If you are not member of Capgemini: We cannot distribute the package. Please consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide] to setup and configure the IDE manually. If you need help, please get in touch.
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Windows native ZIP tool to extract as this is not working properly on long paths and filenames.
 . Create a file named +$projectLoc\variables-customized.bat+ in your project location with the following contents: 
 +
@@ -37,6 +37,8 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 . Run the script +$projectLoc\update-all-workspaces.bat+.
 +
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/update.jpg[update]
++
+Hint: You can use update-all-workspaces.bat whenever you created a new main folder in your workspaces folder to separate different project-workspaces. This update will create new Eclipse start batches allowing to run a number of Eclipse instances with different workspaces.  
 +
 You should end up having a structure like this in +$projectLoc+
 +
