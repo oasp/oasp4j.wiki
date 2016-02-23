@@ -8,7 +8,7 @@ You will find the latest stable versions of documents generated from this wiki h
 
 If you want to search the wiki you might want to try https://github.com/linyows/github-wiki-search[github-wiki-search].
 
-== For contributers
+== For contributors
 Contributors who like to contribute to the platform OASP, please find menu-section OASP Development on the right. Please read link:oasp-ide-setup[IDE setup] and link:oasp-code-contributions[Contribute code to OASP] to get started. If you want to contribute to the OASP-documentation (this wiki) please read the very important notes on link:oasp-documentation[Maintain OASP documentation] first.
 
 Contributions and improvements to OASP are very welcome. However, you should be aware of the following aspects:
