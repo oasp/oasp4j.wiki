@@ -1,11 +1,20 @@
-:toc:
-
+:toc: macro
 toc::[]
 
-= Configuration
 
-For flexibility an application needs to be configurable. So far there is no general standard for configurations and how to structure and name configuration files. Therefore the OASP4J gives you detailed instructions and best-practices how to deal with configurations and manage them. This prevents chaos and leads to success in maintenance and operations.
-In general we distinguish the following kinds of configurations that are explained in the following sections:
+An application needs to be configurable to some extent - for internal wiring (CDI) but also to allow configuration of a deployed package to allow to integrate it into the runtime environment and to enable (non) functional or even functional behavior. With Spring Boot there is an industrially 
+
+Therefore the OASP4J gives you detailed instructions and best-practices how to deal with configurations. In general we distinguish the following kinds of configurations that are explained in the following sections:
+
+= Application-internal Configuration
+
+Bean Configuration
+
+Testing
+
+= Application Configuration
+
+For flexibility an application needs to be configurable. So far there is no general standard for configurations and how to structure and name configuration files. Therefore the OASP4J gives you detailed instructions and best-practices how to deal with configurations. In general we distinguish the following kinds of configurations that are explained in the following sections:
 
 * xref:application-configuration[application configuration] maintained by developers
 * xref:environment-configuration[environment configuration] maintained by operators
