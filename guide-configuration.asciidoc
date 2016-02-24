@@ -10,32 +10,32 @@ In general we distinguish the following kinds of configuration that are explaine
 * xref:business-configuration[Externalized Business configuration] maintained by business administrators
 
 == Internal Application Configuration
-The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually are differing  configurations to supported automated test of the application.
+The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually is a main configuration registered with main Spring Boot App, but differing configurations to support automated test of the application can be defined.
 
 === Standard beans configuration
 
-For general bean configuration we rely on spring boot (as described in http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]) using Spring Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
+For basic bean configuration we rely on spring boot (as described in http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]) using Spring Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
 
 * Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies and annotated beans found in your source code. 
 * Auto-configuration is noninvasive, at any point you can start to define your own configuration to replace specific parts of the auto-configuration by defining your identically named bean.
  
-Component beans are configured via annotations in the components java-file (@component, @bean, @named, etc.).
-The required component scan is enabled within the main SpringBootApp.
+Component beans are configured via annotations in the components java-file (@Component, @Bean, @Named, etc.).
+The required component scan is already auto-enabled within the main SpringBootApp.
 
-For beans that reside outside of the scanned packages, a Configuration Class (using annotation @Configuration) can be used and will be automatically evaluated during application startup.
+For beans that reside outside of the scanned packages, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes reside in the folder +src/main/general/configuration+
 
 === XML-based beans configuration
-It is still possible to configure beans using xml, though not recommended. When using xml-based configuration, the application configuration resides in the folder +resources/app+.
-
-As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the xml-configuration of the application. This file represents the root of the application configuration and imports all other xml-configurations.
+It is still possible and allowed to configure beans using xml, though not recommended. 
+If using xml-based configuration, the application configuration resides in the folder +resources/app+.
+These configuration files are no more bundled via a main xml-configuration config file but loaded individually from their respective Owner-beans.
 
 === Beans configuration for testing
+As mentioned before, for testing a different application setup may be required. To overwrite automatic bean wiring you may TODO
 
 @SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
 
-
 === Beans aspect configuration
-Every aspect of an application configuration lies in an own folder, named after the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
+Every new AOP-aspect configuration of your application shall lie in an own folder, named like the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
 
 Example of an aspect structure:
 
@@ -43,22 +43,20 @@ Example of an aspect structure:
 ** +beans-aspect.xml+
 ** ...
 
-For further explanation of the Spring XML configuration consult http://docs.spring.io/spring-framework/docs/current/spring-framework-reference/html/beans.html#beans-factory-metadata[spring documentation].
+For further explanation of the Spring configuration consult http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]).
 
-You can find a more comprehensive example of the structure of an application configuration at the xref:configuration-files[configuration file layout example].
+=== Logging configuration
+The main configuration file +logback.xml+ resides directly in +src/main/resources+ and is not located in the +app+ folder. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide]. 
 
-=== Batch
+=== Batch configuration
 In this directory you will find the configuration settings for the background processing. Each file within this directory represents one batch job.
 
-=== WebSocket
+=== WebSocket configuration
 The file xref:websocket-context.xml[websocket-context.xml] contains the configuration for the web socket communication provided by the spring framework.
 
 The configuration consists of two parts: The first part describes the location of the package, where spring is looking for annotated class files. This part is described within the above mentioned configuration file.
 
 The second part contains the configuration for the websocket endpoint. The endpoint is normally configured via an annotated class that is usually placed in a subdirectory of the previous defined location.
-
-=== Logging configuration
-The main configuration file +logback.xml+ resides directly in +src/main/resources+ and is not located in the +app+ folder. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide]. 
 
 == Externalized Environment Configuration
 TODO externalized configuration
