@@ -74,6 +74,11 @@ We recommend the following base layout for the hierarchical business configurati
 +component.[subcomponent].[subcomponent].propertyname+
 
 == Configuration Files
+Besides JSR330 it is sometimes necessary to use spring XML files in order to configure specific aspects. These files should be named +beans-\*.xml+ and located under +src/main/resources/. If they are for test purposes they should be named +beans-test-*.xml+ and located under +src/test/resources/config/app/+.
+This helps you to find files easier and faster during development in your IDE.
+
+Additionally, we defined a recommendation how to structure the spring XML configurations of your application as you can see in our sample application.
+
 We read configurations from the java classpath to make things flexible and easy. In your application project you will find and add the configurations below the directory +src/main/resources/+.
 
 The OASP defines a generic layout for configurations on the classpath in the following form:
