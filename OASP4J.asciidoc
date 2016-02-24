@@ -51,19 +51,19 @@ include::guide-batch-layer[]
 == Guides
 :leveloffset: 2
 
-include::guide-logging[]
-
-<<<<
-
-include::guide-security[]
-
-<<<<
-
 include::guide-dependency-injection[]
 
 <<<<
 
 include::guide-configuration[]
+
+<<<<
+
+include::guide-logging[]
+
+<<<<
+
+include::guide-security[]
 
 <<<<
 
