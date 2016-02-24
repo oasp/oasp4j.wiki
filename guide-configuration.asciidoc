@@ -1,7 +1,7 @@
 :toc: macro
 toc::[]
 
-An application needs to be configurable to some extent - for internal wiring (CDI) but also to allow configuration of a deployed package, e.g. to integrate it into the runtime environment and to configure (non) functional or even functional behaviors. With http://projects.spring.io/spring-boot/[Spring Boot] there is an acknowledged approach how configuration can be done. This guide relies on Spring Boot but adds on to this by detailed instructions and best-practices how to deal with configurations. 
+An application needs to be configurable to some extent - for internal setup (e.g. CDI) but also to allow configuration of a deployed package, e.g. to integrate it into the runtime environment. Using http://projects.spring.io/spring-boot/[Spring Boot] we rely on a comprehensive solution following a "convention over configuration" approach. This guide relies on Spring Boot but adds on to this by detailed instructions and best-practices how to deal with configurations.
 
 In general we distinguish the following kinds of configurations that are explained in the following sections:
 
@@ -13,11 +13,17 @@ In general we distinguish the following kinds of configurations that are explain
 The application configuration contains all internal settings of the application (component implementations, integration, database mappings, etc.) and is maintained by the application developers.
 As we make intensive use of the spring framework this is especially about Spring XML configuration files. According to link:guide-dependency-injection[dependency-injection] we only use Spring XML to configure specific integrations (e.g. EntityManager configuration) and general setup. Component beans are configured via annotations. The application configuration resides in the folder +app+. 
 
-=== beans-application
-As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the configuration of the entire application. This file represents the root of the application configuration and imports all other configurations for different aspects (layers and technical components).
+=== standard beans configuration
+TODO
 
-=== beans-aspect
-Every aspects of an application configuration lies in an own folder, named after the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
+=== xml-based beans configuration
+As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the remaining configuration of the application that is not autowired through Spring Boot. This file represents the root of the application configuration and imports all other configurations for different aspects (layers and technical components).
+
+=== beans configuration for testing
+TODO
+
+=== beans aspect configuration
+Every aspect of an application configuration lies in an own folder, named after the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
 
 Example of an aspect structure:
 
