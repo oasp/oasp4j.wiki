@@ -1,7 +1,7 @@
 :toc: macro
 toc::[]
 
-An application needs to be configurable in order to allow internal setup (like CDI) but also to allow externalized configuration of a deployed package(like to integrate it into the runtime environment). Using http://projects.spring.io/spring-boot/[Spring Boot] (must read: http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot reference]) we rely on a comprehensive configuration approach following a "convention over configuration" pattern. This guide adds on to this by detailed instructions and best-practices how to deal with configurations.
+An application needs to be configurable in order to allow internal setup (like CDI) but also to allow externalized configuration of a deployed package(e.g. integration into runtime environment). Using http://projects.spring.io/spring-boot/[Spring Boot] (must read: http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot reference]) we rely on a comprehensive configuration approach following a "convention over configuration" pattern. This guide adds on to this by detailed instructions and best-practices how to deal with configurations.
 
 In general we distinguish the following kinds of configuration that are explained in the following sections:
 
@@ -14,25 +14,29 @@ The application configuration contains all internal settings and wirings of the 
 
 === Standard beans configuration
 
-For basic bean configuration we rely on spring boot using Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
+For basic bean configuration we rely on spring boot using mainly configuration classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
 
-* Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies and annotated beans found in your source code. 
+* Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies and annotated components found in your source code. 
 * Auto-configuration is noninvasive, at any point you can start to define your own configuration to replace specific parts of the auto-configuration by redefining your identically named bean.
  
-Component beans are configured via annotations at the java-class (@Component, @Bean, @Named, etc.).
+Beans are configured via annotations at the java-class (@Component, @Bean, @Named, etc.).
 These beans will be known when wiring the application at runtime. The required component scan is already auto-enabled within the main SpringBootApp.
 
-For beans that reside outside of the scanned packages, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes reside in the folder +src/main/general/configuration+
+For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes reside in the folder + src/main/general/configuration +
+
+TODO Example
 
 === XML-based beans configuration
 It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. 
 If using xml-based configuration, the application configuration resides in a adequately named subfolder of +src/main/resources/app+.
-These configuration files are no more bundled via a main xml-configuration config file but loaded individually from their respective owner-beans.
+These configuration files are no more bundled via a main xml config file but loaded individually from their respective owner-beans.
 
+TODO example:
 @SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
 
 === Beans configuration for testing
-As mentioned before, for testing a different application setup may be required. To overwrite automatic bean wiring you may TODO
+As mentioned before, for testing a different application setup may be required. To overwrite automatic bean wiring you may 
+TODO
 
 === Beans aspect configuration
 TODO Rework:
@@ -51,11 +55,13 @@ The main configuration file +logback.xml+ resides directly in +src/main/resource
 In the directory +src/main/resources/config/app/batch+ you will find the configuration for the batch jobs. Each file within this directory represents one batch job.
 
 === WebSocket configuration
-The file xref:websocket-context.xml[websocket-context.xml] contains the configuration for the web socket communication provided by the spring framework.
-
-The configuration consists of two parts: The first part describes the location of the package, where spring is looking for annotated class files. This part is described within the above mentioned configuration file.
-
-The second part contains the configuration for the websocket endpoint. The endpoint is normally configured via an annotated class that is usually placed in a subdirectory of the previous defined location.
+A websocket endpoint is configured in the business package as Spring configuration class. The annotation @EnableWebSocketMessageBroker makes Spring Boot registering this endpoint.
+ 
+[source, java]
+@Configuration
+@EnableWebSocketMessageBroker
+public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
+...
 
 == Externalized Environment Configuration
 TODO externalized configuration
