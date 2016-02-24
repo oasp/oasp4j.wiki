@@ -12,7 +12,7 @@ In general we distinguish the following kinds of configuration that are explaine
 == Internal Application Configuration
 The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually are differing  configurations to supported automated test of the application.
 
-=== standard beans configuration
+=== Standard beans configuration
 
 For general bean configuration we rely on spring boot (as described in http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]) using Spring Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
 
@@ -22,18 +22,19 @@ For general bean configuration we rely on spring boot (as described in http://do
 Component beans are configured via annotations in the components java-file (@component, @bean, @named, etc.).
 The required component scan is enabled within the main SpringBootApp.
 
-For beans that reside outside of the scanned packages, a Configuration Class (using annotation @configuration) can be used to define a bean.
+For beans that reside outside of the scanned packages, a Configuration Class (using annotation @Configuration) can be used and will be automatically evaluated during application startup.
 
-
-=== xml-based beans configuration
-The application configuration resides in the folder +app+.
+=== XML-based beans configuration
+It is still possible to configure beans using xml, though not recommended. When using xml-based configuration, the application configuration resides in the folder +resources/app+.
 
 As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the xml-configuration of the application. This file represents the root of the application configuration and imports all other xml-configurations.
 
-=== beans configuration for testing
-TODO
+=== Beans configuration for testing
 
-=== beans aspect configuration
+@SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
+
+
+=== Beans aspect configuration
 Every aspect of an application configuration lies in an own folder, named after the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
 
 Example of an aspect structure:
@@ -65,7 +66,7 @@ TODO externalized configuration
 The environment configuration contains configuration parameters (port numbers, host names, passwords, logins, timeouts, certificates, etc.) specific for the different environments. These are under the control of the operators responsible for the application.
 As we suggest to only have one application per servlet-container (tomcat) the environment specific configuration is to be placed into +tomcat/lib/config/env/application.properties+ so it will be found by the classloader of the web-application (the deployed WAR file). In this +application.properties+ you only define the minimum properties that are environment specific and inherit everything else from the +application-default.properties+, which itself resides in the +app+ folder.
 
-=== application.properties
+=== Application.properties
 The file xref:application.properties[application.properties] and xref:application-default.properties[application-default.properties] can define various properties. The common defaults for the application shall be defined in +application-default.properties+ that is bundled and deployed with the application. The +application.properties+ file itself must NOT declare all properties of the +application-default.properties+ again.
 
 These properties are explained in the corresponding configuration sections of the guides for each topic:
