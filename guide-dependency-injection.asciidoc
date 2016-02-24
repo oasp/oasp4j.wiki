@@ -40,9 +40,7 @@ public class MyBeanImpl implements MyBean {
   }
 }
 
-It depends on +MyOtherBean+ that should be the interface of an other component that is injected into the setter because of the +@Inject+ annotation. To make this work there must be exactly one implementation of +MyOtherBean+ in the container (in our case spring). In order to put a Bean into the container we use the +@Named+ annotation so in our example we put +MyBeanImpl+ into the container. Therefore it can be injected into all setters that take the interface +MyBean+ as argument and are annotated with +@Inject+. To make spring find all your beans annotated with +@Named+ in the package +com.mypackage.example+ and its sub-packages you use the following element in your spring XML configuration:
-[source,XML]
-<context:component-scan base-package="com.mypackage.example"/>
+It depends on +MyOtherBean+ that should be the interface of an other component that is injected into the setter because of the +@Inject+ annotation. To make this work there must be exactly one implementation of +MyOtherBean+ in the container (in our case spring). In order to put a Bean into the container we use the +@Named+ annotation so in our example we put +MyBeanImpl+ into the container. Therefore it can be injected into all setters that take the interface +MyBean+ as argument and are annotated with +@Inject+. 
 
 In some situations you may have an Interface that defines a kind of "plugin" where you can have multiple implementations in your container and want to have all of them. Then you can request a list with all instances of that interface as in the following example:
 [source, java]
@@ -51,5 +49,9 @@ In some situations you may have an Interface that defines a kind of "plugin" whe
     this.converters = converters;
   }
 
-=== Bean configuration
+== Bean configuration
+To make spring find all your beans annotated with +@Named+ in the package +com.mypackage.example+ and its sub-packages you use the following element in your spring XML configuration:
+[source,XML]
+<context:component-scan base-package="com.mypackage.example"/>
+
 More on Bean configuration can be found in link:guide-configuration[configuration guide].
