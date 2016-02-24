@@ -1,7 +1,7 @@
 :toc: macro
 toc::[]
 
-An application needs to be configurable in order to allow internal setup (like CDI) but also to allow externalized configuration of a deployed package(like to integrate it into the runtime environment). Using http://projects.spring.io/spring-boot/[Spring Boot] we rely on a comprehensive configuration approach following a "convention over configuration" pattern. This guide adds on to this by detailed instructions and best-practices how to deal with configurations.
+An application needs to be configurable in order to allow internal setup (like CDI) but also to allow externalized configuration of a deployed package(like to integrate it into the runtime environment). Using http://projects.spring.io/spring-boot/[Spring Boot] (must read: http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot reference]) we rely on a comprehensive configuration approach following a "convention over configuration" pattern. This guide adds on to this by detailed instructions and best-practices how to deal with configurations.
 
 In general we distinguish the following kinds of configuration that are explained in the following sections:
 
@@ -14,7 +14,7 @@ The application configuration contains all internal settings and wirings of the 
 
 === Standard beans configuration
 
-For basic bean configuration we rely on spring boot (as described in http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]) using Spring Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
+For basic bean configuration we rely on spring boot using Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
 
 * Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies and annotated beans found in your source code. 
 * Auto-configuration is noninvasive, at any point you can start to define your own configuration to replace specific parts of the auto-configuration by redefining your identically named bean.
