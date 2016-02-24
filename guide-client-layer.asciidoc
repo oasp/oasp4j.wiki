@@ -10,6 +10,4 @@ In general we have to distinguish the following types of clients:
 * native desktop clients
 * (native) mobile clients
 
-Currently we focus on building web-clients. So far we offer a responsive Java Script based client provided by https://github.com/oasp/oasp4js[OASP4JS] that integrates seamless with OASP-server.
-
-Other clients are currently not addressed.
+Currently we focus on web-clients. So far we offer a responsive Java Script based client provided by OASP4js that integrates seamless with OASP-server. A separate guide is provided for https://github.com/oasp/oasp4js[OASP4JS].
