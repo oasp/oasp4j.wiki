@@ -58,6 +58,8 @@ In the directory +src/main/resources/config/app/batch+ you will find the configu
 A websocket endpoint is configured in the business package as Spring configuration class. The annotation @EnableWebSocketMessageBroker makes Spring Boot registering this endpoint.
  
 [source, java]
+package io.oasp.gastronomy.restaurant.salesmanagement.websocket.config;
+...
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
