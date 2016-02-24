@@ -1,20 +1,9 @@
 :toc: macro
 toc::[]
 
+An application needs to be configurable to some extent - for internal wiring (CDI) but also to allow configuration of a deployed package, e.g. to integrate it into the runtime environment and to configure (non) functional or even functional behaviors. With http://projects.spring.io/spring-boot/[Spring Boot] there is an acknowledged approach how configuration can be done. This guide relies on Spring Boot but adds on to this by detailed instructions and best-practices how to deal with configurations. 
 
-An application needs to be configurable to some extent - for internal wiring (CDI) but also to allow configuration of a deployed package to allow to integrate it into the runtime environment and to enable (non) functional or even functional behavior. With Spring Boot there is an industrially 
-
-Therefore the OASP4J gives you detailed instructions and best-practices how to deal with configurations. In general we distinguish the following kinds of configurations that are explained in the following sections:
-
-= Application-internal Configuration
-
-Bean Configuration
-
-Testing
-
-= Application Configuration
-
-For flexibility an application needs to be configurable. So far there is no general standard for configurations and how to structure and name configuration files. Therefore the OASP4J gives you detailed instructions and best-practices how to deal with configurations. In general we distinguish the following kinds of configurations that are explained in the following sections:
+In general we distinguish the following kinds of configurations that are explained in the following sections:
 
 * xref:application-configuration[application configuration] maintained by developers
 * xref:environment-configuration[environment configuration] maintained by operators
@@ -82,8 +71,10 @@ We recommend the following base layout for the hierarchical business configurati
 
 +component.[subcomponent].[subcomponent].propertyname+
 
+== Configuration Classes
+
 == Configuration Files
-Besides JSR330 it is sometimes necessary to use spring XML files in order to configure specific aspects. These files should be named +beans-\*.xml+ and located under +src/main/resources/. If they are for test purposes they should be named +beans-test-*.xml+ and located under +src/test/resources/config/app/+.
+Even though Spring Boot it is sometimes necessary to use spring XML files in order to configure specific aspects. These files should be named +beans-\*.xml+ and located under +src/main/resources/. If they are for test purposes they should be named +beans-test-*.xml+ and located under +src/test/resources/config/app/+.
 This helps you to find files easier and faster during development in your IDE.
 
 Additionally, we defined a recommendation how to structure the spring XML configurations of your application as you can see in our sample application.
