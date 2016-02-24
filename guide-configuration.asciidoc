@@ -24,7 +24,7 @@ These beans will be known when wiring the application at runtime. The required c
 
 For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes reside in the folder + src/main/general/configuration +
 
-TODO Example
+`TODO Example`
 
 === XML-based beans configuration
 It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. 
