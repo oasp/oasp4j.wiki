@@ -10,31 +10,32 @@ In general we distinguish the following kinds of configuration that are explaine
 * xref:business-configuration[Externalized Business configuration] maintained by business administrators
 
 == Internal Application Configuration
-The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually is a main configuration registered with main Spring Boot App, but differing configurations to support automated test of the application can be defined.
+The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually is a main configuration registered with main Spring Boot App, but differing configurations to support automated test of the application can be defined. 
 
 === Standard beans configuration
 
 For basic bean configuration we rely on spring boot (as described in http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]) using Spring Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
 
 * Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies and annotated beans found in your source code. 
-* Auto-configuration is noninvasive, at any point you can start to define your own configuration to replace specific parts of the auto-configuration by defining your identically named bean.
+* Auto-configuration is noninvasive, at any point you can start to define your own configuration to replace specific parts of the auto-configuration by redefining your identically named bean.
  
-Component beans are configured via annotations in the components java-file (@Component, @Bean, @Named, etc.).
-The required component scan is already auto-enabled within the main SpringBootApp.
+Component beans are configured via annotations at the java-class (@Component, @Bean, @Named, etc.).
+These beans will be known when wiring the application at runtime. The required component scan is already auto-enabled within the main SpringBootApp.
 
 For beans that reside outside of the scanned packages, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes reside in the folder +src/main/general/configuration+
 
 === XML-based beans configuration
-It is still possible and allowed to configure beans using xml, though not recommended. 
-If using xml-based configuration, the application configuration resides in the folder +resources/app+.
-These configuration files are no more bundled via a main xml-configuration config file but loaded individually from their respective Owner-beans.
+It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. 
+If using xml-based configuration, the application configuration resides in a adequately named subfolder of +src/main/resources/app+.
+These configuration files are no more bundled via a main xml-configuration config file but loaded individually from their respective owner-beans.
+
+@SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
 
 === Beans configuration for testing
 As mentioned before, for testing a different application setup may be required. To overwrite automatic bean wiring you may TODO
 
-@SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
-
 === Beans aspect configuration
+TODO Rework:
 Every new AOP-aspect configuration of your application shall lie in an own folder, named like the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
 
 Example of an aspect structure:
@@ -43,13 +44,11 @@ Example of an aspect structure:
 ** +beans-aspect.xml+
 ** ...
 
-For further explanation of the Spring configuration consult http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]).
-
 === Logging configuration
-The main configuration file +logback.xml+ resides directly in +src/main/resources+ and is not located in the +app+ folder. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide]. 
+The main configuration file +logback.xml+ resides directly in +src/main/resources+. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide].
 
 === Batch configuration
-In this directory you will find the configuration settings for the background processing. Each file within this directory represents one batch job.
+In the directory +src/main/resources/config/app/batch+ you will find the configuration for the batch jobs. Each file within this directory represents one batch job.
 
 === WebSocket configuration
 The file xref:websocket-context.xml[websocket-context.xml] contains the configuration for the web socket communication provided by the spring framework.
