@@ -8,9 +8,9 @@
 * link:guide-batch-layer[Batch Layer]
 
 === Guides
-* link:guide-logging[Logging]
 * link:guide-dependency-injection[Bean Dependency Injection]
 * link:guide-configuration[Configuration]
+* link:guide-logging[Logging]
 * link:guide-exceptions[Exception Handling]
 * link:guide-i18n[Internationalization (I18N)]
 * link:guide-transferobject[Transferobjects]
