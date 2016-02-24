@@ -1,23 +1,34 @@
 :toc: macro
 toc::[]
 
-An application needs to be configurable to some extent - for internal setup (e.g. CDI) but also to allow configuration of a deployed package, e.g. to integrate it into the runtime environment. Using http://projects.spring.io/spring-boot/[Spring Boot] we rely on a comprehensive solution following a "convention over configuration" approach. This guide relies on Spring Boot but adds on to this by detailed instructions and best-practices how to deal with configurations.
+An application needs to be configurable in order to allow internal setup (like CDI) but also to allow externalized configuration of a deployed package(like to integrate it into the runtime environment). Using http://projects.spring.io/spring-boot/[Spring Boot] we rely on a comprehensive configuration approach following a "convention over configuration" pattern. This guide adds on to this by detailed instructions and best-practices how to deal with configurations.
 
-In general we distinguish the following kinds of configurations that are explained in the following sections:
+In general we distinguish the following kinds of configuration that are explained in the following sections:
 
-* xref:application-configuration[application configuration] maintained by developers
-* xref:environment-configuration[environment configuration] maintained by operators
-* xref:business-configuration[business configuration] maintained by business administrators
+* xref:internal-application-configuration[Internal Application configuration] maintained by developers
+* xref:externalized-environment-configuration[Externalized Environment configuration] maintained by operators
+* xref:business-configuration[Externalized Business configuration] maintained by business administrators
 
-== Application Configuration
-The application configuration contains all internal settings of the application (component implementations, integration, database mappings, etc.) and is maintained by the application developers.
-As we make intensive use of the spring framework this is especially about Spring XML configuration files. According to link:guide-dependency-injection[dependency-injection] we only use Spring XML to configure specific integrations (e.g. EntityManager configuration) and general setup. Component beans are configured via annotations. The application configuration resides in the folder +app+. 
+== Internal Application Configuration
+The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually are differing  configurations to supported automated test of the application.
 
 === standard beans configuration
-TODO
+
+For general bean configuration we rely on spring boot (as described in http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#using-boot[Spring Boot documentation]) using Spring Configuration Classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
+
+* Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies and annotated beans found in your source code. 
+* Auto-configuration is noninvasive, at any point you can start to define your own configuration to replace specific parts of the auto-configuration by defining your identically named bean.
+ 
+Component beans are configured via annotations in the components java-file (@component, @bean, @named, etc.).
+The required component scan is enabled within the main SpringBootApp.
+
+For beans that reside outside of the scanned packages, a Configuration Class (using annotation @configuration) can be used to define a bean.
+
 
 === xml-based beans configuration
-As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the remaining configuration of the application that is not autowired through Spring Boot. This file represents the root of the application configuration and imports all other configurations for different aspects (layers and technical components).
+The application configuration resides in the folder +app+.
+
+As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the xml-configuration of the application. This file represents the root of the application configuration and imports all other xml-configurations.
 
 === beans configuration for testing
 TODO
@@ -48,7 +59,9 @@ The second part contains the configuration for the websocket endpoint. The endpo
 === Logging configuration
 The main configuration file +logback.xml+ resides directly in +src/main/resources+ and is not located in the +app+ folder. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide]. 
 
-== Environment Configuration
+== Externalized Environment Configuration
+TODO externalized configuration
+
 The environment configuration contains configuration parameters (port numbers, host names, passwords, logins, timeouts, certificates, etc.) specific for the different environments. These are under the control of the operators responsible for the application.
 As we suggest to only have one application per servlet-container (tomcat) the environment specific configuration is to be placed into +tomcat/lib/config/env/application.properties+ so it will be found by the classloader of the web-application (the deployed WAR file). In this +application.properties+ you only define the minimum properties that are environment specific and inherit everything else from the +application-default.properties+, which itself resides in the +app+ folder.
 
