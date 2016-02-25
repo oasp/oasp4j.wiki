@@ -24,12 +24,11 @@ For basic bean configuration we rely on spring boot using mainly configuration c
 Beans are configured via annotations at the java-class (@Component, @Bean, @Named, etc.).
 These beans will be known when wiring the application at runtime. The required component scan is already auto-enabled within the main SpringBootApp.
 
-For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes all reside in the folder + src/main/general/configuration/ +.
+For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes all reside in the folder +src/main/general/configuration/+.
 
 === XML-based beans configuration
 It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. 
-If using xml-based configuration, the application configuration resides in a adequately named subfolder of +src/main/resources/app+.
-These configuration files are no more bundled via a main xml config file but loaded individually from their respective owner-beans, e.g. for unit-tests:
+If using xml-based configuration, the corresponding xml-file resides in an adequately named subfolder of +src/main/resources/app+. These configuration files are no more bundled via a main xml config file but loaded individually from their respective owner-beans, e.g. for unit-tests:
 
 [source, java]
 @SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
@@ -52,7 +51,7 @@ public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
 
 == Externalized Configuration
 
-Externalized configuration is a configuration that can be changed after deployment of software package. 
+Externalized configuration is a configuration that is provided separately to a deployment package and can be maintained undisturbed by redeployments.
 
 === Environment Configuration
 
@@ -67,8 +66,8 @@ These properties are explained in the corresponding configuration sections of th
 
 There are two properties files already contained within the example server:
 
-* src/main/resources/config/application.properties providing common default values for development time (for all local deployment scenarios). This property file shall be excluded from deployment (open issue! Today it is in the package and active, if properties are not overwritten).
-* src/main/resources/application.properties providing a template to be customized according environment. This is bundled and deployed with the application. This file contains all properties that are to be potentially provided within a specific environment. It acts as a template and default properties.
+* src/main/resources/application.properties providing a default configuration - bundled and deployed with the application package. It further acts as a template to derive a tailored minimal environment-specific configuration.
+* src/main/resources/config/application.properties providing additional properties only required at development time (for all local deployment scenarios). This property file is excluded from all packaging.
 
 Where to actually put a tailored application.properties file after deployment depends on the deployment strategy:
 
