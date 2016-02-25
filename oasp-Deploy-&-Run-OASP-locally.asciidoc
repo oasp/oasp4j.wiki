@@ -32,8 +32,9 @@ Once started, the OASP server applications runs on http://localhost:8081 with /o
 
 The _contex-path_ and/or _server port_ can be changed by setting the corresponding properties in the _application.properties_ file:
 
-    server.port=8081
-    server.context-path=/oasp4j-sample-server
+[source, java]
+server.port=8081
+server.context-path=/oasp4j-sample-server
  
 It is also possible to start the application without eclipse with the following maven command '..\samples\core\>mvn spring-boot:run', but this is not the preferred way. The command must be executed within the core project, otherwise the maven 'spring boot' plugin is not available.
 
@@ -47,11 +48,11 @@ Startup Eclipse and go to the servers view. Add a Tomcat 8 and configure it's po
 
 You should see the login-form now.
 
-
 == Standalone server with embedded Tomcat 8
 
 Start a command line window, go to your workspace and into the project oasp4j-sample-core and build the jar using maven:
 
+[source, java]
 mvn clean install
 
 Find the jar file in the target folder.
