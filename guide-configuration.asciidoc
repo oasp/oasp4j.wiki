@@ -22,24 +22,18 @@ For basic bean configuration we rely on spring boot using mainly configuration c
 Beans are configured via annotations at the java-class (@Component, @Bean, @Named, etc.).
 These beans will be known when wiring the application at runtime. The required component scan is already auto-enabled within the main SpringBootApp.
 
-For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes reside in the folder + src/main/general/configuration +
-
-`TODO Example`
+For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes all reside in the folder + src/main/general/configuration/ +.
 
 === XML-based beans configuration
 It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. 
 If using xml-based configuration, the application configuration resides in a adequately named subfolder of +src/main/resources/app+.
-These configuration files are no more bundled via a main xml config file but loaded individually from their respective owner-beans.
+These configuration files are no more bundled via a main xml config file but loaded individually from their respective owner-beans, e.g. for unit-tests:
 
-TODO example:
+[code:java]
 @SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
 
-=== Beans configuration for testing
-As mentioned before, for testing a different application setup may be required. To overwrite automatic bean wiring you may 
-TODO
-
 === Beans aspect configuration
-TODO Rework:
+TODO Rework: Jörg?
 Every new AOP-aspect configuration of your application shall lie in an own folder, named like the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
 
 Example of an aspect structure:
@@ -103,7 +97,7 @@ Summary on folderstructure:
 *** xref:application.properties[+application.properties+]
 *** ...
 
-== Business Configuration
+=== Business Configuration
 The business configuration contains all business configuration values of the application, which can be edited by administrators through the GUI. The business configuration values are stored in the database in key/value pairs.
 
 The database table +business_configuration+ has the following columns:
