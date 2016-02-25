@@ -34,16 +34,6 @@ These configuration files are no more bundled via a main xml config file but loa
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 ...
 
-=== Beans aspect configuration
-TODO Rework: Jörg?
-Every new AOP-aspect configuration of your application shall lie in an own folder, named like the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
-
-Example of an aspect structure:
-
-* +aspect+
-** +beans-aspect.xml+
-** ...
-
 === Logging configuration
 The main configuration file +logback.xml+ resides directly in +src/main/resources+. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide].
 
