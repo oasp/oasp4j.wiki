@@ -23,8 +23,8 @@ The configuration file is +logback.xml+ and is to put in the directory +src/main
 
 The provided +logback.xml+ is configured to use variables defined on the +config/env/application.properties+ file. On our example, the log files path point to +../logs/+ in order to log to tomcat log directory when starting tomcat on the bin folder. Change it according to your custom needs.
 
-.config/env/application.properties
-[source,properties]
+.config/application.properties
+[source, properties]
 ----
 log.dir=../logs/
 ----
