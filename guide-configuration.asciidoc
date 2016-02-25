@@ -71,14 +71,13 @@ There are two properties files already contained within the example server:
 
 Where to actually put a tailored application.properties file after deployment depends on the deployment strategy:
 
-* standalone runnable Spring Boot App using embedded tomcat: put a copy of application.properties into +installpath/config/application.properties+ and change property values as required
-* dedicated tomcat (one tomcat per app) with a deployed unexpanded war: put a copy of application.properties into +tomcat/lib/application.properties+ and change property values as required
-* dedicated tomcat (one tomcat per app) with an expanded war: put a copy of application.properties into +tomcat/lib/application.properties+ and change property values as required
-* tomcat serving a number of apps (requires expanding the war): put a copy of application.properties into +tomcat/lib/application.properties+ and change property values as required
+* standalone runnable Spring Boot App using embedded tomcat: put a tailored copy of application.properties into +installpath/config/+
+* dedicated tomcat (one tomcat per app): put a tailored copy of application.properties into +tomcat/lib/+
+* tomcat serving a number of apps (requires expanding the wars): put a tailored copy of application.properties into +tomcat/webapps/<app>/WEB-INF/lib/+
 
-In any case, make very sure that the classloader will find the file.
+In this +application.properties+ you only define the minimum properties that are environment specific and inherit everything else from the bundled +src/main/resources/application.properties+ . In any case, make very sure that the classloader will find the file.
 
-In this +application.properties+ you only define the minimum properties that are environment specific and inherit everything else from the bundled +src/main/resources/application.properties+ .
+Make sure your properties are thoroughly documented by providing a comment to each property. This inline documentation is most valuable for your operating department. 
 
 === Business Configuration
 The business configuration contains all business configuration values of the application, which can be edited by administrators through the GUI. The business configuration values are stored in the database in key/value pairs.
