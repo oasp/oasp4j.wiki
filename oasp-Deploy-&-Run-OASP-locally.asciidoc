@@ -2,9 +2,11 @@
 
 toc::[]
 
-= Deploy & Run OASP locally
+= Deploy & Run OASP
 
-This section describes the different ways to start the provided sample application, which is part of the OASP.
+== Deploy & Run OASP locally
+
+This section describes the different ways to run the provided sample application, which is part of the OASP, locally (in the development process).
 
 The preferred way is the standalone execution via the spring boot framework within eclipse (see link:"oasp-Deploy-&-Run-OASP-locally"#standalone[Standalone]). In this scenario, the spring boot framework provides the sample application via an embedded tomcat server.
 
@@ -38,8 +40,8 @@ The _contex-path_ and/or _server port_ can be changed by setting the correspondi
  
 It is also possible to start the application without eclipse with the following maven command '..\samples\core\>mvn spring-boot:run', but this is not the preferred way. The command must be executed within the core project, otherwise the maven 'spring boot' plugin is not available.
 
-== Tomcat 8 (eclipse plugin)
+=== Tomcat 8 (eclipse plugin)
 
-== Tomcat 8 (standalone)
+=== Tomcat 8 (standalone)
 
-== Tomcat 7 (standalone)
+=== Tomcat 7 (standalone)
