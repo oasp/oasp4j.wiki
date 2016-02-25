@@ -29,8 +29,10 @@ It is still possible and allowed to provide (bean-) configurations using xml, th
 If using xml-based configuration, the application configuration resides in a adequately named subfolder of +src/main/resources/app+.
 These configuration files are no more bundled via a main xml config file but loaded individually from their respective owner-beans, e.g. for unit-tests:
 
-[code:java]
+[source, java]
 @SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
+public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
+...
 
 === Beans aspect configuration
 TODO Rework: Jörg?
