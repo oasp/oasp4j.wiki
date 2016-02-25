@@ -86,8 +86,8 @@ Summary on folderstructure:
 ** +config/+
 **** xref:application.properties[+application.properties+]
 **** ...
-*** xref:application.properties[+application.properties+]
-*** ...
+** xref:application.properties[+application.properties+]
+** ...
 
 === Business Configuration
 The business configuration contains all business configuration values of the application, which can be edited by administrators through the GUI. The business configuration values are stored in the database in key/value pairs.
