@@ -81,16 +81,27 @@ These properties are explained in the corresponding configuration sections of th
 
 There is a default properties file already contained within the software (src/main/resources/config/application.properties) that provides common default values. They are bundled and deployed with the application.
 
-Default properties get overwritten with properties in a src/main/resources/application.properties file. They too are bundled and deployed with the application. This file contains all properties that are to be changed within a specific environment. How to handle this file after deployment depends on the deployment strategy:
+Default properties get overwritten with properties in a src/main/resources/application.properties file. They too are bundled and deployed with the application. This file contains all properties that are to be potentially changed within a specific environment. 
 
-* standalone runnable Spring Boot App using embedded tomcat: put a copy of application.properties into +installpath/config/application.properties+
-* dedicated tomcat (one tomcat per app) with a deployed unexpanded war: put a copy of application.properties into +tomcat/lib/application.properties+
-* dedicated tomcat (one tomcat per app) with an expanded war: put a copy of application.properties into +tomcat/lib/application.properties+
-* tomcat serving a number of apps (requires expanding the war): put a copy of application.properties into +tomcat/lib/application.properties+
+There is a final means to overwrite and set properties by a properties.file. Where to place this file after deployment depends on the deployment strategy:
+
+* standalone runnable Spring Boot App using embedded tomcat: put a copy of application.properties into +installpath/config/application.properties+ and change property values as required
+* dedicated tomcat (one tomcat per app) with a deployed unexpanded war: put a copy of application.properties into +tomcat/lib/application.properties+ and change property values as required
+* dedicated tomcat (one tomcat per app) with an expanded war: put a copy of application.properties into +tomcat/lib/application.properties+ and change property values as required
+* tomcat serving a number of apps (requires expanding the war): put a copy of application.properties into +tomcat/lib/application.properties+ and change property values as required
 
 In any case make very sure that the classloader will find the file.
 
 In this +application.properties+ you only define the minimum properties that are environment specific and inherit everything else from the bundled +src/main/resources/config/application.properties+ and +src/main/resources/application.properties+ 
+
+Summary on folderstructure:
+
+* +src/main/resources+
+** +config/+
+**** xref:application.properties[+application.properties+]
+**** ...
+*** xref:application.properties[+application.properties+]
+*** ...
 
 == Business Configuration
 The business configuration contains all business configuration values of the application, which can be edited by administrators through the GUI. The business configuration values are stored in the database in key/value pairs.
@@ -103,52 +114,9 @@ The database table +business_configuration+ has the following columns:
 * Property value
 * Description
 
-According to the entries in this table, the GUI shows a generic form to change business configuration. The hierachy of the properties determines the place in the GUI, so the GUI bundles properties from the same hierarchy level and name. Boolean values are shown as checkboxes, integer and string values as text fields. The properties are read and saved in a typed form, an error is raised if you try to save a string in an integer property for example.
+According to the entries in this table, the administrative GUI shows a generic form to change business configuration. The hierachy of the properties determines the place in the GUI, so the GUI bundles properties from the same hierarchy level and name. Boolean values are shown as checkboxes, integer and string values as text fields. The properties are read and saved in a typed form, an error is raised if you try to save a string in an integer property for example.
 
 We recommend the following base layout for the hierarchical business configuration:
 
 +component.[subcomponent].[subcomponent].propertyname+
 
-== Configuration Classes
-
-== Configuration Files
-Even though Spring Boot it is sometimes necessary to use spring XML files in order to configure specific aspects. These files should be named +beans-\*.xml+ and located under +src/main/resources/. If they are for test purposes they should be named +beans-test-*.xml+ and located under +src/test/resources/config/app/+.
-This helps you to find files easier and faster during development in your IDE.
-
-Additionally, we defined a recommendation how to structure the spring XML configurations of your application as you can see in our sample application.
-
-We read configurations from the java classpath to make things flexible and easy. In your application project you will find and add the configurations below the directory +src/main/resources/+.
-
-The OASP defines a generic layout for configurations on the classpath in the following form:
-
-* +src/main/resources+
-** +config/+
-*** +env+ (not delivered with application, only in * +src/test/resources/+)
-**** xref:application.properties[+application.properties+]
-**** ...
-*** +app+
-**** +batch+
-***** +beans-[batchName].xml+
-***** ...
-**** +common+
-***** +beans-common.xml+
-***** ...
-**** +logic+
-***** +beans-logic.xml+
-***** ...
-**** link:guide-dataaccess-layer#database-configuration[+persistence+]
-***** +beans-jpa.xml+
-***** +beans-persistence.xml+
-***** +NamedQueries.xml+
-***** ...
-**** +security+
-***** link:https://github.com/oasp/oasp4j/wiki/guide-security#access-control-schema[+access-control-schema.xml+]
-***** +beans-security.xml+
-***** ...
-**** +websocket+
-***** xref:websocket-context.xml[+websocket-context.xml+]
-***** ...
-**** +beans-application.xml+
-**** xref:application.properties[+application-default.properties+]
-**** ...
-** +logback.xml+
