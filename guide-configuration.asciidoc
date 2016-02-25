@@ -36,9 +36,6 @@ These configuration files are no more bundled via a main xml config file but loa
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 ...
 
-=== Logging configuration
-The main configuration file +logback.xml+ resides directly in +src/main/resources+. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide].
-
 === Batch configuration
 In the directory +src/main/resources/config/app/batch+ you will find the configuration for the batch jobs. Each file within this directory represents one batch job.
 
@@ -66,6 +63,7 @@ These properties are explained in the corresponding configuration sections of th
 
 * link:guide-dataaccess-layer#database-system-and-access[persistence configuration]
 * link:guide-service-layer#jax-rs-configuration[service configuration]
+* link:guide-logging#configuration[logging guide]
 
 There is a default properties file already contained within the software (src/main/resources/config/application.properties) that provides common default values. They are bundled and deployed with the application.
 
