@@ -65,9 +65,9 @@ These properties are explained in the corresponding configuration sections of th
 * link:guide-service-layer#jax-rs-configuration[service configuration]
 * link:guide-logging#configuration[logging guide]
 
-There are two default properties files already contained within the software:
+There are two properties files already contained within the example server:
 
-* src/main/resources/config/application.properties providing common default values for development time. This property file shall be excluded from deployment (open issue! Today it is in the package and active, if properties are not overwritten).
+* src/main/resources/config/application.properties providing common default values for development time (for all local deployment scenarios). This property file shall be excluded from deployment (open issue! Today it is in the package and active, if properties are not overwritten).
 * src/main/resources/application.properties providing a template to be customized according environment. This is bundled and deployed with the application. This file contains all properties that are to be potentially provided within a specific environment. It acts as a template and default properties.
 
 Where to actually put a tailored application.properties file after deployment depends on the deployment strategy:
