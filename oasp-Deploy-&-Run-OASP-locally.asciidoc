@@ -3,18 +3,13 @@
 toc::[]
 
 = Deploy & Run OASP sample app
+This section describes the different ways to run the provided sample application, which is part of the OASP, locally (at development time and for test deployments).
 
-== Deploy & Run OASP locally inside Eclipse
+== Deploy locally inside Eclipse
 
-This section describes the different ways to run the provided sample application, which is part of the OASP, locally (at development time).
+=== Deploy Standalone server with embedded Tomcat 8
+The preferred way is the standalone execution via the spring boot framework within eclipse (see link:"oasp-Deploy-&-Run-OASP-locally"#standalone[Standalone]). In this scenario, the spring boot framework runs the sample application using an embedded tomcat server.
 
-The preferred way is the standalone execution via the spring boot framework within eclipse (see link:"oasp-Deploy-&-Run-OASP-locally"#standalone[Standalone]). In this scenario, the spring boot framework provides the sample application via an embedded tomcat server.
-
-Another way uses a Tomcat 8 instance that is provided by an internal eclipse plugin (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed in this start configuration. The external server simply provides a runtime environment. All configuration files of the external server remain untouched.
-
-How to run the client application is already described in the section link:oasp-ide-setup#ide-setup[IDE Setup] and therefore not part of this chapter.
-
-== Standalone server with embedded Tomcat 8
 Open eclipse and find class io.oasp.gastronomy.restaurant.SpringBootApp. This class configures the application and contains the main-method to start the sample application.
 
 Select the class and click the left mouse button. In the subsequent open context menu select the entry 'Run as => Java Application' (or 'Debug as ...').
@@ -38,24 +33,24 @@ It is also possible to start the application without eclipse with the following 
 
 === Deployment to Tomcat 8 server
 
-This deployment is not at all recommended and therefore only briefly described.
+Another way uses a Tomcat 8 instance that is provided by an internal eclipse plugin (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed in this start configuration. The external server simply provides a runtime environment. All configuration files of the external server remain untouched.
 
-Startup Eclipse and go to the servers view. Add a Tomcat 8 and configure it's port. Add the oasp4j-sample-server to the tomcat. Run the tomcat. Try to access the service list via:
+This deployment is *not at all recommended* and therefore only briefly described.
 
-* Service list: http://localhost:8081/oasp4j-sample-server/services[http://localhost:8081/oasp4j-sample-server/services]
+Startup Eclipse and go to the servers view. Add a Tomcat 8 and configure it's port to 8081. Add the oasp4j-sample-server to the tomcat. Startup the tomcat. Try to access the service list via:
 
-You should see the login-form now.
+* http://localhost:8081/oasp4j-sample-server/services[http://localhost:8081/oasp4j-sample-server/services]
 
 = Deployment outside of Eclipse
 
-== Standalone server with embedded Tomcat 8
+== Deploy standalone server with embedded Tomcat 8
 
 Start a command line window, go to your workspace and into the project oasp4j-sample-core and build the jar using maven:
 
 [source, java]
 mvn clean install
 
-Find the jar file in the target folder.
+Find the jar file in the target folder. This jar is executable. 
 Copy the jar to a folder where you want to run the test (recommended is a test folder inside the devon distribution package).
 Run the server by executing the jar
 
