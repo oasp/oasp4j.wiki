@@ -4,7 +4,7 @@ toc::[]
 
 = Deploy & Run OASP sample app
 
-== Deploy & Run OASP locally
+== Deploy & Run OASP locally inside Eclipse
 
 This section describes the different ways to run the provided sample application, which is part of the OASP, locally (at development time).
 
@@ -12,11 +12,9 @@ The preferred way is the standalone execution via the spring boot framework with
 
 Another way uses a Tomcat 8 instance that is provided by an internal eclipse plugin (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed in this start configuration. The external server simply provides a runtime environment. All configuration files of the external server remain untouched.
 
-Furthermore the sample application could be started via an external standalone Tomcat 8 (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-standalone[Tomcat 8 standalone]) or Tomcat 7 (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-7-standalone"[Tomcat 7 standalone]) server instance. This approach is usually not preferred because of the higher deployment time and the additional configuration effort, but may be interesting before staging to a test-environment.
-
 How to run the client application is already described in the section link:oasp-ide-setup#ide-setup[IDE Setup] and therefore not part of this chapter.
 
-== Standalone server with embedded Tomcat 8 running in Eclipse
+== Standalone server with embedded Tomcat 8
 Open eclipse and find class io.oasp.gastronomy.restaurant.SpringBootApp. This class configures the application and contains the main-method to start the sample application.
 
 Select the class and click the left mouse button. In the subsequent open context menu select the entry 'Run as => Java Application' (or 'Debug as ...').
@@ -38,7 +36,7 @@ server.context-path=/oasp4j-sample-server
  
 It is also possible to start the application without eclipse with the following maven command '..\samples\core\>mvn spring-boot:run', but this is not the preferred way. The command must be executed within the core project, otherwise the maven 'spring boot' plugin is not available.
 
-=== Tomcat 8 (eclipse plugin)
+=== Deployment to Tomcat 8 server
 
 This deployment is not at all recommended and therefore only briefly described.
 
@@ -47,6 +45,8 @@ Startup Eclipse and go to the servers view. Add a Tomcat 8 and configure it's po
 * Service list: http://localhost:8081/oasp4j-sample-server/services[http://localhost:8081/oasp4j-sample-server/services]
 
 You should see the login-form now.
+
+= Deployment outside of Eclipse
 
 == Standalone server with embedded Tomcat 8
 
@@ -61,3 +61,9 @@ Run the server by executing the jar
 
 [source, java]
 java -jar oasp4j-sample-core.jar
+
+=== Deployment to Tomcat 8 server
+
+Furthermore the sample application could be started via an external standalone Tomcat 8 server instance. This approach is usually not preferred because of the higher deployment time and the additional configuration effort, but may be interesting before staging to a test-environment.
+
+
