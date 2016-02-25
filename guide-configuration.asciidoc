@@ -10,7 +10,9 @@ In general we distinguish the following kinds of configuration that are explaine
 * xref:business-configuration[Externalized Business configuration] maintained by business administrators
 
 == Internal Application Configuration
-The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually is a main configuration registered with main Spring Boot App, but differing configurations to support automated test of the application can be defined. 
+The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually is a main configuration registered with main Spring Boot App, but differing configurations to support automated test of the application can be defined using profiles (not detailed in this guide).
+
+Appetizer: The web.xml as the place for all web related configuration is not at all used anymore to configure the web app. It is empty.
 
 === Standard beans configuration
 
