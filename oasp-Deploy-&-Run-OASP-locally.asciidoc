@@ -16,12 +16,10 @@ Furthermore the sample application could be started via an external standalone T
 
 How to run the client application is already described in the section link:oasp-ide-setup#ide-setup[IDE Setup] and therefore not part of this chapter.
 
-== Standalone
-Open eclipse and search for a class called SpringBootApp. This class configures the application and contains the main-method to start the sample application.
+== Standalone server with embedded Tomcat 8 running in Eclipse
+Open eclipse and find class io.oasp.gastronomy.restaurant.SpringBootApp. This class configures the application and contains the main-method to start the sample application.
 
-image::images/eclipse-open-type.png[width="455", high="356", align="center"]
-
-Next, select the class and click the left mouse button. In the subsequent open context menu select the entry 'Run as => Java Application'.
+Select the class and click the left mouse button. In the subsequent open context menu select the entry 'Run as => Java Application' (or 'Debug as ...').
 
 image::images/eclipse-run-as.png[width="813", high="390", align="center"]
 
@@ -29,9 +27,8 @@ The application should start. Additional configuration settings are not necessar
 
 Once started, the OASP server applications runs on http://localhost:8081 with /oasp4j-sample-server/ as _context-root_. 
 
-Base url: http://localhost:8081/oasp4j-sample-server[http://localhost:8081/oasp4j-sample-server]
-
-Service list: http://localhost:8081/oasp4j-sample-server/services[http://localhost:8081/oasp4j-sample-server/services]
+* Base url: http://localhost:8081/oasp4j-sample-server[http://localhost:8081/oasp4j-sample-server]
+* Service list: http://localhost:8081/oasp4j-sample-server/services[http://localhost:8081/oasp4j-sample-server/services]
 
 The _contex-path_ and/or _server port_ can be changed by setting the corresponding properties in the _application.properties_ file:
 
@@ -42,6 +39,24 @@ It is also possible to start the application without eclipse with the following 
 
 === Tomcat 8 (eclipse plugin)
 
-=== Tomcat 8 (standalone)
+This deployment is not at all recommended and therefore only briefly described.
 
-=== Tomcat 7 (standalone)
+Startup Eclipse and go to the servers view. Add a Tomcat 8 and configure it's port. Add the oasp4j-sample-server to the tomcat. Run the tomcat. Try to access the service list via:
+
+* Service list: http://localhost:8081/oasp4j-sample-server/services[http://localhost:8081/oasp4j-sample-server/services]
+
+You should see the login-form now.
+
+
+== Standalone server with embedded Tomcat 8
+
+Start a command line window, go to your workspace and into the project oasp4j-sample-core and build the jar using maven:
+
+mvn clean install
+
+Find the jar file in the target folder.
+Copy the jar to a folder where you want to run the test (recommended is a test folder inside the devon distribution package).
+Run the server by executing the jar
+
+[source, java]
+java -jar oasp4j-sample-core.jar
