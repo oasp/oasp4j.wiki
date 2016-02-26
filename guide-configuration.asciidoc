@@ -24,22 +24,29 @@ For basic bean configuration we rely on spring boot using mainly configuration c
 Beans are configured via annotations at the java-class (@Component, @Bean, @Named, etc.).
 These beans will be known when wiring the application at runtime. The required component scan is already auto-enabled within the main SpringBootApp.
 
-For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. These configuration classes all reside in the folder +src/main/general/configuration/+.
+For beans that need separate configuration for any reason, additional Configuration Classes (using annotation @Configuration) can be used and will be automatically evaluated during application startup. 
+
+Configuration classes all reside in the folder:
+
++src/main/general/configuration/+
 
 === XML-based beans configuration
-It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. 
-If using xml-based configuration, the corresponding xml-file resides in an adequately named subfolder of +src/main/resources/app+. These configuration files are no more bundled via a main xml config file but loaded individually from their respective owner-beans, e.g. for unit-tests:
+It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. These configuration files are no more bundled via a main xml config file but loaded individually from their respective owners, e.g. for unit-tests:
 
 [source, java]
 @SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 ...
 
+Configuration XML-files reside in an adequately named subfolder of:
+
++src/main/resources/app+ 
+
 === Batch configuration
-In the directory +src/main/resources/config/app/batch+ you will find the configuration for the batch jobs. Each file within this directory represents one batch job.
+In the directory +src/main/resources/config/app/batch+ we place the configuration for the batch jobs. Each file within this directory represents one batch job.
 
 === WebSocket configuration
-A websocket endpoint is configured in the business package as Spring configuration class. The annotation @EnableWebSocketMessageBroker makes Spring Boot registering this endpoint.
+A websocket endpoint is configured within the business package as a Spring configuration class. The annotation @EnableWebSocketMessageBroker makes Spring Boot registering this endpoint.
  
 [source, java]
 package io.oasp.gastronomy.restaurant.salesmanagement.websocket.config;
