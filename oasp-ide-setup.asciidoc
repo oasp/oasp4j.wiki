@@ -45,11 +45,13 @@ You should end up having a structure like this in +$projectLoc+
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/folder%20structure.jpg[folder structure]
 +
 Do another check whether there are files in folder +$projectLoc\workspaces\main\oasp4j\oasp4j-ide+!
-. Run the new script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
+. Run the script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
 . *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace. Root Directory: $projectLoc\workspaces\main. You can also click the Browse button and select the folder structure. (If there is a exception: Auto share git projects (Waiting) - choose Run in Background)
 
-. *Tomcat -* In Eclipse click tab +Window+ -> +Show View+ -> +Servers+ to open servers panel (if not already open). In +Servers+ view right click on +Tomcat+, select +Add and remove...+ and choose the +oasp4j-sample-server+ project. Then start tomcat. To test the sample application browse to +http://localhost:8081/oasp4j-sample-server/security/login+ (see https://github.com/oasp/oasp4j/blob/develop/settings/eclipse/workspace/setup/Servers/Tomcat7-config/tomcat-users.xml[+tomcat-users.xml+] for login credentials). ATTENTION: By default the sample application redirects to +jsclient+ for the oasp4js sample client that is build later in a following step (see below). Until then you will get a 404 (not found) error after that redirect.
-. *Spring Boot -* to start the application with Spring boot use in the pop-up menu +Run as+ -> +Spring Boot app+. All properties should be set automatic. For start the application in debug-mode use the same pop-up menu and take the +Debug as+ -> +Spring Boot app+   
+. *Execute* the application by starting the ´io.oasp.gastronomy.restaurant.SpringBootApp´. Select the class and click the right mouse button. In the context menu select the entry 'Run as => Java Application' (or 'Debug as ...'). The application starts up and creates log entries in the Eclipse Console Tab.
+image::images/eclipse-run-as.png[width="813", high="390", align="center"]
+Once started, the OASP server applications runs on http://localhost:8081 with /oasp4j-sample-server/ as _context-root_. 
+* Base url: http://localhost:8081/oasp4j-sample-server[http://localhost:8081/oasp4j-sample-server]
 . If you want to properly test the example application you also need to build the OASP4js-client as follows: 
 .. Run +console.bat+ 
 .. Ensure you have a +git+ client on your path:
