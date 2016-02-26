@@ -68,4 +68,4 @@ Find the war file in the target folder of the oasp-sample-server. Copy the file 
 Run the tomcat (catalina bat).
 
 == Tomcat 7 support
-Spring Boot 3 is preconfigured with embedded Tomcat 8 (with Java 7). You may however also use Tomcat 7. To switch to Tomcat 7 as tomcat.version property in the pom is not sufficient. It is also required to define exclusions of Tomcat 8 jars in the pom. 
+Spring Boot 3 is preconfigured with embedded Tomcat 8 (with Java 7). You may however also use Tomcat 7. To switch to Tomcat 7 a `tomcat.version` property in the pom.xml is not sufficient (this is due to the fact, as oasp.pom does not derive from, but embed spring-boot.pom). It is required to define exclusions of Tomcat 8 jars in the pom. 
