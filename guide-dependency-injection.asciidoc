@@ -50,8 +50,4 @@ In some situations you may have an Interface that defines a kind of "plugin" whe
   }
 
 == Bean configuration
-To make spring find all your beans annotated with +@Named+ in the package +com.mypackage.example+ and its sub-packages you use the following element in your spring XML configuration:
-[source,XML]
-<context:component-scan base-package="com.mypackage.example"/>
-
-More on Bean configuration can be found in link:guide-configuration[configuration guide].
+Wiring and Bean configuration can be found in xref:guide-configuration[configuration guide].
