@@ -1,4 +1,4 @@
-:toc:
+:toc: macro
 toc::[]
 
 = Deploy & Run OASP sample app with Tomcat
