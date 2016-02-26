@@ -36,7 +36,7 @@ Important: If you are always and ever working with the embedded Tomcat deploymen
 === Deployment to Tomcat 8 server
 Another way uses a internal eclipse Tomcat 8 instance that is provided by an eclipse plugin (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed to provide a runtime environment (it is contained in the IDE-distributions). All configuration files of the external server remain untouched.
 
-This deployment is *not at all recommended* and therefore only briefly described.
+This way of deployment is *not at all recommended* and therefore only briefly described.
 
 Startup Eclipse and go to the servers view. Add a Tomcat 8 and configure it's port to 8081. Add the oasp4j-sample-server to the tomcat. Startup the tomcat. Try to access the service list via:
 
