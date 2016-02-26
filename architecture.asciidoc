@@ -74,7 +74,7 @@ Further, there are technical components for cross-cutting aspects grouped by the
 
 [[img-t-architecture]]
 .Technical Reference Architecture
-image::images/t-architecture.png["technical architecture", width="450", link="images/t-architecture.png"]
+image::http://oasp.github.io/oasp4j/images/T-Architecture.svg["technical architecture", width="450", link="http://oasp.github.io/oasp4j/images/T-Architecture.svg"]
 
 We reflect this architecture in our code as described in our link:coding-conventions#packages[coding conventions] allowing a traceability of business components, use-cases, layers, etc. into the code and giving
 developers a sound orientation within the project.
@@ -108,15 +108,16 @@ The technology stack of the OASP is illustrated by the following table.
 [options="header"]
 |=======================
 |*Topic*|*Detail*|*Standard*|*Suggested implementation*
-|runtime|language & VM|Java|Oralce JDK
+|runtime|language & VM|Java|Oracle JDK
 |runtime|servlet-container|JEE|http://tomcat.apache.org/[tomcat]
+|link:guide-dependency-injection[component management]|dependency injection|https://jcp.org/en/jsr/detail?id=330[JSR330] & https://jcp.org/en/jsr/detail?id=250[JSR250]|http://spring.io/[spring]
+|link:guide-configuration[configuration]|framework|-|http://projects.spring.io/spring-boot/[spring-boot]
 |link:guide-dataaccess-layer[persistence]|OR-mapper|http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[JPA] | http://hibernate.org/orm/[hibernate]
 |link:guide-batch-layer[batch]|framework|https://jcp.org/en/jsr/detail?id=352[JSR352]|http://projects.spring.io/spring-batch/[spring-batch]
 |link:guide-service-layer[service]|link:guide-service-layer#soap[SOAP services]|https://jcp.org/en/jsr/detail?id=224[JAX-WS]|http://cxf.apache.org/[CXF]
 |link:guide-service-layer[service]|link:guide-service-layer#rest[REST services]|https://jax-rs-spec.java.net/[JAX-RS]| http://cxf.apache.org/[CXF]
 |link:guide-logging[logging]|framework|http://www.slf4j.org/[slf4j]|http://logback.qos.ch/[logback]
 |link:guide-validation[validation]|framework|http://beanvalidation.org/[beanvalidation/JSR303]|http://hibernate.org/validator/[hibernate-validator]
-|component management|link:guide-dependency-injection[dependency injection]|https://jcp.org/en/jsr/detail?id=330[JSR330] & https://jcp.org/en/jsr/detail?id=250[JSR250]|http://spring.io/[spring]
 |link:guide-security[security]|Authentication & Authorization|http://www.oracle.com/technetwork/java/javase/jaas/index.html[JAAS]|http://projects.spring.io/spring-security/[spring-security]
 |link:guide-monitoring[monitoring]|framework|http://www.oracle.com/technetwork/java/javase/tech/javamanagement-140525.html[JMX]|http://spring.io/[spring]
 |link:guide-monitoring[monitoring]|HTTP Bridge|HTTP & JSON|http://www.jolokia.org[jolokia]

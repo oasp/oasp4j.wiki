@@ -1,6 +1,6 @@
-= Open Application Standard Platform for Java V1.5.0
+= Open Application Standard Platform for Java V2.0.0
 Jörg Hohwiller <joerg.hohwiller@capgemini.com>
-v1.5.0
+v2.0.0
 :imagesdir: ./
 :footnote: test footnote from asciidoc
 :productname: test productname from asciidoc
@@ -51,19 +51,19 @@ include::guide-batch-layer[]
 == Guides
 :leveloffset: 2
 
-include::guide-logging[]
-
-<<<<
-
-include::guide-security[]
-
-<<<<
-
 include::guide-dependency-injection[]
 
 <<<<
 
 include::guide-configuration[]
+
+<<<<
+
+include::guide-logging[]
+
+<<<<
+
+include::guide-security[]
 
 <<<<
 
