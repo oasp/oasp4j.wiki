@@ -50,4 +50,4 @@ In some situations you may have an Interface that defines a kind of "plugin" whe
   }
 
 == Bean configuration
-Wiring and Bean configuration can be found in xref:guide-configuration[configuration guide].
+Wiring and Bean configuration can be found in link:guide-configuration[configuration guide].
