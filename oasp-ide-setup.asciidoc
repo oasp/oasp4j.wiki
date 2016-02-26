@@ -49,9 +49,12 @@ Do another check whether there are files in folder +$projectLoc\workspaces\main\
 . *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace. Root Directory: $projectLoc\workspaces\main. You can also click the Browse button and select the folder structure. (If there is a exception: Auto share git projects (Waiting) - choose Run in Background)
 
 . *Execute* the application by starting the ´io.oasp.gastronomy.restaurant.SpringBootApp´. Select the class and click the right mouse button. In the context menu select the entry 'Run as => Java Application' (or 'Debug as ...'). The application starts up and creates log entries in the Eclipse Console Tab.
++
 image::images/eclipse-run-as.png[width="813", high="390", align="center"]
++
 Once started, the OASP server applications runs on http://localhost:8081 with /oasp4j-sample-server/ as _context-root_. 
 * Base url: http://localhost:8081/oasp4j-sample-server[http://localhost:8081/oasp4j-sample-server]
+
 . If you want to properly test the example application you also need to build the OASP4js-client as follows: 
 .. Run +console.bat+ 
 .. Ensure you have a +git+ client on your path:
