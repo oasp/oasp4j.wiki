@@ -32,7 +32,7 @@ server.context-path=/oasp4j-sample-server
 It is also possible to start the application without eclipse with the following maven command '..\samples\core\>mvn spring-boot:run', but this is not the preferred way. The command must be executed within the core project, otherwise the maven 'spring boot' plugin is not available.
 
 === Deployment to Tomcat 8 server
-Another way uses a internal eclipse Tomcat 8 instance that is provided by an plugin (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed to provide a runtime environment(it is contained in the IDE-distributions). All configuration files of the external server remain untouched.
+Another way uses a internal eclipse Tomcat 8 instance that is provided by an eclipse plugin (see xref:"oasp-Deploy-&-Run-OASP-locally"#tomcat-8-eclipse-plugin[Tomcat 8 plugin]). An external Tomcat 8 server is needed to provide a runtime environment (it is contained in the IDE-distributions). All configuration files of the external server remain untouched.
 
 This deployment is *not at all recommended* and therefore only briefly described.
 
