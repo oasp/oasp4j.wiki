@@ -75,7 +75,7 @@ These properties are explained in the corresponding configuration sections of th
 
 There are two properties files already contained within the example server:
 
-* src/main/resources/application.properties providing a default configuration - bundled and deployed with the application package. It further acts as a template to derive a tailored minimal environment-specific configuration.
+* +src/main/resources/application.properties+ providing a default configuration - bundled and deployed with the application package. It further acts as a template to derive a tailored minimal environment-specific configuration.
 * src/main/resources/config/application.properties providing additional properties only required at development time (for all local deployment scenarios). This property file is excluded from all packaging.
 
 Where to actually put a tailored application.properties file after deployment depends on the deployment strategy:
