@@ -30,7 +30,7 @@ For beans that need separate configuration for any reason, additional Configurat
 
 Configuration classes all reside in the folder:
 
-+src/main/general/configuration/+
+`src/main/general/configuration/`
 
 === XML-based beans configuration
 It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. These configuration files are no more bundled via a main xml config file but loaded individually from their respective owners, e.g. for unit-tests:
@@ -42,10 +42,10 @@ public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 
 Configuration XML-files reside in an adequately named subfolder of:
 
-+src/main/resources/app+ 
+`src/main/resources/app`
 
 === Batch configuration
-In the directory +src/main/resources/config/app/batch+ we place the configuration for the batch jobs. Each file within this directory represents one batch job.
+In the directory `src/main/resources/config/app/batch` we place the configuration for the batch jobs. Each file within this directory represents one batch job.
 
 === WebSocket configuration
 A websocket endpoint is configured within the business package as a Spring configuration class. The annotation @EnableWebSocketMessageBroker makes Spring Boot registering this endpoint.
@@ -75,23 +75,23 @@ These properties are explained in the corresponding configuration sections of th
 
 There are two properties files already contained within the example server:
 
-* +src/main/resources/application.properties+ providing a default configuration - bundled and deployed with the application package. It further acts as a template to derive a tailored minimal environment-specific configuration.
-* src/main/resources/config/application.properties providing additional properties only required at development time (for all local deployment scenarios). This property file is excluded from all packaging.
+* `src/main/resources/application.properties` providing a default configuration - bundled and deployed with the application package. It further acts as a template to derive a tailored minimal environment-specific configuration.
+* `src/main/resources/config/application.properties` providing additional properties only required at development time (for all local deployment scenarios). This property file is excluded from all packaging.
 
 Where to actually put a tailored application.properties file after deployment depends on the deployment strategy:
 
-* standalone runnable Spring Boot App using embedded tomcat: put a tailored copy of application.properties into +installpath/config/+
-* dedicated tomcat (one tomcat per app): put a tailored copy of application.properties into +tomcat/lib/config+
-* tomcat serving a number of apps (requires expanding the wars): put a tailored copy of application.properties into +tomcat/webapps/<app>/WEB-INF/classes/config+
+* standalone runnable Spring Boot App using embedded tomcat: put a tailored copy of application.properties into `installpath/config/`
+* dedicated tomcat (one tomcat per app): put a tailored copy of application.properties into `tomcat/lib/config`
+* tomcat serving a number of apps (requires expanding the wars): put a tailored copy of application.properties into `tomcat/webapps/<app>/WEB-INF/classes/config`
 
-In this +application.properties+ you only define the minimum properties that are environment specific and inherit everything else from the bundled +src/main/resources/application.properties+ . In any case, make very sure that the classloader will find the file.
+In this `application.properties` you only define the minimum properties that are environment specific and inherit everything else from the bundled `src/main/resources/application.properties`. In any case, make very sure that the classloader will find the file.
 
 Make sure your properties are thoroughly documented by providing a comment to each property. This inline documentation is most valuable for your operating department. 
 
 === Business Configuration
 The business configuration contains all business configuration values of the application, which can be edited by administrators through the GUI. The business configuration values are stored in the database in key/value pairs.
 
-The database table +business_configuration+ has the following columns:
+The database table `business_configuration` has the following columns:
 
 * ID
 * Property name
@@ -103,5 +103,5 @@ According to the entries in this table, the administrative GUI shows a generic f
 
 We recommend the following base layout for the hierarchical business configuration:
 
-+component.[subcomponent].[subcomponent].propertyname+
+`component.[subcomponent].[subcomponent].propertyname`
 
