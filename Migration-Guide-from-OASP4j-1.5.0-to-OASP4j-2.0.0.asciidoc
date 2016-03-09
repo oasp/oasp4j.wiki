@@ -53,6 +53,8 @@ image::images/property1.png["property1", width="450", link="images/property1.png
 
 &#160; +
 b.	If you are using Spring batch add dependency as below:
+
+[source,xml]
 <dependency>
       <groupId> io.oasp.java.modules</groupId>
       <artifactId> oasp4j-batch</artifactId>
@@ -100,6 +102,7 @@ c.	Add dependency for spring-batch-test
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-ws</artifactId>
     </dependency>
+----
 
 d.	Add Below plugin:
 <plugins>
