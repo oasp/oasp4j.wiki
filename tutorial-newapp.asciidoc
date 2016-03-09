@@ -17,13 +17,13 @@ For only war packaging (argumens before archetype:generate identifies oasp artif
 
 [source,bash]
 ---- 
-mvn -DarchetypeVersion=1.2.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp
+mvn -DarchetypeVersion=2.0.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp
 ---- 
 
 For war and ear packaging (argumens before archetype:generate identifies oasp artifact): 
 [source]
 ---- 
-mvn -DarchetypeVersion=1.2.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp 
+mvn -DarchetypeVersion=2.0.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp 
 -DearProjectName=enterprise-ear
 ---- 
 
@@ -33,12 +33,12 @@ To create a new application, you should have installed OASP IDE. After that, you
 * Create a new Maven Project.
 * Choose the oas4j-template-server archetype, just like the image.
 
-image::https://cloud.githubusercontent.com/assets/11404205/7963677/43414e14-0a14-11e5-9bee-ae45179f8d5c.PNG[Archetype]
+image::images/maven-archetype.png
 
 * Fill the Group Id, Artifact Id, Version and Package for your project.
 If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "sampleapp-ear". If you only want to WAR generation, you can remove the property earProjectName.
 
-image::https://cloud.githubusercontent.com/assets/11404205/7963678/43421092-0a14-11e5-86a1-ed9202674339.PNG[EAR]
+image::images/maven-new-app.png
 
 * Finish the Eclipse assistant and you are ready to start your project.
 
