@@ -55,10 +55,12 @@ image::images/property1.png["property1", width="450", link="images/property1.png
 b.	If you are using Spring batch add dependency as below:
 
 [source,xml]
+----
 <dependency>
       <groupId> io.oasp.java.modules</groupId>
       <artifactId> oasp4j-batch</artifactId>
     </dependency>
+----
 
 c.	Add dependency for spring-batch-test
 <dependency>
