@@ -41,8 +41,11 @@ image::images/maven-archetype.png["maven-archetype", width="450", link="images/m
 * Fill the Group Id, Artifact Id, Version and Package for your project.
 If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "sampleapp-ear". If you only want to WAR generation, you can remove the property earProjectName.
 
-image::images/maven-new-app.png
+[[img-tutorial-new-app]]
+.maven-new-app
+image::images/maven-new-app.png["maven-new-app", width="450", link="images/maven-new-app.png"]
 
+&#160; +
 * Finish the Eclipse assistant and you are ready to start your project.
 
 == What is generated
