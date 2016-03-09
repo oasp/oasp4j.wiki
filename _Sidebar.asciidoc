@@ -42,5 +42,6 @@
 * link:oasp-documentation[Contribution to documentation]
 
 === OASP Tutorial
+https://github.com/oasp/oasp4j/wiki/Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0[Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0]
 * link:tutorial-newapp[Start a new application]
 * link:tutorial-sample[Sample application]
