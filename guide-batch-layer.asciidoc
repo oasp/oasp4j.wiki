@@ -205,9 +205,7 @@ There is, however, some general configuration needed for all batches, for which 
 
 The jobRepository is used to update the meta data tables.
 
-The transactionManager is needed for transaction management for internal operations of the job repository (i.e. for updating the meta data tables; to find the transaction manager used to do the main processing with, Spring Batch looks for a bean with named "transactionManager" automatically).
-
-The database type can be set for correctly handling database specific things using the setDatabaseType method. Possible values are oracle, mysql, postgres, ...
+The database type can optinally be set on the jobRepository for correctly handling database specific things using the setDatabaseType method. Possible values are oracle, mysql, postgres, ...
 
 If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed xref:failure-information[here], the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
 
