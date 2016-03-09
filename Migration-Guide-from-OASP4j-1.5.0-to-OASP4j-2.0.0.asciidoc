@@ -63,14 +63,15 @@ b.	If you are using Spring batch add dependency as below:
 ----
 
 c.	Add dependency for spring-batch-test
-<dependency>
+[source,xml]
+----
+    <dependency>
       <groupId>org.springframework.batch</groupId>
       <artifactId>spring-batch-test</artifactId>
       <scope>test</scope>
     </dependency>
-    <dependency>
 
-<dependency>
+    <dependency>
       <groupId>javax.el</groupId>
       <artifactId>javax.el-api</artifactId>
     </dependency>
@@ -107,6 +108,8 @@ c.	Add dependency for spring-batch-test
 ----
 
 d.	Add Below plugin:
+[source,xml]
+----
 <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>
@@ -124,6 +127,7 @@ d.	Add Below plugin:
         </executions>
       </plugin>
 </plugins>
+----
 
 2.	If you are using Spring batch in application, add BeansBatchConfig.java file to path core\src\main\java\io\oasp\gastronomy\restaurant\general\common\impl\configuration 
 
@@ -180,6 +184,8 @@ image::images/property2.png["property2", width="450", link="images/property2.png
 
 
 b.	Modify plugin section as below:
+[source,xml]
+----
       <build>
         <plugins>
           <plugin>
@@ -260,8 +266,11 @@ b.	Modify plugin section as below:
           </plugin>
         </plugins>
       </build>
+----
 
 c.	Add below section to pom.xml:
+[source,xml]
+----
   <build>
     <resources>
       <resource>
@@ -285,13 +294,18 @@ c.	Add below section to pom.xml:
       </plugin>
     </plugins>
   </build>
+----
+
 12.	Remove all contents of web.xml. web.xml will look like below :
 
+[source,xml]
+----
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" version="3.0">
 
 </web-app>
+----
 
 Approach 2 :
 
