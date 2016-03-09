@@ -364,7 +364,7 @@ The most important advantages of chunk processing are:
 * an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see xref:exception-handling[exception handling])
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
-Note that you could actually achieve similar results using xref:tasklet-based-processing[tasklets] as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see xref:general-configuration[general configuration]).
+Note that you could actually achieve similar results using xref:tasklet-based-processing[tasklets] as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see xref:example-batch[example batch]).
 
 Also note that items should not be too "big". For example, one might consider processing all bills within one month as one item. However, doing so you would not have those advantages any more. For instance, you would have larger transactions, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception. Additionally you would lose control of commit size, since one commit would comprsie many bills hard coded and you cannot choose smaller chuncks.
 
