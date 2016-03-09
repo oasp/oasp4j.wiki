@@ -252,9 +252,9 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 	<bean class="io.oasp.gastronomy.restaurant.general.configuration.BeansBatchConfig"/>
 	<bean class="org.springframework.config.java.process.ConfigurationPostProcessor"/>
 	
-	<batch:job id="billExportJob" parent="abstractJob" incrementer="incrementer">
+	<batch:job id="billExportJob" incrementer="incrementer">
 	
-		<batch:step id="createCsvFile" next="deleteBills" parent="abstractChunkStep">
+		<batch:step id="createCsvFile" next="deleteBills">
 			<batch:tasklet>
 				<batch:transaction-attributes timeout="180"/>
 				<batch:chunk reader="unprocessedBillsReader" processor="processedMarker" 
@@ -265,7 +265,7 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 			<listeners>
 		</batch:step>
 		
-		<batch:step id="deleteBills" parent="abstractTaskletStep">
+		<batch:step id="deleteBills">
 			<batch:tasklet ref="billsDeleter">
 				<batch:transaction-attributes timeout="180" />
 			</batch:tasklet>
