@@ -205,9 +205,9 @@ There is, however, some general configuration needed for all batches, for which 
 
 The jobRepository is used to update the meta data tables.
 
-The database type can optinally be set on the jobRepository for correctly handling database specific things using the setDatabaseType method. Possible values are oracle, mysql, postgres, ...
+The database type can optionally be set on the jobRepository for correctly handling database specific things using the setDatabaseType method. Possible values are oracle, mysql, postgres, ...
 
-If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed xref:failure-information[here], the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
+If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed xref:failure-information[here], the property maxVarCharLength should be adjusted accordingly using the corresponding setter method in order to actually utilize the additional space.
 
 The jobExplorer offers methods for reading from the meta data tables in addition to those methods provided by the jobRepository, e.g. getting the last executions of a batch.
 
