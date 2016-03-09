@@ -262,7 +262,7 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 				<batch:chunk reader="unprocessedBillsReader" processor="processedMarker" 
 					writer="CsvFileWriter" commit-interval="1000" />
 			</batch:tasklet>
-			<listeners merge="true">
+			<listeners>
 				<listener ref="chunkLoggingListener"/>
 			<listeners>
 		</batch:step>
@@ -654,7 +654,7 @@ For every listener there is an interface which can either be implemented by an I
 ----
     <batch:tasklet>
         <batch:chunk .../>
-        <batch:listeners merge="true">
+        <batch:listeners>
             <batch:listener ref="listener1"/>
             <batch:listener ref="listener2"/>
             ....
@@ -664,8 +664,6 @@ For every listener there is an interface which can either be implemented by an I
     <beans:bean id="listener2" class=".."/>
     ...
 ----
-
-Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in xref:general-configuration[general configuration] will not be active any more.
 
 The most commonly use listener is probably the StepExecutionListener, which has methods that are called before and after the execution of the step. It can be utilized e.g. for opening and closing files.
 
