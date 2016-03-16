@@ -47,28 +47,35 @@ It is a typical design decision you have to take when designing your specific ba
 [[start-and-stop-batch]]
 ==== Starting and Stopping Batches
 
-Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`.
+Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`. It is not jet fully compatible with Spring Boot, however. For those using Spring Boot OASP provides the `SpringBootBatchCommandLine` with similar functionalities.
 
-Each batch runs as a "simple" standalone process (instantiating a new JVM and creating a new ApplicationContext).
+Both execute batches as a "simple" standalone process (instantiating a new JVM and creating a new ApplicationContext).
 
 ==== Starting a Batch Job
 
 For starting a batch job, the following parameters are required:
 
-===== jobPath
+===== jobPath(s)
 
-The location of the XML file that will be used to create an +ApplicationContext+. This file should contain everything needed to run the job.
+The location of the JavaConfig classes (usually annotated with @Configuration or @SpringBootApplication) and/or XML file that will be used to create an +ApplicationContext+.
+
+The CommandLineJobRunner only accepts one class/file, which must contain everything needed to run a job (potentially by referencing other classes/files), the SpringBootBatchCommandLine however, expects that there are two paths given: one for the general batch setup (see SpringBootBatchApp in the core/samples project, this class must also reference the general configuration class introduced in the chapter on the xref:general-configuration[general configuration]) and one for the XML file containing the batch job to be executed.
 
 ===== jobName
 
 The name of the job to be run.
 
-These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
+All arguments after the job name are considered to be job parameters and must be in the format of 'name=value':
 
+Example for the CommandLineJobRunner:
 ----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml billExportJob -outputFile=file:/.../out.csv date(date)=2015/12/20
+java org.springframework.batch.core.launch.support.CommandLineJobRunner classpath:config/app/batch/beans-billexport.xml billExportJob -outputFile=file:out.csv date(date)=2015/12/20
 ----
 
+Example for the SpringBootBatchCommandLine:
+----
+java io.oasp.module.batch.common.base.SpringBootBatchCommandLine io.oasp.gastronomy.restaurant.SpringBootBatchApp classpath:config/app/batch/beans-billexport.xml billExportJob -outputFile=file:out.csv date(date)=2015/12/20
+----
 
 The date parameter will be explained in the section on xref:parameters[parameters].
 
@@ -76,35 +83,20 @@ Note that when a batch is started with the same parameters as a previous executi
 
 When trying to restart a batch that was already complete (or has been abandon), there will either be an exception (message: "A job instance already exists and is complete for parameters={...}.  If you want to run this job again, change the parameters.") or the batch will simply do nothing (might happen when no or only non identifying parameters are set; in this case the console log contains the following message for every step: "Step already complete or not restartable, so no action to execute: ...").
 
-==== Restarting a Job
-
-As an alternative to starting the batch with the same parameters once more for restarting, the following command can be used, which will automatically determine the parameters of the last failed execution of the batch:
-
-----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml –restart billExportJob
-----
-
-Note that this command might not work as expected when marking a batch job with restartable="false" (see xref:restarts[restarts]), which is why you should rather use the start operation instead.
-
 ==== Stopping a Job
 
 The command line option to stop a running execution is as follows:
 
 ----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml –stop billExportJob
+java org.springframework.batch.core.launch.support.CommandLineJobRunner classpath:config/app/batch/beans-billexport.xml –stop billExportJob
+----
+
+or
+----
+java io.oasp.module.batch.common.base.SpringBootBatchCommandLine io.oasp.gastronomy.restaurant.SpringBootBatchApp classpath:config/app/batch/beans-billexport.xml billExportJob billExportJob –stop
 ----
 
 Note that the job is not shutdown immediately, but might actually take some time to stop.
-
-==== Aborting a Job
-
-To avoid that a batch job is restarted, you can abandon it. 
-
-The command line option to abandon all stopped or failed executions of a batch job is as follows:
-
-----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml – abandon billExportJob
-----
 
 ==== Scheduling
 
@@ -334,7 +326,7 @@ The second disadvantage is that if a batch runs for several hours and then it fa
 
 If reverting all changes is as easy as deleting all files in a given directory or something like that and the expected duration for an execution of the batch is rather short, you might consider the option of always starting at the beginning, otherwise you shouldn’t.
 
-Spring Batch supports implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete (or has been abandoned), an exception is raised.
+Spring Batch supports implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete, an exception is raised.
 
 The step itself has to be implemented in a way so that it can restore its internal state, which is the main drawback of this second option.
 
@@ -715,7 +707,7 @@ public void beforeStep(StepExecution stepExecution) {
 }
 ----
 
-There are getter methods for strings, doubles, longs and dates. Note that when set via the CommandLineJobRunner, all parameters will be of type string unless the type is specified in brackets after the parameter key, e.g. processUntil(date)=2015/12/31. The parameter key here is "processUntil".
+There are getter methods for strings, doubles, longs and dates. Note that when set via the CommandLineJobRunner or SpringBootBatchCommandLine, all parameters will be of type string unless the type is specified in brackets after the parameter key, e.g. processUntil(date)=2015/12/31. The parameter key here is "processUntil".
 
 Another way is to inject values. In order for this to work, the bean has to have step scope, which means there is a new object created for every execution of a batch step. It works like this:
 
@@ -787,7 +779,7 @@ In order for the unit test to run a batch job the unit test class must extends t
 
 +@RunWith(SpringJUnit4ClassRunner.class): Indicates that the class should use Spring's JUnit facilities+
 
-+@ContextConfiguration(locations = {...}): Indicates which XML files contain the ApplicationContext.+
++@SpringApplicationConfiguration(classes = {...}, locations = {...}): Indicates which JavaConfig classes (attribute classes) and/or XML files (attribute locations) contain the ApplicationContext. Use @ContextConfiguration(...) if Spring Boot is not used.+
 
 [source,java]
 ----
@@ -799,7 +791,7 @@ public abstract class AbstractSpringBatchIntegrationTest {..}
 
 [source,java]
 ----
-@ContextConfiguration(locations = { ApplicationConfigurationConstants.BEANS_BATCH })
+@SpringApplicationConfiguration(classes= { SpringBootBatchApp.class }, locations = { "classpath:config/app/batch/beans-productimport.xml" })
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {..}
 ---- 
 
@@ -819,7 +811,7 @@ Also provided by the utils class is +launchJob(JobParameters)+, which allows the
 
 [source,java]
 ----
-@ContextConfiguration(locations = { ApplicationConfigurationConstants.BEANS_BATCH })
+@SpringApplicationConfiguration(classes= { SpringBootBatchApp.class }, locations = { "classpath:config/app/batch/beans-productimport.xml" })
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 
   @Inject
