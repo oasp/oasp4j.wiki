@@ -59,7 +59,9 @@ For starting a batch job, the following parameters are required:
 
 The location of the JavaConfig classes (usually annotated with @Configuration or @SpringBootApplication) and/or XML files that will be used to create an +ApplicationContext+.
 
-The CommandLineJobRunner only accepts one class/file, which must contain everything needed to run a job (potentially by referencing other classes/files), the SpringBootBatchCommandLine, however, expects that there are two paths given: one for the general batch setup (see SpringBootBatchApp in the core/samples project for an example, this class must also import the general configuration class introduced in the chapter on the xref:general-configuration[general configuration]) and one for the XML file containing the batch job to be executed.
+The CommandLineJobRunner only accepts one class/file, which must contain everything needed to run a job (potentially by referencing other classes/files), the SpringBootBatchCommandLine, however, expects that there are two paths given: one for the general batch setup and one for the XML file containing the batch job to be executed.
+
+There is an example of a general batch setup for Spring Boot in the samples/core project, class SpringBootBatchApp, which also imports the general configuration class introduced in the chapter on the xref:general-configuration[general configuration]. Note that SpringBootBatchApp deactivates the evaluation of annotations used for authorization, especially the @RolesAllowed annotation. You should of course make sure that only authorized users can start batches, but once the batch is started there is usually no need to check any authorization.
 
 ===== jobName
 
