@@ -47,64 +47,58 @@ It is a typical design decision you have to take when designing your specific ba
 [[start-and-stop-batch]]
 ==== Starting and Stopping Batches
 
-Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`.
+Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`. It is not jet fully compatible with Spring Boot, however. For those using Spring Boot OASP provides the `SpringBootBatchCommandLine` with similar functionalities.
 
-Each batch runs as a "simple" standalone process (instantiating a new JVM and creating a new ApplicationContext).
+Both execute batches as a "simple" standalone process (instantiating a new JVM and creating a new ApplicationContext).
 
 ==== Starting a Batch Job
 
 For starting a batch job, the following parameters are required:
 
-===== jobPath
+===== jobPath(s)
 
-The location of the XML file that will be used to create an +ApplicationContext+. This file should contain everything needed to run the job.
+The location of the JavaConfig classes (usually annotated with @Configuration or @SpringBootApplication) and/or XML files that will be used to create an +ApplicationContext+.
+
+The CommandLineJobRunner only accepts one class/file, which must contain everything needed to run a job (potentially by referencing other classes/files), the SpringBootBatchCommandLine, however, expects that there are two paths given: one for the general batch setup and one for the XML file containing the batch job to be executed.
+
+There is an example of a general batch setup for Spring Boot in the samples/core (oasp4j-sample-core) project, class SpringBootBatchApp, which also imports the general configuration class introduced in the chapter on the xref:general-configuration[general configuration]. Note that SpringBootBatchApp deactivates the evaluation of annotations used for authorization, especially the @RolesAllowed annotation. You should of course make sure that only authorized users can start batches, but once the batch is started there is usually no need to check any authorization.
 
 ===== jobName
 
 The name of the job to be run.
 
-These arguments must be passed in with the +path+ first and the +name+ second. All arguments after these are considered to be JobParameters and must be in the format of 'name=value':
+All arguments after the job name are considered to be job parameters and must be in the format of 'name=value':
 
+Example for the CommandLineJobRunner:
 ----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml billExportJob -outputFile=file:/.../out.csv date(date)=2015/12/20
+java org.springframework.batch.core.launch.support.CommandLineJobRunner classpath:config/app/batch/beans-billexport.xml billExportJob -outputFile=file:out.csv date(date)=2015/12/20
 ----
 
+Example for the SpringBootBatchCommandLine:
+----
+java io.oasp.module.batch.common.base.SpringBootBatchCommandLine io.oasp.gastronomy.restaurant.SpringBootBatchApp classpath:config/app/batch/beans-billexport.xml billExportJob -outputFile=file:out.csv date(date)=2015/12/20
+----
 
 The date parameter will be explained in the section on xref:parameters[parameters].
 
-Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see xref:restarts[restarts] for further details. Parameters starting with a "-" are ignored when deciding whether an execution is a restart or not (so called no identifying parameters).
+Note that when a batch is started with the same parameters as a previous execution of the same batch job, the new execution is considered a restart, see xref:restarts[restarts] for further details. Parameters starting with a "-" are ignored when deciding whether an execution is a restart or not (so called non identifying parameters).
 
-When trying to restart a batch that was already complete (or has been abandon), there will either be an exception (message: "A job instance already exists and is complete for parameters={...}.  If you want to run this job again, change the parameters.") or the batch will simply do nothing (might happen when no or only non identifying parameters are set; in this case the console log contains the following message for every step: "Step already complete or not restartable, so no action to execute: ...").
-
-==== Restarting a Job
-
-As an alternative to starting the batch with the same parameters once more for restarting, the following command can be used, which will automatically determine the parameters of the last failed execution of the batch:
-
-----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml –restart billExportJob
-----
-
-Note that this command might not work as expected when marking a batch job with restartable="false" (see xref:restarts[restarts]), which is why you should rather use the start operation instead.
+When trying to restart a batch that was already complete, there will either be an exception (message: "A job instance already exists and is complete for parameters={...}.  If you want to run this job again, change the parameters.") or the batch will simply do nothing (might happen when no or only non identifying parameters are set; in this case the console log contains the following message for every step: "Step already complete or not restartable, so no action to execute: ...").
 
 ==== Stopping a Job
 
 The command line option to stop a running execution is as follows:
 
 ----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml –stop billExportJob
+java org.springframework.batch.core.launch.support.CommandLineJobRunner classpath:config/app/batch/beans-billexport.xml –stop billExportJob
+----
+
+or
+----
+java io.oasp.module.batch.common.base.SpringBootBatchCommandLine io.oasp.gastronomy.restaurant.SpringBootBatchApp classpath:config/app/batch/beans-billexport.xml billExportJob –stop
 ----
 
 Note that the job is not shutdown immediately, but might actually take some time to stop.
-
-==== Aborting a Job
-
-To avoid that a batch job is restarted, you can abandon it. 
-
-The command line option to abandon all stopped or failed executions of a batch job is as follows:
-
-----
-bash$ java CommandLineJobRunner /config/app/batch/beans-billexport.xml – abandon billExportJob
-----
 
 ==== Scheduling
 
@@ -197,31 +191,27 @@ It is good to increase the length of those columns as far as the database allows
 [[config]]
 ==== General Configuration
 
-OASP tries to be bean container independent and encourages application configuration with annotations. OASP batch layer bases on Spring Batch and bean configuration for this is done in class BeansBatchConfig.java. In order to control and monitor batch executions, there are some general beans needed and are provide by this class.This class contains beans like jobLauncher, jobRepository etc. 
+For configuring batches, we recommend not to use annotations (would not work very well for batches) or JavaConfig, but XML, because this makes the whole batch configuration more transparent, as its structure and implementing beans are immediately visible. Moreover the Spring Batch documentation focuses rather on XML based configurations than on JavaConfig.
+
+For explanations on how these XML files are build in general, have a look at the http://docs.spring.io/spring-framework/docs/current/spring-framework-reference/html/beans.html#beans-factory-metadata[spring documentation].
+
+There is, however, some general configuration needed for all batches, for which we use JavaConfig, as it is also used for the setup of all other layers. You can find an example of such a configuration in the samples/core project: BeansBatchConfig. In this section, we will explain the most important parts of this class.
 
 The jobRepository is used to update the meta data tables.
 
-The transactionManager is needed for transaction management for internal operations of the job repository (i.e. for updating the meta data tables; to find the transaction manager used to do the main processing with, Spring Batch looks for a bean with named "transactionManager" automatically).
+The database type can optionally be set on the jobRepository for correctly handling database specific things using the setDatabaseType method. Possible values are oracle, mysql, postgres, ...
 
-The database type needs to be set for correctly handling database specific things. Possible values are oracle, mysql, postgres, ...
-
-If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed xref:failure-information[here], the property maxVarCharLength should be adjusted accordingly in order to actually utilize the additional space.
+If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed xref:failure-information[here], the property maxVarCharLength should be adjusted accordingly using the corresponding setter method in order to actually utilize the additional space.
 
 The jobExplorer offers methods for reading from the meta data tables in addition to those methods provided by the jobRepository, e.g. getting the last executions of a batch.
 
 The jobLauncher is used to actually start batches.
 
-We use our own implementation here, which can be found in the module oasp4j-batch. It enables a special form of restarting a batch ("restart from scratch", see the section on xref:restarts[restarts] for further details).
+We use our own implementation (JobLauncherWithAdditionalRestartCapabilities) here, which can be found in the module modules/batch (oasp4j-batch). It enables a special form of restarting a batch ("restart from scratch", see the section on xref:restarts[restarts] for further details).
 
-The jobRegistry is basically a map, which contains all batch jobs. It is filled by the bean registerBatchJobs.
+The jobRegistry is basically a map, which contains all batch jobs. It is filled by the bean of type JobRegistryBeanPostProcessor automatically.
 
-A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see xref:restarts[restarts] and xref:parameters[parameters] for further details.
-
-The chunkLoggingListener is used to log exceptions together with the items (see xref:chunk-processing[chunk processing]) where these exceptions occurred. It's implementation can be found in the module oasp4j-batch. Note that classes used for items have to have an appropriate toString() method in order for this listener to be useful.
-
-For every job there is separate xml file defining batch steps (a job consists of steps) based on chunk processing and those based on tasklet processing from which concrete jobs and steps should inherit.
-
-It makes sense to have a JobParametersIncrementer for every job and to use the ChunkLoggingListener for every step based on chunk processing. The abstract batch step for tasklet based processing is empty by now, but might be extended in the future.
+A JobParametersIncremeter (bean "incrementer") can be used to generate unique parameters, see xref:restarts[restarts] and xref:parameters[parameters] for further details. It should be configured manually for each batch job, see example batch below, otherwise exceptions might occur when starting batches.
 
 [[example-batch]]
 === Example-Batch
@@ -244,72 +234,78 @@ The beans-billexport.xml (located in src/main/resources/config/app/batch) has to
 ----
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:batch="http://www.springframework.org/schema/batch"
-  xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/batch http://www.springframework.org/schema/batch/spring-batch.xsd">
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:batch="http://www.springframework.org/schema/batch"
+	xsi:schemaLocation=
+	   "http://www.springframework.org/schema/beans
+	    http://www.springframework.org/schema/beans/spring-beans.xsd
+	    http://www.springframework.org/schema/batch
+	    http://www.springframework.org/schema/batch/spring-batch.xsd">
+	
+	<batch:job id="billExportJob" incrementer="incrementer">
+	
+		<batch:step id="createCsvFile" next="deleteBills">
+			<batch:tasklet>
+				<batch:transaction-attributes timeout="180"/>
+				<batch:chunk reader="unprocessedBillsReader" processor="processedMarker" 
+					writer="csvFileWriter" commit-interval="1000" />
+			</batch:tasklet>
+			<listeners>
+				<listener ref="chunkLoggingListener"/>
+			<listeners>
+		</batch:step>
+		
+		<batch:step id="deleteBills">
+			<batch:tasklet ref="billsDeleter">
+				<batch:transaction-attributes timeout="180" />
+			</batch:tasklet>
+		</batch:step>
+		
+	</batch:job>	
+	
+	<bean id="unprocessedBillsReader" 
+		class="io.oasp.salesmanagement.batch.impl.billexport.UnprocessedBillsReader">
+		<property name="pageSize" value="1000" />
+		<property name="billDao" ref="billDao" />
+	</bean>
+	
+	<bean id="processedMarker" 
+		class="io.oasp.salesmanagement.batch.impl.billexport.ProcessedMarker">
+		<property name="billDao" ref="billDao" />
+	</bean>
+	
+	<bean id="csvFileWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
+		<property name="resource" value="#{jobParameters['outputFile']}"/>
+		<property name="encoding" value="UTF-8" />
+		<property name="headerCallback">
+			<bean class="io.oasp.salesmanagement.batch.impl.billexport.BillHeaderCallback"/>
+		</property>
+		<property name="lineAggregator">
+			<bean class="io.oasp.salesmanagement.batch.impl.billexport.BillLineAggregator"/>
+		</property>
+	</bean>
+	
+	<bean id="billsDeleter" class="io.oasp.salesmanagement.batch.impl.billexport.BillsDeleter">
+		<property name="billsToDeleteInTransaction" value="10000" />
+	</bean>
 
-  <batch:job id="billExportJob" incrementer="incrementer">
-    <batch:step id="billExportStep">
-      <batch:tasklet>
-        <batch:chunk reader="billReader" processor="billProcessor" writer="billWriter" commit-interval="2"/>
-      </batch:tasklet>
-    </batch:step>
-  </batch:job>
-
-  <bean id="billReader" class="org.springframework.batch.item.database.JdbcCursorItemReader">
-    <property name="dataSource" ref="dataSource"/>
-    <property name="rowMapper">
-      <bean class="org.springframework.jdbc.core.SingleColumnRowMapper">
-        <property name="requiredType" value="java.lang.Long"/>
-      </bean>
-    </property>
-    <property name="sql">
-      <bean class="io.oasp.module.jpa.dataaccess.base.NamedQueryFactoryBean">
-        <property name="queryName" value="#{T(io.oasp.gastronomy.restaurant.general.common.api.constants.NamedQueries).GET_ALL_IDS_OF_PAYED_BILLS}"/>
-      </bean>
-    </property>
-  </bean>
-
-  <bean id="billProcessor" class="io.oasp.gastronomy.restaurant.salesmanagement.batch.impl.billexport.processor.BillProcessor"/>
-
-  <bean id="billWriter" class="io.oasp.gastronomy.restaurant.salesmanagement.batch.impl.billexport.writer.BillCompositeWriter" scope="step">
-    <property name="billLineAggregator">
-      <bean class="org.springframework.batch.item.file.transform.DelimitedLineAggregator">
-        <property name="fieldExtractor">
-          <bean class="org.springframework.batch.item.file.transform.BeanWrapperFieldExtractor">
-            <property name="names" value="id, payed, total, tip"/>
-          </bean>
-        </property>
-      </bean>
-    </property>
-    <property name="positionLineAggregator">
-      <bean class="org.springframework.batch.item.file.transform.DelimitedLineAggregator">
-        <property name="fieldExtractor">
-          <bean class="org.springframework.batch.item.file.transform.BeanWrapperFieldExtractor">
-            <property name="names" value="id, orderId, cookId, offerId, offerName, state, price, comment"/>
-          </bean>
-        </property>
-      </bean>
-    </property>
-    <property name="delegate">
-      <bean class="org.springframework.batch.item.file.FlatFileItemWriter">
-        <property name="lineAggregator">
-          <bean class="org.springframework.batch.item.file.transform.PassThroughLineAggregator"/>
-        </property>
-      </bean>
-    </property>
-    <property name="resource" value="file:#{jobParameters['bills.file']}"/>
-  </bean>
-
+	<bean id="chunkLoggingListener"
+		class="io.oasp.module.batch.common.impl.ChunkLoggingListener" />
 </beans>
 ----
+
+As you can see, there is a job element (billExportJob), which contains the two step elements (createCsvFile and deleteBills). Note that for every step you have to explicitly specify which step comes next (using the next attribute), unless it is the last step.
 
 The step elements always contains a tasklet element, even if chunk processing is used. The transaction-attributes element is especially used to set timeouts of transactions (in seconds). Note that there is usually more than one transaction per step (see below).
 
 What follows is either a chunk element with ItemReader, ItemProcessor, ItemWriter and a commit interval (see xref:chunk-processing[chunk processing]) or the tasklet element contains a reference to a tasklet.
 
-In the example above the ItemReader billsReader always reads 1000 ids of unprocessed bills (via a DAO) and returns them one after another. The ItemProcessor billProcessor reads the corresponding bills from the database (see xref:chunk-processing[chunk processing] why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter billWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
+In the example above the ItemReader unprocessedBillsReader always reads 1000 ids of unprocessed bills (via a DAO) and returns them one after another. The ItemProcessor processedMarker reads the corresponding bills from the database (see xref:chunk-processing[chunk processing] why we do not read them directly in the ItemReader) and marks them as processed. The ItemWriter csvFileWriter (see below on how this writer is configured) writes them to a CSV file. The path of this file is provided as batch parameter ("outputFile").
 
 The tasklet billsDeleter deletes all processed bills (10.000 in one transaction).
+
+The chunkLoggingListener, which is also used in the example above, can be utilized for all chunk steps to log exceptions together with the items where these exceptions occurred (see xref:listeners[listeners] for further details on listeners). It's implementation can be found in the module modules/batch. Note that classes used for items have to have an appropriate toString() method in order for this listener to be useful.
+
 
 [[restarts]]
 === Restarts
@@ -328,7 +324,7 @@ The second disadvantage is that if a batch runs for several hours and then it fa
 
 If reverting all changes is as easy as deleting all files in a given directory or something like that and the expected duration for an execution of the batch is rather short, you might consider the option of always starting at the beginning, otherwise you shouldn’t.
 
-Spring Batch supports implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete (or has been abandoned), an exception is raised.
+Spring Batch supports implementing the second option. Per default, if a batch is restarted with the same parameters as a previous execution of this batch, then this new execution continues processing at the step where the last execution was stopped or failed. If the last execution was already complete, an exception is raised.
 
 The step itself has to be implemented in a way so that it can restore its internal state, which is the main drawback of this second option.
 
@@ -338,7 +334,7 @@ For telling Spring Batch to always restart a batch at the very beginning even th
 
 Per default, setting this attribute to false means that the batch is not restartable (i.e. it cannot be started with the same parameters once more). It would raise an error if there was attempt to do so, so that it cannot be restarted where it left off.
 
-We use our own JobLauncher as described in the section on the xref:general-configuration[general configuration] to modify this behavior so that those batches are always restarted from the first step on by adding an extra parameter (instead of raising an exception), so that you do not have to take care of that yourself. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable (as most people would probably assume just looking at the attribute) but as a batch that restarts always from the first step on.
+We use our own JobLauncher (JobLauncherWithAdditionalRestartCapabilities) as described in the section on the xref:general-configuration[general configuration] to modify this behavior so that those batches are always restarted from the first step on by adding an extra parameter (instead of raising an exception), so that you do not have to take care of that yourself. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable (as most people would probably assume just looking at the attribute) but as a batch that restarts always from the first step on.
 
 Note that if a batch is restartable by restoring its internal state, it might not work correctly if the batch is started with different parameters after it failed, which usually comes down to the same thing as restating it from scratch. So the batch has to be restarted and complete successfully before executing the next regular 'run'. When scheduling batches, you should make that sure.
 
@@ -358,7 +354,7 @@ The most important advantages of chunk processing are:
 * an exception handling that is more fain-grained than aborting/restarting the whole batch (item based skipping and retrying, see xref:exception-handling[exception handling])
 * logging items where exceptions occurred (which makes failure analysis much more easy)
 
-Note that you could actually achieve similar results using xref:tasklet-based-processing[tasklets] as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see xref:general-configuration[general configuration]).
+Note that you could actually achieve similar results using xref:tasklet-based-processing[tasklets] as described below. However, you would have to write many lines of additional code whereas you get these advantages out of the box using chunk processing (logging exceptions and items where these exceptions occurred is an extension, see xref:example-batch[example batch]).
 
 Also note that items should not be too "big". For example, one might consider processing all bills within one month as one item. However, doing so you would not have those advantages any more. For instance, you would have larger transactions, as there are usually quite a lot of bills per month or payment method and if an exception occurs, you would not know which bill actually caused the exception. Additionally you would lose control of commit size, since one commit would comprsie many bills hard coded and you cannot choose smaller chuncks.
 
@@ -646,7 +642,7 @@ For every listener there is an interface which can either be implemented by an I
 ----
     <batch:tasklet>
         <batch:chunk .../>
-        <batch:listeners merge="true">
+        <batch:listeners>
             <batch:listener ref="listener1"/>
             <batch:listener ref="listener2"/>
             ....
@@ -656,8 +652,6 @@ For every listener there is an interface which can either be implemented by an I
     <beans:bean id="listener2" class=".."/>
     ...
 ----
-
-Do not forget to set the merge attribute to true as shown above, because otherwise the general listeners configured in xref:general-configuration[general configuration] will not be active any more.
 
 The most commonly use listener is probably the StepExecutionListener, which has methods that are called before and after the execution of the step. It can be utilized e.g. for opening and closing files.
 
@@ -711,7 +705,7 @@ public void beforeStep(StepExecution stepExecution) {
 }
 ----
 
-There are getter methods for strings, doubles, longs and dates. Note that when set via the CommandLineJobRunner, all parameters will be of type string unless the type is specified in brackets after the parameter key, e.g. processUntil(date)=2015/12/31. The parameter key here is "processUntil".
+There are getter methods for strings, doubles, longs and dates. Note that when set via the CommandLineJobRunner or SpringBootBatchCommandLine, all parameters will be of type string unless the type is specified in brackets after the parameter key, e.g. processUntil(date)=2015/12/31. The parameter key here is "processUntil".
 
 Another way is to inject values. In order for this to work, the bean has to have step scope, which means there is a new object created for every execution of a batch step. It works like this:
 
@@ -783,7 +777,7 @@ In order for the unit test to run a batch job the unit test class must extends t
 
 +@RunWith(SpringJUnit4ClassRunner.class): Indicates that the class should use Spring's JUnit facilities+
 
-+@ContextConfiguration(locations = {...}): Indicates which XML files contain the ApplicationContext.+
++@SpringApplicationConfiguration(classes = {...}, locations = {...}): Indicates which JavaConfig classes (attribute 'classes') and/or XML files (attribute 'locations') contain the ApplicationContext. Use @ContextConfiguration(...) if Spring Boot is not used.+
 
 [source,java]
 ----
@@ -795,7 +789,7 @@ public abstract class AbstractSpringBatchIntegrationTest {..}
 
 [source,java]
 ----
-@ContextConfiguration(locations = { ApplicationConfigurationConstants.BEANS_BATCH })
+@SpringApplicationConfiguration(classes= { SpringBootBatchApp.class }, locations = { "classpath:config/app/batch/beans-productimport.xml" })
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {..}
 ---- 
 
@@ -815,7 +809,7 @@ Also provided by the utils class is +launchJob(JobParameters)+, which allows the
 
 [source,java]
 ----
-@ContextConfiguration(locations = { ApplicationConfigurationConstants.BEANS_BATCH })
+@SpringApplicationConfiguration(classes= { SpringBootBatchApp.class }, locations = { "classpath:config/app/batch/beans-productimport.xml" })
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 
   @Inject
