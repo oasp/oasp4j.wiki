@@ -137,7 +137,7 @@ link:guide-dataaccess-layer#entity[Entities] have to be detached for the reasons
 This mapping is a simple copy process. So changes out of the scope of the owning component to any TO do not directly affect the persistent entity.
 
 == Security
-The logic layer is the heart of the application. It is also responsible for authorization and hence security is important here.
+The logic layer is the heart of the application. It is also responsible for authorization and hence security is important here. Every method exposed in an interface needs to be annotated with an authorization check, stating what role(s) a caller must provide in order to be allowed to make the call. The authorization concept is described link:guide-security#authorization[here].
 
 === Direct Object References
 A security threat are https://www.owasp.org/index.php/Top_10_2013-A4-Insecure_Direct_Object_References[Insecure Direct Object References]. This simply gives you two options:
