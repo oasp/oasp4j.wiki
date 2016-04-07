@@ -4,31 +4,24 @@ toc::[]
 = Logic Layer
 
 The logic layer is the heart of the application and contains the main business logic.
-According to our link:architecture#business-architecture[business architecture] we divide an application into _business components_. The _component part_ assigned to the logic layer contains the functional use-cases the business component is responsible for. For further understanding consult the link:architecture#application-architecture[application architecture].
+According to our link:architecture#business-architecture[business architecture] we divide an application into _business components_. The _component part_ link:architecture#technical-architecture[(see architecture overview)] assigned to the logic layer contains the functional use-cases the business component is responsible for. For further understanding consult the link:architecture#application-architecture[application architecture].
 
-== Component Part Interface
-A component part link:architecture#application-architecture[(see architecture overview)] is only accessed by the next higher layer or other components through one component part interface, i.e. by using one Spring bean.
-There are two ways of designing a component part interface at the logic layer. Depending on the application's complexity one of the following two approaches should be consistently applied (i.e. never use both approaches within the same application).
+== Component Part
 
-* Component Part Interface with Use Case Decomposition
-* Component Part with Simple Interface
-
-=== Component Part Interface with Use Case Decomposition
-Given the logic layer exposes a complex interface consisting of many different use cases, separate interfaces should be available for each of these use cases which should only be accessible at the same layer.
-The component part interface then extends the available use case interfaces to offer a single interface to the next higher layer, e.g. the service layer.
-Then, the implementation of the component part interface holds references to all use cases and only delegates method calls.
-All business logic and data-layer access is performed within the implementations of the use cases.
-Also, if a use case has to use functionality of another use case provided by the same layer it should use a reference to the component part interface and _not_ to the use case itself.
-
-=== Component Part with Simple Interface
-Given the component exposes a fairly simple interface (even if it contains many methods, e.g. several find methods), there is no need to create separate interfaces for these use cases.
-The implementation of the component part interface should simply provide the corresponding methods and directly access the data-access layer (in contrast to delegating to use cases).
-
-=== Component Part Interface Implementation			
+=== Component Part Interface
+A component part is accessed by the above application-layer through its component part interface.
 The API of the component part interface has to be business oriented. This means that all parameters and return types of a method have to be business link:guide-transferobject[transfer-objects], link:guide-datatype[datatypes] (+String+, +Integer+, +MyCustomerNumber+, etc.), or collections of these. 
 The API may only access objects of other business components listed in the (transitive) link:architecture#business-architecture[dependencies] of the declaring business component part.
 
-First we create a simple interface that contains the method(s) with the business operations documented with JavaDoc. 
+First we create the interface that contains the method(s) with the business operations documented with JavaDoc. 
+
+There are two ways of designing a component part interface at the logic layer. Depending on the application's complexity one of the following approaches should be consistently applied (i.e. you should not use both approaches within the same application).
+
+* Component Part with Simple Interface
+* Component Part Interface with Use Case Decomposition
+
+=== Component Part with Simple Interface
+For less complex apps with fairly simple component interfaces (even if it contains many methods, e.g. several find methods), you put all methods to be exposed directly into a single interface. The implementation of the component part interface provides all the corresponding methods in one class.
 
 Here is an example of a simple interface:
 [source,java]
@@ -54,8 +47,12 @@ public interface StaffManagement {
 }
 ----
 
-If the implementation of the component interface gets too complex it is recommended to further sub-divide it in separate use-case-interfaces to be aggregated in the main component interface. This suits for better maintainability.
-Next, we show a more complex component part interface which extends interfaces of several use cases. The snippet also contains one of the seven use case interfaces into which it the component part interface is sub-divided:
+=== Component Part Interface with Use Case Decomposition
+For complex applications, component part interfaces consisting of many different use cases, it is recommended to further sub-divide it in separate use-case-interfaces to be aggregated in the main component interface. This suits for better maintainability. 
+
+TBD picture
+
+The component part interface then extends the available use case interfaces to offer a single interface to the next higher layer, e.g. the service layer. Then, the implementation of the component part interface holds references to all use cases and only delegates method calls. All business logic and data-layer access is performed within the implementations of the use cases. Also, if a use case needs to use functionality of another use case provided by the same layer it will use a reference to the component part interface and _not_ to the use case itself.
 
 [source,java]
 ----
@@ -86,10 +83,6 @@ public interface UcChangeTable {
 
 }
 ----
-
-In general, the API of the component part interface (and the use cases) has to be business oriented. This means that all parameters and return types of a use case method have to be business link:guide-transferobject[transfer-objects], link:guide-datatype[datatypes] (+String+, +Integer+, +MyCustomerNumber+, etc.), or collections of these. The API may only access objects from other business components in the (transitive) link:architecture#business-architecture[dependencies] of the declaring business component.
-
-
 
 == Component Implementation
 
