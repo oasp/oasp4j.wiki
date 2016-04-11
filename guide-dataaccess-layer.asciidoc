@@ -136,7 +136,7 @@ In the DAO implementation you can use the method +getEntityManager()+ to access 
 The http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API (JPA)] defines its own query language, the java persistence query language (JPQL), which is similar to SQL but operates on entities and their attributes instead of tables and columns.
 
 ==== Static Queries
-The OASP4J advises to specify all queries in one mapping file called +NamedQueries.xml+.
+The OASP4J advises to specify all queries in one mapping file +src\main\resources\META-INF\orm.xml+.
         
 Add the following query to this file: 
 [source,xml]
