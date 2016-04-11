@@ -52,7 +52,7 @@ For complex applications, component part interfaces consisting of many different
 
 TBD picture
 
-[[images/logic_layer_comp_part_if.png]]
+image::oasp4j-wiki/images/logic_layer_comp_part_if.png[Use Case Interfaces]
 
 The component part interface then extends the available use case interfaces to offer a single interface to the next higher layer, e.g. the service layer. Then, the implementation of the component part interface holds references to all use cases and only delegates method calls. All business logic and data-layer access is performed within the implementations of the use cases. Also, if a use case needs to use functionality of another use case provided by the same layer it will use a reference to the component part interface and _not_ to the use case itself.
 
