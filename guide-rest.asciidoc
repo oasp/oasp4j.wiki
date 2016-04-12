@@ -10,15 +10,15 @@ For operations in REST we distinguish the following types of URLs:
 
 * A _collection URL_ is build from the rest service URL by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity`
 * An _element URL_ is build from a collection URL by appending an element ID. It identifies a single element (entity) within the collection. Example: `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42`
-* A _search URL_ is build from a collection URL by appending the segment +search+. The search criteria is send as `POST`.
+* A _search URL_ is build from a collection URL by appending the segment `search`. The search criteria is send as `POST`. Example: `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/search`
 
 This fits perfect for https://en.wikipedia.org/wiki/Create,_read,_update_and_delete[CRUD] operations. For business operations (processing, calculation, etc.) we simply create a collection URL with the name of the business operation instead of the entity name (use a clear naming convention to avoid collisions). Then we can `POST` the input for the business operation and get the result back.
 
 If you want to provide an entity with a different structure (e.g. extended via link:guide-transferobject#CTO[CTO]) do not append further details an element URL but create a separate collection URL as base.
-So use +https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity-with-details/42+ instead of +https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42/with-details+.
+So use `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity-with-details/42` instead of `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42/with-details`.
 
 == HTTP Methods
-While REST was designed as a pragmatical approach it sometimes leads to "religious" discussions e.g. about using +PUT+ instead of +POST+. In the end these discussions mainly wast time and energy but add little to no value. Further there are complex paradigms on top of REST such as https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]. These may be useful if you provide public REST services consumed by the entire world. Otherwise the extra effort may not be worth the added value.
+While REST was designed as a pragmatical approach it sometimes leads to "religious" discussions e.g. about using `PUT` instead of `POST`. In the end these discussions mainly wast time and energy but add little to no value. Further there are complex paradigms on top of REST such as https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]. These may be useful if you provide public REST services consumed by the entire world. Otherwise the extra effort may not be worth the added value.
 As the OASP has a string focus on usual business applications it proposes a more "pragmatic" approach to REST services.
 
 On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the OASP proposal.
@@ -27,20 +27,20 @@ On the next table we compare the main differences between the "canonical" REST a
 [options="header"]
 |=======================
 |*HTTP Method*|*RESTful Meaning*|*OASP*
-|+GET+        .<|Read single element.
+|`GET`        .<|Read single element.
 
 Search on an entity (with parametrized url) .<|Read a single element.
 
-|+PUT+        .<|Replace entity data.         
+|`PUT`        .<|Replace entity data.         
 
 Replace entire collection (typically not supported) .<| Not used
-|+POST+       .<|Create a new element in the collection  .<| Create or update an element in the collection.
+|`POST`       .<|Create a new element in the collection  .<| Create or update an element in the collection.
 
 Search on an entity (parametrized post body)
 
 Bulk deletion.
 
-|+DELETE+     .<|Delete an entity.
+|`DELETE`     .<|Delete an entity.
 
 Delete an entiry collection (typically not supported) .<|Delete an entity.
 
@@ -48,8 +48,8 @@ Delete an entiry collection (typically not supported)|
 |=======================
 
 Please consider these guidelines and rationales:
-* We use +POST+ on the collection URL for both create and update operations on an entity. This avoids pointless discussions in distinctions between +PUT+ and +POST+ and what to do if a "creation" contains an ID or if an "update" is missing the ID property.
-* Hence, we do NOT use +PUT+ but always use +POST+ for write operations. As we always have a technical ID for each entity, we can simply distinguish create and update by the presence of the ID property.
+* We use `POST` on the collection URL for both create and update operations on an entity. This avoids pointless discussions in distinctions between `PUT` and `POST` and what to do if a "creation" contains an ID or if an "update" is missing the ID property.
+* Hence, we do NOT use `PUT` but always use `POST` for write operations. As we always have a technical ID for each entity, we can simply distinguish create and update by the presence of the ID property.
 
 == HTTP Status Codes
 Further we define how to use the HTTP status codes for REST services properly. In general the 4xx codes correspond to an error on the client side and the 5xx codes to an error on the server side.
@@ -113,12 +113,12 @@ public class TableManagementRestServiceImpl implements RestService {
   // ...
 }
 --------
-Here we can see a REST service for the link:architecture#business-architecture[business component] +tablemanagement+. The method +getTable+ can be accessed via HTTP GET (see +@GET+) under the URL path +tablemanagement/table/{id}+ (see +@Path+ annotations) where +{id}+ is the ID of the requested table and will be extracted from the URL and provided as parameter +id+ to the method +getTable+. It will return its result (+TableBo+) as link:guide-json[JSON] (see +@Produces+). As you can see it delegates to the link:guide-logic-layer[logic] component +tableManagement+ that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the +@RolesAllowed+ for link:guide-security[security]. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
+Here we can see a REST service for the link:architecture#business-architecture[business component] `tablemanagement`. The method `getTable` can be accessed via HTTP GET (see `@GET`) under the URL path `tablemanagement/table/{id}` (see `@Path` annotations) where `{id}` is the ID of the requested table and will be extracted from the URL and provided as parameter `id` to the method `getTable`. It will return its result (`TableBo`) as link:guide-json[JSON] (see `@Produces`). As you can see it delegates to the link:guide-logic-layer[logic] component `tableManagement` that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the `@RolesAllowed` for link:guide-security[security]. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
 
-NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (+@GET+,+@POST+,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
+NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (`@GET`,`@POST`,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
 === JAX-RS Configuration
-Starting from CXF 3.0.0 it is possible to enable the auto-discovery of JAX-RS roots and providers thus avoiding having to specify each service bean in the +beans-service.xml+ file.
+Starting from CXF 3.0.0 it is possible to enable the auto-discovery of JAX-RS roots and providers thus avoiding having to specify each service bean in the `beans-service.xml` file.
 
 When the jaxrs server is instantiated all the scanned root and provider beans (beans annotated with `javax.ws.rs.Path` and `javax.ws.rs.ext.Provider`) are configured. The xml configuration still allows us to specify the root path for all endpoints.
 
@@ -129,8 +129,8 @@ When the jaxrs server is instantiated all the scanned root and provider beans (b
 --------
 
 == REST Exception Handling
-For exceptions a service needs to have an exception facade that catches all exceptions and handles them by writing proper log messages and mapping them to a HTTP response with an according xref:http-status-codes[HTTP status code]. Therefore the OASP provides a generic solution via +RestServiceExceptionFacade+. You need to follow the link:guide-exceptions[exception guide] so that it works out of the box because the facade needs to be able to distinguish between business and technical exceptions.
-You need to configure it in your +beans-service.xml+ as following:
+For exceptions a service needs to have an exception facade that catches all exceptions and handles them by writing proper log messages and mapping them to a HTTP response with an according xref:http-status-codes[HTTP status code]. Therefore the OASP provides a generic solution via `RestServiceExceptionFacade`. You need to follow the link:guide-exceptions[exception guide] so that it works out of the box because the facade needs to be able to distinguish between business and technical exceptions.
+You need to configure it in your `beans-service.xml` as following:
 
 [source,xml]
 --------
@@ -147,9 +147,9 @@ Now your service may throw exceptions but the facade with automatically handle t
 == Recommendations for REST requests and responses
 The OASP proposes, for simplicity, a deviation from the REST common pattern:
 
-* Using +POST+ for updates (instead of +PUT+)
-* Using the payload for addressing resources on POST (instead of identifier on the +URL+)
-* Using parametrized +POST+ for searches
+* Using `POST` for updates (instead of `PUT`)
+* Using the payload for addressing resources on POST (instead of identifier on the `URL`)
+* Using parametrized `POST` for searches
 
 This use of REST will lead to simpler code both on client and on server. We discuss this use on the next points.
 
@@ -161,10 +161,10 @@ REST services are called via HTTP(S) URIs. We distinguish between *collection* a
 The following table specifies how to use the HTTP methods (verbs) for collection and element URIs properly (see http://en.wikipedia.org/wiki/Representational_State_Transfer#Applied_to_web_services[wikipedia]). For general design considerations beyond this documentation see the https://pages.apigee.com/web-api-design-ebook.html[API Design eBook].
 
 === Unparameterized loading of a single resource
-* *HTTP Method*: +GET+
-* *URL example*: +/products/123+
+* *HTTP Method*: `GET`
+* *URL example*: `/products/123`
 
-For loading of a single resource, embed the +identifier+ of the resource in the URL (for example +/products/123+).
+For loading of a single resource, embed the `identifier` of the resource in the URL (for example `/products/123`).
 
 The response contains the resource in JSON format, using a JSON object at the top-level, for example:
 
@@ -177,12 +177,12 @@ The response contains the resource in JSON format, using a JSON object at the to
 ----
 
 === Unparameterized loading of a collection of resources
-* *HTTP Method*: +GET+
-* *URL example*: +/products+
+* *HTTP Method*: `GET`
+* *URL example*: `/products`
 
 For loading of a collection of resources, make sure that the size of the collection can never exceed a reasonable maximum size. For parameterized loading (searching, pagination), see below.
 
-The response contains the collection in JSON format, using a JSON object at the top-level, and the actual collection underneath a +result+ key, for example:
+The response contains the collection in JSON format, using a JSON object at the top-level, and the actual collection underneath a `result` key, for example:
 
 [source,javascript]
 ----
@@ -203,10 +203,10 @@ The response contains the collection in JSON format, using a JSON object at the 
 Avoid returning JSON arrays at the top-level, to prevent CSRF attacks (see https://www.owasp.org/index.php/OWASP_AJAX_Security_Guidelines)
 
 === Saving a resource
-* *HTTP Method*: +POST+
-* *URL example*: +/products+
+* *HTTP Method*: `POST`
+* *URL example*: `/products`
 
-The resource will be passed via JSON in the request body. If updating an existing resource, include the resource's +identifier+ in the JSON and not in the URL, in order to avoid ambiguity.
+The resource will be passed via JSON in the request body. If updating an existing resource, include the resource's `identifier` in the JSON and not in the URL, in order to avoid ambiguity.
 
 If saving was successful, an empty HTTP 204 response is generated.
 
@@ -214,10 +214,10 @@ If saving was unsuccessful, refer below for the format to return errors to the c
 
 
 === Parameterized loading of a resource
-* *HTTP Method*: +POST+
-* *URL example*: +/products/search+
+* *HTTP Method*: `POST`
+* *URL example*: `/products/search`
 
-In order to differentiate from an unparameterized load, a special _subpath_ (for example +search+) is introduced. The parameters are passed via JSON in the request body. An example of a simple, paginated search would be:
+In order to differentiate from an unparameterized load, a special _subpath_ (for example `search`) is introduced. The parameters are passed via JSON in the request body. An example of a simple, paginated search would be:
 
 [source,javascript]
 --------
@@ -230,7 +230,7 @@ In order to differentiate from an unparameterized load, a special _subpath_ (for
 }
 --------
 
-The response contains the requested page of the collection in JSON format, using a JSON object at the top-level, the actual page underneath a +result+ key, and additional pagination information underneath a +pagination+ key, for example:
+The response contains the requested page of the collection in JSON format, using a JSON object at the top-level, the actual page underneath a `result` key, and additional pagination information underneath a `pagination` key, for example:
 
 [source,javascript]
 ----
@@ -265,7 +265,7 @@ Compare the code needed on server side to accept this request:
  }
 ----
 
-With the equivalent code required if doing it the REST way by issuing a +GET+ request:
+With the equivalent code required if doing it the REST way by issuing a `GET` request:
 
 [source,java]
 ----
@@ -284,15 +284,15 @@ With the equivalent code required if doing it the REST way by issuing a +GET+ re
 
 ==== Pagination details
 
-The client can choose to request a count of the total size of the collection, for example to calculate the total number of available pages. It does so, by specifying the +pagination.total+ property with a value of +true+.
+The client can choose to request a count of the total size of the collection, for example to calculate the total number of available pages. It does so, by specifying the `pagination.total` property with a value of `true`.
 
-The service is free to honour this request. If it chooses to do so, it returns the total count as the +pagination.total+ property in the response.
+The service is free to honour this request. If it chooses to do so, it returns the total count as the `pagination.total` property in the response.
 
 === Deletion of a resource
-* *HTTP Method*: +DELETE+
-* *URL example*: +/products/123+
+* *HTTP Method*: `DELETE`
+* *URL example*: `/products/123`
 
-For deletion of a single resource, embed the +identifier+ of the resource in the URL (for example +/products/123+).
+For deletion of a single resource, embed the `identifier` of the resource in the URL (for example `/products/123`).
 
 === Error results
 
@@ -326,9 +326,9 @@ If the error is caused by a failed validation of the entity, the above format is
 ----
 
 == REST Media Types
-The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the OASP recommends are link:guide-xml[XML] and link:guide-json[JSON]. Follow these links for further details and guidance how to use them properly. +JAX-RS+ and +CXF+ properly support these formats (+MediaType.APPLICATION_JSON+ and +MediaType.APPLICATION_XML+ can be specified for +@Produces+ or +@Consumes+). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
+The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the OASP recommends are link:guide-xml[XML] and link:guide-json[JSON]. Follow these links for further details and guidance how to use them properly. `JAX-RS` and `CXF` properly support these formats (`MediaType.APPLICATION_JSON` and `MediaType.APPLICATION_XML` can be specified for `@Produces` or `@Consumes`). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
 
-In order to use link:guide-json[JSON via Jackson] with +CXF+ you need to register the factory in your +beans-service.xml+ and make +CXF+ use it as following:
+In order to use link:guide-json[JSON via Jackson] with `CXF` you need to register the factory in your `beans-service.xml` and make `CXF` use it as following:
 
 [source,xml]
 --------
@@ -361,4 +361,4 @@ Your services are the major entry point to your application. Hence security cons
 === CSRF
 A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks. In OASP4J we are using spring-security that already solves CSRF token generation and verification. The integration is part of the application template as well as the sample-application.
 
-For testing in development environment the CSRF protection can be disabled using the JVM option +-DCsrfDisabled=true+ when starting the application.
+For testing in development environment the CSRF protection can be disabled using the JVM option `-DCsrfDisabled=true` when starting the application.
