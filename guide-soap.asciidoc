@@ -54,21 +54,3 @@ In order to map custom link:guide-datatype[datatypes] or other types that do not
 For testing SOAP services in general consult the link:guide-testing[testing guide].
 
 For testing SOAP services manually we strongly recommend http://www.soapui.org/[SoapUI].
-
-== Service Considerations
-The term _service_ is quite generic and therefore easily misunderstood. It is a unit exposing coherent functionality via a well-defined interface over a network. For the design of a service we consider the following aspects:
-
-* *self-contained* +
-The entire API of the service shall be self-contained and have no dependencies on other parts of the application (other services, implementations, etc.).
-* *idem-potent* +
-E.g. creation of the same master-data entity has no effect (no error)
-* *loosely coupled* +
-Service consumers have minimum knowledge and dependencies on the service provider.
-* *normalized* +
-complete, no redundancy, minimal
-* *coarse-grained* +
-Service provides rather large operations (save entire entity or set of entities rather than individual attributes)
-* *atomic* +
-Process individual entities (for processing large sets of data use a link:guide-batch-layer[batch] instead of a service)
-* *simplicity* +
-avoid polymorphism, RPC methods with unique name per signature and no overloading, avoid attachments (consider separate download service), etc.
