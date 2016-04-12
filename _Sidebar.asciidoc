@@ -18,6 +18,8 @@
 * link:guide-datatype[Datatypes]
 * link:guide-xml[XML]
 * link:guide-json[JSON]
+* link:guide-rest[REST]
+* link:guide-soap[SOAP]
 * link:guide-validation[Validation]
 * link:guide-security[Security]
 * link:guide-testing[Testing]
