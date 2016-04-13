@@ -95,6 +95,14 @@ include::guide-json[]
 
 <<<<
 
+include::guide-rest[]
+
+<<<<
+
+include::guide-soap[]
+
+<<<<
+
 include::guide-testing[]
 
 <<<<
