@@ -125,4 +125,12 @@ include::guide-transactions[]
 
 include::guide-accessibility[]
 
+<<<<
+
+include::guide-cors-support[]
+
+<<<<
+
+include::guide-blob-support[]
+
 :leveloffset: 0
