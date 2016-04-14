@@ -97,6 +97,27 @@ Until Java8 the java data type +java.util.Date+ (or Jodatime) has to be used.
 +TemporalType+ defines the granularity. In this case, a precision of nanoseconds is used. If this granularity is not wanted, +TemporalType.DATE+ can be used instead, which only has a granularity of milliseconds. 
 Mixing these two granularities can cause problems when comparing one value to another. This is why we *only*  use +TemporalType.TIMESTAMP+.
 
+===== QueryDSL and Custom Types
+Using the Aliases API of QueryDSL might result in an +InvalidDataAccessApiUsageException+ when using custom datatypes in entity properties. This can be circumvented in two steps (tested with QueryDSL 4.0.2 & 4.1.0):
+
+. Add the following maven dependencies to support custom types via the Aliases API:
++
+[source,xml]
+----
+<dependency>
+  <groupId>org.ow2.asm</groupId>
+  <artifactId>asm</artifactId>
+  <version>5.0.3</version>
+</dependency>
+<dependency>
+  <groupId>cglib</groupId>
+  <artifactId>cglib</artifactId>
+  <version>3.1</version>
+</dependency>
+----
+
+. Make sure, that all your custom types used in entities provide a non-argument constructor with at least visibility level +protected+.
+
 ==== Primary Keys
 We only use simple Long values as primary keys (IDs). By default it is auto generated (+@GeneratedValue(strategy=GenerationType.AUTO)+). This is already provided by the class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ that you can extend.
 In case you have business oriented keys (often as +String+), you can define an additional property for it and declare it as unique (+@Column(unique=true)+).
