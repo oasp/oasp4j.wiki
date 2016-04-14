@@ -38,6 +38,9 @@ The specifics for datatypes are as following:
 | +<scope>+     | +api+   | Datatypes are always used directly as API even tough they may contain (simple) implementation logic. Most datatypes are simple wrappers for generic Java types (e.g. String) but make these explicit and might add some validation.
 |=============================================
 
+== Technical Concerns
+It has been exposed, that multiple technologies like Dozer and QueryDSL's (alias API) are heavily based on reflection to make the programmers world easier. However, to let them work properly with custom datatypes, the frameworks have to be able to instantiate custom datatypes by non-argument constructors. Therefore, we propose to implement a non-argument constructor for each datatype of at least +protected+ visibility.
+
 == Datatypes in Entities
 The usage of custom datatypes in entities is explained in the link:guide-dataaccess-layer#entities-and-datatypes[persistence layer guide].
 
