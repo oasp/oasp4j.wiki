@@ -60,9 +60,7 @@ We address these common threats individually in _security_ sections of our techn
 |link:guide-logging#security[logging security]
 |=======================
 
-Tool for testing your web application against vulnerabilities: https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project[OWASP Zed Attack Proxy Project]
-
-. Easy to Install 
-. Supports Different types of Fuzzer Based Tests
-. Details Results Reports
-. Convenient to carry out Test on Staging environment
+== Tools
+For penetration testing (testing for vulnerabilities) your web application we recommend the following tools:
+* https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project[ZAP] (OWASP Zed Attack Proxy Project)
+* 
