@@ -14,7 +14,7 @@ We address these common threats individually in _security_ sections of our techn
 .Security threats and protection-mechanisms
 [options="header"]
 |=======================
-|*Thread*|*Protection*|*Link to details*
+|*Threat*|*Protection*|*Link to details*
 |https://www.owasp.org/index.php/Top_10_2013-A1-Injection[A1 Injection]
 |validate input, escape output, use proper frameworks
 |link:guide-dataaccess-layer#security[data-access-layer guide]
