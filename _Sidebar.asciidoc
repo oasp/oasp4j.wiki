@@ -22,6 +22,7 @@
 * link:guide-soap[SOAP]
 * link:guide-validation[Validation]
 * link:guide-security[Security]
+* link:guide-access-control[Access Control]
 * link:guide-testing[Testing]
 * link:guide-transactions[Transaction Handling]
 * link:guide-aop[AOP]
