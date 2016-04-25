@@ -67,6 +67,10 @@ include::guide-security[]
 
 <<<<
 
+include::guide-access-control[]
+
+<<<<
+
 include::guide-validation[]
 
 <<<<
