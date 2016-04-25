@@ -21,7 +21,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A2-Broken_Authentication_and_Session_Management[A2 Broken Authentication and Session Management]
 |encrypt all channels, use a central identity management with strong password-policy
-|xref:authentication[Authentication]
+|link:guide-access-control#authentication[Authentication]
 
 |https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS)[A3 XSS]
 |prevent injection (see A1) for HTML, JavaScript and CSS and understand same-origin-policy
@@ -41,7 +41,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A7-Missing_Function_Level_Access_Control[A7 Missing Function Level Access Control]
 |Ensure proper authorization for all use-cases, use `@DenyAll` als default to enforce
-|xref:method-authorization[Method authorization]
+|link:guide-access-control#method-authorization[Method authorization]
 
 |https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[A8 CSRF]
 |secure mutable service operations with an explicit CSRF security token sent in HTTP header and verified on the server
@@ -49,7 +49,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities[A9 Using Components with Known Vulnerabilities]
 |subscribe to security newsletters, recheck products and their versions continuously, use OASP dependency management
-|https://cve.mitre.org/news/newsletter.html[CVE newsletter]
+|https://cve.mitre.org/news/newsletter.html[CVE newsletter] and https://www.owasp.org/index.php/OWASP_Dependency_Check[OWASP dependency check]
 
 |https://www.owasp.org/index.php/Top_10_2013-A10-Unvalidated_Redirects_and_Forwards[A10 Unvalidated Redirects and Forwards]
 |Avoid using redirects and forwards, in case you need them do a security audit on the solution.
