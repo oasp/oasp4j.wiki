@@ -57,7 +57,7 @@ For starting a batch job, the following parameters are required:
 
 ===== jobPath(s)
 
-The location of the JavaConfig classes (usually annotated with @Configuration or @SpringBootApplication) and/or XML files that will be used to create an +ApplicationContext+.
+The location of the JavaConfig classes (usually annotated with @Configuration or @SpringBootApplication) and/or XML files that will be used to create an `ApplicationContext`.
 
 The CommandLineJobRunner only accepts one class/file, which must contain everything needed to run a job (potentially by referencing other classes/files), the SpringBootBatchCommandLine, however, expects that there are two paths given: one for the general batch setup and one for the XML file containing the batch job to be executed.
 
@@ -330,11 +330,11 @@ The step itself has to be implemented in a way so that it can restore its intern
 
 However, there are 'standard implementations' that are capable of doing so and these can easily be adapted to your needs. They are introduced in the section on xref:chunk-processing[chunk processing].
 
-For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the +restartable+ attribute of the +Job+ element to false.
+For telling Spring Batch to always restart a batch at the very beginning even though there has been an execution of this batch with the same parameters already, set the `restartable` attribute of the `Job` element to false.
 
 Per default, setting this attribute to false means that the batch is not restartable (i.e. it cannot be started with the same parameters once more). It would raise an error if there was attempt to do so, so that it cannot be restarted where it left off.
 
-We use our own JobLauncher (JobLauncherWithAdditionalRestartCapabilities) as described in the section on the xref:general-configuration[general configuration] to modify this behavior so that those batches are always restarted from the first step on by adding an extra parameter (instead of raising an exception), so that you do not have to take care of that yourself. So don't think of a batch marked with +restartable="false"+ as a batch that is not restartable (as most people would probably assume just looking at the attribute) but as a batch that restarts always from the first step on.
+We use our own JobLauncher (JobLauncherWithAdditionalRestartCapabilities) as described in the section on the xref:general-configuration[general configuration] to modify this behavior so that those batches are always restarted from the first step on by adding an extra parameter (instead of raising an exception), so that you do not have to take care of that yourself. So don't think of a batch marked with `restartable="false"` as a batch that is not restartable (as most people would probably assume just looking at the attribute) but as a batch that restarts always from the first step on.
 
 Note that if a batch is restartable by restoring its internal state, it might not work correctly if the batch is started with different parameters after it failed, which usually comes down to the same thing as restating it from scratch. So the batch has to be restarted and complete successfully before executing the next regular 'run'. When scheduling batches, you should make that sure.
 
@@ -773,11 +773,11 @@ Further possibilities for optimizations are query (plan) optimization and adding
 
 The Section link:guide-testing[Testing] covers how to unit and integration test in detail. Therefore we focus here on testing batches.
 
-In order for the unit test to run a batch job the unit test class must extends the +AbstractSpringBatchIntegrationTest+ class. Two annotations are used to load the job's ApplicationContext:
+In order for the unit test to run a batch job the unit test class must extends the `AbstractSpringBatchIntegrationTest` class. Two annotations are used to load the job's `ApplicationContext`:
 
-+@RunWith(SpringJUnit4ClassRunner.class): Indicates that the class should use Spring's JUnit facilities+
+`@RunWith(SpringJUnit4ClassRunner.class)`: Indicates that the class should use Spring's JUnit facilities
 
-+@SpringApplicationConfiguration(classes = {...}, locations = {...}): Indicates which JavaConfig classes (attribute 'classes') and/or XML files (attribute 'locations') contain the ApplicationContext. Use @ContextConfiguration(...) if Spring Boot is not used.+
+`@SpringApplicationConfiguration(classes = {...}, locations = {...})`: Indicates which JavaConfig classes (attribute `classes`) and/or XML files (attribute `locations`) contain the `ApplicationContext`. Use `@ContextConfiguration(...)` if Spring Boot is not used.
 
 [source,java]
 ----
@@ -803,9 +803,9 @@ execute the job,
 
 Verify the end result.
 
-The test method below begins by setting up the database with test data. The test then launches the Job using the +launchJob()+ method. The +launchJob()+ method is provided by the +JobLauncherTestUtils+ class. 
+The test method below begins by setting up the database with test data. The test then launches the Job using the `launchJob()` method. The `launchJob()` method is provided by the `JobLauncherTestUtils` class. 
 
-Also provided by the utils class is +launchJob(JobParameters)+, which allows the test to give particular parameters. The +launchJob()+ method returns the +JobExecution+ object which is useful for asserting particular information about the Job run. In the case below, the test verifies that the Job ended with ExitStatus "COMPLETED".
+Also provided by the utils class is `launchJob(JobParameters)`, which allows the test to give particular parameters. The `launchJob()` method returns the `JobExecution` object which is useful for asserting particular information about the Job run. In the case below, the test verifies that the Job ended with ExitStatus "COMPLETED".
 
 [source,java]
 ----
@@ -823,17 +823,17 @@ public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 }
 ---- 
 
-Note that when using the +launchJob()+ method, the batch execution will never be considered as a restart (i.e. it will always start from scratch). This is achieved by adding a unique (random) parameter.
+Note that when using the `launchJob()` method, the batch execution will never be considered as a restart (i.e. it will always start from scratch). This is achieved by adding a unique (random) parameter.
 
-This is not true for the method +launchJob(JobParameters)+ however, which will result in an exception if the test is executed twice or a batch is executed in two different tests with the same parameters.
+This is not true for the method `launchJob(JobParameters)` however, which will result in an exception if the test is executed twice or a batch is executed in two different tests with the same parameters.
 
-We will add methods for appropriately handling this situation in future releases of OASP. Until then you can help yourself by using the method +getUniqueJobParameters()+ and then add all required parameters to those parameters returned by the method (as shown in the section on xref:parameters[parameters]). 
+We will add methods for appropriately handling this situation in future releases of OASP. Until then you can help yourself by using the method `getUniqueJobParameters()` and then add all required parameters to those parameters returned by the method (as shown in the section on xref:parameters[parameters]). 
 
 Also note that even if skips occurred, the ExitStatus is still COMPLETED. That is one reason why you should always checks weather the batch did what it was supposed to do or not.
 
 ===== Testing Individual Steps
 
-For complex batch jobs individual steps can be tested. For example to test a +createCsvFile+, run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
+For complex batch jobs individual steps can be tested. For example to test a `createCsvFile`, run just that particular Step. This approach allows for more targeted tests by allowing the test to set up data for just that step and to validate its results directly.
 
 [source,java]
 ----
@@ -855,6 +855,6 @@ AssertFile.assertFileEquals(new FileSystemResource(EXPECTED_FILE), new FileSyste
 
 Simulating an exception at an arbitrary method in the code can be done relatively easy using https://eclipse.org/aspectj/[AspectJ]. Afterwards you should restart the batch and check if the outcome is still correct.
 
-Note that when using the +launchJob()+ method, the batch is always started from the beginning (as already mentioned). Use the +launchJob(JobParameters)+ instead with the same parameters for the initial (failing) execution and for the restart.
+Note that when using the `launchJob()` method, the batch is always started from the beginning (as already mentioned). Use the `launchJob(JobParameters)` instead with the same parameters for the initial (failing) execution and for the restart.
 
 Test your code thoroughly. There should be at least one restart test for every step of the batch job.
