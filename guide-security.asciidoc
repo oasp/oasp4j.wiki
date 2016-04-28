@@ -40,7 +40,7 @@ We address these common threats individually in _security_ sections of our techn
 |link:guide-service-layer#rest-exception-handling[REST exception handling]
 
 |https://www.owasp.org/index.php/Top_10_2013-A7-Missing_Function_Level_Access_Control[A7 Missing Function Level Access Control]
-|Ensure proper authorization for all use-cases, use `@DenyAll` als default to enforce
+|Ensure proper authorization for all use-cases, use `@DenyAll` as default to enforce
 |link:guide-access-control#configuration-on-java-method-level[Method authorization]
 
 |https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[A8 CSRF]
