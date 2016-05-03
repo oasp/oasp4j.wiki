@@ -23,6 +23,7 @@ To follow the KISS (keep it small and simple) principle we avoid advanced featur
 == Example Bean
 Here you can see the implementation of an example bean using JSR330 and JSR250:
 [source, java]
+----
 @Named
 public class MyBeanImpl implements MyBean {
   @Inject
@@ -38,13 +39,16 @@ public class MyBeanImpl implements MyBean {
     // shutdown bean, free resources if required (otherwise omit this method)
   }
 }
+----
 
 It depends on `MyOtherBean` that should be the interface of an other component that is injected into the field because of the `@Inject` annotation. To make this work there must be exactly one implementation of `MyOtherBean` in the container (in our case spring). In order to put a Bean into the container we use the `@Named` annotation so in our example we put `MyBeanImpl` into the container. Therefore it can be injected into all setters that take the interface `MyBean` as argument and are annotated with `@Inject`. 
 
 In some situations you may have an Interface that defines a kind of "plugin" where you can have multiple implementations in your container and want to have all of them. Then you can request a list with all instances of that interface as in the following example:
 [source, java]
+----
   @Inject
   private List<MyConverter> converters;
+----
 
 Please note that when writing library code instead of annotating implementation with `@Named` it is better to provide `@Configuration` classes that choose the implementation via `@Bean` methods (see http://docs.spring.io/spring-javaconfig/docs/1.0.0.M4/reference/html/ch02s02.html[@Bean documentation]). This way you can better "export" specific features instead of relying library users to do a component-scan to your library code and loose control on upgrades.
 
