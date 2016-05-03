@@ -14,8 +14,6 @@ In general we distinguish the following kinds of configuration that are explaine
 == Internal Application Configuration
 The application configuration contains all internal settings and wirings of the application (bean wiring, database mappings, etc.) and is maintained by the application developers at development time. There usually is a main configuration registered with main Spring Boot App, but differing configurations to support automated test of the application can be defined using profiles (not detailed in this guide).
 
-Appetizer: The web.xml as the place for all web related configuration is not at all used anymore to configure the web app. It is empty.
-
 === Standard beans configuration
 
 For basic bean configuration we rely on spring boot using mainly configuration classes and occasionally xml-configuration files. Some key principle to understand Spring Boot auto-configuration features:
@@ -36,9 +34,11 @@ Configuration classes all reside in the folder:
 It is still possible and allowed to provide (bean-) configurations using xml, though not recommended. These configuration files are no more bundled via a main xml config file but loaded individually from their respective owners, e.g. for unit-tests:
 
 [source, java]
+----
 @SpringApplicationConfiguration(classes = { SpringBootApp.class }, locations = { "classpath:/config/app/batch/beans-productimport.xml" })
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 ...
+----
 
 Configuration XML-files reside in an adequately named subfolder of:
 
@@ -51,12 +51,14 @@ In the directory `src/main/resources/config/app/batch` we place the configuratio
 A websocket endpoint is configured within the business package as a Spring configuration class. The annotation @EnableWebSocketMessageBroker makes Spring Boot registering this endpoint.
  
 [source, java]
+----
 package io.oasp.gastronomy.restaurant.salesmanagement.websocket.config;
 ...
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
 ...
+----
 
 == Externalized Configuration
 
@@ -73,16 +75,17 @@ These properties are explained in the corresponding configuration sections of th
 * link:guide-service-layer#jax-rs-configuration[service configuration]
 * link:guide-logging#configuration[logging guide]
 
-There are two properties files already contained within the example server:
+The following properties files are used in every OASP application:
 
 * `src/main/resources/application.properties` providing a default configuration - bundled and deployed with the application package. It further acts as a template to derive a tailored minimal environment-specific configuration.
-* `src/main/resources/config/application.properties` providing additional properties only required at development time (for all local deployment scenarios). This property file is excluded from all packaging.
+* `src/main/resources/config/application.properties` providing additional properties only used at development time (for all local deployment scenarios). This property file is excluded from all packaging.
+* `src/test/resources/config/application.properties` providing additional properties only used for testing (JUnits based on link:guide-testing[spring test]).
 
-Where to actually put a tailored application.properties file after deployment depends on the deployment strategy:
+For other environments where the software gets deployed such as `test`, `acceptance` and `production` you need to provide a tailored copy of `application.properties`. The location depends on the deployment strategy:
 
-* standalone runnable Spring Boot App using embedded tomcat: put a tailored copy of application.properties into `installpath/config/`
-* dedicated tomcat (one tomcat per app): put a tailored copy of application.properties into `tomcat/lib/config`
-* tomcat serving a number of apps (requires expanding the wars): put a tailored copy of application.properties into `tomcat/webapps/<app>/WEB-INF/classes/config`
+* standalone runnable Spring Boot App using embedded tomcat: `config/application.properties` under the installation directory of the spring boot application.
+* dedicated tomcat (one tomcat per app): `$CATALINA_BASE/lib/config/application.properties`
+* tomcat serving a number of apps (requires expanding the wars): `$CATALINA_BASE/webapps/<app>/WEB-INF/classes/config`
 
 In this `application.properties` you only define the minimum properties that are environment specific and inherit everything else from the bundled `src/main/resources/application.properties`. In any case, make very sure that the classloader will find the file.
 
