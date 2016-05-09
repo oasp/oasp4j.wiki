@@ -117,5 +117,4 @@ For composite datatypes we extend from https://github.com/oasp/oasp4j/blob/devel
   module.addDeserializer(MonetaryAmount.class, new MonetaryAmountJsonDeserializer());
   module.addSerializer(MonetaryAmount.class, new MonetaryAmountJsonSerializer());
 --------
-+
 Now we can read and write `MonetaryAmount` from and to JSON as expected.
