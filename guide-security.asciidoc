@@ -49,7 +49,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities[A9 Using Components with Known Vulnerabilities]
 |subscribe to security newsletters, recheck products and their versions continuously, use OASP dependency management
-|https://cve.mitre.org/news/newsletter.html[CVE newsletter] and https://www.owasp.org/index.php/OWASP_Dependency_Check[OWASP dependency check]
+|https://cve.mitre.org/news/newsletter.html[CVE newsletter] and xref:dependency-check[dependency check]
 
 |https://www.owasp.org/index.php/Top_10_2013-A10-Unvalidated_Redirects_and_Forwards[A10 Unvalidated Redirects and Forwards]
 |Avoid using redirects and forwards, in case you need them do a security audit on the solution.
@@ -61,6 +61,16 @@ We address these common threats individually in _security_ sections of our techn
 |=======================
 
 == Tools
+=== Dependency Check
+To address https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities[A9 Using Components with Known Vulnerabilities] we integrated https://www.owasp.org/index.php/OWASP_Dependency_Check[OWASP dependency check] into the OASP maven build. If you build an OASP application (sample or any app created from our link:tutorial-newapp[app-template]) you can activate dependency check with the `security` profile:
+[source,bash]
+---- 
+mvn clean install -P security
+---- 
+This is not running by default as it is causing a huge overhead for the build performance. However consider to build this in your CI at least nightly.
+After the dependency check is generated you will find the results in `target/dependency-check-report.html` of each module. The report will also always be generated when the site is build (`mvn site`).
+
+=== Penetration Testing
 For penetration testing (testing for vulnerabilities) your web application we recommend the following tools:
 
 * https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project[ZAP] (OWASP Zed Attack Proxy Project)
