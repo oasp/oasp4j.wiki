@@ -31,7 +31,14 @@ image::images/eclipse-debug-step-filters.png["Step Filter Configuration", width=
 Ensure you have at least the following step-filters configured and active:
 [source]
 ----
+ch.qos.logback.*
+io.oasp.module.security.*
 java.lang.reflect.*
-org.springframework.aop.*
+java.security.*
+javax.persistence.*
+org.apache.commons.logging.*
 org.apache.cxf.jaxrs.client.*
+org.apache.tomcat.*
+org.h2.*
+org.springframework.*
 ----
