@@ -65,7 +65,26 @@ Configuration XML-files reside in an adequately named subfolder of:
 In the directory `src/main/resources/config/app/batch` we place the configuration for the batch jobs. Each file within this directory represents one batch job. See link:guide-batch-layer[batch-layer] for further details.
 
 === Security configuration
+The abstract base class `BaseWebSecurityConfig` should be extended to configure web application security thoroughly.
+A basic and secure configuration is provided which can be overridden or extended by subclasses.
+Subclasses must use the `@Profile` annotation to further discriminate between beans used in production and testing scenarios. See the following example:
+
+.How to extend `BaseWebSecurityConfig` for Production and Test
+[source,java]
+----
+@Configuration
+@EnableWebSecurity
+@Profile(OaspProfile.JUNIT_TEST)
+public class TestWebSecurityConfig extends BaseWebSecurityConfig {...}
+
+@Configuration
+@EnableWebSecurity
+@Profile(OaspProfile.NO_TEST)
+public class WebSecurityConfig extends BaseWebSecurityConfig {...}
+----
+
 See https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/configuration/WebSecurityConfig.java#L106[WebSecurityConfig].
+
 
 === WebSocket configuration
 A websocket endpoint is configured within the business package as a Spring configuration class. The annotation `@EnableWebSocketMessageBroker` makes Spring Boot registering this endpoint.
