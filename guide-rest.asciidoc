@@ -18,7 +18,7 @@ If you want to provide an entity with a different structure (e.g. extended via l
 So use `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity-with-details/42` instead of `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42/with-details`.
 
 == HTTP Methods
-While REST was designed as a pragmatical approach it sometimes leads to "religious" discussions e.g. about using `PUT` instead of `POST`. In the end these discussions mainly wast time and energy but add little to no value. Further there are complex paradigms on top of REST such as https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]. These may be useful if you provide public REST services consumed by the entire world. Otherwise the extra effort may not be worth the added value.
+While REST was designed as a pragmatical approach it sometimes leads to "religious" discussions e.g. about using `PUT` instead of `POST`. In the end these discussions mainly waste time and energy but add little to no value. Further there are complex paradigms on top of REST such as https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]. These may be useful if you provide public REST services consumed by the entire world. Otherwise the extra effort may not be worth the added value.
 As the OASP has a string focus on usual business applications it proposes a more "pragmatic" approach to REST services.
 
 On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the OASP proposal.
