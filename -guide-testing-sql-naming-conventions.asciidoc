@@ -1,0 +1,18 @@
+:toc: macro
+toc::[]
+
+= SQL Naming Conventions
+
+For any SQL scripts also stick to the following conventions:
+
+* properties in camlCase
+* tables in UPPERCASE
+* ID properties with underscore (e.g. table_id)
+* constraints all UPPERCASE with 
+ * PK_{table} for primary key
+ * FK_{sourcetable}2{target} for foreign keys
+ * UC_{table}_{property} for unique constraints
+* Inserts always with the same order of properties in blocks for each table
+* Insert properties always starting with id, modificationCounter, [dtype, ] ...
+
+See also chapter https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-database-migration[Database Migrations].
