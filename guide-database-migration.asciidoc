@@ -35,7 +35,10 @@ Here, it is important to mention that, if test data is required, it must be mana
 ----
 Of course, test data should also be managed per release as like production data.
 
-With regard to content, separation of concerns is an important goal. SoC can be achieved by distinguishing and writing multiple scripts w.r.t. business components/use cases (or database tables in case of large volumes of master data footnote:["Stammdaten" in German.]
+With regard to content, separation of concerns (SoC) is an important goal. SoC can be achieved by distinguishing and writing multiple scripts w.r.t. business components/use cases (or database tables in case of large volumes of master data footnote:["Stammdaten" in German.]. Comprehensible file names aid this separation.
+
+It is important to have clear responsibilities regarding the database, the persistence layer (JPA), and migrations. Therefore a dedicated database expert should be in charge of any migrations performed or she should at least be informed before any change to any of the mentioned parts is applied.
+
 
 == Technical Configuration
 To enable auto migration on startup (not recommended for productive environment) set the following property in the `application.properties` file.
@@ -43,7 +46,7 @@ To enable auto migration on startup (not recommended for productive environment)
 ----
   database.migration.auto = true
 ----
-It is set to +false+ by default via +application-default.properties+ and shall be done explicitly in production environments. For development environment it is set to +true+ in order to simplify development. This is also recommend for regular test environments.
+It is set to `false` by default via `application-default.properties` and shall be done explicitly in production environments. For development environment it is set to `true` in order to simplify development. This is also recommend for regular test environments.
 
 If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default of OASP):
 
@@ -58,6 +61,23 @@ If you want flyway to clear the database before applying the migrations (all dat
 ----
   database.migration.clean = true
 ----
+
+In development scenarios the following properties should be set:
+[source, properties]
+----
+  flyway.enabled = true
+  flyway.clean-on-validation-error = true
+----
+Conversely, in production the following is necessary which enforces manual migrations:
+[source, properties]
+----
+  flyway.enabled = true
+----
+Generally, in testing scenarios the same configuration as for development should be employed. Nevertheless, the setting must be communicated to and coordinated with the customer and her needs.
+In acceptance testing the same configuration as for the production environment should be enabled.
+
+Since migration scripts will also be versioned the end-of-line (EOL) style must be fixated according to https://github.com/flyway/flyway/issues/253[this issue].
+Also, the version numbers of migration scripts should not consist of simple ascending integer numbers like `V0001...`, `V0002...`, ... This naming may lead to problems when merging branches. Instead the usage of timestamps as version numbers will help to avoid such problems.
 
 == Naming Conventions
 New database migrations are added to +src/main/resources/db/migrations+. They can be http://flywaydb.org/documentation/migration/sql.html[SQL] based or http://flywaydb.org/documentation/migration/java.html[Java] based and follow this naming convention:
