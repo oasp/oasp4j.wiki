@@ -2,9 +2,43 @@
 toc::[]
 
 = Database Migration
+For database migrations we use http://flywaydb.org/[Flyway].
+As illustrated https://flywaydb.org/getstarted/why[here] database migrations have three advantages:
 
-For database migrations we use http://flywaydb.org/[Flyway]. Flyway can be used standalone or can be integrated via its api to make sure the database migration takes place on startup.
-To enable auto migration on startup (not recommended for productive environment) set the following property in the +application.properties+ file.
+. Recreate a database from scratch
+. Make it clear at all times what state a database is in
+. Migrate in a deterministic way from your current version of the database to a newer one
+
+
+Flyway can be used standalone or can be integrated via its https://flywaydb.org/documentation/api/javadoc/index.html?org/flywaydb/core/Flyway.html[API] to make sure the database migration takes place on startup.
+
+== Organizational Advice
+A few considerations w.r.t. to project organization will help to implement maintainable Flyway migrations.
+
+At first, testing and production environments must be clearly and consistently distinguished. Use the following directory structure to achieve this distinction:
+[source, text]
+----
+  src/main/resources/db
+  src/test/resources/db
+----
+Although this structure introduces redundancies, the benefit overweighs this disadvantage.
+An even more fine-grained production directory structure which contains one subfolder per release should be implemented: 
+[source, text]
+----
+  src/main/resources/db/migration/X.Y/*.sql
+----
+Emphasizing that migration scripts below the current version must never be changed will aid the second advantage of migrations: it will always be clearly reproducible in which state the database currently is.
+Here, it is important to mention that, if test data is required, it must be managed separately from the migration data in the following directory:
+[source, text]
+----
+  src/main/resources/db/testdata
+----
+Of course, test data should also be managed per release as like production data.
+
+With regard to content, separation of concerns is an important goal. SoC can be achieved by distinguishing and writing multiple scripts w.r.t. business components/use cases (or database tables in case of large volumes of master data footnote:["Stammdaten" in German.]
+
+== Technical Configuration
+To enable auto migration on startup (not recommended for productive environment) set the following property in the `application.properties` file.
 [source, properties]
 ----
   database.migration.auto = true
@@ -25,6 +59,7 @@ If you want flyway to clear the database before applying the migrations (all dat
   database.migration.clean = true
 ----
 
+== Naming Conventions
 New database migrations are added to +src/main/resources/db/migrations+. They can be http://flywaydb.org/documentation/migration/sql.html[SQL] based or http://flywaydb.org/documentation/migration/java.html[Java] based and follow this naming convention:
 V<version>\__<description> (e.g.: V0003__Add_new_table.sql). For new SQL based migrations also stick to the following conventions:
 
