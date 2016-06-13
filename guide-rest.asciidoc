@@ -96,7 +96,7 @@ public class TableManagementRestServiceImpl implements RestService {
   @GET
   @Path("/table/{id}/")
   @RolesAllowed(PermissionConstant.GET_TABLES)
-  public TableBo getTable(@PathParam("id") String id) throws RestServiceException {
+  public TableEto getTable(@PathParam("id") String id) throws RestServiceException {
 
     Long idAsLong;
     if (id == null)
@@ -113,7 +113,7 @@ public class TableManagementRestServiceImpl implements RestService {
   // ...
 }
 --------
-Here we can see a REST service for the link:architecture#business-architecture[business component] `tablemanagement`. The method `getTable` can be accessed via HTTP GET (see `@GET`) under the URL path `tablemanagement/table/{id}` (see `@Path` annotations) where `{id}` is the ID of the requested table and will be extracted from the URL and provided as parameter `id` to the method `getTable`. It will return its result (`TableBo`) as link:guide-json[JSON] (see `@Produces`). As you can see it delegates to the link:guide-logic-layer[logic] component `tableManagement` that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the `@RolesAllowed` for link:guide-security[security]. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
+Here we can see a REST service for the link:architecture#business-architecture[business component] `tablemanagement`. The method `getTable` can be accessed via HTTP GET (see `@GET`) under the URL path `tablemanagement/table/{id}` (see `@Path` annotations) where `{id}` is the ID of the requested table and will be extracted from the URL and provided as parameter `id` to the method `getTable`. It will return its result (`TableEto`) as link:guide-json[JSON] (see `@Produces`). As you can see it delegates to the link:guide-logic-layer[logic] component `tableManagement` that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the `@RolesAllowed` for link:guide-security[security]. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
 
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (`@GET`,`@POST`,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
