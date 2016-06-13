@@ -28,7 +28,7 @@ Have a look at the following example from our sample application:
 .Transfer-Objects using Inheritance
 image::images/REST-Inheritance.png["inheritance class diagram", width="450"] 
 
-Now assume you have a link:guide-service-layer#rest[REST service operation] as Java method that takes a +ProductBo+ as argument. As this is an abstract class the server needs to know the actual sub-class to instantiate.
+Now assume you have a link:guide-service-layer#rest[REST service operation] as Java method that takes a +ProductEto+ as argument. As this is an abstract class the server needs to know the actual sub-class to instantiate.
 We typically do not want to specify the classname in the JSON as this should be an implementation detail and not part of the public JSON format (e.g. in case of a service interface). Therefore we use a symbolic name for each polymorphic subtype that is provided as virtual attribute +@type+ within the JSON data of the object:
 [source,json]
 --------
@@ -39,9 +39,9 @@ Therefore you add configuration code to the constructor of xref:configure-json-m
 
 [source,java]
 --------
-setBaseClasses(ProductBo.class);
-addSubtypes(new NamedType(MealBo.class, "Meal"), new NamedType(DrinkBo.class, "Drink"), 
-  new NamedType(SideDishBo.class, "SideDish"));
+setBaseClasses(ProductEto.class);
+addSubtypes(new NamedType(MealEto.class, "Meal"), new NamedType(DrinkEto.class, "Drink"), 
+  new NamedType(SideDishEto.class, "SideDish"));
 --------
 
 We use `setBaseClasses` to register all top-level classes of polymorphic objects. Further we declare all concrete polymorphic sub-classes together with their symbolic name for the JSON format via `addSubtypes`.
