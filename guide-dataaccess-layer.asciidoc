@@ -121,6 +121,7 @@ Using the Aliases API of QueryDSL might result in an +InvalidDataAccessApiUsageE
 ==== Primary Keys
 We only use simple Long values as primary keys (IDs). By default it is auto generated (+@GeneratedValue(strategy=GenerationType.AUTO)+). This is already provided by the class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ that you can extend.
 In case you have business oriented keys (often as +String+), you can define an additional property for it and declare it as unique (+@Column(unique=true)+).
+Be sure to include "AUTO_INCREMENT" in your sql table field ID to be able to persist data (or similar for other databases).
 
 === Data Access Object
 _Data Acccess Objects_ (DAOs) are part of the persistence layer. They are responsible for a specific xref:entity[entity] and should be named +<Entity>Dao[Impl]+. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as query or locking methods.
