@@ -13,13 +13,13 @@ are used for communication between different companies, vendors, or partners.
 * *Internal Services* +
 are used for communication between different applications in the same application landscape of the same vendor.
 ** *Back-end Services* +
-are internal services between Java back-ends typically with different release and deployment cycles (otherwise if not Java consider this as external service).
+are internal services between Java back-end components typically with different release and deployment cycles (if not Java consider this as external service).
 ** *JS-Client Services* +
 are internal services provided by the Java back-end for JavaScript clients (GUI).
 ** *Java-Client Services* +
-are internal services provided by the Java back-end for for a native Java client (JavaFx, EclipseRcp, etc.).
+are internal services provided by the Java back-end for a native Java client (JavaFx, EclipseRcp, etc.).
 
-The choices for technology and protocols will depend on the type of service. Therefore the following table gives a guideline for aspects according to the service types. These aspects are described below.
+The choices for technology and protocols will depend on the type of service. The following table gives a guideline for aspects according to the service types.
 
 .Aspects according to service-type
 [options="header"]
