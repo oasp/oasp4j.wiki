@@ -8,7 +8,7 @@ However, it is no real standard and can cause confusion. Therefore we define bes
 == URLs
 For operations in REST we distinguish the following types of URLs:
 
-* A _collection URL_ is build from the rest service URL by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity
+* A _collection URL_ is build from the rest service URL by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: 'https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity'
 * An _element URL_ is build from a collection URL by appending an element ID. It identifies a single element (entity) within the collection. Example: `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42`
 * A _search URL_ is build from a collection URL by appending the segment `search`. The search criteria is send as `POST`. Example: `https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/search`
 
