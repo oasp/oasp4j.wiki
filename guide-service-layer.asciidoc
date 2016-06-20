@@ -25,9 +25,9 @@ The choices for technology and protocols will depend on the type of service. The
 [options="header"]
 |=======================
 |*Aspect*                     |*External Service*|*Back-end Service*|*JS-Client Service*|*Java-Client Service*
-|xref:Versioning[*versioning*]|required          |required          |not required       |not required
-|xref:Interoperability[*interoperability*]|mandatory         |not required      |implicit           |not required
-|xref:protocol[recommended *protocol*]|link:guide-soap[SOAP] or link:guide-rest[REST]|link:guide-rest[REST]|link:guide-rest[REST]+JSON|link:guide-rest[REST]
+|xref:versioning[*Versioning*]|required          |required          |not required       |not required
+|xref:interoperability[*Interoperability*]|mandatory         |not required      |implicit           |not required
+|xref:protocol[Recommended *Protocol*]|link:guide-soap[SOAP] or link:guide-rest[REST]|link:guide-rest[REST]|link:guide-rest[REST]+JSON|link:guide-rest[REST]
 |=======================
 
 == Versioning
