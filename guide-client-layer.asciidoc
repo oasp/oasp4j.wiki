@@ -3,7 +3,7 @@ toc::[]
 
 = Client Layer
 
-There are various technical approaches to build GUI clients. The OASP proposes rich clients that connect to the server via data-oriented link:guide-service-layer[services] (e.g. using REST with JSON).
+There are various technical approaches to build GUI clients. The OASP proposes rich clients that connect to the server via data-oriented services (e.g. using REST with JSON).
 In general, we have to distinguish among the following types of clients:
 
 * web clients
