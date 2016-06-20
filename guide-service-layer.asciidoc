@@ -56,7 +56,7 @@ complete, no redundancy, minimal
 * *coarse-grained* +
 Service provides rather large operations (save entire entity or set of entities rather than individual attributes)
 * *atomic* +
-Process individual entities (for processing large sets of data use a link:guide-batch-layer[batch] instead of a service)
+Process individual entities (for processing large sets of data, use a link:guide-batch-layer[batch] instead of a service)
 * *simplicity* +
 avoid polymorphism, RPC methods with unique name per signature and no overloading, avoid attachments (consider separate download service), etc.
 
