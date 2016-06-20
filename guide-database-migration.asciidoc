@@ -13,7 +13,7 @@ As illustrated https://flywaydb.org/getstarted/why[here] database migrations hav
 Flyway can be used standalone or can be integrated via its https://flywaydb.org/documentation/api/javadoc/index.html?org/flywaydb/core/Flyway.html[API] to make sure the database migration takes place on startup.
 
 == Organizational Advice
-A few considerations w.r.t. to project organization will help to implement maintainable Flyway migrations.
+A few considerations with respect to project organization will help to implement maintainable Flyway migrations.
 
 At first, testing and production environments must be clearly and consistently distinguished. Use the following directory structure to achieve this distinction:
 [source, text]
@@ -35,7 +35,7 @@ Here, it is important to mention that, if test data is required, it must be mana
 ----
 Of course, test data should also be managed per release as like production data.
 
-With regard to content, separation of concerns (SoC) is an important goal. SoC can be achieved by distinguishing and writing multiple scripts w.r.t. business components/use cases (or database tables in case of large volumes of master data footnote:["Stammdaten" in German.]. Comprehensible file names aid this separation.
+With regard to content, separation of concerns (SoC) is an important goal. SoC can be achieved by distinguishing and writing multiple scripts with respect to business components/use cases (or database tables in case of large volumes of master data footnote:["Stammdaten" in German.]. Comprehensible file names aid this separation.
 
 It is important to have clear responsibilities regarding the database, the persistence layer (JPA), and migrations. Therefore a dedicated database expert should be in charge of any migrations performed or she should at least be informed before any change to any of the mentioned parts is applied.
 
