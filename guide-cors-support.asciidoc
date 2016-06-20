@@ -3,9 +3,9 @@ toc::[]
 
 = CORS support
 
-When you are developing separately Javascript client and server application usually you have to deal with cross domain issues. We have to request from a origin domain distinct to target domain and browser does not allow this. 
+When you are developing Javascript client and server application separately, you have to deal with cross domain issues. We have to request from a origin domain distinct to target domain and browser does not allow this. 
 
-So we need to prepare server side to accept request from other domains. We need to cover the following points:
+So , we need to prepare server side to accept request from other domains. We need to cover the following points:
 
 * Accept request from other domains.
 
