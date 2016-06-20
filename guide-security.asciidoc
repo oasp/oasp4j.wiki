@@ -17,7 +17,7 @@ We address these common threats individually in _security_ sections of our techn
 |*Threat*|*Protection*|*Link to details*
 |https://www.owasp.org/index.php/Top_10_2013-A1-Injection[A1 Injection]
 |validate input, escape output, use proper frameworks
-|link:guide-dataaccess-layer#security[data-access-layer guide]
+|link:guide-dataaccess-layer#security[SQL Injection]
 
 |https://www.owasp.org/index.php/Top_10_2013-A2-Broken_Authentication_and_Session_Management[A2 Broken Authentication and Session Management]
 |encrypt all channels, use a central identity management with strong password-policy
