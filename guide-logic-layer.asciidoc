@@ -4,12 +4,12 @@ toc::[]
 = Logic Layer
 
 The logic layer is the heart of the application and contains the main business logic.
-According to our link:architecture#business-architecture[business architecture] we divide an application into _business components_. The _component part_ link:architecture#technical-architecture[(see architecture overview)] assigned to the logic layer contains the functional use-cases the business component is responsible for. For further understanding consult the link:architecture#application-architecture[application architecture].
+According to our link:architecture#business-architecture[business architecture] we divide an application into _business components_. The _component part_ link:architecture#technical-architecture[(see architecture overview)] assigned to the logic layer contains the functional use-cases the business component is responsible for. For further understanding, consult the link:architecture#application-architecture[application architecture].
 
 == Component Part
 
 === Component Part Interface
-A component part is accessed by the above application-layer through its component part interface.
+A component part is accessed through its component part interface.
 The API of the component part interface has to be business oriented. This means that all parameters and return types of a method have to be business link:guide-transferobject[transfer-objects], link:guide-datatype[datatypes] (+String+, +Integer+, +MyCustomerNumber+, etc.), or collections of these. 
 The API may only access objects of other business components listed in the (transitive) link:architecture#business-architecture[dependencies] of the declaring business component part.
 
@@ -48,7 +48,7 @@ public interface StaffManagement {
 ----
 
 === Component Part Interface with Use Case Decomposition
-For complex applications, component part interfaces consisting of many different use cases, it is recommended to further sub-divide it in separate use-case-interfaces to be aggregated in the main component interface. This suits for better maintainability. 
+For complex applications, component part interfaces consisting of many different use cases, it is recommended to further sub-divide it into separate use-case-interfaces to be aggregated in the main component interface. This suits for better maintainability. 
 
 image::images/component-facade-with-use-cases.png["Component facade with use cases.", width="450"]
 
@@ -86,7 +86,7 @@ public interface UcChangeTable {
 
 == Component Implementation
 
-The implementation of the use case typically needs access to the persistent data. This is done by link:guide-dependency-injection[injecting] the corresponding link:guide-dataaccess-layer#data-access-object[DAO]. For the link:architecture#architecture-principles[principle _data sovereignty_] only DAOs of the same business component may be accessed directly from the use case. For accessing data from other components the use case has to use the corresponding xref:component-interface[component interface]. Further it shall not expose persistent entities from the persistence layer and has to map them to link:guide-transferobject[transfer objects].
+The implementation of the use case typically needs access to the persistent data. This is done by link:guide-dependency-injection[injecting] the corresponding link:guide-dataaccess-layer#data-access-object[DAO]. According to the  link:architecture#architecture-principles[principle _data sovereignty_] , only DAOs of the same business component may be accessed directly from the use case. For accessing data from other components the use case has to use the corresponding xref:component-interface[component interface]. Further, it shall not expose persistent entities from the persistence layer and has to map them to link:guide-transferobject[transfer objects].
 
 Within a use-case implementation, entities are mapped via a +BeanMapper+ to link:guide-dataaccess-layer#entity[persistent entities]. Let's take a quick look at some of the StaffManagement methods: 
 [source,java]
