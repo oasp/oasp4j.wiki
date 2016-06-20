@@ -43,10 +43,10 @@ Please note that in this case we are not using injection pattern but use the con
 === How to log
 We use a common understanding of the log-levels as illustrated by the following table. This helps for better maintenance and operation of the systems by combining both views.
 
-.Loglevels
+.Log-levels
 [options="header"]
 |=======================
-| *Loglevel* | *Description* | *Impact* | *Active Environments*
+| *Log-level* | *Description* | *Impact* | *Active Environments*
 | FATAL | Only used for fatal errors that prevent the application to work at all (e.g. startup fails or shutdown/restart required) | Operator has to react immediately | all
 | ERROR | An abnormal error indicating that the processing failed due to technical problems. | Operator should check for known issue and otherwise inform development | all
 | WARNING | A situation where something worked not as expected. E.g. a business exception or user validation failure occurred. | No direct reaction required. Used for problem analysis. | all
