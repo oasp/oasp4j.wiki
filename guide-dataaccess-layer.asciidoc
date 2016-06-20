@@ -64,7 +64,7 @@ The annotation +@Converter+ is detected by the JPA vendor if the annotated class
 In case you have a composite datatype that you need to map to multiple columns the JPA does not offer a real solution. As a workaround you can use a bean instead of a real datatype and declare it as xref:embeddable[+@Embeddable+]. If you are using hibernate you can implement +CompositeUserType+. Via the +@TypeDef+ annotation it can be registered to hibernate. If you want to annotate the +CompositeUserType+ implementation itself you also need another annoation (e.g. +MappedSuperclass+ tough not technically correct) so it is found by the scan.
 
 ===== Enumerations
-By default JPA maps Enums via their ordinal. Therefore the database will only contain the ordinals (0, 1, 2, etc.) so inside the database you can not easily understand their meaning. Using +@Enumerated+ with +EnumType.STRING+ allows to map the enum values to their name (+Enum.name()+). Both approaches are fragile when it comes to code changes and refactorings (if you change the order of the enum values or rename them) after being in production with your application. If you want to avoid this and get a robust mapping you can define a dedicated string in each enum value for database representation that you keep untouched. Then you treat the enum just like any other xref:entities-and-datatypes[custom datatype].
+By default JPA maps Enums via their ordinal. Therefore the database will only contain the ordinals (0, 1, 2, etc.) . So , inside the database you can not easily understand their meaning. Using +@Enumerated+ with +EnumType.STRING+ allows to map the enum values to their name (+Enum.name()+). Both approaches are fragile when it comes to code changes and refactorings (if you change the order of the enum values or rename them) after the application is deployed to production. If you want to avoid this and get a robust mapping you can define a dedicated string in each enum value for database representation that you keep untouched. Then you treat the enum just like any other xref:entities-and-datatypes[custom datatype].
 
 ===== BLOB
 If binary or character large objects (BLOB/CLOB) should be used to store the value of an attribute, e.g. to store an icon, the +@Lob+ annotation should be used as shown in the following listing: 
@@ -323,7 +323,7 @@ POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
 }
 ----
 
-NOTE: as we are requesting with the +total+ property set to +true+ the server responds with the total count of rows for the query.
+NOTE: As we are requesting with the +total+ property set to +true+ the server responds with the total count of rows for the query.
 
 For retrieving a concrete page, we provide the +page+ attribute with the desired value. Here we also left out the +total+ property so the server doesn't incur on the effort to calculate it:
 
@@ -462,14 +462,14 @@ For example if one wanted to extend the example application so that all ingredie
 ----
 Information about the relation is stored in a table called +BILL_ORDER+ that has to have two columns, one for referencing the Bill, the other one for referencing the Order. Note that the +@JoinTable+ annotation is not needed in this case because a separate table is the default solution here (same for n:m relations) unless there is a +mappedBy+ element specified.
      
-For 1:n relationships this solution has the disadvantage that more joins (in the database system) are needed to get a Bill with all the Order's it refers to. This might have a negative impact on performance so that the solution to store a reference to the Bill row/entity in the Order's table is probably the better solution in most cases.
+For 1:n relationships this solution has the disadvantage that more joins (in the database system) are needed to get a Bill with all the Orders it refers to. This might have a negative impact on performance so that the solution to store a reference to the Bill row/entity in the Order's table is probably the better solution in most cases.
      
 Note that bidirectional n:m relationships are not allowed for applications based on the OASP4J. Instead a third entity has to be introduced, which "represents" the relationship (it has two n:1 relationships).
 
 ==== Eager vs. Lazy Loading
 Using JPA/Hibernate it is possible to use either lazy or eager loading. Eager loading means that for entities retrieved from the database, other entities that are referenced by these entities are also retrieved, whereas lazy loading means that this is only done when they are actually needed, i.e. when the corresponding getter method is invoked.
         
-Application based on the OASP4J must use lazy loading per default. Projects generated with the project generator are already configured so that this is actually the case (this is done in the file +NamedQueries.hbm.xml+).
+Application based on the OASP4J must use lazy loading by default. Projects generated with the project generator are already configured so that this is actually the case (this is done in the file +NamedQueries.hbm.xml+).
         
 For some entities it might be beneficial if eager loading is used. For example if every time a +Bill+ is processed, the +Order+ entities it refers to are needed, eager loading can be used as shown in the following listing:
 [source,java]
@@ -558,13 +558,13 @@ Another way to realize the one table mapping are Hibernate UserType's, as descri
 === Inheritance
 Just like normal java classes, xref:entity[entity] classes can inherit from others. The only difference is that you need to specify how to map a subtype hierarchy to database tables. 
 
-The http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API (JPA)] offers three ways how to do this: 
+The http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API (JPA)] offers three ways to do this: 
 --
 * One table per hierarchy. This table contains all columns needed to store all types of entities in the hierarchy. If a column is not needed for an entity because of its type, there is a null value in this column. An additional column is introduced, which denotes the type of the entity (called +"dtype"+ which is of type +varchar+ and stores the class name).
 * One table per subclass. For each concrete entity class there is a table in the database that can store such an entity with all its attributes. An entity is only saved in the table corresponding to its most concrete type. To get all entities of a type that has subtypes, joins are needed.
 * One table per subclass: joined subclasses. In this case there is a table for every entity class (this includes abstract classes), which contains all columns needed to store an entity of that class apart from those that are already included in the table of the supertype. Additionally there is a primary key column in every table. To get an entity of a class that is a subclass of another one, joins are needed. 
 --
-Every of the three approaches has its advantages and drawbacks, which are discussed in detail http://openjpa.apache.org/builds/1.0.4/apache-openjpa-1.0.4/docs/manual/jpa_overview_mapping_inher.html#jpa_overview_mapping_inher_tpc[here]. In most cases, the first one should be used, because it is usually the fastest way to do the mapping, as no joins are needed when retrieving entities and persisting a new entity or updating one only affects one table. Moreover it is rather simple and easy to understand. +
+Each of the three approaches has its advantages and drawbacks, which are discussed in detail http://openjpa.apache.org/builds/1.0.4/apache-openjpa-1.0.4/docs/manual/jpa_overview_mapping_inher.html#jpa_overview_mapping_inher_tpc[here]. In most cases, the first one should be used, because it is usually the fastest way to do the mapping, as no joins are needed when retrieving entities and persisting a new entity or updating one only affects one table. Moreover it is rather simple and easy to understand. +
 One major disadvantage is that the first approach could lead to a table with a lot of null values, which might have a negative impact on the database size.
           
 The following listings show how to realize a class hierarchy among entity classes for the class +FoodDrink+ and its subclass +Drink+:
@@ -620,9 +620,9 @@ To specify how to map the class hierarchy, the +@Inheritance+ annotation is used
 As a best practice we advise you to avoid deep class hierarchies among entity classes (unless they reduce complexity).
 
 === Concurrency Control
-The concurrency control defines the way concurrent access to the same data of a database is handled. When several users (or threads of application servers) concurrently accessing a database, anomalies may happen, e.g. a transaction is able to see changes from another transaction although that one did not jet commit these changes. Most of these anomalies are automatically prevented by the database system, depending on the http://en.wikipedia.org/wiki/Isolation_(database_systems)[_isolation level_] (property +hibernate.connection.isolation+ in the +jpa.xml+, see http://docs.jboss.org/hibernate/orm/3.3/reference/en/html/session-configuration.html[here]).
+The concurrency control defines the way concurrent access to the same data of a database is handled. When several users (or threads of application servers) concurrently access a database, anomalies may happen, e.g. a transaction is able to see changes from another transaction although that one did, not yet commit these changes. Most of these anomalies are automatically prevented by the database system, depending on the http://en.wikipedia.org/wiki/Isolation_(database_systems)[_isolation level_] (property +hibernate.connection.isolation+ in the +jpa.xml+, see http://docs.jboss.org/hibernate/orm/3.3/reference/en/html/session-configuration.html[here]).
 
-A remaining anomaly is when two stakeholders concurrently access a record, do some changes and write them back to the database. The JPA addresses this with different locking strategies (see http://www.objectdb.com/java/jpa/persistence/lock[here] or https://weblogs.java.net/blog/2009/07/30/jpa-20-concurrency-and-locking[here]).
+Another anomaly is when two stakeholders concurrently access a record, do some changes and write them back to the database. The JPA addresses this with different locking strategies (see http://www.objectdb.com/java/jpa/persistence/lock[here] or https://weblogs.java.net/blog/2009/07/30/jpa-20-concurrency-and-locking[here]).
 
 As a best practice we are using optimistic locking for regular end-user link:guide-service-layer[services] (OLTP) and pessimistic locking for link:guide-batch-layer[batches].
 
@@ -631,7 +631,7 @@ The class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ already
 You only have to care about two things:
 
 * How to deal with optimistic locking in xref:relationships[relationships]? +
-Assume an entity +A+ contains a collection of +B+ entities. Should there be a locking conflict if one user modifies an instance of +A+ while another user in parallel modifies an instance of +B+ that is contained in the other instance? To take influence besides placing collections take a look at https://oasp.github.io/oasp4j/1.1.0/maven/apidocs/io/oasp/module/jpa/dataaccess/api/GenericDao.html#forceIncrementModificationCounter(E)[GenericDao.forceIncrementModificationCounter].
+Assume an entity +A+ contains a collection of +B+ entities. Should there be a locking conflict if one user modifies an instance of +A+ while another user in parallel modifies an instance of +B+ that is contained in the other instance? To address this , take a look at https://oasp.github.io/oasp4j/2.0.0/maven/apidocs/io/oasp/module/jpa/dataaccess/api/GenericDao.html#forceIncrementModificationCounter(E)[GenericDao.forceIncrementModificationCounter].
 * What should happen in the UI if an +OptimisticLockException+ occurred? +
 According to KISS our recommendation is that the user gets an error displayed that tells him to do his change again on the recent data. Try to design your system and the work processing in a way to keep such conflicts rare and you are fine.
 
@@ -642,7 +642,7 @@ In your xref:data-access-object[DAO] implementation you can provide methods that
 ----
   getEntityManager().lock(entity, LockModeType.READ);
 ----
-When using the +lock(Object, LockModeType)+ method with +LockModeType.READ+, Hibernate will issue a +select ... for update+. This means that no one else can update the entity (see http://docs.oracle.com/cd/B28359_01/server.111/b28286/statements_10002.htm[here] for more information on the statement). If +LockModeType.WRITE+ is specified, Hibernate issues a +select ... for update nowait+ instead, which has has the same meaning as the statement above, but if there is already a lock, the program will not wait for this lock to be release. Instead, an exception is raised. +
+When using the +lock(Object, LockModeType)+ method with +LockModeType.READ+, Hibernate will issue a +select ... for update+. This means that no one else can update the entity (see http://docs.oracle.com/cd/B28359_01/server.111/b28286/statements_10002.htm[here] for more information on the statement). If +LockModeType.WRITE+ is specified, Hibernate issues a +select ... for update nowait+ instead, which has has the same meaning as the statement above, but if there is already a lock, the program will not wait for this lock to be released. Instead, an exception is raised. +
 Use one of the types if you want to modify the entity later on, for read only access no lock is required.
         
 As you might have noticed, the behavior of Hibernate deviates from what one would expect by looking at the +LockModeType+ (especially +LockModeType.READ+ should not cause a +select ... for update+ to be issued). The framework actually deviates from what is http://docs.oracle.com/javaee/6/api/javax/persistence/LockModeType.html[specified] in the JPA for unknown reasons.
