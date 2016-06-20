@@ -33,17 +33,17 @@ The choices for technology and protocols will depend on the type of service. The
 == Versioning
 For services consumed by other applications we use versioning to prevent incompatibilities between applications when deploying updates. This is done by the following conventions:
 
-* We define a version number and prefixed with `v` for version (e.g. `v1`).
+* We define a version number and prefix it with `v' (e.g. `v1`).
 * If we support previous versions we use that version numbers as part of the Java package defining the service API (e.g. `com.foo.application.component.service.api.v1`)
 * We use the version number as part of the service name in the remote URL (e.g. `https://application.foo.com/services/rest/component/v1/resource`)
-* Whenever we need to change the API of a service in an incompatible we increment the version (e.g. `v2`) as an isolated copy of the previous version of the service. In the implementation of different versions of the same service we can place compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
+* Whenever we need to change the API of a service in an incompatible, we create an isolated version of the service and increment the version (e.g. `v2`) . In the implementation of different version of the same service, we can place compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
 * For maintenance and simplicity we avoid keeping more than one previous version.
 
 == Interoperability
-For services that are consumed by clients with different technology _interoperability_ is required. This is addressed by selecting the right protocol following protocol-specific best practices and following our considerations especially _simplicity_.
+For services that are consumed by clients with different technology, _interoperability_ is required. This is addressed by selecting the right protocol, following protocol-specific best practices and following our considerations especially _simplicity_.
 
 == Service Considerations
-The term _service_ is quite generic and therefore easily misunderstood. It is a unit exposing coherent functionality via a well-defined interface over a network. For the design of a service we consider the following aspects:
+The term _service_ is quite generic and therefore easily misunderstood. It is a unit exposing coherent functionality via a well-defined interface over a network. For the design of a service, we consider the following aspects:
 
 * *self-contained* +
 The entire API of the service shall be self-contained and have no dependencies on other parts of the application (other services, implementations, etc.).
