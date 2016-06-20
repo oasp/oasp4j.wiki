@@ -28,7 +28,7 @@ OASP has a bean that manage i18n message resolution, the `ApplicationLocaleResol
 
 The i18n properties file must be called `ApplicationMessages_la_CO.properties` where la=language and CO=country. This is an example of a i18n properties file for English language to translate OASP sample user roles:
 
-ApplicationMessages_en_EN.properties
+ApplicationMessages_en_US.properties
 [source]
 ----
 waiter=Waiter
