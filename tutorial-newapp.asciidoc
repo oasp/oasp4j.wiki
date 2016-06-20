@@ -211,7 +211,7 @@ Those are different Java files to serve as base classes in testing:
 
 This module is constains two files:
 
-* lockback.xml: This file is in the resources folder and it is the resposinble to configure the log.
+* lockback.xml: This file is in the resources folder and it is the responsible to configure the log.
 
 * pom.xml: This file has Maven configuration for packaging the application as a WAR. Also, this file has a profile to package the Javascript client ZIP file into the WAR.
 
