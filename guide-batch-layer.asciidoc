@@ -756,7 +756,7 @@ The date parameters can also be useful for controlling the business logic, e.g. 
 
 If your batch has to run more than once a day you could easily adapt the concept of timestamps. If you are using an external batch scheduler, they often provide a counter for the execution and you might automatically pass this instead of the date parameter.
 
-[[performan]]
+[[performance]]
 === Performance Tuning
 
 Most important for performance are of course the algorithms that you write and how fast (and scalable) these are, which is the same as for client processing. Apart from that, the performance of batches is usually closely related to the performance of the database system.
