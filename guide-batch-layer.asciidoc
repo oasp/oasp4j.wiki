@@ -380,7 +380,7 @@ If an exception occurs during read, Spring Batch cannot tell which item caused t
 
 By default, all items read by an `ItemReader` are cached by Spring Batch. This is useful because when a skippable exception occurs during processing of a chunk, all items (or at least those, that did not cause the exception) have to be reprocessed. These items are not read twice but taken from the cache then.
 
-This is often necessary, because if a reader saves it current state in member variables (e.g. the current position within a list of items) or uses some sort of cursor, these will be updated already and the next calls of the read method would deliver the next items already and not those that have to be reprocessed.
+This is often necessary, because if a reader saves it's current state in member variables (e.g. the current position within a list of items) or uses some sort of cursor, these will be updated already and the next calls of the read method would deliver the next items ready and not those that have to be reprocessed.
 
 However this also means that when the items read by an `ItemReader` are entities, these might be detached, because these might have been read in a different transaction. In some standard implementations Spring Batch even manually detaches entities in `ItemReaders`.
 
@@ -398,7 +398,7 @@ When selecting data from a database, there is usually some sort of cursor used. 
 
 We will show how to use JDBC based cursors for `ItemReader` implementations in later releases of this documentation.
 
-For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the chapter on the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order to work reliably. The order itself is irrelevant as long it does not change (you can e.g. sort the entities by their primary key).
+For JPA/JPQL based queries, cursors cannot be used, because JPA does not know of the concept of a cursor. Instead it supports pagination as introduced in the chapter on the data access layer, which can be used for this purpose as well. Note that pagination requires the result set to be sorted in an unambiguous order to work reliably. The order itself is irrelevant as long as it does not change (you can e.g. sort the entities by their primary key).
 
 An `ItemReader` using pagination should inherit from the `AbstractPagingItemReader`, which already provides most of the needed functionality. It manages the internal state, i.e. the current position, which can be correctly restored after a restart (when using an unambiguous order for the result set).
 
@@ -406,7 +406,7 @@ Classes inheriting from `AbstractPagingItemReader` must implement two methods.
 
 The method `doReadPage()` performs the actual read of a page. The result is not returned (return type is void) but used to replace the content of the 'results' instance variable (type: List).
 
-Due to our layering concept and the persistence layer being the only place where accesses to the database should take place, you should not directly execute a query in this method, but call a DAO, which itself executes the query (using pagination). 
+Due to our layering concept and the persistence layer being the only place where access to the database should take place, you should not directly execute a query in this method, but call a DAO, which itself executes the query (using pagination). 
 
 `AbstractPagingItemReader` provides methods for finding out the current position: use `getPage()` for the current page and `getPageSize()` for the (max.) page size. These values should be passed to the DAO as parameters. Note that the `AbstractPagingItemReader` starts counting pages from zero, whereas the `PaginationTo` used for pagination (retrieved by calling `SearchCriteriaTo.getPagination()`) starts counting from one, which is why you always have to increment the page number by one.
 
@@ -414,17 +414,17 @@ The second method is `doJumpToPage(int)`, which usually only requires an empty i
 
 Furthermore, you need to set the property `pageSize`, which specifies how many items should be read at once. A page size that is as big as the commit interval usually results in the best performance.
 
-The approach of using pagination for `ItemReader` should not be used when items (usually entities) are added or removed or modified by the batch step itself or in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all. Be aware that due to hibernates Hi/Lo-Algorithm newer entities could get lower IDs than existing IDs and you probably will not process all entities if you rely on strict ID monotony!
+The approach of using pagination for `ItemReader` should not be used when items (usually entities) are added or removed or modified by the batch step itself or in parallel with the execution of the batch step so that the order changes, e.g. by other batches or due to operations started by clients (i.e. if the batch is executed in online mode). In this case there might be items processed twice or not processed at all. Be aware that due to hibernate's Hi/Lo-Algorithm newer entities could get lower IDs than existing IDs and you probably will not process all entities if you rely on strict ID monotony!
 
 A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option (as it is also done in the example batch). The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
-Note that most of the standard implementations provided by Spring Batch do not fit to the layering approach in OASP applications, as these mostly require direct access to an `EntityManager` or a JDBC connection for example.  You should think twice when using them an break the layering concept.
+Note that most of the standard implementations provided by Spring Batch do not fit to the layering approach in OASP applications, as these mostly require direct access to an `EntityManager` or a JDBC connection for example.  You should think twice when using them and not break the layering concept.
 
 ===== Reading from Files
 
 For reading simply structured files, e.g. for those in which every line corresponds to an item to be processed by the batch, the `FlatFileItemReader` can be used. It requires two properties to be set: The first one the `LineMapper` (property `lineMapper`), which is used to convert a line (i.e. a String) to an item. It is a very simple interface which will not be discussed in more detail here. The second one is the resource, which is actually the file to be read. When set in the XML, it is sufficient to specify the path with a "file:" in front of it if it is a normal file from the file system. 
 
-In addition to that, the property `linesToSkip` (integer) can be set to skip headers for example. For reading more than one line before for creating an item a `RecordSeparatorPolicy` can be used, which will not be discussed in more detail here, too. Per default, all lines starting with a '#' will be considered to be a comment, which can be changed by changing the comment property (string array). The encoding property can be used to set the encoding. A `FlatFileItemReader` can restore its state after restarts.
+In addition to that, the property `linesToSkip` (integer) can be set to skip headers for example. For reading more than one line before for creating an item, a `RecordSeparatorPolicy` can be used, which will not be discussed in more detail here, too. By default, all lines starting with a '#' will be considered to be a comment, which can be changed by changing the comment property (string array). The encoding property can be used to set the encoding. A `FlatFileItemReader` can restore its state after restarts.
 
 For reading XML files, you can use the `StaxEventItemReader` (StAX is an alternative to DOM and SAX), which will not be discussed in further detail here.
 
@@ -443,7 +443,7 @@ As you can see, there are two type parameters involved: one for the type of item
 
 If an item has been selected by the `ItemReader`, but there is no need to further process this item (i.e. it should not be passed to the `ItemWriter`), the `ItemProcessor` can return null instead of an item.
 
-Strictly interpreting chunk processing, the `ItemProcessor` should not modify anything but should only give instructions to the `ItemWriter` how to do modifications. For entities however this is not really practical and as it requires no special logic in case of rollbacks/restarts (as all modifications are transactional), it is usually OK to modify them directly.
+Strictly interpreting chunk processing, the `ItemProcessor` should not modify anything but should only give instructions to the `ItemWriter` on how to do modifications. For entities however this is not really practical and as it requires no special logic in case of rollbacks/restarts (as all modifications are transactional), it is usually OK to modify them directly.
 
 In contrast to this, performing accesses to files or calling external systems should only be done in `ItemReader`/`ItemWriter` and the code needed for properly handling failures (restarts for example) should be encapsulated there.
 
@@ -462,13 +462,13 @@ public void write(List<? extends T> items) Exception;
 
 This method is called at the end of each chunk with a list of all (processed) items. It is not called once for every item, because it is often more efficient doing 'bulk writes', e.g. when writing to files. 
 
-Note that is method might also be called more than once for one item (see the section on ItemReader's why).
+Note that this method might also be called more than once for one item (see the section on ItemReader's why).
 
 At the end of the write method, there should always be a flush.
 
 When writing to files, this should be obvious, because when a chunks completes, it is expected that all changes are already there in case of restarts, which is not true if these changes were only buffered but have not been written out.
 
-When modifying the database, the flush method on the `EntityManager` should be called, too (via a DAO), because otherwise there might be changes not written out jet and therefore constraints were not checked jet. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped. You should be careful using deferred constraints for the same reason.
+When modifying the database, the flush method on the `EntityManager` should be called, too (via a DAO), because there might be changes not written out yet and therefore constraints were not checked yet. This can be problematic, because Spring Batch considers all exceptions that occur during commit as critical, which is why these exceptions cannot be skipped. You should be careful using deferred constraints for the same reason.
 
 ===== Writing to Database or Transactional Queues
 
@@ -480,7 +480,7 @@ For writing simply structured files, the `FlatFileItemWriter` can be used. Simil
 
 There are various properties that can be used of which we will only present the most important ones here. As with the FlatFileItemReader, the encoding property is used to set the encoding. A FlatFileHeaderCallback (property headerCallback) can be used to write a header.
 
-The `FlatFileItemWriter` can restore its state correctly after restarts. In case the files contains too many line (written out in chunks that did not complete successfully), these lines are removed before continuing execution.
+The `FlatFileItemWriter` can restore its state correctly after restarts. In case, the files contain too many lines (written out in chunks that did not complete successfully), these lines are removed before continuing execution.
 
 For writing XML files, you can use the `StaxEventItemWriter`, which will not be discussed in further detail here.
 
@@ -519,7 +519,7 @@ Note that when a batch that always starts from scratch (i.e. the restartable att
 [[tasklet-based-processing]]
 === Tasklet based Processing
 
-Tasklets are the alternative to chunk processing. In the section on xref:chunk-processing[chunk processing] we already mentioned the advantages of chunk processing as compared to tasklets. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fain grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction, which is possible when using tasklets, too.
+Tasklets are the alternative to chunk processing. In the section on xref:chunk-processing[chunk processing] we already mentioned the advantages of chunk processing as compared to tasklets. However, if only very few data needs to be processed (within one transaction) or if you need to do some sort of bulk operation (e.g. deleting all records from a database table), where the currently processed item does not matter and it is unlikely that a 'fine grained' exception handling will be needed, tasklets might still be considered an option. Note that for the latter use case you should still use more than one transaction, which is possible when using tasklets, too.
 
 Tasklets have to implement the interface with the same name, which has the following method:
 
@@ -543,7 +543,7 @@ That is the reason why a `StepContribution` and a `ChunkContext` are passed to t
 
 As already mentioned, in chunk processing you can configure a step so that items are skipped or retried when certain exceptions occur.
 
-If reties are exhausted (per default, there is no retry) and the exception that occurred cannot be skipped (per default, no exception can be skipped), the batch will fail (i.e. stop executing).
+If retries are exhausted (by default, there is no retry) and the exception that occurred cannot be skipped (by default, no exception can be skipped), the batch will fail (i.e. stop executing).
 
 In tasklet based processing this cannot be done, the only chance is to implement the needed logic yourself.
 
@@ -551,7 +551,7 @@ In tasklet based processing this cannot be done, the only chance is to implement
 
 Before skipping items you should think about what to do if a skip occurs. If a skip occurs, the exception will be logged in the server log. However if no one evaluates those logs on a regular basis and informs those who are affected further actions need to take place when implementing the batch.
 
-Implement the `SkipListener` interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occurred in ItemReader's there is no information available about the item that was skipped (as it has not been read jet) which is why there should be as little processing logic as possible in an `ItemReader`. It might also be a reason why you might want to forbid  to skip exceptions that might occur in readers.
+Implement the `SkipListener` interface to be informed when a skip occurs. For example, you could store a notification or send a message to someone. For skips that occurred in ItemReader's there is no information available about the item that was skipped (as it has not been read yet) which is why there should be as little processing logic as possible in an `ItemReader`. It might also be a reason why you might want to forbid  to skip exceptions that might occur in readers.
 
 Do not try to catch skipped exceptions and write something into the database in a new transaction (e.g. a notification) instead of using a SkipListener, because a skipped item might be processed more than once before actually being skipped (for example, if a skippable exception is thrown during a call of an `ItemWriter`, Spring Batch does not know which item of the current chunk actually caused the exception and therefore has to retry each item separately in order to know which item actually caused the exception).
 
@@ -568,7 +568,7 @@ Skippable exception classes can be specified as shown below:
       </batch:chunk>
 ----
 
-The attribute skip-limit, which has to be set in case there is any skippable exception class configured, is used to set how many items should be skipped at most. It is useful to avoid situations where very many items are skipped but the batch still completes successfully and no one notices this situation.
+The attribute skip-limit, which has to be set in case there is any skippable exception class configured, is used to set how many items should be skipped at most. It is useful to avoid situations where many items are skipped but the batch still completes successfully and no one notices this situation.
 
 Skippable exception classes are specified by their fully qualified name (e.g. `java.lang.Exception`), each of such class set in its own include element as shown above. Subclasses of such classes are also skipped.
 
@@ -590,7 +590,7 @@ public boolean shouldSkip(java.lang.Throwable t,
 
 To skip the exception and continue processing, just return true and otherwise false.
 
-The parameter `skipCount` can be used for a skip limit. A `SkipLimitExceededException` should be thrown if there should be thrown if there should be no more skips. Note that this method is sometimes called with a skipCount less than zero to test if an exception is skippable in general.
+The parameter `skipCount` can be used for a skip limit. A `SkipLimitExceededException` should be thrown if there should be no more skips. Note that this method is sometimes called with a skipCount less than zero to test if an exception is skippable in general.
 
 When a `SkipPolicy` is set, the attribute `skip-limit` and element `skippable-exception-classes` are ignored.
 
@@ -722,7 +722,7 @@ As already mentioned in the section on xref:restarts[restarts], a batch that suc
 
 So using no parameters for a batch would mean that it can be started until it completes successfully once, which usually does not make much sense.
 
-As batches are usually not executed more than once a day, we purpose introducing a general `date` parameter (without time) for all batch executions. 
+As batches are usually not executed more than once a day, we propose introducing a general `date` parameter (without time) for all batch executions. 
 
 It is advisable to add the date parameter automatically in the `JobLauncher` if it has not been set manually, which can be done as shown below:
 
@@ -754,7 +754,7 @@ Keep in mind that you might need to set the date parameter explicitly for restar
 
 The date parameters can also be useful for controlling the business logic, e.g. a batch can process all data that was created until the current date (as set in the date parameter), thereby giving a chance to control how much is actually processed.
 
-If your batch has to run more than once a day you could easily adapte the concept for timestamps. If you are using an external batch scheduler, they often provide a counter for the execution and you might automatically pass this instead of the date parameter.
+If your batch has to run more than once a day you could easily adapt the concept of timestamps. If you are using an external batch scheduler, they often provide a counter for the execution and you might automatically pass this instead of the date parameter.
 
 [[performance]]
 === Performance Tuning
@@ -773,7 +773,7 @@ Further possibilities for optimizations are query (plan) optimization and adding
 
 The Section link:guide-testing[Testing] covers how to unit and integration test in detail. Therefore we focus here on testing batches.
 
-In order for the unit test to run a batch job the unit test class must extends the `AbstractSpringBatchIntegrationTest` class. Two annotations are used to load the job's `ApplicationContext`:
+In order for the unit test to run a batch job the unit test class must extend the `AbstractSpringBatchIntegrationTest` class. Two annotations are used to load the job's `ApplicationContext`:
 
 `@RunWith(SpringJUnit4ClassRunner.class)`: Indicates that the class should use Spring's JUnit facilities
 
@@ -827,7 +827,7 @@ This is not true for the method `launchJob(JobParameters)` however, which will r
 
 We will add methods for appropriately handling this situation in future releases of OASP. Until then you can help yourself by using the method `getUniqueJobParameters()` and then add all required parameters to those parameters returned by the method (as shown in the section on xref:parameters[parameters]). 
 
-Also note that even if skips occurred, the ExitStatus is still COMPLETED. That is one reason why you should always checks weather the batch did what it was supposed to do or not.
+Also note that even if skips occurred, the ExitStatus is still COMPLETED. That is one reason why you should always check whether the batch did what it was supposed to do or not.
 
 ===== Testing Individual Steps
 
