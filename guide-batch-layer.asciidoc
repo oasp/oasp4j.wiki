@@ -47,7 +47,7 @@ It is a typical design decision you have to take when designing your specific ba
 [[start-and-stop-batch]]
 ==== Starting and Stopping Batches
 
-Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`. It is not jet fully compatible with Spring Boot, however. For those using Spring Boot OASP provides the `SpringBootBatchCommandLine` with similar functionalities.
+Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`. It is not yet fully compatible with Spring Boot, however. For those using Spring Boot OASP provides the `SpringBootBatchCommandLine` with similar functionalities.
 
 Both execute batches as a "simple" standalone process (instantiating a new JVM and creating a new ApplicationContext).
 
@@ -139,7 +139,7 @@ So there is a need of short running transactions. To help programmers to do so, 
 
 In client processing mode, when an exception occurs, the transaction is rolled back and there is no need to worry about data inconsistencies.
 
-This is not true for batches however, due to the fact that you usually can't have just one transaction. When an unexpected error occurs and the batch aborts, the system is in a state where the data is partly processed and party not and there needs to be some sort of plan how to continue from there.
+This is not true for batches however, due to the fact that you usually can't have just one transaction. When an unexpected error occurs and the batch aborts, the system is in a state where the data is partly processed and partly not and there needs to be some sort of plan on how to continue from there.
 
 Even if a batch was perfectly reliable, there might be errors that are not under the control of the application, e.g. lost connection to the database, so that there is always a need for being able to restart.
 
@@ -147,7 +147,7 @@ The section on xref:restarts[restarts] describes how to design a batch that is r
 
 ==== Exception handling in Batches
 
-The problem with exception handling is that e.g. a single record can cause a whole batch to fail and many records will remain unprocessed. In contrast to this, in client processing mode when processing fails this usually affects only one user.
+The problem with exception handling is that a single record can cause a whole batch to fail and many records will remain unprocessed. In contrast to this, in client processing mode when processing fails this usually affects only one user.
 
 To prevent this situation, Spring Batch allows to skip data when certain exceptions occur. However, the feature should not be misused in a way that you just skip all exceptions independently of their cause.
 
@@ -157,7 +157,7 @@ Another way of handling exceptions in batches is retrying: Simply try to process
 
 The section on xref:exception-handling[exception handling] explains skipping and retrying in more detail.
 
-Note that exceptions are another reason why you should not execution a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
+Note that exceptions are another reason why you should not execute a whole batch in one transaction. If anything goes wrong, you could either rollback the transaction and start the batch from scratch or you could manually revert all relevant changes. Both are not very good solutions.
 
 ==== Performance issues
 
@@ -167,7 +167,7 @@ However, a performance that is still considered okay for client processing might
 
 An example: If processing the data of one person takes a second, this is usually still considered OK for client processing (even though performance could be better). However if a batch has to process the data of 100.000 persons in one night and is not executed with multiple threads, this takes roughly 28 hours, which is by far too much.
 
-The section on xref:performance-tuning[performance] contains some tips how to deal with performance problems.
+The section on xref:performance-tuning[performance] contains some tips on how to deal with performance problems.
 
 === Setup
 
@@ -199,7 +199,7 @@ There is, however, some general configuration needed for all batches, for which 
 
 The `jobRepository` is used to update the meta data tables.
 
-The database type can optionally be set on the `jobRepository` for correctly handling database specific things using the `setDatabaseType` method. Possible values are oracle, mysql, postgres, ...
+The database type can optionally be set on the `jobRepository` for correctly handling database specific things using the `setDatabaseType` method. Possible values are oracle, mysql, postgres etc.
 
 If the size of all three columns, which per default have a length limitation of 2500, has been increased as proposed xref:failure-information[here], the property maxVarCharLength should be adjusted accordingly using the corresponding setter method in order to actually utilize the additional space.
 
