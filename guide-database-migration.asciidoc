@@ -85,7 +85,7 @@ Also, the version numbers of migration scripts should not consist of simple asce
 Database migrations should follow this naming convention:
 V<version>\__<description> (e.g.: V12345__Add_new_table.sql). 
 
-It is also possible to use Flyway for test data. To do so place your test data migrations in +src/main/resources/db/test-data/+ and set property
+It is also possible to use Flyway for test data. To do so place your test data migrations in +src/main/resources/db/testdata/+ and set property
 
 [source, properties]
 ----
