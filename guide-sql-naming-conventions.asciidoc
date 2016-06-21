@@ -9,9 +9,9 @@ For any SQL scripts also stick to the following conventions:
 * tables in UPPERCASE
 * ID properties with underscore (e.g. table_id)
 * constraints all UPPERCASE with 
- * PK_{table} for primary key
- * FK_{sourcetable}2{target} for foreign keys
- * UC_{table}_{property} for unique constraints
+** PK_{table} for primary key
+** FK_{sourcetable}2{target} for foreign keys
+** UC_{table}_{property} for unique constraints
 * Inserts always with the same order of properties in blocks for each table
 * Insert properties always starting with id, modificationCounter, [dtype, ] ...
 
