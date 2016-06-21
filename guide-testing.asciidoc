@@ -101,13 +101,51 @@ Also OSAP4J provides https://github.com/oasp/oasp4j/tree/develop/oasp4j-modules/
 OASP4J further pre-configures the maven build to only run integration levels 1-2 by default (e.g. for fast feedback in continuous integration). It offers the profiles +subsystemtest+ (1-3) and +systemtest+ (1-4). In your nightly build you can simply add +-Psystemtest+ to run all tests.
 
 == Implementation
+
 === Level 1 Module Test
 TODO
+
 === Level 2 Component Test
 TODO
+
 === Level 3 Subsystem Test
+OASP4J provides a simple test infrastructure to aid the implementation subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
+
+[source,java]
+-------------------------------------------
+/*
+ * Basic configuration of a *RestServiceTest
+ */
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringApplicationConfiguration(classes = SpringBootApp.class)
+public class TablemanagementRestServiceTest extends AbstractRestServiceTest { ... }
+-------------------------------------------
+
+The base class provides simple helper and configuration classes for different tasks via getters. Currently the following are supported:
+
+* Resetting the in-memory database based on ```Flyway```(see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/RestTestClientBuilder.java[RestTestClientBuilder.java])
+
+* Login and logout functionality (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/SecurityTestHelper.java[SecurityTestHelper.java])
+
+Additionally, a central point for Java-based bean configuration is available.
+
+* Provision of beans in the test context only (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/configuration/RestaurantTestConfig.java[RestaurantTestConfig.java])
+
+Java-based bean configuration can be turned on for a test by adding the ``@SpringApplicationConfiguration`` annotation as shown in the following listing:
+
+[source,java]
+-------------------------------------------
+@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)
+@WebIntegrationTest
+@ActiveProfiles(profiles = { SpringProfileConstants.JUNIT })
+public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
+-------------------------------------------
+
+It is imporant to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the class will be solely available to the subclasses of  `AbstractRestServiceTest` (and not to any test).
+
 === Level 4 System Test
 TODO
+
 == Deployment Pipeline
 
 A deployment pipeline is a semi-automated process that gets software-changes from version control into production. It contains several validation steps, e.g. automated tests of all integration levels.
