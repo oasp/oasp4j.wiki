@@ -50,11 +50,11 @@ To enable auto migration on startup (not recommended for productive environment)
 ----
 It is set to `false` by default via `application-default.properties` and shall be done explicitly in production environments. For development environment it is set to `true` in order to simplify development. This is also recommend for regular test environments.
 
-If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default of OASP):
+If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default in OASP):
 
 [source, properties]
 ----
-  database.hibernate.hbm2ddl.auto=validate
+  database.hibernate.hbm2ddl.auto = validate
 ----
 
 If you want flyway to clear the database before applying the migrations (all data will be deleted), set the following property (default is false):
