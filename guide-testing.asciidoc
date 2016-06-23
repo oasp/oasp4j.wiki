@@ -102,13 +102,13 @@ OASP4J further pre-configures the maven build to only run integration levels 1-2
 
 == Implementation
 
-=== Level 1 Module Test
+=== Level 1 Module Test Impl
 TODO
 
-=== Level 2 Component Test
+=== Level 2 Component Test Impl
 TODO
 
-=== Level 3 Subsystem Test
+=== Level 3 Subsystem Test Impl
 OASP4J provides a simple test infrastructure to aid the implementation subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
 
 [source,java]
@@ -143,7 +143,7 @@ public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
 
 It is imporant to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the class will be solely available to the subclasses of  `AbstractRestServiceTest` (and not to any test).
 
-=== Level 4 System Test
+=== Level 4 System Test Impl
 TODO
 
 == Deployment Pipeline
