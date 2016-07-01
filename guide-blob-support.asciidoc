@@ -1,8 +1,8 @@
 :toc: macro
 toc::[]
-= BLOB support in OASP4j
+= BLOB support
 == Introduction
-BLOB stands for **B**inary **L**arge **Ob**ject. A BLOB may be an image, an audio file or any other multimedia object. OASP4j supports BLOB via its BinaryObject data type. The OASP Maven archetype generates the following Java files for dealing with BLOBs:  
+BLOB stands for **B**inary **L**arge **Ob**ject. A BLOB may be an image, an office document, ZIP archive or any other multimedia object. OASP4j supports BLOB via its BinaryObject data type. The OASP Maven archetype generates the following Java files for dealing with BLOBs:  
 |=============================================
 | `general.common.api.BinaryObject` | Interface for a BinaryObject
 | `general.dataaccess.api.BinaryObjectEntity`     | Instance of BinaryObject entity, contains the actual BLOB

@@ -1,6 +1,6 @@
-= Open Application Standard Platform for Java V2.0.0
+= Open Application Standard Platform for Java V2.1.0
 Jörg Hohwiller <joerg.hohwiller@capgemini.com>
-v2.0.0
+v2.1.0
 :imagesdir: ./
 :footnote: test footnote from asciidoc
 :productname: test productname from asciidoc
@@ -67,6 +67,10 @@ include::guide-security[]
 
 <<<<
 
+include::guide-access-control[]
+
+<<<<
+
 include::guide-validation[]
 
 <<<<
@@ -95,6 +99,14 @@ include::guide-json[]
 
 <<<<
 
+include::guide-rest[]
+
+<<<<
+
+include::guide-soap[]
+
+<<<<
+
 include::guide-testing[]
 
 <<<<
@@ -116,5 +128,13 @@ include::guide-transactions[]
 <<<<
 
 include::guide-accessibility[]
+
+<<<<
+
+include::guide-cors-support[]
+
+<<<<
+
+include::guide-blob-support[]
 
 :leveloffset: 0

@@ -18,8 +18,11 @@
 * link:guide-datatype[Datatypes]
 * link:guide-xml[XML]
 * link:guide-json[JSON]
+* link:guide-rest[REST]
+* link:guide-soap[SOAP]
 * link:guide-validation[Validation]
 * link:guide-security[Security]
+* link:guide-access-control[Access Control]
 * link:guide-testing[Testing]
 * link:guide-transactions[Transaction Handling]
 * link:guide-aop[AOP]
@@ -28,7 +31,8 @@
 * link:guide-accessibility[Accessibility]
 * link:guide-caching[Caching]
 * link:guide-cors-support[CORS support]
-* link:guide-BLOB-support[BLOB support]
+* link:guide-blob-support[BLOB support]
+* link:guide-sql-naming-conventions[SQL Naming Conventions]
 
 === Coding 
 * link:coding-conventions[Coding Conventions]

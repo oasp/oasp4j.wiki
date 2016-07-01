@@ -20,3 +20,25 @@ We recommend to use AOP with care but we consider it established for the followi
 * link:guide-validation[Validation]
 * link:guide-logging#tracing[Trace-Logging] (for testing and debugging)
 * Exception facades for link:guide-service-layer[services] but only if no other solution is possible (use alternatives such as link:guide-service-layer#rest-exception-handling[JAX-RS provider] instead).
+
+== AOP Debugging
+When using AOP with dynamic proxies the debugging of your code can get nasty. As you can see by the red boxes in the call stack in the debugger there is a lot of magic happening while you often just want to step directly into the implementation skipping all the AOP clutter. When using Eclipse this can easily be archived by enabling _step filters_. Therefore you have to enable the feature in the Eclipse tool bar (highlighted in read).
+
+image::images/eclipse-debug-aop.png["AOP debugging", width="450", link="images/eclipse-debug-aop.png"]
+In order to properly make this work you need to ensure that the step filters are properly configured:
+
+image::images/eclipse-debug-step-filters.png["Step Filter Configuration", width="450", link="images/eclipse-debug-step-filters.png"]
+Ensure you have at least the following step-filters configured and active:
+[source]
+----
+ch.qos.logback.*
+io.oasp.module.security.*
+java.lang.reflect.*
+java.security.*
+javax.persistence.*
+org.apache.commons.logging.*
+org.apache.cxf.jaxrs.client.*
+org.apache.tomcat.*
+org.h2.*
+org.springframework.*
+----
