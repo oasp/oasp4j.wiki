@@ -141,7 +141,7 @@ Java-based bean configuration can be turned on for a test by adding the ``@Sprin
 public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
 -------------------------------------------
 
-It is imporant to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the class will be solely available to the subclasses of  `AbstractRestServiceTest` (and not to any test).
+It is imporant to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` (and classes using `@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)`).
 
 === Level 4 System Test Impl
 TODO
