@@ -80,6 +80,7 @@ This creates a server on a randomly chosen free port on the running machine. You
   }
 -------------------------------------------
 This will stub the url _http://localhost:port/new/offers_ to respond with a status 200 message containing a header ("Content-Type", "application/json") and a body with content given in _jsonBodyFile.json_ if the request header matches several conditions: ("Accept", equalTo("application/json")) and ("Authorization", containing("Basic")). Note that by default files are located in _src/test/resources/__files/_.
+If you only use one server mock you do not need to specify which server to sub for. Otherwise do the _stubFor_ call on the created instance e.g. _wireMockRule.stubFor(..)_. You can also add a fixed delay to the response or processing delay with _WireMock.addRequestProcessingDelay(time);_ in order to test for timeouts. 
 
 
 == Integration Levels
@@ -135,13 +136,13 @@ OASP4J further pre-configures the maven build to only run integration levels 1-2
 
 == Implementation
 
-=== Level 1 Module Test Impl
+=== Module Test
 TODO
 
-=== Level 2 Component Test Impl
+=== Component Test
 TODO
 
-=== Level 3 Subsystem Test Impl
+=== Subsystem Test
 OASP4J provides a simple test infrastructure to aid the implementation subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
 
 [source,java]
@@ -174,9 +175,9 @@ Java-based bean configuration can be turned on for a test by adding the ``@Sprin
 public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
 -------------------------------------------
 
-It is imporant to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` (and classes using `@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)`).
+It is important to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` (and classes using `@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)`).
 
-=== Level 4 System Test Impl
+=== System Test
 TODO
 
 == Deployment Pipeline
