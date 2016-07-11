@@ -135,9 +135,52 @@ Also OSAP4J provides https://github.com/oasp/oasp4j/tree/develop/modules/test/sr
 OASP4J further pre-configures the maven build to only run integration levels 1-2 by default (e.g. for fast feedback in continuous integration). It offers the profiles +subsystemtest+ (1-3) and +systemtest+ (1-4). In your nightly build you can simply add +-Psystemtest+ to run all tests.
 
 == Implementation
+This section introduces you how to implement tests on the different levels with the given OASP infrastructure.
 
 === Module Test
-TODO
+In OASP4J you can simply extend the abstract class https://github.com/oasp/oasp4j/blob/develop/modules/test/src/main/java/io/oasp/module/test/common/base/ModuleTest.java[ModuleTest] to basically get access to assertions. In order to test classes embedded in dependencies one needs to provide mocks for that. As the xref:test-automation-technology-stack[technology stack] recommends we use the Mockito framework to offer this functionality. The following example shows how to implement Mockito into a JUnit test.
+
+[source,java]
+-------------------------------------------
+@RunWith(MockitoJUnitRunner.class)
+public class StaffmanagementImplTest extends ModuleTest {
+...
+    @Test
+    public void testfindStaffMember() {
+    ...}
+}
+-------------------------------------------
+
+Note that the test class does not use the ```@SpringApplicationConfiguration``` annotation as a module test does not utilize the whole application. 
+There are two possibilities to inject mocked objects into your class under test. When the test case is quite small or if every test uses similar mocks it may be convenient to use the ```@InjectMocks``` annotation.
+
+[source,java]
+-------------------------------------------
+  @Mock
+  private StaffMemberEto staffMemberEto;
+  @Mock
+  private StaffMemberDao staffMemberDao;
+  @InjectMocks
+  StaffmanagementImpl staffmanagementImpl = new StaffmanagementImpl();
+
+  @Before
+  public void initMocks() {
+
+    MockitoAnnotations.initMocks(this);
+  }
+-------------------------------------------
+ 
+When different mocks are needed one can mock the object with ```Mockito.mock(*.class)``` and use the setter of the class under test in before every single test.
+[source,java]
+-------------------------------------------
+//given
+Mockito.when(this.staffMemberDao.find(id)).thenReturn(this.staffMemberEntity);
+//when
+actual method call
+//then
+Mockito.verify(this.staffMemberDao).find(id);
+-------------------------------------------
+Here the method call of the class under test ```staffMemberDao.find(id)``` is stubbed for returning a mock object ```staffMemberEntity```. After the actual method call was executed one can verify if the stubbed method actually got called with ```Mockito.verify```.
 
 === Component Test
 TODO
