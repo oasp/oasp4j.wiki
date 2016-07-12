@@ -119,7 +119,7 @@ A _subsystem test_ runs against the external interfaces (e.g. HTTP service) of t
 
 Subsystem tests of the client subsystem are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
 
-If you are using spring-boot, you should use ```spring-test``` as leightweight and fast testing infrastructure that is already shipped with ```oasp4j-test```. In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian].
+If you are using spring-boot, you should use `spring-test` as lightweight and fast testing infrastructure that is already shipped with `oasp4j-test`. In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian].
 To get started look http://arquillian.org/guides/getting_started/index.html#add_the_arquillian_apis[here].
 
 Do not confuse a _subsystem test_ with a http://istqbexamcertification.com/what-is-system-integration-testing/[system integration test]. A system integration test validates the interaction of several systems where we do not recommend test automation.
@@ -152,8 +152,8 @@ public class StaffmanagementImplTest extends ModuleTest {
 }
 -------------------------------------------
 
-Note that the test class does not use the ```@SpringApplicationConfiguration``` annotation as a module test does not utilize the whole application. 
-There are two possibilities to inject mocked objects into your class under test. When the test case is quite small or if every test uses similar mocks it may be convenient to use the ```@InjectMocks``` annotation.
+Note that the test class does not use the `@SpringApplicationConfiguration` annotation as a module test does not utilize the whole application. 
+There are two possibilities to inject mocked objects into your class under test. When the test case is quite small or if every test uses similar mocks it may be convenient to use the `@InjectMocks` annotation.
 
 [source,java]
 -------------------------------------------
@@ -166,12 +166,11 @@ There are two possibilities to inject mocked objects into your class under test.
 
   @Before
   public void initMocks() {
-
     MockitoAnnotations.initMocks(this);
   }
 -------------------------------------------
  
-When different mocks are needed one can mock the object with ```Mockito.mock(*.class)``` and use the setter of the class under test in before every single test.
+When different mocks are needed one can mock the object with `Mockito.mock(*.class)` and use the setter of the class under test in before every single test.
 [source,java]
 -------------------------------------------
 //given
@@ -181,11 +180,11 @@ actual method call
 //then
 Mockito.verify(this.staffMemberDao).find(id);
 -------------------------------------------
-Here the method call of the class under test ```staffMemberDao.find(id)``` is stubbed for returning a mock object ```staffMemberEntity```. After the actual method call was executed one can verify if the stubbed method actually got called with ```Mockito.verify```.
+Here the method call of the class under test `staffMemberDao.find(id)` is stubbed for returning a mock object `staffMemberEntity`. After the actual method call was executed one can verify if the stubbed method actually got called with `Mockito.verify`.
 
 === Component Test
 
-In order to implement a component test one can extend the ComponentTest class to get access to several test listeners and the ```SpringJUnit4ClassRunner.class```. 
+In order to implement a component test one can extend the https://github.com/oasp/oasp4j/blob/develop/modules/test/src/main/java/io/oasp/module/test/common/base/ComponentTest.java[ComponentTest] class to get access to several test listeners and the `SpringJUnit4ClassRunner.class`. 
 [source,java]
 -------------------------------------------
 @SpringApplicationConfiguration(classes = { SpringBootApp.class })
@@ -193,7 +192,7 @@ In order to implement a component test one can extend the ComponentTest class to
 public class TablemanagementTest extends ComponentTest { ... }
 -------------------------------------------
  
-Note that a ComponentTest uses parts of the infrastructure given by the application. In this case the ```SpringBootApp``` is started by annotation. The ```@WebAppConfiguration``` may be necessary if a ```WebApplicationContext``` is needed.
+Note that a component test uses parts of the infrastructure given by the application. In this case the `SpringBootApp` is started by annotation. The `@WebAppConfiguratio`` may be necessary if a `WebApplicationContext` is needed.
 In the restaurant example one needs login credentials in order to execute actions. A https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/TestUtil.java[TestUtil] helper class is available to provide this functionality. If you for example need permission to save a table and find an offer one would use the following procedure in the test.
 [source,java]
 -------------------------------------------
@@ -208,9 +207,9 @@ In the restaurant example one needs login credentials in order to execute action
     this.dbTestHelper.resetDatabase();
   }
 -------------------------------------------
-Of course one can add even more permissions if needed. The "waiter" string does not mean the login includes all permissions a waiter has. Only the explicitly given permissions are granted.
-In the ```@Before``` method the database is reset and migrated to a specific version by using _Flyway_ in order to provide a safe test data environment.
-To provide a controlled surrounding for other tests one logs out the user in the ```@After``` method by ```TestUtil.logout()```.
+Of course one can add more permissions if needed. The "waiter" string does not mean the login includes all permissions a waiter has. Only the explicitly given permissions are granted.
+In the `@Before` method the database is reset and migrated to a specific version using _Flyway_ in order to provide a safe and reproducible test data environment.
+To provide a controlled surrounding for other tests one logs out the user in the `@After` method by `TestUtil.logout()`.
 
 === Subsystem Test
 OASP4J provides a simple test infrastructure to aid the implementation subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
@@ -226,7 +225,7 @@ public class TablemanagementRestServiceTest extends AbstractRestServiceTest { ..
 
 The base class provides simple helper and configuration classes for different tasks via getters. Currently the following are supported:
 
-* Resetting the in-memory database based on ```Flyway```(see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/RestTestClientBuilder.java[RestTestClientBuilder.java])
+* Resetting the in-memory database based on _Flyway_ (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/RestTestClientBuilder.java[RestTestClientBuilder.java])
 
 * Login and logout functionality (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/SecurityTestHelper.java[SecurityTestHelper.java])
 
@@ -234,7 +233,7 @@ Additionally, a central point for Java-based bean configuration is available.
 
 * Provision of beans in the test context only (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/configuration/RestaurantTestConfig.java[RestaurantTestConfig.java])
 
-Java-based bean configuration can be turned on for a test by adding the ``@SpringApplicationConfiguration`` annotation as shown in the following listing:
+Java-based bean configuration can be turned on for a test by adding the `@SpringApplicationConfiguration` annotation as shown in the following listing:
 
 [source,java]
 -------------------------------------------
@@ -245,6 +244,18 @@ public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
 -------------------------------------------
 
 It is important to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` (and classes using `@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)`).
+
+In the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/tablemanagement/service/impl/rest/TablemanagementRestServiceTest.java[TablemanagementRestServiceTest] example test the default login credentials are name="waiter" and password="waiter" as given in the `application.properties` file. If one needs other permissions such as those of a "chief" it is possible to overwrite this login in the specific test.
+[source,java]
+-------------------------------------------
+@Test
+public void testDeleteTable() {
+    getRestTestClientBuilder().setUser("chief");
+    getRestTestClientBuilder().setPassword("chief");
+    this.service = getRestTestClientBuilder().build(TablemanagementRestService.class);
+...}
+-------------------------------------------
+
 
 === System Test
 TODO
