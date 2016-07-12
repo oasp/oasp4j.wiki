@@ -169,7 +169,8 @@ There are two possibilities to inject mocked objects into your class under test.
     MockitoAnnotations.initMocks(this);
   }
 -------------------------------------------
- 
+
+Note that you either have to use the annotation `@RunWith(MockitoJUnitRunner.class)` or the `MockitoAnnotations.initMocks(this)` call to get Mockito up and running.
 When different mocks are needed one can mock the object with `Mockito.mock(*.class)` and use the setter of the class under test in before every single test.
 [source,java]
 -------------------------------------------
@@ -192,7 +193,7 @@ In order to implement a component test one can extend the https://github.com/oas
 public class TablemanagementTest extends ComponentTest { ... }
 -------------------------------------------
  
-Note that a component test uses parts of the infrastructure given by the application. In this case the `SpringBootApp` is started by annotation. The `@WebAppConfiguratio`` may be necessary if a `WebApplicationContext` is needed.
+Note that a component test uses parts of the infrastructure given by the application. In this case the `SpringBootApp` is started by annotation. The `@WebAppConfiguration`` may be necessary if a `WebApplicationContext` is needed.
 In the restaurant example one needs login credentials in order to execute actions. A https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/TestUtil.java[TestUtil] helper class is available to provide this functionality. If you for example need permission to save a table and find an offer one would use the following procedure in the test.
 [source,java]
 -------------------------------------------
