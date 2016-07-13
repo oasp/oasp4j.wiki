@@ -230,7 +230,7 @@ How to edit the pom.xml file for the project to add dependencies and modules for
 
 == Known Issues
 
-=== Could not resolve archetype io.oasp.java.templates:oasp4j-template-server:.. from any of the configured repositories.
+* Could not resolve archetype io.oasp.java.templates:oasp4j-template-server:.. from any of the configured repositories.
 In Eclipse:
 Open Window > Preferences
 Open Maven > Archetypes
