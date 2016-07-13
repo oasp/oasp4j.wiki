@@ -228,9 +228,9 @@ Including driver installation if oracle or other db is required.
 How to edit the pom.xml file for the project to add dependencies and modules for the application.
 
 
-=== Known Issues
+== Known Issues
 
-== Could not resolve archetype io.oasp.java.templates:oasp4j-template-server:.. from any of the configured repositories.
+=== Could not resolve archetype io.oasp.java.templates:oasp4j-template-server:.. from any of the configured repositories.
 In Eclipse:
 Open Window > Preferences
 Open Maven > Archetypes
