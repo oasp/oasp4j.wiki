@@ -224,6 +224,33 @@ Of course one can add more permissions if needed. The "waiter" string does not m
 In the `@Before` method the database is reset and migrated to a specific version using _Flyway_ in order to provide a safe and reproducible test data environment.
 To provide a controlled surrounding for other tests one logs out the user in the `@After` method by `TestUtil.logout()`.
 
+As an example lets go to the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/logic/api/Tablemanagement.java[Tablemanagement]. When testing the method _deleteTable()_ there are several scenarios that can happen and thus should be covered by tests.
+
+* the caller of the method does not have the required credentials
+[source,java]
+-------------------------------------------
+@Test(expected = AccessDeniedException.class)
+public void testDeleteTableWithoutCredentials() {...}
+-------------------------------------------
+* the caller has the required credentials but the table to be deleted is occupied
+[source,java]
+-------------------------------------------
+@Test(expected = IllegalEntityStateException.class)
+public void testDeleteTableWithCredentialsButNotDeletable() {...}
+-------------------------------------------
+* the caller has the required credentials but the table to be deleted does not exist
+[source,java]
+-------------------------------------------
+@Test(expected = ObjectNotFoundUserException.class)
+public void testDeleteTableWithCredentialsNotExisting() {...}
+-------------------------------------------
+* the caller has the required credentials and the table to be deleted exists and is free
+[source,java]
+-------------------------------------------
+@Test
+public void testDeleteTableWithCredentials() {...}
+-------------------------------------------
+
 === Subsystem Test
 OASP4J provides a simple test infrastructure to aid the implementation subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
 [source,java]
