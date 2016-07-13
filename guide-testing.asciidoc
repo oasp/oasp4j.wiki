@@ -62,26 +62,28 @@ import com.github.tomakehurst.wiremock.junit.WireMockRule;
 public class WireMockOfferImport{
 
   @Rule
-  public WireMockRule wireMockRule = new WireMockRule(wireMockConfig().dynamicPort());
+  public WireMockRule mockServer= new WireMockRule(wireMockConfig().dynamicPort());
 
   @Test
   public void requestDataTest() throws Exception {
-  int port = this.wireMockRule.port();
+  int port = this.mockServer.port();
   ...}
 -------------------------------------------
-This creates a server on a randomly chosen free port on the running machine. You can also specify the port to be used if wanted. Other than that there are several options to further configure the server. 
+This creates a server on a randomly chosen free port on the running machine. You can also specify the port to be used if wanted. Other than that there are several options to further configure the server. This includes HTTPs, proxy settings, file locations, logging and extensions.
 
 [source,java]
 -------------------------------------------
   @Test
   public void requestDataTest() throws Exception {
-      stubFor(get(urlEqualTo("/new/offers")).withHeader("Accept", equalTo("application/json"))
+      this.mockServer.stubFor(get(urlEqualTo("/new/offers")).withHeader("Accept", equalTo("application/json"))
       .withHeader("Authorization", containing("Basic")).willReturn(aResponse().withStatus(200).withFixedDelay(1000)
       .withHeader("Content-Type", "application/json").withBodyFile("/wireMockTest/jsonBodyFile.json")));
   }
 -------------------------------------------
-This will stub the url _localhost:port/new/offers_ to respond with a status 200 message containing a header ("Content-Type", "application/json") and a body with content given in _jsonBodyFile.json_ if the request header matches several conditions: ("Accept", equalTo("application/json")) and ("Authorization", containing("Basic")). Note that by default files are located in _src/test/resources/__files/_.
-If you only use one server mock you do not need to specify which server to sub for. Otherwise do the _stubFor_ call on the created instance e.g. _wireMockRule.stubFor(..)_. You can also add a fixed delay to the response or processing delay with _WireMock.addRequestProcessingDelay(time);_ in order to test for timeouts. 
+This will stub the url _localhost:port/new/offers_ to respond with a status 200 message containing a header ("Content-Type", "application/json") and a body with content given in _jsonBodyFile.json_ if the request header matches several conditions. Note that by default files are located in _src/test/resources/__files/_.
+When using only one WireMock server one can omit the `this.mockServer` in before the _stubFor_ call (static method).
+You can also add a fixed delay to the response or processing delay with _WireMock.addRequestProcessingDelay(time);_ in order to test for timeouts. 
+
 
 
 == Integration Levels
