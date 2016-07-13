@@ -84,7 +84,7 @@ This will stub the url _localhost:port/new/offers_ to respond with a status 200 
 When using only one WireMock server one can omit the `this.mockServer` in before the _stubFor_ call (static method).
 You can also add a fixed delay to the response or processing delay with _WireMock.addRequestProcessingDelay(time);_ in order to test for timeouts. 
 
-WireMock can also respond with a corrupted message to simulate faulty behavior. 
+WireMock can also respond with different corrupted messages to simulate faulty behavior. 
 [source,java]
 -------------------------------------------
 @Test(expected = ResourceAccessException.class)
@@ -226,25 +226,35 @@ To provide a controlled surrounding for other tests one logs out the user in the
 
 As an example lets go to the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/logic/api/Tablemanagement.java[Tablemanagement]. When testing the method _deleteTable()_ there are several scenarios that can happen and thus should be covered by tests.
 
-* the caller of the method does not have the required credentials
+First lets see what are valid conditions to delete a table:
+
+* One needs permission to delete a table https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java[PermissionConstants.DELETE_TABLE]
+* The table to delete has to exist (the table with the given id has to be in the database) and
+* The table to delete has to be https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/common/api/datatype/TableState.java[TableState.FREE]
+
+Invalid conditions are: No credentials, table does not exist or table is not free. 
+This type of testing is known as http://epf.eclipse.org/wikis/xp/xp/guidances/guidelines/equivalence_class_analysis_E178943D.html[equivalence class testing]. Note that this is a general practice and can be applied to all levels of testing.
+If you combine one invalid condition with valid conditions this yields the following test cases:
+
+* The caller of the method does not have the required credentials
 [source,java]
 -------------------------------------------
 @Test(expected = AccessDeniedException.class)
 public void testDeleteTableWithoutCredentials() {...}
 -------------------------------------------
-* the caller has the required credentials but the table to be deleted is occupied
+* The caller has the required credentials but the table to be deleted is occupied
 [source,java]
 -------------------------------------------
 @Test(expected = IllegalEntityStateException.class)
 public void testDeleteTableWithCredentialsButNotDeletable() {...}
 -------------------------------------------
-* the caller has the required credentials but the table to be deleted does not exist
+* The caller has the required credentials but the table to be deleted does not exist
 [source,java]
 -------------------------------------------
 @Test(expected = ObjectNotFoundUserException.class)
 public void testDeleteTableWithCredentialsNotExisting() {...}
 -------------------------------------------
-* the caller has the required credentials and the table to be deleted exists and is free
+* The caller has the required credentials and the table to be deleted exists and is free
 [source,java]
 -------------------------------------------
 @Test
