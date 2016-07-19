@@ -80,8 +80,10 @@ This creates a server on a randomly chosen free port on the running machine. You
       .withHeader("Content-Type", "application/json").withBodyFile("/wireMockTest/jsonBodyFile.json")));
   }
 -------------------------------------------
-This will stub the url _localhost:port/new/offers_ to respond with a status 200 message containing a header ("Content-Type", "application/json") and a body with content given in _jsonBodyFile.json_ if the request header matches several conditions. Note that by default files are located in _src/test/resources/__files/_.
-When using only one WireMock server one can omit the `this.mockServer` in before the _stubFor_ call (static method).
+This will stub the url _localhost:port/new/offers_ to respond with a status 200 message containing a header ("Content-Type", "application/json") and a body with content given in _jsonBodyFile.json_ if the request matches several conditions.
+It has to be a GET request _/new/offers_ with the two given header properties.
+
+Note that by default files are located in _src/test/resources/__files/_. When using only one WireMock server one can omit the `this.mockServer` in before the `stubFor` call (static method).
 You can also add a fixed delay to the response or processing delay with _WireMock.addRequestProcessingDelay(time);_ in order to test for timeouts. 
 
 WireMock can also respond with different corrupted messages to simulate faulty behavior. 
