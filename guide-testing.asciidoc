@@ -80,13 +80,13 @@ This creates a server on a randomly chosen free port on the running machine. You
       .withHeader("Content-Type", "application/json").withBodyFile("/wireMockTest/jsonBodyFile.json")));
   }
 -------------------------------------------
-This will stub the url _localhost:port/new/offers_ to respond with a status 200 message containing a header ("Content-Type", "application/json") and a body with content given in _jsonBodyFile.json_ if the request matches several conditions.
+This will stub the URL _localhost:port/new/offers_ to respond with a status 200 message containing a header (`Content-Type: application/json`) and a body with content given in `jsonBodyFile.json` if the request matches several conditions.
 It has to be a GET request _/new/offers_ with the two given header properties.
 
-Note that by default files are located in _src/test/resources/__files/_. When using only one WireMock server one can omit the `this.mockServer` in before the `stubFor` call (static method).
-You can also add a fixed delay to the response or processing delay with _WireMock.addRequestProcessingDelay(time);_ in order to test for timeouts. 
+Note that by default files are located in `src/test/resources/__files/`. When using only one WireMock server one can omit the `this.mockServer` in before the `stubFor` call (static method).
+You can also add a fixed delay to the response or processing delay with `WireMock.addRequestProcessingDelay(time)` in order to test for timeouts. 
 
-WireMock can also respond with different corrupted messages to simulate faulty behavior. 
+WireMock can also respond with different corrupted messages to simulate faulty behaviour. 
 [source,java]
 -------------------------------------------
 @Test(expected = ResourceAccessException.class)
@@ -96,7 +96,7 @@ public void faultTest() {
     .withFault(Fault.MALFORMED_RESPONSE_CHUNK)));
 ...}
 -------------------------------------------
-A GET request to _../fault_ returns an OK status header, then garbage, then closes the connection.
+A GET request to `../fault` returns an OK status header, then garbage, and then closes the connection.
 
 == Integration Levels
 There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a "module" may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision where to put the focus of test automation. There is no worldwide accepted terminology for the integration levels of testing. In general we
