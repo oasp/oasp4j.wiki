@@ -393,3 +393,4 @@ public class SomeTestClass {
   }
 }
 -------------------------------------------
+The following http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#testcontext-ctx-management-javaconfig[chapter of the Spring framework documentation] explains issue, but uses a slightly different way to obtain the configration .
