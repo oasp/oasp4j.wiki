@@ -347,5 +347,5 @@ Note, that the deployment pipeline always should contain manual validation steps
 == Test Coverage
 We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Please always keep in mind that the only reliable message of a code coverage of +X%+ is that +(100-X)%+ of the code is entirely untested. It does not say anything about the quality of the tests or the software though it often relates to it.
 
-= Test Configuration
+== Test Configuration
 This section covers test configuration in general without focussing on integration levels as in the first chapter.
