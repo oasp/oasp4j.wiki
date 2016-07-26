@@ -351,7 +351,7 @@ We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Plea
 This section covers test configuration in general without focussing on integration levels as in the first chapter.
 
 == How to provide different bean implementations
-Sometimes it can become handy to provide other or differently configured bean implementations via CDI than those available in production. For example, when beans are created using `@Bean`-annotated methods their configuration is fixed in that `@Bean` method. https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/configuration/WebSecurityBeansConfig.java[WebSecurityBeansConfig] shows an example of such methods.
+Sometimes it can become handy to provide other or differently configured bean implementations via CDI than those available in production. For example, when creating beans using `@Bean`-annotated methods they are usually configured within those methods. https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/configuration/WebSecurityBeansConfig.java[WebSecurityBeansConfig] shows an example of such methods.
 
 [source,java]
 -------------------------------------------
@@ -360,6 +360,7 @@ public class WebSecurityBeansConfig {
   //...
   @Bean
   public AccessControlSchemaProvider accessControlSchemaProvider() {
+    // actually no additional configuration is shown here 
     return new AccessControlSchemaProviderImpl();
   }
   //...
@@ -370,7 +371,7 @@ public class WebSecurityBeansConfig {
 The question is: how can I change resource path of `AccessControlSchemaProviderImpl` wihtin a test?
 
 One very helpful solution is to use *static inner classes*.
-Static inner classes can contain `@Bean` -annotated methods, and by placing them as a parameter in `@SpringApplicationConfiguration` annotation the beans returned by these methods are placed in the application context during test execution. Combining this feature with inheritance allows to override methods defined in other configuration classes as shown in the following listing where `TempWebSecurityConfig` extends `WebSecurityBeansConfig`. This relationship allows to override `public AccessControlSchemaProvider accessControlSchemaProvider()`. Here we are able to configure the isntance of type `AccessControlSchemaProviderImpl` before returning it (and, of course, we could also have used a completely different implementation of the `AccessControlSchemaProvider` interface). By overriding the method the implementation of the super class is ignored, hence, only the new implemenation is called at runtime. Other methods defined in `WebSecurityBeansConfig` which are not overridden by the sublcass are still dispatched to `WebSecurityBeansConfig`.
+Static inner classes can contain `@Bean` -annotated methods, and by placing them in the `classes` parameter in `@SpringApplicationConfiguration(classes = { /* place class here*/ })` annotation the beans returned by these methods are placed in the application context during test execution. Combining this feature with inheritance allows to override methods defined in other configuration classes as shown in the following listing where `TempWebSecurityConfig` extends `WebSecurityBeansConfig`. This relationship allows to override `public AccessControlSchemaProvider accessControlSchemaProvider()`. Here we are able to configure the instance of type `AccessControlSchemaProviderImpl` before returning it (and, of course, we could also have used a completely different implementation of the `AccessControlSchemaProvider` interface). By overriding the method the implementation of the super class is ignored, hence, only the new implemenation is called at runtime. Other methods defined in `WebSecurityBeansConfig` which are not overridden by the sublcass are still dispatched to `WebSecurityBeansConfig`.
 
 [source,java]
 -------------------------------------------
