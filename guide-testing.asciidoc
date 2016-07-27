@@ -62,7 +62,7 @@ import com.github.tomakehurst.wiremock.junit.WireMockRule;
 public class WireMockOfferImport{
 
   @Rule
-  public WireMockRule mockServer= new WireMockRule(wireMockConfig().dynamicPort());
+  public WireMockRule mockServer = new WireMockRule(wireMockConfig().dynamicPort());
 
   @Test
   public void requestDataTest() throws Exception {
