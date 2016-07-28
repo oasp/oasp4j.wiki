@@ -81,7 +81,7 @@ This creates a server on a randomly chosen free port on the running machine. You
   }
 -------------------------------------------
 This will stub the URL _localhost:port/new/offers_ to respond with a status 200 message containing a header (`Content-Type: application/json`) and a body with content given in `jsonBodyFile.json` if the request matches several conditions.
-It has to be a GET request _/new/offers_ with the two given header properties.
+It has to be a GET request to `/new/offers` with the two given header properties.
 
 Note that by default files are located in `src/test/resources/__files/`. When using only one WireMock server one can omit the `this.mockServer` in before the `stubFor` call (static method).
 You can also add a fixed delay to the response or processing delay with `WireMock.addRequestProcessingDelay(time)` in order to test for timeouts. 
@@ -157,9 +157,12 @@ In OASP4J you can extend the abstract class https://github.com/oasp/oasp4j/blob/
 
 [source,java]
 -------------------------------------------
-@RunWith(MockitoJUnitRunner.class)
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.mock;
+
 public class StaffmanagementImplTest extends ModuleTest {
-...
+  @Rule
+  public MockitoRule rule = MockitoJUnit.rule();
     @Test
     public void testfindStaffMember() {
     ...}
@@ -167,7 +170,8 @@ public class StaffmanagementImplTest extends ModuleTest {
 -------------------------------------------
 
 Note that the test class does not use the `@SpringApplicationConfiguration` annotation. In a module test one does not use the whole application.
-You can define mocks with the `@Mock` annotation or the `Mockito.mock(*.class)` call. To inject the mocked objects into your class under test you can use the `@InjectMocks` annotation. This automatically uses the setters of `StaffmanagementImpl` to inject the defined mocks into the class under test (CUT) when there is a setter available. In this case the `beanMapper` and the `staffMemberDao` are injected. Of course it is possible to do this manually if you need more control. 
+The JUnit rule is the best solution to use in order to get all needed functionality of Mockito. Static imports are a convenient option to enhance readability within Mockito tests.
+You can define mocks with the `@Mock` annotation or the `mock(*.class)` call. To inject the mocked objects into your class under test you can use the `@InjectMocks` annotation. This automatically uses the setters of `StaffmanagementImpl` to inject the defined mocks into the class under test (CUT) when there is a setter available. In this case the `beanMapper` and the `staffMemberDao` are injected. Of course it is possible to do this manually if you need more control. 
 
 [source,java]
 -------------------------------------------
@@ -181,16 +185,9 @@ You can define mocks with the `@Mock` annotation or the `Mockito.mock(*.class)` 
   private StaffMemberDao staffMemberDao;
   @InjectMocks
   StaffmanagementImpl staffmanagementImpl = new StaffmanagementImpl();
-
-  @Before
-  public void initMocks() {
-    MockitoAnnotations.initMocks(this);
-  }
 -------------------------------------------
 
-Note that you either have to use the annotation `@RunWith(MockitoJUnitRunner.class)` or the `MockitoAnnotations.initMocks(this)` call to get Mockito up and running.
-
-The mocked objects do not provide any functionality at the time being. To define what happens on a method call on a mocked dependency in the CUT one can use `Mockito.when(_condition_).thenReturn(_result_)`. In this case we want to test `findStaffMember(Long id)` in the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/staffmanagement/logic/impl/StaffmanagementImpl.java[StaffmanagementImpl].
+The mocked objects do not provide any functionality at the time being. To define what happens on a method call on a mocked dependency in the CUT one can use `when(_condition_).thenReturn(_result_)`. In this case we want to test `findStaffMember(Long id)` in the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/staffmanagement/logic/impl/StaffmanagementImpl.java[StaffmanagementImpl].
 
 [source,java]
 -------------------------------------------
@@ -206,18 +203,18 @@ In this simple example one has to stub two calls on the CUT as you can see below
 //given
 long id = 1L;
 Class<StaffMemberEto> targetClass = StaffMemberEto.class;
-Mockito.when(this.staffMemberDao.find(id)).thenReturn(this.staffMemberEntity);
-Mockito.when(this.beanMapper.map(this.staffMemberEntity, targetClass)).thenReturn(this.staffMemberEto);
+when(this.staffMemberDao.find(id)).thenReturn(this.staffMemberEntity);
+when(this.beanMapper.map(this.staffMemberEntity, targetClass)).thenReturn(this.staffMemberEto);
 
 //when
 StaffMemberEto resultEto = this.staffmanagementImpl.findStaffMember(id);
 
 //then
-Mockito.verify(this.staffMemberDao).find(id);
-Mockito.verify(this.beanMapper).map(this.staffMemberEntity, targetClass);
+assertThat(resultEto).isNotNull();
+assertThat(resultEto).isEqualTo(this.staffMemberEto);
 -------------------------------------------
 
-After the actual method call was executed one can verify if the stubbed methods actually got called with `Mockito.verify`.
+After the test method call one can verify the expected results.
 
 === Component Test
 
