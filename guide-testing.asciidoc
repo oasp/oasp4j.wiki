@@ -159,13 +159,15 @@ In OASP4J you can extend the abstract class https://github.com/oasp/oasp4j/blob/
 -------------------------------------------
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.mock;
+...
 
 public class StaffmanagementImplTest extends ModuleTest {
   @Rule
   public MockitoRule rule = MockitoJUnit.rule();
-    @Test
-    public void testfindStaffMember() {
-    ...}
+
+  @Test
+  public void testFindStaffMember() {
+  ...}
 }
 -------------------------------------------
 
