@@ -57,8 +57,9 @@ COMMENT ON TABLE StaffMember is 'The employees of the restaurant';
 == Data
 For insert, update, delete, etc. of data SQL scripts should additionally follow these guidelines:
 
-* Inserts always with the same order of properties in blocks for each table.
-* Insert properties always starting with id, modificationCounter, [dtype, ] ...
+* Inserts always with the same order of columns in blocks for each table.
+* Insert column values always starting with id, modificationCounter, [dtype, ] ...
+* List columns with fixed length values (boolean, number, enums, etc.) before columns with free text to support alignment of multiple insert statements
 * Pro Tip: Get familiar with column mode of `notpad++` when editing large blocks of similar insert statements.
 
 [source,sql]
