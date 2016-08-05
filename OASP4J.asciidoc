@@ -127,6 +127,14 @@ include::guide-transactions[]
 
 <<<<
 
+include::guide-sql[]
+
+<<<<
+
+include::guide-database-migration[]
+
+<<<<
+
 include::guide-accessibility[]
 
 <<<<
