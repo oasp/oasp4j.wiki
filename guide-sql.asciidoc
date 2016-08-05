@@ -1,7 +1,11 @@
 :toc: macro
 toc::[]
 
-= SQL Naming Conventions
+= SQL
+
+For general guides on dealing or avoiding SQL, preventing SQL-injection, etc. you should study link:guide-dataaccess-layer[data-access layer].
+
+== Naming Conventions
 
 Here we define naming conventions that you should follow whenever you write SQL files:
 
@@ -10,7 +14,7 @@ Here we define naming conventions that you should follow whenever you write SQL 
 * Column names in camlCase (e.g. `drinkState`)
 * Indentation should be 2 spaces as suggested by OASP for every format.
 
-== DDL
+=== DDL
 For DDLs follow these additional guidelines:
 
 * ID column names without underscore (e.g. `tableId`)
@@ -54,7 +58,7 @@ COMMENT ON TABLE StaffMember is 'The employees of the restaurant';
 ...
 --------
 
-== Data
+=== Data
 For insert, update, delete, etc. of data SQL scripts should additionally follow these guidelines:
 
 * Inserts always with the same order of columns in blocks for each table.
