@@ -3,16 +3,46 @@ toc::[]
 
 = SQL Naming Conventions
 
-For any SQL scripts also stick to the following conventions:
+Here we define naming conventions that you should follow whenever you write SQL files.
 
-* properties in camlCase
-* tables in UPPERCASE
-* ID properties with underscore (e.g. table_id)
-* constraints all UPPERCASE with 
-** PK_{table} for primary key
-** FK_{sourcetable}2{target} for foreign keys
-** UC_{table}_{property} for unique constraints
-* Inserts always with the same order of properties in blocks for each table
+== DDL
+For DDLs follow these guidelines:
+
+* All SQL-Keywords in UPPER CASE
+* Table names in upper CamlCase (e.g. `RestaurantOrder`)
+* Column names in camlCase (e.g. `drinkState`)
+* ID column names without underscore (e.g. `tableId`)
+* Define columns and constraints inline in the statement to create the table
+* constraints should be named explicitly (to get a reasonable hint error messages) with:
+** `PK_{table}` for primary key (name optional here as PK constraint are fundamental)
+** `FK_{table}_{property}` for foreign keys (`{table}` and `{property}` are both on the source where the foreign key is defined)
+** `UC_{table}_{property}[_{propertyN}]*` for unique constraints
+** `CK_{table}_{check}` for check constraints (`{check}` describes the check, if it is defined on a single property it should start with the property).
+* Databases have hard limitations for names (e.g. 30 characters). If you have to shorten names try to define common abbreviations in your project for according (business) terms. Especially do not just truncate the names at the limit.
+* If possible add comments on table and columns to help DBAs understanding your schema. This is also honoured by many tools (not only DBA-tools).
+
+Here is a brief example of a DDL:
+[source,sql]
+--------
+CREATE SEQUENCE HIBERNATE_SEQUENCE START WITH 100000000000;
+
+CREATE TABLE RevInfo (
+  id            NUMBER(19),
+  "timestamp"   NUMBER(19,0),
+  "user"        VARCHAR2(255 CHAR),
+  CONSTRAINT PK_RevInfo_id PRIMARY KEY (id)
+);
+COMMENT ON TABLE RevInfo is 'Table with revisions for audit history';
+COMMENT ON COLUMN RevInfo.id is 'Primary key of revision (changing transaction)';
+COMMENT ON COLUMN RevInfo."timestamp" is 'Date and time of the change';
+COMMENT ON COLUMN RevInfo."user" is 'Login of the user who triggered the change';
+...
+--------
+
+== Data
+For insert, update, delete, etc. of data SQL scripts should additionally follow these guidelines:
+
+* Inserts always with the same order of properties in blocks for each table.
 * Insert properties always starting with id, modificationCounter, [dtype, ] ...
 
-See also chapter https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-database-migration[Database Migrations].
+See also link:guide-database-migration[Database Migrations].
