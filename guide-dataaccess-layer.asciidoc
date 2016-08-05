@@ -7,7 +7,7 @@ The data-access layer is responsible for all outgoing connections to access and 
 
 == Persistence
 For mapping java objects to a relational database we use the http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API (JPA)]. 
-As JPA implementation we recommend to use http://hibernate.org/orm/[hibernate]. For general documentation about JPA and hibernate follow the links above as we will not replicate the documentation. Here you will only find guidelines and examples how we recommend to use it properly. The following examples show how to map the data of a database to an entity.
+As JPA implementation we recommend to use http://hibernate.org/orm/[hibernate]. For general documentation about JPA and hibernate follow the links above as we will not replicate the documentation. Here you will only find guidelines and examples how we recommend to use it properly. The following examples show how to map the data of a database to an entity. As we use JPA we abstract from link:guide-sql[SQL] here. However, you will still need a https://de.wikipedia.org/wiki/Data_Definition_Language[DDL] script for your schema and during maintenance also link:guide-database-migration[database migrations]. Please follow our link:guide-sql[SQL guide] for such artefacts.
 
 === Entity
 Entities are part of the persistence layer and contain the actual data. They are POJOs (Plain Old Java Objects) on which the relational data of a database is mapped and vice versa. The mapping is configured via JPA annotations (+javax.persistence+). Usually an entity class corresponds to a table of a database and a property to a column of that table. A persistent entity instance then represents a row of the database table.
@@ -283,8 +283,6 @@ If you need to also return the total number of hits available, you can set +Sear
 
 For the table entity we can make a search request by accessing the REST endpoint with pagination support like in the following examples:
 
-
-
 [source,json]
 ----
 POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
@@ -365,10 +363,6 @@ POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
     ]
 }
 ---- 
-
-
-
-
 
 ==== Query Meta-Parameters
 Queries can have meta-parameters and the OASP currently provides support for _timeout_.
@@ -686,7 +680,7 @@ The environment specific settings (especially passwords) are configured by the o
 For further details about +database.hibernate.hbm2ddl.auto+ please see https://docs.jboss.org/hibernate/orm/3.3/reference/en-US/html/session-configuration.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
 
 === Database Migration
-See link:guide-database-migration[database migration guide].
+See link:guide-database-migration[database migration].
 
 == Security
 === SQL-Injection
