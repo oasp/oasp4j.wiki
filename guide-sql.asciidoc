@@ -23,7 +23,7 @@ For DDLs follow these additional guidelines:
 * Constraints should be named explicitly (to get a reasonable hint error messages) with:
 ** `PK_{table}` for primary key (name optional here as PK constraint are fundamental)
 ** `FK_{table}_{property}` for foreign keys (`{table}` and `{property}` are both on the source where the foreign key is defined)
-** `UC_{table}_{property}[_{propertyN}]*` for unique constraints
+** `UC_{table}_{property}[_{propertyN}]` for unique constraints
 ** `CK_{table}_{check}` for check constraints (`{check}` describes the check, if it is defined on a single property it should start with the property).
 * Databases have hard limitations for names (e.g. 30 characters). If you have to shorten names try to define common abbreviations in your project for according (business) terms. Especially do not just truncate the names at the limit.
 * If possible add comments on table and columns to help DBAs understanding your schema. This is also honoured by many tools (not only DBA-tools).
