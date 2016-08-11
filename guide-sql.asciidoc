@@ -22,9 +22,9 @@ For DDLs follow these additional guidelines:
 * Indent column types so they all start in the same text column
 * Constraints should be named explicitly (to get a reasonable hint error messages) with:
 ** `+PK_{table}+` for primary key (name optional here as PK constraint are fundamental)
-** `+FK_{table}_{property}+` for foreign keys (`{table}` and `{property}` are both on the source where the foreign key is defined)
+** `+FK_{table}_{property}+` for foreign keys (`+{table}+` and `+{property}+` are both on the source where the foreign key is defined)
 ** `+UC_{table}_{property}[_{propertyN}]*+` for unique constraints
-** `+CK_{table}_{check}+` for check constraints (`{check}` describes the check, if it is defined on a single property it should start with the property).
+** `+CK_{table}_{check}+` for check constraints (`+{check}+` describes the check, if it is defined on a single property it should start with the property).
 * Databases have hard limitations for names (e.g. 30 characters). If you have to shorten names try to define common abbreviations in your project for according (business) terms. Especially do not just truncate the names at the limit.
 * If possible add comments on table and columns to help DBAs understanding your schema. This is also honored by many tools (not only DBA-tools).
 
@@ -64,7 +64,7 @@ For insert, update, delete, etc. of data SQL scripts should additionally follow 
 * Inserts always with the same order of columns in blocks for each table.
 * Insert column values always starting with id, modificationCounter, [dtype, ] ...
 * List columns with fixed length values (boolean, number, enums, etc.) before columns with free text to support alignment of multiple insert statements
-* Pro Tip: Get familiar with column mode of `notepad++` when editing large blocks of similar insert statements.
+* Pro Tip: Get familiar with column mode of `+notepad+++` when editing large blocks of similar insert statements.
 
 [source,sql]
 --------
