@@ -48,7 +48,7 @@ To enable auto migration on startup (not recommended for productive environment)
 flyway.enabled=true
 flyway.clean-on-validation-error=false
 ----
-For development environment it is helpful to set both properties to `true` in order to simplify development. For regular environments `flyway.clean-on-validation-error` should be `false`.
+For development environment it is helpful to set both properties to `true` in order to simplify development. For regular environments `+flyway.clean-on-validation-error+` should be `false`.
 
 If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default in OASP):
 
