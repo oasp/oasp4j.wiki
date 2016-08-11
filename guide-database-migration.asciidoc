@@ -21,11 +21,11 @@ At first, testing and production environments must be clearly and consistently d
   src/main/resources/db
   src/test/resources/db
 ----
-Although this structure introduces redundancies, the benefit overweighs this disadvantage.
+Although this structure introduces redundancies, the benefit overweights this disadvantage.
 An even more fine-grained production directory structure which contains one subfolder per release should be implemented: 
 [source, text]
 ----
-  src/main/resources/db/migration/releases/X.Y/*.sql
+  src/main/resources/db/migration/releases/X.Y/x.sql
 ----
 Emphasizing that migration scripts below the current version must never be changed will aid the second advantage of migrations: it will always be clearly reproducible in which state the database currently is.
 Here, it is important to mention that, if test data is required, it must be managed separately from the migration data in the following directory:
