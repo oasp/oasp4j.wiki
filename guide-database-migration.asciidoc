@@ -31,8 +31,9 @@ Emphasizing that migration scripts below the current version must never be chang
 Here, it is important to mention that, if test data is required, it must be managed separately from the migration data in the following directory:
 [source, text]
 ----
-  src/main/resources/db/testdata
+  src/test/resources/db/migration/
 ----
+The `migration` directory is added to aid easy usage of Flyway defaults.
 Of course, test data should also be managed per release as like production data.
 
 With regard to content, separation of concerns (SoC) is an important goal. SoC can be achieved by distinguishing and writing multiple scripts with respect to business components/use cases (or database tables in case of large volumes of master data footnote:["Stammdaten" in German.]. Comprehensible file names aid this separation.
