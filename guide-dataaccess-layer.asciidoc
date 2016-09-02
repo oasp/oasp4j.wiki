@@ -682,6 +682,15 @@ For further details about +database.hibernate.hbm2ddl.auto+ please see https://d
 === Database Migration
 See link:guide-database-migration[database migration].
 
+=== Database Logging
+Add the following properties to `application.properties` to enable logging of database queries for debugging purposes.
+
+``` properties
+spring.jpa.properties.hibernate.show_sql=true
+spring.jpa.properties.hibernate.use_sql_comments=true
+spring.jpa.properties.hibernate.format_sql=true
+```
+
 == Security
 === SQL-Injection
 A common link:guide-security[security] threat is http://en.wikipedia.org/wiki/SQL_injection[SQL-injection]. Never build queries with string concatenation or your code might be vulnerable as in the following example:
