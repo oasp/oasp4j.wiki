@@ -5,22 +5,22 @@ toc::[]
 
 == Running the archetype
 
-In order to create a new application you must use the archetype provided by oasp4j who uses the maven archetype functionality.
+In order to create a new application you must use the archetype provided by oasp4j which uses the maven archetype functionality.
 
 To use the archetype provided by oasp4j you can choose between 2 alternatives, create it from command line or, in more visual manner, within eclipse.
 
 
 === From command Line
-To create a new application from command line, you must execute the next command
+To create a new application from command line, you must execute one of the following commands.
 
-For only war packaging (argumens before archetype:generate identifies oasp artifact): 
+For only war packaging (arguments before `archetype:generate` identifies oasp artifact): 
 
 [source,bash]
 ---- 
 mvn -DarchetypeVersion=2.0.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp
 ---- 
 
-For war and ear packaging (argumens before archetype:generate identifies oasp artifact): 
+For war and ear packaging (argumens before `archetype:generate` identifies oasp artifact): 
 [source]
 ---- 
 mvn -DarchetypeVersion=2.0.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp 
@@ -36,7 +36,7 @@ To create a new application, you should have installed OASP IDE. After that, you
 image::images/Start-a-new-application/new_maven_project_version.PNG[scaledwidth="80%",align="center"]
 
 * Fill the Group Id, Artifact Id, Version and Package for your project.
-If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "sampleapp-ear". If you only want to WAR generation, you can remove the property earProjectName.
+If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "sampleapp-ear". If you only want WAR generation, you can remove the property earProjectName.
 
 image::https://cloud.githubusercontent.com/assets/11404205/7963678/43421092-0a14-11e5-86a1-ed9202674339.PNG[EAR]
 
