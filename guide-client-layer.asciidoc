@@ -21,14 +21,14 @@ In order to get started with client development as a Java developer we give you 
 |=======================
 |*Topic*                |*Aspect*  |*JavaScript*|*Java*
 |Runtime                |VM        |https://nodejs.org/[nodejs] (or web-browser)|http://www.oracle.com/technetwork/java/javase/[jvm]
-|Dependency-Management  |Tool      |http://yarnpkg.com/[yarn] (or https://github.com/npm/npm[npm])|https://maven.apache.org/[maven]
-|Dependency-Management  |Config    |https://docs.npmjs.com/files/package.json[package.json]|https://maven.apache.org/pom.html[pom.xml]
-|Dependency-Management  |Repository|https://www.npmjs.com/[npm repo]|http://repo.maven.apache.org/maven2[maven central] (https://mvnrepository.com/[repo search])
-|Build-Management       |Taskrunner|http://gulpjs.com/[gulp]|https://maven.apache.org/[maven] (or more comparable http://ant.apache.org/[ant])
-|Build-Management       |Clean cmd |gulp clean|mvn clean
-|Build-Management       |Build cmd |yarn install && gulp build:dist|mvn install
-|Build-Management       |Test cmd  |gulp test|mvn test
-|Testing                |Test-Tool |http://jasmine.github.io/[jasmine]|http://junit.org/[junit]
-|Testing                |Test-Framework|https://karma-runner.github.io/[karma] (and http://phantomjs.org/[PhantomJs] for browser emulation)|http://junit.org/[junit]
+.3+|Dependency-Management |Tool      |http://yarnpkg.com/[yarn] (or https://github.com/npm/npm[npm])|https://maven.apache.org/[maven]
+|Config    |https://docs.npmjs.com/files/package.json[package.json]|https://maven.apache.org/pom.html[pom.xml]
+|Repository|https://www.npmjs.com/[npm repo]|http://repo.maven.apache.org/maven2[maven central] (https://mvnrepository.com/[repo search])
+.4+|Build-Management       |Taskrunner|http://gulpjs.com/[gulp]|https://maven.apache.org/[maven] (or more comparable http://ant.apache.org/[ant])
+|Clean cmd |gulp clean|mvn clean
+|Build cmd |yarn install && gulp build:dist|mvn install
+|Test cmd  |gulp test|mvn test
+.2+|Testing                |Test-Tool |http://jasmine.github.io/[jasmine]|http://junit.org/[junit]
+|Test-Framework|https://karma-runner.github.io/[karma] (and http://phantomjs.org/[PhantomJs] for browser emulation)|http://junit.org/[junit]
 |=======================
 
