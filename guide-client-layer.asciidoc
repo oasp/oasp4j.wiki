@@ -24,7 +24,8 @@ In order to get started with client development as a Java developer we give you 
 .3+|Dependency-Management |Tool      |http://yarnpkg.com/[yarn] (or https://github.com/npm/npm[npm])|https://maven.apache.org/[maven]
 |Config    |https://docs.npmjs.com/files/package.json[package.json]|https://maven.apache.org/pom.html[pom.xml]
 |Repository|https://www.npmjs.com/[npm repo]|http://repo.maven.apache.org/maven2[maven central] (https://mvnrepository.com/[repo search])
-.4+|Build-Management       |Taskrunner|http://gulpjs.com/[gulp]|https://maven.apache.org/[maven] (or more comparable http://ant.apache.org/[ant])
+.5+|Build-Management       |Taskrunner|http://gulpjs.com/[gulp]|https://maven.apache.org/[maven] (or more comparable http://ant.apache.org/[ant])
+|Config    |https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md[gulpfile.js] (and `gulp/*`)|maven.apache.org/pom.html[pom.xml] (or https://ant.apache.org/manual/using.html[build.xml])
 |Clean cmd |gulp clean|mvn clean
 |Build cmd |yarn install && gulp build:dist|mvn install
 |Test cmd  |gulp test|mvn test
