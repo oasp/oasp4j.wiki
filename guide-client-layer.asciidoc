@@ -26,10 +26,10 @@ In order to get started with client development as a Java developer we give you 
 |Repository|https://www.npmjs.com/[npm repo]|http://repo.maven.apache.org/maven2[maven central] (https://mvnrepository.com/[repo search])
 .5+|Build-Management       |Taskrunner|http://gulpjs.com/[gulp]|https://maven.apache.org/[maven] (or more comparable http://ant.apache.org/[ant])
 |Config    |https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md[gulpfile.js] (and `gulp/*`)|https://maven.apache.org/pom.html[pom.xml] (or https://ant.apache.org/manual/using.html[build.xml])
-|Clean cmd |gulp clean|mvn clean
-|Build cmd |yarn install && gulp build:dist|mvn install
-|Test cmd  |gulp test|mvn test
-.2+|Testing                |Test-Tool |http://jasmine.github.io/[jasmine]|http://junit.org/[junit]
-|Test-Framework|https://karma-runner.github.io/[karma] (and http://phantomjs.org/[PhantomJs] for browser emulation)|http://junit.org/[junit]
+|Clean cmd |gulp clean|mvn https://maven.apache.org/plugins/maven-clean-plugin/[clean]
+|Build cmd |yarn install && gulp build:dist|mvn https://maven.apache.org/plugins/maven-install-plugin/usage.html[install] (see https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html[lifecycle])
+|Test cmd  |gulp test|mvn http://maven.apache.org/components/surefire/maven-surefire-plugin/[test]
+.2+|link:guide-testing[Testing]|Test-Tool |http://jasmine.github.io/[jasmine]|http://junit.org/[junit]
+|Test-Framework|https://karma-runner.github.io/[karma] (and http://phantomjs.org/[PhantomJs] for browser emulation)|http://junit.org/[junit] (and http://docs.spring.io/spring/docs/current/spring-framework-reference/html/integration-testing.html[spring-test], http://maven.apache.org/components/surefire/maven-surefire-plugin/[surefire], etc.)
 |=======================
 
