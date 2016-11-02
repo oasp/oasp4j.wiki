@@ -14,7 +14,7 @@ Currently, we focus on web-clients. So far we offered a responsive Java Script b
 
 == JavaScript for Java Developers
 
-In order to get started with client development as a Java developer we give you some hits to get started. First, you need to understand that the JavaScript ecosystem is as large as the Java ecosystem and developing a modern web client requires a lot of knowledge. The following table helps you as experienced Java developer to get an overview of the tools, configuration-files, and other relates aspects. Also it helps you to map concepts to the JavaScript ecosystem. Please note that we list the tools recommended by OASP here (and we know that there alternatives not listed here such as gradle, grunt, bower, etc.).
+In order to get started with client development as a Java developer we give you some hints to get started. First, you need to understand that the JavaScript ecosystem is as large as the Java ecosystem and developing a modern web client requires a lot of knowledge. The following table helps you as experienced Java developer to get an overview of the tools, configuration-files, and other relates aspects. Also it helps you to map concepts to the JavaScript ecosystem. Please note that we list the tools recommended by OASP here (and we know that there alternatives not listed here such as gradle, grunt, bower, etc.).
 
 .Aspects in JavaScript and Java ecosystem
 [options="header"]
