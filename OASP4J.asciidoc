@@ -127,6 +127,10 @@ include::guide-transactions[]
 
 <<<<
 
+include::guide-sql[]
+
+<<<<
+
 include::guide-accessibility[]
 
 <<<<
