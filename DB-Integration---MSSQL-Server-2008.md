@@ -41,23 +41,9 @@ private String user;
 •	spring.datasource.username
 •	spring.datasource.password
 •	Rename the following  SQL files as given below 
-Existing Name	New Name
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0001__R001_Create_schema_MSSQL.sql.mssql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0001__R001_Create_schema_MSSQL.sql
-oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql	oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql.h2
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0002__R001_Master_data_MSSQL.sql.mssql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0002__R001_Master_data_MSSQL.sql
-oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql	oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql.h2
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0003__R001_Add_blob_table_and_data_MSSQL.sql
-oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql	oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql.h2
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0004__R001_Add_batch_tables_MSSQL.sql.mssql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0004__R001_Add_batch_tables_MSSQL.sql
-oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql	oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql.h2
-oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql	oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql.h2
-oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_MSSQL.sql.mssql	oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_MSSQL.sql
-oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql	oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql.h2
-oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_MSSQL.sql.mssql	oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_MSSQL.sql
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema.sql	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema.sql.h2
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema_MSSQL.sql.mssql	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema_MSSQL.sql
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data.sql  	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data.sql.h2  
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_MSSQL.sql.mssql	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_MSSQL.sql
+
+TBD
+
 
 •	Comment the spring active profile h2mem and uncomment the spring active profile mssql in oasp4j-sample-core/src/main/resources/config/application.properties
 
@@ -85,25 +71,8 @@ private String user;
      	</named-native-query>
 
 •	Rename the following SQL files as given below 
-Existing Name	New Name
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0001__R001_Create_schema_MSSQL.sql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0001__R001_Create_schema_MSSQL.sql.mssql
-oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql.h2	oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0002__R001_Master_data_MSSQL.sql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0002__R001_Master_data_MSSQL.sql.mssql
-oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql.h2	oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0003__R001_Add_blob_table_and_data_MSSQL.sql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql
-oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql.h2	oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql
-oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0004__R001_Add_batch_tables_MSSQL.sql	oasp4j-sample-core/src/main/resources/db/migration/mssql/ V0004__R001_Add_batch_tables_MSSQL.sql.mssql
-oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql.h2	oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql
-oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql.h2	oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql
-oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_MSSQL.sql	oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_MSSQL.sql.mssql
-oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_MSSQL.sql	oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_MSSQL.sql.mssql
 
-oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql.h2	oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql
-oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_MSSQL.sql	oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_MSSQL.sql.mssql
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema.sql.h2	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema.sql
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema_MSSQL.sql	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema_MSSQL.sql.mssql
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data.sql.h2  	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data.sql  
-oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_MSSQL.sql	oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_MSSQL.sql.mssql
+TBD
 
 •	Uncomment the spring active profile h2mem and comment the spring active profile mssql in oasp4j-sample-core/src/main/resources/config/application.properties
 
