@@ -103,8 +103,6 @@ public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
 
 To choose database of your choice , set spring.profiles.active=XXX in `src/main/resources/config/application.properties`
 
-----
-
 == Externalized Configuration
 
 Externalized configuration is a configuration that is provided separately to a deployment package and can be maintained undisturbed by redeployments.
