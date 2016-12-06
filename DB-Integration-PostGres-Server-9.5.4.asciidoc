@@ -14,5 +14,37 @@ As a first step to integrate OASP4J with the PostGres 9.5.4, PostGres 9.5.4 has 
 
 •	Download PostGres 9.5.4 for Windows 64 bit Operating System from here. Screenshot of the download page below.
 
-image::images/postgre/download_postgre.png[,align="center",width="350",download_postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/download_postgre.png"] 
- 
+image::images/postgre/download_postgre.png[,align="center",width="350",download postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/download_postgre.png"] 
+
+•	Once installable for PostGres 9.5.4 is downloaded , click on the installable  to start the installation process.It is shown in the below screenshot.
+
+image::images/postgre/downloaded_postgre.png[,align="center",width="350",downloaded postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/downloaded_postgre.png"]
+
+•	The ‘Setup’ Wizard starts with screen shown below. Click Next button.
+
+image::images/postgre/setup_postgre.png[,align="center",width="350",setup postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_postgre.png"]
+
+•	In the next step, select installation directory path and click Next button
+
+image::images/postgre/setup_installation_directory.png[,align="center",width="350",setup installation directory, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_installation_directory.png"]
+
+•	In the next step, select data directory path and click Next button.
+
+image::images/postgre/setup_data_directory.png[,align="center",width="350",setup data directory, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_data_directory.png"]
+
+•	In the next step, enter the password for PostGres and click Next button.
+
+image::images/postgre/setup_password.png[,align="center",width="350",setup password, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_password.png"]
+
+•	In the next step, enter the port for PostGres and click Next button.
+
+image::images/postgre/setup_port.png[,align="center",width="350",setup port, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_port.png"]
+
+•	In the next step, select the Locale for PostGres and click Next button.
+
+image::images/postgre/setup_advanced_options.png[,align="center",width="350",setup advanced options, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_advanced_options.png"]
+
+•	In the next step, select the check box for launching the Stack Builder if needed and click Finish button.
+
+image::images/postgre/setup_completing_postgre.png[,align="center",width="350",setup completing postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_completing_postgre.png"]
+
