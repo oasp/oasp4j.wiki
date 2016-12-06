@@ -284,5 +284,5 @@ public Blob getData() {
 
 ## Run the sample application with the Sencha Client: 
 
-•	Follow the steps mentioned here:SenchaClient  
+•	Follow the steps mentioned https://github.com/devonfw/devon/wiki/getting-started-deployment-on-tomcat[here:SenchaClient]  
 
