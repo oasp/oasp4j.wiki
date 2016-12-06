@@ -202,7 +202,25 @@ return this.comment;
 
 •	Rename the following SQL files as given below
 
-TBD
+|===
+|*Existing Name*|*New Name*
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0001__R001_Create_schema_ORCL.sql.orcl_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0001__R001_Create_schema_ORCL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0002__R001_Master_data_ORCL.sql.orcl_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0002__R001_Master_data_ORCL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0003__R001_Add_blob_table_and_data_ORCL.sql.orcl_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0003__R001_Add_blob_table_and_data_ORCL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0004__R001_Add_batch_tables_ORCL.sql.orcl_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0004__R001_Add_batch_tables_ORCL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_ORCL.sql.orcl_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_ORCL.sql_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_ORCL.sql.orcl_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_ORCL.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_ORCL.sql.orcl_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_ORCL.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_  
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_ORCL.sql.orcl_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_ORCL.sql_
+|===
 
 *Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 Assuming that OASP4J is integrated with Oracle 11g, following are the steps to enable H2 Database
@@ -289,7 +307,22 @@ return this.comment;
 
 •	Rename the following  SQL files as given below
 
-TBD
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0001__R001_Create_schema_ORCL.sql_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0001__R001_Create_schema_ORCL.sql.orcl_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0002__R001_Master_data_ORCL.sql_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0002__R001_Master_data_ORCL.sql.orcl_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0003__R001_Add_blob_table_and_data_ORCL.sql_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0003__R001_Add_blob_table_and_data_ORCL.sql.orcl_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0004__R001_Add_batch_tables_ORCL.sql_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0004__R001_Add_batch_tables_ORCL.sql.orcl_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_ORCL.sql.orcl_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_ORCL.sql_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_ORCL.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_ORCL.sql.orcl_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_ORCL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_ORCL.sql.orcl_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_ 
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_ORCL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_ORCL.sql.orcl_
 
 •	Make a copy of bills.csv at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_orcl.csv_.
 
