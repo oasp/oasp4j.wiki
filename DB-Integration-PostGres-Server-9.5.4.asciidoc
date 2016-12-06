@@ -2,7 +2,7 @@
 :toc: macro
 toc::[]
 
-# Guide for DBIntegration ofPostGres Server 9.5.4
+# Guide for DBIntegration ofPostGres Server
 
 OASP4J is by default configured with the H2 Databse.  
 
@@ -10,7 +10,7 @@ As a first step to integrate OASP4J with the PostGres 9.5.4, PostGres 9.5.4 has 
 
 *Note* : One can ignore the following section if they are well versed with the installation process  of PostGres 9.5.4. 
 
-## PostGres 9.5.4 Installation and Configuration  
+## PostGres Installation and Configuration  
 
 •	Download PostGres 9.5.4 for Windows 64 bit Operating System from here. Screenshot of the download page below.
 
@@ -48,7 +48,7 @@ image::images/postgre/setup_advanced_options.png[,align="center",width="350",set
 
 image::images/postgre/setup_completing_postgre.png[,align="center",width="350",setup completing postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_completing_postgre.png"]
 
-## DB Integration – Enabling PostGres 9.5.4 and disabling H2 Database
+## DB Integration – Enabling PostGres and disabling H2 Database
 
 •	Assuming the schema created under PostGres database mydb is oasp4j, execute the script attached to create Flyway MetaData Table schema_version in the schema oasp4j.
 
@@ -196,7 +196,7 @@ public Blob getData() {
 
 Assuming that OASP4J is integrated with the PostGres 9.5.4, following are the steps to enable H2 Database.
 
-## DB Integration – Disabling PostGres 9.5.4 and enabling H2 Database
+## DB Integration – Disabling PostGres and enabling H2 Database
 
 •	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the commented code for reference.
 
