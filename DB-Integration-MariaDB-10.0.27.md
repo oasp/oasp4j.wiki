@@ -1,13 +1,13 @@
 :toc: macro
 toc::[]
 
-# Guide for DBIntegration of MariaDB 10.0.27
+# DBIntegration of MariaDB 10.0.27
 
 OASP4J is by default configured with the H2 Databse. 
  
 To integrate OASP4J with the MariaDB 10.0.27, as a first step, MariaDB 10.0.27 Database has to be installed .  Follow the link [here](https://mariadb.com/kb/en/mariadb/installing-mariadb-msi-packages-on-windows/) to install MariaDB 10.0.27
 
-## DB Integration – Enabling MariaDB 10.0.27 and disabling h2 Database
+## Enabling MariaDB 10.0.27 and disabling h2 Database
 
 •	Assuming the MariaDB database that is created is *restaurant*, execute the following script to create Flyway MetaData Table *schema_version* in the database *restaurant*
 
@@ -57,7 +57,7 @@ GO
    <version>1.5.4</version>
 </dependency>
 --------
-•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/application-mysql.properties’. Accordingly, change the following properties
+•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/_application-mysql.properties_’. Accordingly, change the following properties
 
 	* Hostname
 	* Port
@@ -79,7 +79,7 @@ Assuming that OASP4J is integrated with MariaDB 10.0.27, following are the steps
 
 ## DB Integration – Disabling MariaDB and enabling H2 Database
 
-•	Comment the dependency for MariaDB 10.0.27 Java Connector in oasp4j-sample-core/pom.xml. Dependency for MariaDB 10.0.27  is as follows 
+•	Comment the dependency for MariaDB 10.0.27 Java Connector in oasp4j-sample-core/_pom.xml_. Dependency for MariaDB 10.0.27  is as follows 
 
 [source,java]
 --------
