@@ -144,3 +144,10 @@ public Blob getData() {
 •	Database Name
 •	spring.datasource.username
 •	spring.datasource.password
+
+
+•	Rename the following SQL files as given below  
+
+|===
+|*Existing Name*|*New Name*
+|===
