@@ -154,4 +154,8 @@ public Blob getData() {
 |oasp4j-sample-core/src/main/resources/db/migration/ postgre / V0001__R001_Create_schema_pg.sql
 |oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql
 |oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql.h2
+|oasp4j-sample-core/src/main/resources/db/migration/ postgre/ V0002__R001_Master_data_pg.sql.pg
+|oasp4j-sample-core/src/main/resources/db/migration/postgre / V0002__R001_Master_data_pg.sql
+|oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql
+|oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql.h2
 |===
