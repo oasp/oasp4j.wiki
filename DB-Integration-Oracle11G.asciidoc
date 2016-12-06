@@ -307,6 +307,8 @@ return this.comment;
 
 •	Rename the following  SQL files as given below
 
+|===
+|*Existing Name*|*New Name*
 |oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0001__R001_Create_schema_ORCL.sql_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0001__R001_Create_schema_ORCL.sql.orcl_
 |oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
 |oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0002__R001_Master_data_ORCL.sql_|oasp4j-sample-core/src/main/resources/db/migration/orcl/_V0002__R001_Master_data_ORCL.sql.orcl_
@@ -323,6 +325,7 @@ return this.comment;
 |oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_ORCL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_ORCL.sql.orcl_
 |oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_ 
 |oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_ORCL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_ORCL.sql.orcl_
+|===
 
 •	Make a copy of bills.csv at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_orcl.csv_.
 
