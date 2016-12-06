@@ -2,7 +2,7 @@
 :toc: macro
 toc::[]
 
-# OASP4J - Guide for DBIntegration of MS SQL Server 2008
+# Guide for DBIntegration of MS SQL Server 2008
 
 OASP4J is by default configured with the H2 Databse.  
 
