@@ -108,3 +108,39 @@ CREATE INDEX schema_version_vr_idx
 
 --------
 
+•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/AdvancedRevisionEntity.java. Below is the uncommented code for the reference.
+
+[source,java]
+--------
+/** @see #getUser() */
+/** Comment the following line completely (Column Annotation) in case of database other than PostGres 9.5.4 */
+Column(name = "`user`") 
+private String user;
+--------
+
+•	Uncomment Type annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/BinaryObjectEntity.java
+
+[source,java]
+--------
+@Type(type = "org.hibernate.type.BinaryType")
+public Blob getData() {
+--------
+
+•	Uncomment the dependency for the PostGres 9.5.4 jdbc driver in oasp4j-sample-core/pom.xml. Dependency for PostGres 9.5.4 is as follows :
+
+[source,java]
+--------
+<dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>9.4.1211.jre7</version>
+</dependency> 
+--------
+
+
+•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/application-postgre.properties’. Accordingly, change the following properties:
+•	Hostname
+•	Port
+•	Database Name
+•	spring.datasource.username
+•	spring.datasource.password
