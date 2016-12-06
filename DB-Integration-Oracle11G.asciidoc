@@ -333,10 +333,10 @@ return this.comment;
 
 *Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
-## Run the sample application with the Angular JS Client: 
+## Run the sample application with the Angular JS Client 
 
 •	Follow the steps mentioned https://github.com/oasp/oasp4js/wiki/tutorial-jspacking-angular-client[here]
 
-## Run the sample application with the Sencha Client: 
+## Run the sample application with the Sencha Client 
 
 •	Follow the steps mentioned https://github.com/devonfw/devon/wiki/getting-started-deployment-on-tomcat[here]
