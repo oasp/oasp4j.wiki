@@ -113,22 +113,22 @@ private String user;
 • Rename the following  SQL files as given below 
 |===
 |*Existing Name*|*New Name*
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0001__R001_Create_schema_MSSQL.sql.mssql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0001__R001_Create_schema_MSSQL.sql_
-|_oasp4j-sample-core/src/main/resources/db/migration/h2/V0001__R001_Create_schema.sql_|_oasp4j-sample-core/src/main/resources/db/migration/h2/V0001__R001_Create_schema.sql.h2_
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0002__R001_Master_data_MSSQL.sql.mssql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0002__R001_Master_data_MSSQL.sql_
-|_oasp4j-sample-core/src/main/resources/db/migration/V0002__R001_Master_data.sql_|_oasp4j-sample-core/src/main/resources/db/migration/V0002__R001_Master_data.sql.h2_
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0003__R001_Add_blob_table_and_data_MSSQL.sql_
-|_oasp4j-sample-core/src/main/resources/db/migration/V0003__R001_Add_blob_table_and_data.sql_|_oasp4j-sample-core/src/main/resources/db/migration/V0003__R001_Add_blob_table_and_data.sql.h2_
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0004__R001_Add_batch_tables_MSSQL.sql.mssql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0004__R001_Add_batch_tables_MSSQL.sql_
-|_oasp4j-sample-core/src/main/resources/db/migration/V0004__R001_Add_batch_tables.sql_|_oasp4j-sample-core/src/main/resources/db/migration/V0004__R001_Add_batch_tables.sql.h2_
-|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data.sql_|_oasp4j-sample-core/src/ test/resources/AllTests/setup/db/V9001_1__Delete_data.sql.h2_
-|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql.mssql_|_oasp4j-sample-core/src/ test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql_
-|_oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/V9901_1__Import_data.sql_|_oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/V9901_1__Import_data.sql.h2_
-|_oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/V9901_1__Import_data_MSSQL.sql.mssql_|_oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/V9901_1__Import_data_MSSQL.sql_
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema.sql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema.sql.h2_
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema_MSSQL.sql.mssql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema_MSSQL.sql_
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data.sql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data.sql.h2_  
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql.mssql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0001__R001_Create_schema_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0001__R001_Create_schema_MSSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0002__R001_Master_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0002__R001_Master_data_MSSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0003__R001_Add_blob_table_and_data_MSSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0004__R001_Add_batch_tables_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0004__R001_Add_batch_tables_MSSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MSSQL.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MSSQL.sql.mssql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MSSQL.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_  
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MSSQL.sql_
 |===
 
 •	Comment the spring active profile *h2mem* and uncomment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
@@ -178,23 +178,23 @@ private String user;
 
 |===
 |*Existing Name*|*New Name*
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0001__R001_Create_schema_MSSQL.sql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0001__R001_Create_schema_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/main/resources/db/migration/h2/V0001__R001_Create_schema.sql.h2_|_oasp4j-sample-core/src/main/resources/db/migration/h2/V0001__R001_Create_schema.sql_
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0002__R001_Master_data_MSSQL.sql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0002__R001_Master_data_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/main/resources/db/migration/V0002__R001_Master_data.sql.h2_|_oasp4j-sample-core/src/main/resources/db/migration/V0002__R001_Master_data.sql_
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0003__R001_Add_blob_table_and_data_MSSQL.sql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/main/resources/db/migration/V0003__R001_Add_blob_table_and_data.sql.h2_|_oasp4j-sample-core/src/main/resources/db/migration/V0003__R001_Add_blob_table_and_data.sql_
-|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0004__R001_Add_batch_tables_MSSQL.sql_|_oasp4j-sample-core/src/main/resources/db/migration/mssql/V0004__R001_Add_batch_tables_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/main/resources/db/migration/V0004__R001_Add_batch_tables.sql.h2_|_oasp4j-sample-core/src/main/resources/db/migration/V0004__R001_Add_batch_tables.sql_
-|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data.sql.h2_|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data.sql_
-|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql_|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql_|_oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/test/resources/ BillExportJobTest/setup/db/V9901_1__Import_data.sql.h2_|_oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/V9901_1__Import_data.sql_
-|_oasp4j-sample-core/src/test/resources/ BillExportJobTest/setup/db/V9901_1__Import_data_MSSQL.sql_|_oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/V9901_1__Import_data_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema.sql.h2_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema.sql_
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema_MSSQL.sql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema_MSSQL.sql.mssql_
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data.sql.h2_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data.sql_  
-|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0001__R001_Create_schema_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0001__R001_Create_schema_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0002__R001_Master_data_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0002__R001_Master_data_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/main/resources/db/migration/V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0003__R001_Add_blob_table_and_data_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/main/resources/db/migration/V0003__R001_Add_blob_table_and_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0004__R001_Add_batch_tables_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0004__R001_Add_batch_tables_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/main/resources/db/migration/V0004__R001_Add_batch_tables.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data.sql.h2_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/test/resources/ BillExportJobTest/setup/db/V9901_1__Import_data.sql.h2_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
+|oasp4j-sample-core/src/test/resources/ BillExportJobTest/setup/db/V9901_1__Import_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema_MSSQL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MSSQL.sql.mssql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_  
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MSSQL.sql.mssql_
 |===
 
 •	Uncomment the spring active profile *h2mem* and comment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_
