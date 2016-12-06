@@ -118,7 +118,7 @@ Column(name = "`user`")
 private String user;
 --------
 
-•	Uncomment Type annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/BinaryObjectEntity.java
+•	Uncomment Type annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
 [source,java]
 --------
@@ -126,7 +126,7 @@ private String user;
 public Blob getData() {
 --------
 
-•	Uncomment the dependency for the PostGres 9.5.4 jdbc driver in oasp4j-sample-core/pom.xml. Dependency for PostGres 9.5.4 is as follows :
+•	Uncomment the dependency for the PostGres 9.5.4 jdbc driver in oasp4j-sample-core/_pom.xml_. Dependency for PostGres 9.5.4 is as follows :
 
 [source,java]
 --------
@@ -138,7 +138,7 @@ public Blob getData() {
 --------
 
 
-•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/application-postgre.properties’. Accordingly, change the following properties:
+•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/_application-postgre.properties_’. Accordingly, change the following properties:
 •	Hostname
 •	Port
 •	Database Name
@@ -185,11 +185,11 @@ public Blob getData() {
 |===
 
 
-•	Make a copy of bills.csv at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to bills_h2.csv
+•	Make a copy of _bills.csv_at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_h2.csv_
 
-•	Rename the file bills_pg.csv  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to bills.csv
+•	Rename the file _bills_pg.csv_  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to _bills.csv_
 
-•	Comment the spring active profile h2mem and uncomment the spring active profile postgre in oasp4j-sample-core/src/main/resources/config/application.properties.
+•	Comment the spring active profile h2mem and uncomment the spring active profile postgre in oasp4j-sample-core/src/main/resources/config/_application.properties_.
 
 
 *Note* : Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
@@ -198,7 +198,7 @@ Assuming that OASP4J is integrated with the PostGres 9.5.4, following are the st
 
 ## DB Integration – Disabling PostGres 9.5.4 and enabling H2 Database
 
-•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/AdvancedRevisionEntity.java. Below is the commented code for reference.
+•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the commented code for reference.
 
 [source,java]
 --------
@@ -208,7 +208,7 @@ Assuming that OASP4J is integrated with the PostGres 9.5.4, following are the st
 private String user;
 --------
 
-•	Comment Type annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/BinaryObjectEntity.java
+•	Comment Type annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
 [source,java]
 --------
@@ -216,7 +216,7 @@ private String user;
 public Blob getData() {
 --------
 
-•	Comment the dependency for the PostGres 9.5.4 jdbc driver in oasp4j-sample-core/pom.xml. Commented code below.
+•	Comment the dependency for the PostGres 9.5.4 jdbc driver in oasp4j-sample-core/_pom.xml_. Commented code below.
 
 [source,java]
 --------
@@ -268,13 +268,13 @@ public Blob getData() {
 |===
 
 
-•	Make a copy of bills.csv at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to bills_pg.csv
+•	Make a copy of _bills.csv_ at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_pg.csv_
 
-•	Rename bills_h2.csv  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to bills.csv
+•	Rename _bills_h2.csv_  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to _bills.csv_
 
-•	Uncomment the spring active profile h2mem and comment the spring active profile postgre in oasp4j-sample-core/src/main/resources/config/application.properties
+•	Uncomment the spring active profile h2mem and comment the spring active profile postgre in oasp4j-sample-core/src/main/resources/config/_application.properties_
 
-•	Uncomment the line that has spring active profile junit and comment the line that has spring active profiles junit and postgre separated by comma in the file oasp4j-sample-core/src/test/resources/config/application.properties 
+•	Uncomment the line that has spring active profile junit and comment the line that has spring active profiles junit and postgre separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_ 
 
 *Note:* Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
