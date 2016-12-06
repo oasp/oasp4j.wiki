@@ -1,13 +1,13 @@
 :toc: macro
 toc::[]
 
-# DBIntegration of MariaDB 10.0.27
+# DBIntegration of MariaDB
 
 OASP4J is by default configured with the H2 Databse. 
  
 To integrate OASP4J with the MariaDB 10.0.27, as a first step, MariaDB 10.0.27 Database has to be installed .  Follow the link [here](https://mariadb.com/kb/en/mariadb/installing-mariadb-msi-packages-on-windows/) to install MariaDB 10.0.27
 
-## Enabling MariaDB 10.0.27 and disabling h2 Database
+## Enabling MariaDB 10 and disabling h2 Database
 
 •	Assuming the MariaDB database that is created is *restaurant*, execute the following script to create Flyway MetaData Table *schema_version* in the database *restaurant*
 
@@ -77,7 +77,7 @@ TBD
 
 Assuming that OASP4J is integrated with MariaDB 10.0.27, following are the steps to enable H2 Database
 
-## DB Integration – Disabling MariaDB and enabling H2 Database
+## Disabling MariaDB and enabling H2 Database
 
 •	Comment the dependency for MariaDB 10.0.27 Java Connector in oasp4j-sample-core/_pom.xml_. Dependency for MariaDB 10.0.27  is as follows 
 
