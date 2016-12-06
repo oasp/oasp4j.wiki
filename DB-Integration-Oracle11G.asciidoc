@@ -1,0 +1,118 @@
+:toc: macro
+toc::[]
+
+# Guide for DBIntegration of Oracle 11g
+
+OASP4J is by default configured with the H2 Databse. 
+ 
+To integrate OASP4J with the *Oracle 11g*, as a first step , Oracle 11g Database has to be installed .  Follow the link [here](http://www.oracle.com/webfolder/technetwork/tutorials/obe/db/11g/r1/prod/install/dbinst/windbinst2.htm) to install *Oracle 11g*.
+
+## Installing Oracle JDBC Driver
+
+To install the Oracle JDBC Driver, run the following command
+
+[source,java]
+--------
+mvn install:install-file -Dfile=C:\app\vkiran\product\11.2.0\dbhome_1\jdbc\lib\ojdbc.jar -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0 -Dpackaging=jar
+--------
+
+*Note*: Location of ojdbc.jar might differ based on the path that is selected at the time of installation of the Oracle 11g
+
+## Enabling Oracle 11g and disabling h2 Database
+
+•	Assuming the Oracle database that is created is OASP4J , execute the following script to create Flyway MetaData Table *schema_version* in the database OASP4J
+
+[source,java]
+--------
+--------------------------------------------------------
+--  File created - Friday-December-02-2016   
+--------------------------------------------------------
+--------------------------------------------------------
+--  DDL for Table schema_version
+--------------------------------------------------------
+
+  CREATE TABLE "OASP4J"."schema_version" 
+   (	"version_rank" NUMBER(*,0), 
+	"installed_rank" NUMBER(*,0), 
+	"version" VARCHAR2(50 BYTE), 
+	"description" VARCHAR2(200 BYTE), 
+	"type" VARCHAR2(20 BYTE), 
+	"script" VARCHAR2(1000 BYTE), 
+	"checksum" NUMBER(*,0), 
+	"installed_by" VARCHAR2(100 BYTE), 
+	"installed_on" TIMESTAMP (6) DEFAULT CURRENT_TIMESTAMP, 
+	"execution_time" NUMBER(*,0), 
+	"success" NUMBER(1,0)
+   ) SEGMENT CREATION IMMEDIATE 
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 NOCOMPRESS LOGGING
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index schema_version_pk
+--------------------------------------------------------
+
+  CREATE UNIQUE INDEX "OASP4J"."schema_version_pk" ON "OASP4J"."schema_version" ("version") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index schema_version_vr_idx
+--------------------------------------------------------
+
+  CREATE INDEX "OASP4J"."schema_version_vr_idx" ON "OASP4J"."schema_version" ("version_rank") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index schema_version_ir_idx
+--------------------------------------------------------
+
+  CREATE INDEX "OASP4J"."schema_version_ir_idx" ON "OASP4J"."schema_version" ("installed_rank") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  DDL for Index schema_version_s_idx
+--------------------------------------------------------
+
+  CREATE INDEX "OASP4J"."schema_version_s_idx" ON "OASP4J"."schema_version" ("success") 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS" ;
+--------------------------------------------------------
+--  Constraints for Table schema_version
+--------------------------------------------------------
+
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("version_rank" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("installed_rank" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("version" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("description" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("type" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("script" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("installed_by" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("installed_on" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("execution_time" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" MODIFY ("success" NOT NULL ENABLE);
+ 
+  ALTER TABLE "OASP4J"."schema_version" ADD CONSTRAINT "schema_version_pk" PRIMARY KEY ("version")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+  TABLESPACE "USERS"  ENABLE;
+--------
+
+ 
