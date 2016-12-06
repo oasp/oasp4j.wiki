@@ -13,7 +13,7 @@ MSSQL Server 2008 Installation and Configuration
  
 •	In ‘Server Configuration’ step, specify the “Service Accounts” as shown in the screenshot. Click NEXT Button.
 
-image::images/mssql/serviceconfig.png[,width="350",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/serviceconfig.png"]
+image::images/mssql/serviceconfig.png[height="500",width="500",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/serviceconfig.png"]
 
 •	In ‘Database Engine Configuration’ step, specify the “Authentication Mode” as shown in the screenshot. Click NEXT Button.
  
