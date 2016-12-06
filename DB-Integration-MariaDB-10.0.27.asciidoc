@@ -73,7 +73,25 @@ GO
 
 •	Rename the following SQL files as given below
 
-TBD
+|===
+|*Existing Name*|*New Name*
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0001__R001_Create_schema_MYSQL.sql.mysql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0001__R001_Create_schema_MYSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0002__R001_Master_data_MYSQL.sql.mysql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0002__R001_Master_data_MYSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0003__R001_Add_blob_table_and_data_MYSQL.sql.mysql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0003__R001_Add_blob_table_and_data_MYSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0004__R001_Add_batch_tables_MYSQL.sql.mysql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0004__R001_Add_batch_tables_MYSQL.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MYSQL.sql.mysql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MYSQL.sql_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MYSQL.sql.mysql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MYSQL.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MYSQL.sql.mysql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MYSQL.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_  
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MYSQL.sql.mysql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MYSQL.sql_
+|===
 
 *Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
@@ -100,7 +118,25 @@ Assuming that OASP4J is integrated with MariaDB 10.0.27, following are the steps
 
 •	Rename the following  SQL files as given below
 
-TBD
+|===
+|*Existing Name*|*New Name*
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0001__R001_Create_schema_MYSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0001__R001_Create_schema_MYSQL.sql.mysql_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0002__R001_Master_data_MYSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0002__R001_Master_data_MYSQL.sql.mysql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0003__R001_Add_blob_table_and_data_MYSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0003__R001_Add_blob_table_and_data_MYSQL.sql.mysql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0004__R001_Add_batch_tables_MYSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mysql/_V0004__R001_Add_batch_tables_MYSQL.sql.mysql_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
+|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MYSQL.sql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MYSQL.sql.mysql_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
+|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MYSQL.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MYSQL.sql.mysql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MYSQL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MYSQL.sql.mysql_
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_ 
+|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MYSQL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MYSQL.sql.mysql_
+|===
 
 *Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
