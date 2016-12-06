@@ -73,7 +73,7 @@ ALTER TABLE [dbo].[schema_version] ADD  DEFAULT (getdate()) FOR [installed_on]
 GO
 --------
  
-•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/AdvancedRevisionEntity.java. Below is the uncommented code for reference
+•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for reference
 
 [source,java]
 --------
@@ -83,7 +83,7 @@ GO
 private String user;
 --------
 
-•	Uncomment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/pom.xml. Uncomment dependency below:
+•	Uncomment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. Uncomment dependency below:
 
 [source,java]
 --------
@@ -94,7 +94,7 @@ private String user;
 </dependency>
 --------
 
-•	Uncomment the query to retrieve id’s from Bill table for *payed=1* in oasp4j-sample-core/src/main/resources/META-INF/orm.xml and comment the one for H2 Database. Uncomment code below:
+•	Uncomment the query to retrieve id’s from Bill table for *payed=1* in oasp4j-sample-core/src/main/resources/META-INF/_orm.xml_ and comment the one for H2 Database. Uncomment code below:
 
 [source,java]
 --------
@@ -103,7 +103,7 @@ private String user;
 </named-native-query>
 --------
 	
-•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/application-mssql.properties’. Accordingly, change the following properties:
+•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/_application-mssql.properties_’. Accordingly, change the following properties:
         * Hostname
 	* Port
 	* Database Name
@@ -131,9 +131,9 @@ private String user;
 |_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql.mssql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql_
 |===
 
-•	Comment the spring active profile *h2mem* and uncomment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/application.properties
+•	Comment the spring active profile *h2mem* and uncomment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
 
-•	Uncomment the line that has spring active profile *junit* and *mssql* separated by comma and comment the line has spring active profiles *junit* in the file oasp4j-sample-core/src/test/resources/config/application.properties 
+•	Uncomment the line that has spring active profile *junit* and *mssql* separated by comma and comment the line has spring active profiles *junit* in the file oasp4j-sample-core/src/test/resources/config/_application.properties_. 
 
 *Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
@@ -141,7 +141,7 @@ Assuming that OASP4J is integrated with *MS SQL Server 2008*, following are the 
 
 ## Disabling MSSQL Server 2008 and enabling H2 Database
 
-•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/AdvancedRevisionEntity.java. Below is the commented code for reference
+•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the commented code for reference
 
 [source,java]
 --------
@@ -151,7 +151,7 @@ Assuming that OASP4J is integrated with *MS SQL Server 2008*, following are the 
 private String user;
 --------
 
-•	Comment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/pom.xml. 
+•	Comment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. 
 
 [source,java]
 --------
@@ -165,7 +165,7 @@ private String user;
 -->
 --------
 
-•	Uncomment the query to retrieve id’s from Bill table for *payed=true* in oasp4j-sample-core/src/main/resources/META-INF/orm.xml and comment the one that exists for MS SQL Server. 
+•	Uncomment the query to retrieve id’s from Bill table for *payed=true* in oasp4j-sample-core/src/main/resources/META-INF/_orm.xml_ and comment the one that exists for MS SQL Server. 
 
 [source,java]
 --------
@@ -197,9 +197,9 @@ private String user;
 |_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql_|_oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql.mssql_
 |===
 
-•	Uncomment the spring active profile *h2mem* and comment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/application.properties
+•	Uncomment the spring active profile *h2mem* and comment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_
 
-•	Uncomment the line that has spring active profile *junit* and comment the line has spring active profiles *junit* and *mssql* separated by comma in the file oasp4j-sample-core/src/test/resources/config/application.properties 
+•	Uncomment the line that has spring active profile *junit* and comment the line has spring active profiles *junit* and *mssql* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_ 
 
 *Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
