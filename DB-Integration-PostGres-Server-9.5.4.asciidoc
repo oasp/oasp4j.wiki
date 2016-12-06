@@ -2,7 +2,7 @@
 :toc: macro
 toc::[]
 
-# Guide for DBIntegration ofPostGres Server
+# Guide for DBIntegration of PostGres Server
 
 OASP4J is by default configured with the H2 Databse.  
 
@@ -278,11 +278,11 @@ public Blob getData() {
 
 *Note:* Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
-## Run the sample application with the Angular JS Client: 
+## Run the sample application with the Angular JS Client 
 
 •	Follow the steps mentioned https://github.com/oasp/oasp4js/wiki/tutorial-jspacking-angular-client[here:AngularJsClient]
 
-## Run the sample application with the Sencha Client: 
+## Run the sample application with the Sencha Client 
 
 •	Follow the steps mentioned https://github.com/devonfw/devon/wiki/getting-started-deployment-on-tomcat[here:SenchaClient]  
 
