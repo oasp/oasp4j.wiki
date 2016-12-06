@@ -23,7 +23,7 @@ MSSQL Server 2008 Installation and Configuration
  
 •	Alternatively, you can select the default configuration for above steps and complete the installation.  
 
-## DB Integration – Enabling MSSQL Server 2008 and disabling H2 Database
+## DB Integration–Enabling MSSQL Server 2008 and disabling H2 Database
 
 •	Assuming the MS SQL database that is created is *restaurant*, execute the script attached to create Flyway MetaData Table *schema_version* in the database *restaurant*
  
@@ -93,7 +93,7 @@ private String user;
 
 Assuming that OASP4J is integrated with *MS SQL Server 2008*, following are the steps to enable H2 Database.
 
-## DB Integration – Disabling MSSQL Server 2008 and enabling H2 Database
+## DB Integration–Disabling MSSQL Server 2008 and enabling H2 Database
 
 •	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/AdvancedRevisionEntity.java. Below is the commented code for reference
 
