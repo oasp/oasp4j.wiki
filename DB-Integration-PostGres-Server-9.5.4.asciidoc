@@ -158,4 +158,20 @@ public Blob getData() {
 |oasp4j-sample-core/src/main/resources/db/migration/postgre / V0002__R001_Master_data_pg.sql
 |oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql
 |oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql.h2
+|oasp4j-sample-core/src/main/resources/db/migration/ postgre/V0003__R001_Add_blob_table_and_data_pg.sql.pg
+|oasp4j-sample-core/src/main/resources/db/migration/postgre / V0003__R001_Add_blob_table_and_data_pg.sql
+|oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql
+|oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql.h2
+|oasp4j-sample-core/src/main/resources/db/migration/ postgre /V0004__R001_Add_batch_tables_pg.sql.pg
+|oasp4j-sample-core/src/main/resources/db/migration/postgre / V0004__R001_Add_batch_tables_pg.sql
+|oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql
+|oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql.h2
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql.h2
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_pg.sql.pg
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_pg.sql
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql.h2
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_pg.sql.pg
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_pg.sql
 |===
