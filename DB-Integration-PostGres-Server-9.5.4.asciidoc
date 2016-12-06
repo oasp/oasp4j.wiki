@@ -48,7 +48,7 @@ image::images/postgre/setup_advanced_options.png[,align="center",width="350",set
 
 image::images/postgre/setup_completing_postgre.png[,align="center",width="350",setup completing postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_completing_postgre.png"]
 
-## DB Integration – Enabling PostGres and disabling H2 Database
+## DB Integration–Enabling PostGres and disabling H2 Database
 
 •	Assuming the schema created under PostGres database mydb is oasp4j, execute the script attached to create Flyway MetaData Table schema_version in the schema oasp4j.
 
