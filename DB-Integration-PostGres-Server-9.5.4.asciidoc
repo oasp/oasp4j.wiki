@@ -2,7 +2,7 @@
 :toc: macro
 toc::[]
 
-# Guide for DBIntegration of MS SQL PostGres Server 9.5.4
+# Guide for DBIntegration ofPostGres Server 9.5.4
 
 OASP4J is by default configured with the H2 Databse.  
 
@@ -13,4 +13,6 @@ As a first step to integrate OASP4J with the PostGres 9.5.4, PostGres 9.5.4 has 
 ## PostGres 9.5.4 Installation and Configuration  
 
 •	Download PostGres 9.5.4 for Windows 64 bit Operating System from here. Screenshot of the download page below.
+
+image::images/postgre/download_postgre.png[,align="center",width="200",download_postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/download_postgre.png"] 
  
