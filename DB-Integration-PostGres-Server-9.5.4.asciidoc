@@ -139,11 +139,11 @@ public Blob getData() {
 
 
 •	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/_application-postgre.properties_’. Accordingly, change the following properties:
-•	Hostname
-•	Port
-•	Database Name
-•	spring.datasource.username
-•	spring.datasource.password
+   * Hostname
+   * Port
+   * Database Name
+   * spring.datasource.username
+   * spring.datasource.password
 
 
 •	Rename the following SQL files as given below  
