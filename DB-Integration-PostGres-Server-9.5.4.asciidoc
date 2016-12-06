@@ -233,38 +233,38 @@ public Blob getData() {
 
 |===
 |*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/V0001__R001_Create_schema_pg.sql	
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre /V0001__R001_Create_schema_pg.sql.pg
-|oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql.h2	
-|oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre/ V0002__R001_Master_data_pg.sql	
-|oasp4j-sample-core/src/main/resources/db/migration/postgre / V0002__R001_Master_data_pg.sql.pg
-|oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql.h2	
-|oasp4j-sample-core/src/main/resources/db/migration/ V0002__R001_Master_data.sql
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre/V0003__R001_Add_blob_table_and_data_pg.sql	
-|oasp4j-sample-core/src/main/resources/db/migration/postgre / V0003__R001_Add_blob_table_and_data_pg.sql.pg
-|oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql.h2	
-|oasp4j-sample-core/src/main/resources/db/migration/ V0003__R001_Add_blob_table_and_data.sql
-|oasp4j-sample-core/src/main/resources/db/migration/postgre / V0004__R001_Add_batch_tables_pg.sql	
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/ V0004__R001_Add_batch_tables_pg.sql.pg
-|oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql.h2	
-|oasp4j-sample-core/src/main/resources/db/migration/ V0004__R001_Add_batch_tables.sql
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql.h2	
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data.sql
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_pg.sql	
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/ V9001_1__Delete_data_pg.sql.pg
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql.h2	
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data.sql
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_pg.sql	
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/ V9901_1__Import_data_pg.sql.pg
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema.sql.h2	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema.sql
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema_pg.sql	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0001__R001_Create_schema_pg.sql.pg
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data.sql.h2  	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data.sql
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_pg.sql	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_pg.sql.pg
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql.pg_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
+|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0002__R001_Master_data_pg.sql_	
+|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0002__R001_Master_data_pg.sql.pg_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_	
+|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql.pg_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_	
+|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0004__R001_Add_batch_tables_pg.sql_	
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0004__R001_Add_batch_tables_pg.sql.pg_
+|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_	
+|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_	
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql_	
+|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql.pg_
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_	
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql_	
+|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql.pg_
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_	
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql_	
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql.pg_
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_ 	
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql_	
+|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql.pg_
 |===
 
 
