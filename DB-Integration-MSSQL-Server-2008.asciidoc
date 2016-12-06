@@ -13,15 +13,23 @@ MSSQL Server 2008 Installation and Configuration
  
 •	In ‘Server Configuration’ step, specify the “Service Accounts” as shown in the screenshot. Click NEXT Button.
 
-image::images/mssql/serviceconfig.png[height="500",width="500",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/serviceconfig.png"]
+image::images/mssql/serviceconfig.png[,width="400",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/serviceconfig.png"]
 
 •	In ‘Database Engine Configuration’ step, specify the “Authentication Mode” as shown in the screenshot. Click NEXT Button.
- 
+
+image::images/mssql/databaseconfig.png[,width="400",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/databaseconfig.png"]
+
 •	In ‘Analysis Services Configuration’ step, specify the “Account Provisioning” as shown in the screenshot. Click NEXT Button.
+
+image::images/mssql/servicesconfig.png[,width="400",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/servicesconfig.png"]
  
 •	In ‘Reporting Services Configuration’ step, specify the “reporting service configuration mode” as shown in the screenshot. Click NEXT Button.
+
+image::images/mssql/reportingconfig.png[,width="400",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/reportingconfig.png"]
  
 •	In ‘Error and Usage Reporting’ step, check if you want to automatically send information to the server, as shown in screenshot. Click NEXT Button.
+
+image::images/mssql/reportingconfig.png[,width="400",Service Configuration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/usageconfig.png"]
  
 •	Alternatively, you can select the default configuration for above steps and complete the installation.  
 
