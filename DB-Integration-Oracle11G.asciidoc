@@ -16,7 +16,7 @@ To install the Oracle JDBC Driver, run the following command
 mvn install:install-file -Dfile=C:\app\vkiran\product\11.2.0\dbhome_1\jdbc\lib\ojdbc.jar -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0 -Dpackaging=jar
 --------
 
-*Note*: Location of ojdbc.jar might differ based on the path that is selected at the time of installation of the Oracle 11g
+*Note*: Location of ojdbc.jar might differ based on the path that is selected at the time of installation of the Oracle 11g.
 
 ## Enabling Oracle 11g and disabling h2 Database
 
