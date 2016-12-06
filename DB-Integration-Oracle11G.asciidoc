@@ -5,7 +5,7 @@ toc::[]
 
 OASP4J is by default configured with the H2 Databse. 
  
-To integrate OASP4J with the *Oracle 11g*, as a first step , Oracle 11g Database has to be installed .  Follow the link [here](http://www.oracle.com/webfolder/technetwork/tutorials/obe/db/11g/r1/prod/install/dbinst/windbinst2.htm) to install *Oracle 11g*.
+To integrate OASP4J with the *Oracle 11g*, as a first step , Oracle 11g Database has to be installed .  Follow the http://www.oracle.com/webfolder/technetwork/tutorials/obe/db/11g/r1/prod/install/dbinst/windbinst2.htm[link] to install *Oracle 11g*.
 
 ## Installing Oracle JDBC Driver
 
@@ -115,4 +115,191 @@ mvn install:install-file -Dfile=C:\app\vkiran\product\11.2.0\dbhome_1\jdbc\lib\o
   TABLESPACE "USERS"  ENABLE;
 --------
 
+•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for reference
+
+[source,java]
+--------
+/** @see #getUser() */
+/** Uncomment the following Column annotation if the database used is 
+Oracle 11g
+   **/
+@Column(name = "\"user\"") 
+private String user;
+--------
+
+•	Uncomment column annotation for ‘number’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_OfferEntity.java_. Below is the uncommented code for reference.
+
+[source,java]
+--------
+/** Uncomment the following Column annotation if the database used is Oracle 11g and comment the Column annotation just before @Override annotation **/
+
+@Column(name = "\"number\"", unique = true)
+//@Column(name = "number", unique = true)
+  
+@Override
+  
+public Long getNumber() {
+return this.number;
+}
+--------
+
+•	Uncomment column annotation for ‘comment’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_OrderPositionEntity.java_. Below is the uncommented code for reference
+
+[source,java]
+--------
+@Override
+  /*
+   * Uncomment the following Column annotation if the database used is Oracle 11g
+   */
+
+@Column(name = "\"comment\"")
+public String getComment() {
+
+return this.comment;
+}
+--------
  
+•	Uncomment column annotation for ‘comment’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_TableEntity.java_. Below is the uncommented code for reference
+
+[source,java]
+--------
+@Override
+  /*
+   * Uncomment the following Column annotation if the database used is Oracle 11g and comment the Column annotation just
+   * before @Override annotation
+   */
+
+@Column(name = "\"number\"", unique = true)
+//@Column (unique = true)
+
+  	public Long getNumber() {
+
+    		return this.number;
+}
+--------
+
+•	Uncomment the dependency for the Oracle 11g jdbc driver in oasp4j-sample-core/_pom.xml_. Dependency for Oracle 11g is as follows : 
+
+[source,java]
+--------
+<dependency>
+<groupId>com.oracle</groupId>
+<artifactId>ojdbc6</artifactId>
+<version>11.2.0</version>
+</dependency>
+--------
+
+•	Change the value of following property ‘spring.datasource.url’ in this file ‘oasp4j-sample-core/src/main/resources/config/_application-orcl.properties_’. Accordingly, change the following properties:
+   * Hostname
+   * Port
+   * Database Name
+   * spring.datasource.username
+   * spring.datasource.password
+
+•	Comment the spring active profile *h2mem* and uncomment the spring active profile orcl in oasp4j-sample-core/src/main/resources/config/_application.properties_.
+
+•	Comment the line that has spring active profile *junit* and uncomment the line that has spring active profiles *junit* and *orcl* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_.
+
+•	Rename the following SQL files as given below
+
+TBD
+
+*Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
+Assuming that OASP4J is integrated with Oracle 11g, following are the steps to enable H2 Database
+
+## Disabling Oracle 11g and enabling H2 Database
+•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for reference.
+
+[source,java]
+--------
+/** @see #getUser() */
+/** Uncomment the following Column annotation if the database used is 
+Oracle 11g
+   **/
+//@Column(name = "\"user\"") 
+private String user;
+--------
+
+•	Comment column annotation for ‘number’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_OfferEntity.java_. Below is the uncommented code for reference.
+
+[source,java]
+--------
+/** Uncomment the following Column annotation if the database used is Oracle 11g and comment the Column annotation just before @Override annotation **/
+
+//@Column(name = "\"number\"", unique = true)
+@Column(name = "number", unique = true)
+  
+@Override
+  
+public Long getNumber() {
+return this.number;
+}
+--------
+
+•	Comment column annotation for ‘comment’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_OrderPositionEntity.java_. Below is the uncommented code for reference
+
+[source,java]
+--------
+@Override
+  /*
+   * Uncomment the following Column annotation if the database used is Oracle 11g
+   */
+
+//@Column(name = "\"comment\"")
+public String getComment() {
+
+return this.comment;
+}
+--------
+
+•	Comment column annotation for ‘comment’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_TableEntity.java_. Below is the uncommented code for reference
+
+[source,java]
+--------
+@Override
+  /*
+   * Uncomment the following Column annotation if the database used is Oracle 11g and comment the Column annotation just
+   * before @Override annotation
+   */
+
+//@Column(name = "\"number\"", unique = true)
+@Column (unique = true)
+
+  	public Long getNumber() {
+
+    		return this.number;
+}
+--------
+
+•	Comment the dependency for the Oracle 11g jdbc driver in oasp4j-sample-core/_pom.xml_. Dependency for Oracle 11g is as follows : 
+
+[source,java]
+--------
+<!--
+<dependency>
+   <groupId>com.oracle</groupId>
+   <artifactId>ojdbc6</artifactId>
+   <version>11.2.0</version>
+</dependency>
+-->
+--------
+•	Comment the spring active profile *orcl* and uncomment the spring active profile *h2mem* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
+
+•	Uncomment the line that has spring active profile *junit* and comment the line that has spring active profiles *junit* and *orcl* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_.
+
+•	Rename the following  SQL files as given below
+
+TBD
+
+•	Make a copy of bills.csv at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_orcl.csv_.
+
+•	Rename _bills_h2.csv_  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to _bills.csv_ 
+
+*Note*: Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
+## Run the sample application with the Angular JS Client: 
+
+•	Follow the steps mentioned https://github.com/oasp/oasp4js/wiki/tutorial-jspacking-angular-client[here]
+
+## Run the sample application with the Sencha Client: 
+
+•	Follow the steps mentioned https://github.com/devonfw/devon/wiki/getting-started-deployment-on-tomcat[here]
