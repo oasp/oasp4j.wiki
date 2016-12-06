@@ -14,5 +14,5 @@ As a first step to integrate OASP4J with the PostGres 9.5.4, PostGres 9.5.4 has 
 
 •	Download PostGres 9.5.4 for Windows 64 bit Operating System from here. Screenshot of the download page below.
 
-image::images/postgre/download_postgre.png[,align="center",width="200",download_postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/download_postgre.png"] 
+image::images/postgre/download_postgre.png[,align="center",width="350",download_postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/download_postgre.png"] 
  
