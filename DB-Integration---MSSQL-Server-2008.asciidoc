@@ -122,6 +122,7 @@ private String user;
 <named-native-query name="get.all.ids.of.payed.bills">
    <query><![CDATA[SELECT id FROM Bill WHERE payed = true]]></query>
 </named-native-query>
+--------
 
 •	Rename the following SQL files as given below 
 
