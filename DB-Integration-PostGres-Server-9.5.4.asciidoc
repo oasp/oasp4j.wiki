@@ -150,4 +150,8 @@ public Blob getData() {
 
 |===
 |*Existing Name*|*New Name*
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/ V0001__R001_Create_schema_pg.sql.pg
+|oasp4j-sample-core/src/main/resources/db/migration/ postgre / V0001__R001_Create_schema_pg.sql
+|oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql
+|oasp4j-sample-core/src/main/resources/db/migration/h2/ V0001__R001_Create_schema.sql.h2
 |===
