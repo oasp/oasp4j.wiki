@@ -265,6 +265,24 @@ public Blob getData() {
 |oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data.sql
 |oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_pg.sql	
 |oasp4j-sample-core/src/ test/resources/db/tablemanagement/ V0002__R001_Master_data_pg.sql.pg
-
 |===
+
+
+•	Make a copy of bills.csv at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to bills_pg.csv
+
+•	Rename bills_h2.csv  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to bills.csv
+
+•	Uncomment the spring active profile h2mem and comment the spring active profile postgre in oasp4j-sample-core/src/main/resources/config/application.properties
+
+•	Uncomment the line that has spring active profile junit and comment the line that has spring active profiles junit and postgre separated by comma in the file oasp4j-sample-core/src/test/resources/config/application.properties 
+
+*Note:* Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
+
+## Run the sample application with the Angular JS Client: 
+
+•	Follow the steps mentioned https://github.com/oasp/oasp4js/wiki/tutorial-jspacking-angular-client[here:AngularJsClient]
+
+## Run the sample application with the Sencha Client: 
+
+•	Follow the steps mentioned here:SenchaClient  
 
