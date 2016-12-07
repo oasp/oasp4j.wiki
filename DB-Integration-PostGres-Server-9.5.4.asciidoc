@@ -12,11 +12,11 @@ As a first step to integrate OASP4J with the PostGres 9.5.4, PostGres 9.5.4 has 
 
 ## PostGres Installation and Configuration  
 
-•	Download PostGres 9.5.4 for Windows 64 bit Operating System from here. Screenshot of the download page below.
+•	Download *PostGres 9.5.4* for Windows 64 bit Operating System from http://www.enterprisedb.com/products-services-training/pgdownload#windows[here]. Screenshot of the download page below.
 
 image::images/postgre/download_postgre.png[align="center",width="350",download postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/download_postgre.png"] 
 
-•	Once installable for PostGres 9.5.4 is downloaded , click on the installable  to start the installation process.It is shown in the below screenshot.
+•	Once installable for *PostGres 9.5.4* is downloaded , click on the installable  to start the installation process.It is shown in the below screenshot.
 
 image::images/postgre/downloaded_postgre.png[,align="center",width="350",downloaded postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/downloaded_postgre.png"]
 
@@ -44,13 +44,13 @@ image::images/postgre/setup_port.png[,align="center",width="350",setup port, lin
 
 image::images/postgre/setup_advanced_options.png[,align="center",width="350",setup advanced options, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_advanced_options.png"]
 
-•	In the next step, select the check box for launching the Stack Builder if needed and click Finish button.
+•	In the next step, select the check box for launching the *Stack Builder* if needed and click Finish button.
 
 image::images/postgre/setup_completing_postgre.png[,align="center",width="350",setup completing postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_completing_postgre.png"]
 
 ## Enabling PostGres and disabling H2 Database
 
-•	Assuming the schema created under PostGres database mydb is oasp4j, execute the script attached to create Flyway MetaData Table schema_version in the schema oasp4j.
+•	Assuming the schema created under *PostGres* database *mydb* is *oasp4j*, execute the following script to create Flyway MetaData Table *schema_version* in the schema oasp4j.
 
 [source,java]
 --------
@@ -118,7 +118,7 @@ Column(name = "`user`")
 private String user;
 --------
 
-•	Uncomment Type annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
+•	Uncomment *Type* annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
 [source,java]
 --------
@@ -150,16 +150,16 @@ public Blob getData() {
 
 |===
 |*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/ _V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre /_V0001__R001_Create_schema_pg.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql.pg_
+|oasp4j-sample-core/src/main/resources/db/migration/ postgre/_V0001__R001_Create_schema_pg.sql_
 |oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
 |oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre/_V0002__R001_Master_data_pg.sql.pg_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0002__R001_Master_data_pg.sql.pg_
 |oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0002__R001_Master_data_pg.sql_
 |oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
 |oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre/_V0003__R001_Add_blob_table_and_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0003__R001_Add_blob_table_and_data_pg.sql_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql.pg_
+|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql_
 |oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
 |oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_
 |oasp4j-sample-core/src/main/resources/db/migration/ postgre /_V0004__R001_Add_batch_tables_pg.sql.pg_
@@ -189,7 +189,7 @@ public Blob getData() {
 
 •	Rename the file _bills_pg.csv_  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to _bills.csv_
 
-•	Comment the spring active profile h2mem and uncomment the spring active profile postgre in oasp4j-sample-core/src/main/resources/config/_application.properties_.
+•	Comment the spring active profile *h2mem* and uncomment the spring active profile *postgre* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
 
 
 *Note* : Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
@@ -208,7 +208,7 @@ Assuming that OASP4J is integrated with the PostGres 9.5.4, following are the st
 private String user;
 --------
 
-•	Comment Type annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
+•	Comment *Type* annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
 [source,java]
 --------
@@ -267,14 +267,13 @@ public Blob getData() {
 |oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql.pg_
 |===
 
-
 •	Make a copy of _bills.csv_ at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_pg.csv_
 
 •	Rename _bills_h2.csv_  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to _bills.csv_
 
-•	Uncomment the spring active profile h2mem and comment the spring active profile postgre in oasp4j-sample-core/src/main/resources/config/_application.properties_
+•	Uncomment the spring active profile *h2mem* and comment the spring active profile *postgre* in oasp4j-sample-core/src/main/resources/config/_application.properties_
 
-•	Uncomment the line that has spring active profile junit and comment the line that has spring active profiles junit and postgre separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_ 
+•	Uncomment the line that has spring active profile *junit* and comment the line that has spring active profiles *junit* and *postgre* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_ 
 
 *Note:* Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
