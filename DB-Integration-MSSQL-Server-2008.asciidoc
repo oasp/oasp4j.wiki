@@ -211,4 +211,5 @@ private String user;
  
 •	Follow the steps mentioned https://github.com/devonfw/devon/wiki/getting-started-deployment-on-tomcat[here]
 
-*Note* : One has to recompile OASP4J project by executing the command *mvn clean install* in *oasp4j* project after doing the changes mentioned in the above said instructions.   
+
+**Note** : One has to recompile OASP4J project by executing the command *mvn clean install* in *oasp4j* project after doing the changes mentioned in the above said instructions.   
