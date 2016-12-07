@@ -78,7 +78,7 @@ Then Flyway scans the additional location for migrations and applies all in the 
 
 = Database Integration
 
-To integrate OASP4J with various database namely Microsoft SQL Server 2008, PostGres 9.5.4 , Oracle 11g and MariaDB 10.0.27 , refer the following sections 
+To integrate OASP4J with various databases namely Microsoft SQL Server 2008, PostGres 9.5.4 , Oracle 11g and MariaDB 10.0.27 , refer the following sections 
 
 === Database Integration with Microsoft SQL Server
 
