@@ -75,3 +75,23 @@ It is also possible to use Flyway for test data. To do so place your test data m
 flyway.locations=classpath:db/migration/releases,classpath:db/migration/testdata
 ----
 Then Flyway scans the additional location for migrations and applies all in the order specified by their version. If migrations +V0001__...+ and +V0002__...+ exist and a test data migration should be applied in between you can name it +V0001_1__...+.
+
+= Database Integration
+
+To integrate OASP4J with various database namely Microsoft SQL Server 2008, PostGres 9.5.4 , Oracle 11g and MariaDB 10.0.27 , refer the following sections 
+
+=== Database Integration with Microsoft SQL Server
+
+To integrate OASP4J with Microsoft SQL Server 2008 , please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-MSSQL-Server-2008[here] 
+
+=== Database Integration with PostGres
+
+To integrate OASP4J with PostGres 9.5.4, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-PostGres-Server-9.5.4[here]
+
+=== Database Integration with Oracle
+
+To integrate OASP4J with Oracle 11g, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-Oracle11G[here]
+
+=== Database Integration with MariaDB
+
+To integrate OASP4J with MariaDB 10.0.27, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-MariaDB-10.0.27[here]
