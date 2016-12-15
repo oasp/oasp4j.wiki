@@ -21,65 +21,48 @@ At first, testing and production environments must be clearly and consistently d
   src/main/resources/db
   src/test/resources/db
 ----
-Although this structure introduces redundancies, the benefit overweighs this disadvantage.
+Although this structure introduces redundancies, the benefit overweights this disadvantage.
 An even more fine-grained production directory structure which contains one subfolder per release should be implemented: 
 [source, text]
 ----
-  src/main/resources/db/migration/X.Y/*.sql
+  src/main/resources/db/migration/releases/X.Y/x.sql
 ----
 Emphasizing that migration scripts below the current version must never be changed will aid the second advantage of migrations: it will always be clearly reproducible in which state the database currently is.
 Here, it is important to mention that, if test data is required, it must be managed separately from the migration data in the following directory:
 [source, text]
 ----
-  src/main/resources/db/testdata
+  src/test/resources/db/migration/
 ----
+The `migration` directory is added to aid easy usage of Flyway defaults.
 Of course, test data should also be managed per release as like production data.
 
 With regard to content, separation of concerns (SoC) is an important goal. SoC can be achieved by distinguishing and writing multiple scripts with respect to business components/use cases (or database tables in case of large volumes of master data footnote:["Stammdaten" in German.]. Comprehensible file names aid this separation.
 
 It is important to have clear responsibilities regarding the database, the persistence layer (JPA), and migrations. Therefore a dedicated database expert should be in charge of any migrations performed or she should at least be informed before any change to any of the mentioned parts is applied.
 
-
 == Technical Configuration
 Database migrations can be http://flywaydb.org/documentation/migration/sql.html[SQL] based or http://flywaydb.org/documentation/migration/java.html[Java] based.
 
-To enable auto migration on startup (not recommended for productive environment) set the following property in the `application.properties` file.
+To enable auto migration on startup (not recommended for productive environment) set the following property in the `application.properties` file for an environment.
 [source, properties]
 ----
-  database.migration.auto = true
+flyway.enabled=true
+flyway.clean-on-validation-error=false
 ----
-It is set to `false` by default via `application-default.properties` and shall be done explicitly in production environments. For development environment it is set to `true` in order to simplify development. This is also recommend for regular test environments.
+For development environment it is helpful to set both properties to `true` in order to simplify development. For regular environments `+flyway.clean-on-validation-error+` should be `false`.
 
 If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default in OASP):
 
 [source, properties]
 ----
-  database.hibernate.hbm2ddl.auto = validate
+spring.jpa.hibernate.ddl-auto=validate
 ----
 
-If you want flyway to clear the database before applying the migrations (all data will be deleted), set the following property (default is false):
-
-[source, properties]
-----
-  database.migration.clean = true
-----
-
-In development scenarios the following properties should be set:
-[source, properties]
-----
-  flyway.enabled = true
-  flyway.clean-on-validation-error = true
-----
-Conversely, in production the following is necessary which enforces manual migrations:
-[source, properties]
-----
-  flyway.enabled = true
-----
-Generally, in testing scenarios the same configuration as for development should be employed. Nevertheless, the setting must be communicated to and coordinated with the customer and her needs.
+The setting must be communicated to and coordinated with the customer and her needs.
 In acceptance testing the same configuration as for the production environment should be enabled.
 
-Since migration scripts will also be versioned the end-of-line (EOL) style must be fixated according to https://github.com/flyway/flyway/issues/253[this issue].
-Also, the version numbers of migration scripts should not consist of simple ascending integer numbers like `V0001...`, `V0002...`, ... This naming may lead to problems when merging branches. Instead the usage of timestamps as version numbers will help to avoid such problems.
+Since migration scripts will also be versioned the end-of-line (EOL) style must be fixated according to https://github.com/flyway/flyway/issues/253[this issue]. This is however solved in flyway 4.0+ and the latest OASP release.
+Also, the version numbers of migration scripts should not consist of simple ascending integer numbers like `V0001__...`, `V0002__...`, ... This naming may lead to problems when merging branches. Instead the usage of timestamps as version numbers will help to avoid such problems.
 
 == Naming Conventions
 Database migrations should follow this naming convention:
@@ -89,6 +72,26 @@ It is also possible to use Flyway for test data. To do so place your test data m
 
 [source, properties]
 ----
-  database.migration.testdata = true
+flyway.locations=classpath:db/migration/releases,classpath:db/migration/testdata
 ----
-Then Flyway scans the additional location for migrations and applies all in the order specified by their version. If migrations +V_01__...+ and +V_02__...+ exist and a test data migration should be applied in between you can name it +V_01_1__...+.
+Then Flyway scans the additional location for migrations and applies all in the order specified by their version. If migrations +V0001__...+ and +V0002__...+ exist and a test data migration should be applied in between you can name it +V0001_1__...+.
+
+= Database Integration
+
+To integrate OASP4J with various databases namely Microsoft SQL Server 2008, PostGres 9.5.4 , Oracle 11g and MariaDB 10.0.27 , refer the following sections 
+
+=== Database Integration with Microsoft SQL Server
+
+To integrate OASP4J with Microsoft SQL Server 2008 , please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-MSSQL-Server-2008[here] 
+
+=== Database Integration with PostGres
+
+To integrate OASP4J with PostGres 9.5.4, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-PostGres-Server-9.5.4[here]
+
+=== Database Integration with Oracle
+
+To integrate OASP4J with Oracle 11g, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-Oracle11G[here]
+
+=== Database Integration with MariaDB
+
+To integrate OASP4J with MariaDB 10.0.27, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-MariaDB-10.0.27[here]

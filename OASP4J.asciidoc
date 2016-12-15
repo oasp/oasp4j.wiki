@@ -1,4 +1,4 @@
-= Open Application Standard Platform for Java V2.1.2
+= Open Application Standard Platform for Java V2.2.0
 Jörg Hohwiller <joerg.hohwiller@capgemini.com>
 v2.1.0
 :imagesdir: ./
@@ -124,6 +124,10 @@ include::guide-datatype[]
 <<<<
 
 include::guide-transactions[]
+
+<<<<
+
+include::guide-sql[]
 
 <<<<
 

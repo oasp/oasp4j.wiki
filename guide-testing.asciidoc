@@ -12,6 +12,7 @@ For testing please follow our general best practices:
 * Automated tests need to properly assert the result of the tested operation(s) in a reliable way. E.g. avoid stuff like +assertEquals(42, service.getAllEntities())+ or even worse tests that have no assertion at all (might still be reasonable to test that an entire configuration setup such as spring config of application is intact).
 * Tests need to be independent of each other. Never write test-cases or tests (in Java +@Test+ methods) that depend on another test to be executed before. 
 * *Use assert frameworks* like http://joel-costigliola.github.io/assertj/[AssertJ] to write good readable and maintainable tests that also provide out-of-the-box good failure reports in case a test fails.
+* For easy understanding divide your test in three sections. Comment then with //given, //when and //then
 * Plan your tests and test data management properly before implementing.
 * Instead of having a too strong focus on test coverage better ensure you have covered your critical core functionality properly and review the code including tests.
 * Test code shall NOT be seen as second class code. You shall consider design, architecture and code-style also for your test code but do not over-engineer it.
@@ -21,7 +22,7 @@ For testing please follow our general best practices:
 
 == Test Automation Technology Stack
 For test automation we use http://junit.org/[JUnit]. However, we are strictly doing all assertions with http://joel-costigliola.github.io/assertj/[AssertJ]. For xref:test-doubles[mocking] we use http://mockito.org/[mockito].
-In order to mock remote connections we use http://wiremock.org/[wiremock].
+In order to mock remote connections we use xref:wiremock[wiremock].
 For testing entire components or integrations we recommend to use http://docs.spring.io/spring/docs/current/spring-framework-reference/html/testing.html#integration-testing[spring-test]. 
 
 == Test Doubles
@@ -47,7 +48,55 @@ Best Practices for applications:
 
 * Replace not-needed dependencies of your system-under-test (SUT) to minimize the application context to start of your component framework.
 * Replace dependencies of your SUT to impact the control flow under test without establishing all the context parameters needed to match the control flow.
-* Remember: Not everything has to be mocked! Especially on lower levels of tests like xref:isolated-module-test (Level 1)[isolated module tests] you can be betrayed into a mocking delusion, where you end up in a hundred lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
+* Remember: Not everything has to be mocked! Especially on lower levels of tests like isolated module tests you can be betrayed into a mocking delusion, where you end up in a hundred lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
+
+
+=== Wiremock
+
+If you need to mock remote connections such as HTTP-Servers, wiremock offers easy to use functionality. For a full description see the http://wiremock.org/[homepage] or the https://github.com/tomakehurst/wiremock[github repository]. Wiremock can be used either as a JUnit Rule, in Java outside of JUnit or as a standalone process. The mocked server can be configured to respond to specific requests in a given way via a fluent Java API, JSON files and JSON over HTTP. An example as an integration to JUnit can look as follows.
+[source,java]
+-------------------------------------------
+import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig;
+import com.github.tomakehurst.wiremock.junit.WireMockRule;
+
+public class WireMockOfferImport{
+
+  @Rule
+  public WireMockRule mockServer = new WireMockRule(wireMockConfig().dynamicPort());
+
+  @Test
+  public void requestDataTest() throws Exception {
+  int port = this.mockServer.port();
+  ...}
+-------------------------------------------
+This creates a server on a randomly chosen free port on the running machine. You can also specify the port to be used if wanted. Other than that there are several options to further configure the server. This includes HTTPs, proxy settings, file locations, logging and extensions.
+
+[source,java]
+-------------------------------------------
+  @Test
+  public void requestDataTest() throws Exception {
+      this.mockServer.stubFor(get(urlEqualTo("/new/offers")).withHeader("Accept", equalTo("application/json"))
+      .withHeader("Authorization", containing("Basic")).willReturn(aResponse().withStatus(200).withFixedDelay(1000)
+      .withHeader("Content-Type", "application/json").withBodyFile("/wireMockTest/jsonBodyFile.json")));
+  }
+-------------------------------------------
+This will stub the URL `localhost:port/new/offers` to respond with a status 200 message containing a header (`Content-Type: application/json`) and a body with content given in `jsonBodyFile.json` if the request matches several conditions.
+It has to be a GET request to `../new/offers` with the two given header properties.
+
+Note that by default files are located in `src/test/resources/__files/`. When using only one WireMock server one can omit the `this.mockServer` in before the `stubFor` call (static method).
+You can also add a fixed delay to the response or processing delay with `WireMock.addRequestProcessingDelay(time)` in order to test for timeouts. 
+
+WireMock can also respond with different corrupted messages to simulate faulty behaviour. 
+[source,java]
+-------------------------------------------
+@Test(expected = ResourceAccessException.class)
+public void faultTest() {
+
+    this.mockServer.stubFor(get(urlEqualTo("/fault")).willReturn(aResponse()
+    .withFault(Fault.MALFORMED_RESPONSE_CHUNK)));
+...}
+-------------------------------------------
+A GET request to `../fault` returns an OK status header, then garbage, and then closes the connection.
 
 == Integration Levels
 There are many discussions about the right level of integration for test automation. Sometimes it is better to focus on small, isolated modules of the system - whatever a "module" may be. In other cases it makes more sense to test integrated groups of modules. Because there is no universal answer to this question, OASP only defines a common terminology for what could be tested. Each project must make its own decision where to put the focus of test automation. There is no worldwide accepted terminology for the integration levels of testing. In general we
@@ -71,7 +120,7 @@ The goal of a _isolated module test_ is to provide fast feedback to the develope
 
 An isolated module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
 
-For an example see https://github.com/oasp/oasp4j/blob/develop/oasp4j-modules/oasp4j-rest/src/test/java/io/oasp/module/rest/service/impl/RestServiceExceptionFacadeTest.java[here].
+For an example see https://github.com/oasp/oasp4j/blob/develop/modules/rest/src/test/java/io/oasp/module/rest/service/impl/RestServiceExceptionFacadeTest.java[here].
 
 === Level 2 Component Test
 
@@ -84,7 +133,7 @@ A _subsystem test_ runs against the external interfaces (e.g. HTTP service) of t
 
 Subsystem tests of the client subsystem are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
 
-If you are using spring-boot, you should use ```spring-test``` as leightweight and fast testing infrastructure that is already shipped with ```oasp4j-test```. In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian].
+If you are using spring-boot, you should use `spring-test` as lightweight and fast testing infrastructure that is already shipped with `oasp4j-test`. In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian].
 To get started look http://arquillian.org/guides/getting_started/index.html#add_the_arquillian_apis[here].
 
 Do not confuse a _subsystem test_ with a http://istqbexamcertification.com/what-is-system-integration-testing/[system integration test]. A system integration test validates the interaction of several systems where we do not recommend test automation.
@@ -95,22 +144,149 @@ A http://istqbexamcertification.com/what-is-system-testing/[_system test_] has t
 The OASP does only give advices for automated system test. In nearly every project there must be manual system tests, too. This manual system tests are out of scope here.
 
 === Classifying Integration-Levels
-OASP4J defines https://github.com/oasp/oasp4j/tree/develop/oasp4j-modules/oasp4j-test/src/main/java/io/oasp/module/test/common/api/category[Category-Interfaces] that shall be used as https://github.com/junit-team/junit/wiki/Categories[JUnit Categories].
-Also OSAP4J provides https://github.com/oasp/oasp4j/tree/develop/oasp4j-modules/oasp4j-test/src/main/java/io/oasp/module/test/common/base[abstract base classes] that you may extend in your test-cases if you like.
+OASP4J defines https://github.com/oasp/oasp4j/tree/develop/modules/test/src/main/java/io/oasp/module/test/common/api/category[Category-Interfaces] that shall be used as https://github.com/junit-team/junit/wiki/Categories[JUnit Categories].
+Also OSAP4J provides https://github.com/oasp/oasp4j/tree/develop/modules/test/src/main/java/io/oasp/module/test/common/base[abstract base classes] that you may extend in your test-cases if you like.
 
 OASP4J further pre-configures the maven build to only run integration levels 1-2 by default (e.g. for fast feedback in continuous integration). It offers the profiles +subsystemtest+ (1-3) and +systemtest+ (1-4). In your nightly build you can simply add +-Psystemtest+ to run all tests.
 
 == Implementation
+This section introduces how to implement tests on the different levels with the given OASP infrastructure and the proposed frameworks.
 
-=== Level 1 Module Test Impl
-TODO
+=== Module Test
+In OASP4J you can extend the abstract class https://github.com/oasp/oasp4j/blob/develop/modules/test/src/main/java/io/oasp/module/test/common/base/ModuleTest.java[ModuleTest] to basically get access to assertions. In order to test classes embedded in dependencies  and external services one needs to provide mocks for that. As the xref:test-automation-technology-stack[technology stack] recommends we use the Mockito framework to offer this functionality. The following example shows how to implement Mockito into a JUnit test.
 
-=== Level 2 Component Test Impl
-TODO
+[source,java]
+-------------------------------------------
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.mock;
+...
 
-=== Level 3 Subsystem Test Impl
-OASP4J provides a simple test infrastructure to aid the implementation subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
+public class StaffmanagementImplTest extends ModuleTest {
+  @Rule
+  public MockitoRule rule = MockitoJUnit.rule();
 
+  @Test
+  public void testFindStaffMember() {
+  ...}
+}
+-------------------------------------------
+
+Note that the test class does not use the `@SpringApplicationConfiguration` annotation. In a module test one does not use the whole application.
+The JUnit rule is the best solution to use in order to get all needed functionality of Mockito. Static imports are a convenient option to enhance readability within Mockito tests.
+You can define mocks with the `@Mock` annotation or the `mock(*.class)` call. To inject the mocked objects into your class under test you can use the `@InjectMocks` annotation. This automatically uses the setters of `StaffmanagementImpl` to inject the defined mocks into the class under test (CUT) when there is a setter available. In this case the `beanMapper` and the `staffMemberDao` are injected. Of course it is possible to do this manually if you need more control. 
+
+[source,java]
+-------------------------------------------
+  @Mock
+  private BeanMapper beanMapper;
+  @Mock
+  private StaffMemberEntity staffMemberEntity;
+  @Mock
+  private StaffMemberEto staffMemberEto;
+  @Mock
+  private StaffMemberDao staffMemberDao;
+  @InjectMocks
+  StaffmanagementImpl staffmanagementImpl = new StaffmanagementImpl();
+-------------------------------------------
+
+The mocked objects do not provide any functionality at the time being. To define what happens on a method call on a mocked dependency in the CUT one can use `when(_condition_).thenReturn(_result_)`. In this case we want to test `findStaffMember(Long id)` in the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/staffmanagement/logic/impl/StaffmanagementImpl.java[StaffmanagementImpl].
+
+[source,java]
+-------------------------------------------
+public StaffMemberEto findStaffMember(Long id) {
+  return getBeanMapper().map(getStaffMemberDao().find(id), StaffMemberEto.class);
+}
+-------------------------------------------
+
+In this simple example one has to stub two calls on the CUT as you can see below. For example the method call of the CUT `staffMemberDao.find(id)` is stubbed for returning a mock object `staffMemberEntity` that is also defined as mock.
+
+[source,java]
+-------------------------------------------
+//given
+long id = 1L;
+Class<StaffMemberEto> targetClass = StaffMemberEto.class;
+when(this.staffMemberDao.find(id)).thenReturn(this.staffMemberEntity);
+when(this.beanMapper.map(this.staffMemberEntity, targetClass)).thenReturn(this.staffMemberEto);
+
+//when
+StaffMemberEto resultEto = this.staffmanagementImpl.findStaffMember(id);
+
+//then
+assertThat(resultEto).isNotNull();
+assertThat(resultEto).isEqualTo(this.staffMemberEto);
+-------------------------------------------
+
+After the test method call one can verify the expected results. Mockito can check whether a mocked method call was indeed called. This can be done using Mockito `verify`. Note that it does not generate any value if you check for method calls that are needed to reach the asserted result anyway. Call verification can be useful e.g. when you want to assure that statistics are written out without actually testing them.
+
+=== Component Test
+
+In order to implement a component test one can extend the https://github.com/oasp/oasp4j/blob/develop/modules/test/src/main/java/io/oasp/module/test/common/base/ComponentTest.java[ComponentTest] class to get access to several test listeners and the `SpringJUnit4ClassRunner.class`. 
+[source,java]
+-------------------------------------------
+@SpringApplicationConfiguration(classes = { SpringBootApp.class })
+@WebAppConfiguration
+public class TablemanagementTest extends ComponentTest { ... }
+-------------------------------------------
+ 
+Note that a component test uses parts of the infrastructure given by the application. In this case the `SpringBootApp` is started by annotation. The `@WebAppConfiguration` may be necessary if a `WebApplicationContext` is needed.
+In the restaurant example one needs login credentials in order to execute actions. A https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/TestUtil.java[TestUtil] helper class is available to provide this functionality. If you for example need permission to save a table and find an offer one would use the following procedure in the test.
+[source,java]
+-------------------------------------------
+  @Inject
+  private DbTestHelper dbTestHelper;
+
+  @Before
+  public void setUp() {
+
+    TestUtil.login("waiter", PermissionConstants.SAVE_TABLE, PermissionConstants.FIND_OFFER);
+    this.dbTestHelper.setMigrationVersion("0002");
+    this.dbTestHelper.resetDatabase();
+  }
+-------------------------------------------
+Of course one can add more permissions if needed. The "waiter" string does not mean the login includes all permissions a waiter has. This is simply a textual representation for further handling. Only the explicitly given permissions following this string are granted.
+In the `@Before` method the database is reset and migrated to a specific database version using _Flyway_ in order to provide a well-regulated and reproducible test data environment.
+To provide a controlled surrounding for other tests one logs out the user in the `@After` method by `TestUtil.logout()`.
+
+As an example let us go to the class https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/logic/api/Tablemanagement.java[Tablemanagement]. When testing the method _deleteTable()_ there are several scenarios that can happen and thus should be covered by tests.
+
+First let us see the valid conditions to delete a table:
+
+* One needs permission to delete a table https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java[PermissionConstants.DELETE_TABLE]
+* The table to delete needs to exist (the table with the given id has to be in the database) and
+* The table to delete is required to be https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/common/api/datatype/TableState.java[TableState.FREE]
+
+Invalid conditions are: No credentials, table does not exist or table is not free. 
+If you combine one invalid condition with valid conditions this yields the following test cases. Note that not working actions yield exceptions that can be expected in a test method.
+
+* The caller of the method does not have the required credentials
+[source,java]
+-------------------------------------------
+@Test(expected = AccessDeniedException.class)
+public void testDeleteTableWithoutCredentials() {...}
+-------------------------------------------
+* The caller has the required credentials but the table to be deleted is occupied
+[source,java]
+-------------------------------------------
+@Test(expected = IllegalEntityStateException.class)
+public void testDeleteTableWithCredentialsButNotDeletable() {...}
+-------------------------------------------
+* The caller has the required credentials but the table to be deleted does not exist
+[source,java]
+-------------------------------------------
+@Test(expected = ObjectNotFoundUserException.class)
+public void testDeleteTableWithCredentialsNotExisting() {...}
+-------------------------------------------
+* The caller has the required credentials and the table to be deleted exists and is free
+[source,java]
+-------------------------------------------
+@Test
+public void testDeleteTableWithCredentials() {...}
+-------------------------------------------
+
+This type of testing is known as http://epf.eclipse.org/wikis/xp/xp/guidances/guidelines/equivalence_class_analysis_E178943D.html[equivalence class analysis]. Note that this is a general practice and can be applied to every level of tests.
+
+=== Subsystem Test
+OASP4J provides a simple test infrastructure to aid with the implementation of subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
 [source,java]
 -------------------------------------------
 /*
@@ -123,7 +299,7 @@ public class TablemanagementRestServiceTest extends AbstractRestServiceTest { ..
 
 The base class provides simple helper and configuration classes for different tasks via getters. Currently the following are supported:
 
-* Resetting the in-memory database based on ```Flyway```(see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/RestTestClientBuilder.java[RestTestClientBuilder.java])
+* Resetting the in-memory database based on _Flyway_ (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/RestTestClientBuilder.java[RestTestClientBuilder.java])
 
 * Login and logout functionality (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/SecurityTestHelper.java[SecurityTestHelper.java])
 
@@ -131,7 +307,7 @@ Additionally, a central point for Java-based bean configuration is available.
 
 * Provision of beans in the test context only (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/configuration/RestaurantTestConfig.java[RestaurantTestConfig.java])
 
-Java-based bean configuration can be turned on for a test by adding the ``@SpringApplicationConfiguration`` annotation as shown in the following listing:
+Java-based bean configuration can be turned on for a test by adding the `@SpringApplicationConfiguration` annotation as shown in the following listing:
 
 [source,java]
 -------------------------------------------
@@ -141,9 +317,21 @@ Java-based bean configuration can be turned on for a test by adding the ``@Sprin
 public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
 -------------------------------------------
 
-It is imporant to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` (and classes using `@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)`).
+It is important to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` (and classes using `@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)`).
 
-=== Level 4 System Test Impl
+In the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/tablemanagement/service/impl/rest/TablemanagementRestServiceTest.java[TablemanagementRestServiceTest] example the default login credentials are name="waiter" and password="waiter" as given in the `application.properties` file. If one needs other permissions such as those of a "chief" it is possible to overwrite this login in the specific test.
+[source,java]
+-------------------------------------------
+@Test
+public void testDeleteTable() {
+    getRestTestClientBuilder().setUser("chief");
+    getRestTestClientBuilder().setPassword("chief");
+    this.service = getRestTestClientBuilder().build(TablemanagementRestService.class);
+...}
+-------------------------------------------
+
+
+=== System Test
 TODO
 
 == Deployment Pipeline
@@ -158,3 +346,54 @@ Note, that the deployment pipeline always should contain manual validation steps
 
 == Test Coverage
 We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Please always keep in mind that the only reliable message of a code coverage of +X%+ is that +(100-X)%+ of the code is entirely untested. It does not say anything about the quality of the tests or the software though it often relates to it.
+
+== Test Configuration
+This section covers test configuration in general without focusing on integration levels as in the first chapter.
+
+=== Configure Test Specific Beans
+Sometimes it can become handy to provide other or differently configured bean implementations via CDI than those available in production. For example, when creating beans using `@Bean`-annotated methods they are usually configured within those methods. https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/configuration/WebSecurityBeansConfig.java[WebSecurityBeansConfig] shows an example of such methods.
+
+[source,java]
+-------------------------------------------
+@Configuration
+public class WebSecurityBeansConfig {
+  //...
+  @Bean
+  public AccessControlSchemaProvider accessControlSchemaProvider() {
+    // actually no additional configuration is shown here 
+    return new AccessControlSchemaProviderImpl();
+  }
+  //...
+}
+-------------------------------------------
+
+`AccessControlSchemaProvider` allows to programmatically access data defined in some XML file, e.g. `access-control-schema.xml`. Now, one can imagine that it would be helpful if `AccessControlSchemaProvider` would point to some other file than the default within a test class. That file could provide content that differs from the default.
+The question is: how can I change resource path of `AccessControlSchemaProviderImpl` wihtin a test?
+
+One very helpful solution is to use *static inner classes*.
+Static inner classes can contain `@Bean` -annotated methods, and by placing them in the `classes` parameter in `@SpringApplicationConfiguration(classes = { /* place class here*/ })` annotation the beans returned by these methods are placed in the application context during test execution. Combining this feature with inheritance allows to override methods defined in other configuration classes as shown in the following listing where `TempWebSecurityConfig` extends `WebSecurityBeansConfig`. This relationship allows to override `public AccessControlSchemaProvider accessControlSchemaProvider()`. Here we are able to configure the instance of type `AccessControlSchemaProviderImpl` before returning it (and, of course, we could also have used a completely different implementation of the `AccessControlSchemaProvider` interface). By overriding the method the implementation of the super class is ignored, hence, only the new implementation is called at runtime. Other methods defined in `WebSecurityBeansConfig` which are not overridden by the subclass are still dispatched to `WebSecurityBeansConfig`.
+
+[source,java]
+-------------------------------------------
+//... Other testing related annotations
+@SpringApplicationConfiguration(classes = { TempWebSecurityConfig.class })
+public class SomeTestClass {
+
+  public static class TempWebSecurityConfig extends WebSecurityBeansConfig {
+
+    @Override
+    @Bean
+    public AccessControlSchemaProvider accessControlSchemaProvider() {
+
+      ClassPathResource resource = new ClassPathResource(locationPrefix + "access-control-schema3.xml");
+      AccessControlSchemaProviderImpl accessControlSchemaProvider = new AccessControlSchemaProviderImpl();
+      accessControlSchemaProvider.setAccessControlSchema(resource);
+      return accessControlSchemaProvider;
+    }
+  }
+}
+-------------------------------------------
+The following http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#testcontext-ctx-management-javaconfig[chapter of the Spring framework documentation] explains issue, but uses a slightly different way to obtain the configuration.
+
+=== Test Data
+It is possible to obtain test data in two different ways depending on your test's integration level.

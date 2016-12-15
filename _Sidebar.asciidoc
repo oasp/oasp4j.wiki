@@ -32,7 +32,7 @@
 * link:guide-caching[Caching]
 * link:guide-cors-support[CORS support]
 * link:guide-blob-support[BLOB support]
-* link:guide-sql-naming-conventions[SQL Naming Conventions]
+* link:guide-sql[SQL]
 
 === Coding 
 * link:coding-conventions[Coding Conventions]
