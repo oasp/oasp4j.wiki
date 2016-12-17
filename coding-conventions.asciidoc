@@ -108,7 +108,7 @@ try (InputStream in = new FileInputStream(file)) {
 With Java8 you have cool new feautres like lambdas and monads like (`Stream`, `CompletableFuture`, `Optional`, etc.).
 However, these new features can also be misused or lead to code that is hard to read or debug. To avoid pain, we given you the following best practices:
 
-. Learn how to use the new features properly before using. Often developers are keen on using cool new features. When you do your first experiments in your project code you will cause deep pain and might be ashamed afterwards. Please study the features properly. Even Java8 experts still write for loops to iterate over collections.
+. Learn how to use the new features properly before using. Often developers are keen on using cool new features. When you do your first experiments in your project code you will cause deep pain and might be ashamed afterwards. Please study the features properly. Even Java8 experts still write for loops to iterate over collections, so only use these features where it really makes sense.
 . Streams shall only be used in fluent API calls as a Stream can not be forked or reused. 
 . Each stream has to have exactly one terminal operation.
 . Do not write multiple statements into lambda code:
