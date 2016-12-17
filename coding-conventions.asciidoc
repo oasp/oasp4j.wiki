@@ -118,7 +118,7 @@ However, these new features can also be misused or lead to code that is hard to 
 collection.stream().map(x -> {
 Foo foo = doSomething(x);
 ...
-return y;
+return foo;
 }).collect(Collectors.toList());
 ----
 +
