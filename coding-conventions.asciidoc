@@ -145,4 +145,12 @@ set.stream().peek(...).collect(Collectors.toList()) // fine
 ----
 
 === Optionals
-With `Optional` you can wrap values to avoid a `NullPointerException`. However, it is not a good code-style to use `Optional` for every parameter or result to express that it may be null. For such case use `@Nullable` or even better instead annotate `@NotNull` where `null` is not acceptable.
+With `Optional` you can wrap values to avoid a `NullPointerException` (NPE). However, it is not a good code-style to use `Optional` for every parameter or result to express that it may be null. For such case use `@Nullable` or even better instead annotate `@NotNull` where `null` is not acceptable.
+
+However, `Optional` can be used to prevent NPEs in fluent calls (due to the lack of the elvis operator):
+[source,java]
+----
+Long id;
+id = fooCto.getBar().getBar().getId(); // may cause NPE
+id = Optional.ofNullable(fooCto).map(FooCto::getBar).map(BarCto::getBar).map(BarEto::getId).orElse(null); // null-safe
+----
