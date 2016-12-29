@@ -14,38 +14,26 @@ To integrate OASP4J with the MariaDB 10.0.27, as a first step, MariaDB 10.0.27 D
 
 [source,java]
 --------
-USE [restaurant]
-GO
-
-/****** Object:  Table [dbo].[schema_version]    Script Date: 12/02/2016 15:48:34 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-CREATE TABLE [dbo].[schema_version](
-	[version_rank] [int] NOT NULL,
-	[installed_rank] [int] NOT NULL,
-	[version] [nvarchar](50) NOT NULL,
-	[description] [nvarchar](200) NULL,
-	[type] [nvarchar](20) NOT NULL,
-	[script] [nvarchar](1000) NOT NULL,
-	[checksum] [int] NULL,
-	[installed_by] [nvarchar](100) NOT NULL,
-	[installed_on] [datetime] NOT NULL,
-	[execution_time] [int] NOT NULL,
-	[success] [bit] NOT NULL,
- CONSTRAINT [schema_version_pk] PRIMARY KEY CLUSTERED 
-(
-	[version] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-
-ALTER TABLE [dbo].[schema_version] ADD  DEFAULT (getdate()) FOR [installed_on]
-GO
+CREATE TABLE `schema_version` (
+	`version_rank` INT(11) NOT NULL,
+	`installed_rank` INT(11) NOT NULL,
+	`version` VARCHAR(50) NOT NULL,
+	`description` VARCHAR(200) NOT NULL,
+	`type` VARCHAR(20) NOT NULL,
+	`script` VARCHAR(1000) NOT NULL,
+	`checksum` INT(11) NULL DEFAULT NULL,
+	`installed_by` VARCHAR(100) NOT NULL,
+	`installed_on` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`execution_time` INT(11) NOT NULL,
+	`success` TINYINT(1) NOT NULL,
+	PRIMARY KEY (`version`),
+	INDEX `schema_version_vr_idx` (`version_rank`),
+	INDEX `schema_version_ir_idx` (`installed_rank`),
+	INDEX `schema_version_s_idx` (`success`)
+)
+COLLATE='latin1_swedish_ci'
+ENGINE=InnoDB
+;
 --------
  
 •	Uncomment the dependency for MariaDB 10.0.27 Java Connector in oasp4j-sample-core/_pom.xml_. Dependency for MariaDB 10.0.27 is as follows : 
