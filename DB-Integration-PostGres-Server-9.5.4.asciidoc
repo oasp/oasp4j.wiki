@@ -50,14 +50,14 @@ image::images/postgre/setup_completing_postgre.png[,align="center",width="350",s
 
 ## Enabling PostGres and disabling H2 Database
 
-•	Add an entry similar to the following entry with IP details of your machine in 'IPv4 local connections' section in  pg_hba.conf file that is located inside 'data' directory of PostGres installation. For instance , if the installation path of PostGres is D:\installations\PostGres9.5.4 , path of pg_hba.conf will be D:\installations\PostGres9.5.4\data\pg_hba.conf
+•	Add an entry similar to the following entry in 'IPv4 local connections' section in  pg_hba.conf file that is located inside 'data' directory of PostGres installation. For instance , if the installation path of PostGres is D:\installations\PostGres9.5.4 , path of pg_hba.conf will be D:\installations\PostGres9.5.4\data\pg_hba.conf
 
 [source,java]
 --------
 host    all             postgres        10.102.114.142/32       trust
 --------
 
-In the above entry , replace the IP with the IP of your machine. 
+In the above entry , replace the IP details with details of your machine. 
 
 •	Assuming the schema created under *PostGres* database *mydb* is *oasp4j*, execute the following script to create Flyway MetaData Table *schema_version* in the schema oasp4j.
 
