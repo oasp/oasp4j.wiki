@@ -10,6 +10,27 @@ As a first step to integrate OASP4J with the PostGres 9.5.4, PostGres 9.5.4 has 
 
 *Note* : One can ignore the following section if they are well versed with the installation process  of PostGres 9.5.4. 
 
+## PostGres Installation and Configuration using Docker
+
+In order to have a Postgres up and running with docker we can execute
+[source,bash]
+--------
+docker run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=mysecretpassword -d postgres:9.5.4
+--------
+
+This makes Postgres avaiable on the docker-machine host on port 5432. If using docker on windows with docker toolbox it usually means that Postgres will be on 192.168.99.100 (please check the IP of your docker machine)
+
+So the configuration for the datasource url strig will be: 
+
+`jdbc:postgresql://192.168.99.100:5432/mydb?currentSchema=oasp4j`
+
+To check the installation or to have an interactive query tool with Postgres we can run another docker process like this:
+[source,bash]
+--------
+docker run -it --rm --link postgres:postgres postgres psql -h postgres -U postgres
+--------
+
+
 ## PostGres Installation and Configuration  
 
 •	Download *PostGres 9.5.4* for Windows 64 bit Operating System from http://www.enterprisedb.com/products-services-training/pgdownload#windows[here]. Screenshot of the download page below.
