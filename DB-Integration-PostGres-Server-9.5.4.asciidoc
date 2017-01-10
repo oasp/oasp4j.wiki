@@ -30,6 +30,15 @@ To check the installation or to have an interactive query tool with Postgres we 
 docker run -it --rm --link postgres:postgres postgres psql -h postgres -U postgres
 --------
 
+Now we can create the databas and schema by running on the psql console
+
+[source,bash]
+--------
+create database mydb;
+create schema oasp4j
+--------
+
+
 
 ## PostGres Installation and Configuration  
 
