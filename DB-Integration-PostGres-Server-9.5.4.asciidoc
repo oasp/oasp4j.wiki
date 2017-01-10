@@ -35,7 +35,7 @@ Now we can create the databas and schema by running on the psql console
 [source,bash]
 --------
 create database mydb;
-create schema oasp4j
+create schema oasp4j;
 --------
 
 
