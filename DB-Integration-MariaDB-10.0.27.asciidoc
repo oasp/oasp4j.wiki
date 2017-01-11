@@ -10,7 +10,7 @@ To integrate OASP4J with the MariaDB 10.0.27, as a first step, MariaDB 10.0.27 D
 
 ## Enabling MariaDB and disabling h2 Database
 
-•	Assuming the MariaDB database that is created is *restaurant*, execute the following script to create Flyway MetaData Table *schema_version* in the database *restaurant*
+•	Assuming the MariaDB database that is created is *RESTAURANT* (note the uppercase), execute the following script to create Flyway MetaData Table *schema_version* in the database *RESTAURANT* 
 
 [source,java]
 --------
