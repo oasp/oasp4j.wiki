@@ -8,9 +8,26 @@ OASP4J is by default configured with the H2 Databse.
  
 To integrate OASP4J with the MariaDB 10.0.27, as a first step, MariaDB 10.0.27 Database has to be installed .  Follow the link [here](https://mariadb.com/kb/en/mariadb/installing-mariadb-msi-packages-on-windows/) to install MariaDB 10.0.27
 
+
+## Using MariaDB with docker
+We can provision a MariaDB with docker by running the following line:
+
+[source,bash]
+--------
+docker run --name mariadb -p 3306:3306 -e MYSQL_ROOT_PASSWORD=password -d mariadb:10.0.28 --lower-case-table-names=1
+--------
+
+And access it using mysql console using also a docker process
+
+[source,bash]
+--------
+docker run -it --rm --link mariadb:mariadb mariadb:10.0.28 sh -c 'exec mysql -hmariadb -P3306 -uroot -ppassword'
+--------
+
+
 ## Enabling MariaDB and disabling h2 Database
 
-•	Assuming the MariaDB database that is created is *RESTAURANT* (note the uppercase), execute the following script to create Flyway MetaData Table *schema_version* in the database *RESTAURANT* 
+•	Assuming the MariaDB database that is created is *RESTAURANT* , execute the following script to create Flyway MetaData Table *schema_version* in the database *RESTAURANT* 
 
 [source,java]
 --------
