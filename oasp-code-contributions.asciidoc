@@ -26,6 +26,6 @@ So as an example:
 [source]
 oasp/oasp4j#1: added REST service for tablemanagement
 * If you completed your feature (bugfix, improvement, etc.) use a https://help.github.com/articles/using-pull-requests/[pull request] to give it back to the community. One who is working on a feature, has to create a branch under the corresponding _develop_ branch that is in place for that release . For eg., if _develop-2.3.0_ is the _develop_ for that particular release , one has to create new branch (for eg., _feature_) under _develop-2.30_ in their forked repository and finally a Pull Request is created on the branch _feature_ . 
-* If one has to change the branch onto which the changes will be merged , one can do the same by following the instructions at https://github.com/blog/2224-change-the-base-branch-of-a-pull-request/[here]   
+* If one has to change the base branch onto which the changes will be merged , one can do the same by following the instructions at https://github.com/blog/2224-change-the-base-branch-of-a-pull-request/[here]   
 
 * see also the link:oasp-documentation[documentation] guidelines.
