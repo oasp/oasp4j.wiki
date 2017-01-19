@@ -24,6 +24,13 @@ And access it using mysql console using also a docker process
 docker run -it --rm --link mariadb:mariadb mariadb:10.0.28 sh -c 'exec mysql -hmariadb -P3306 -uroot -ppassword'
 --------
 
+Also, when configuring the connection url value, take into acount the address of the docker machine (in windows it usually point to 192.168.99.100)
+
+[source,bash]
+----
+spring.datasource.url=jdbc:mariadb://192.168.99.100:3306/restaurant?user=root&password=password
+----
+
 
 ## Enabling MariaDB and disabling h2 Database
 
