@@ -117,7 +117,7 @@ GO
 private String user;
 --------
 
-•	Uncomment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. Uncomment dependency below:
+•	Add the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. 
 
 [source,java]
 --------
