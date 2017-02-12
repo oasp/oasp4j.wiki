@@ -397,3 +397,32 @@ The following http://docs.spring.io/spring/docs/current/spring-framework-referen
 
 === Test Data
 It is possible to obtain test data in two different ways depending on your test's integration level.
+
+== Debugging Tests
+The following two sections describe two debugging approaches for tests. Tests are either run from within the IDE or from the command line using Maven.
+
+=== Debugging with the IDE
+Debugging with the IDE is as easy as always. Even if you want to execute a `SubsystemTest` which needs a Spring context and a server infrastructure to run properly, you just set your breakpoints and click on Debug As -> JUnit Test. The test infrastructure will take care of initializing the necessary infrastructure - if everything is configured properly.
+
+=== Debugging with Maven
+Please refer to the following two links to find a guide for debugging tests when running them from Maven.
+
+* http://maven.apache.org/surefire/maven-surefire-plugin/examples/debugging.html 
+* https://www.eclipse.org/jetty/documentation/9.3.x/debugging-with-eclipse.html 
+
+In essence, you first have to start execute a test using the command line. Maven will halt just before the test execution and wait for your IDE to connect to the process. When receiving a connection the test will start and then pause at any breakpoint set in advance.
+The first link states that tests are started through the following command: 
+[source]
+-------------------------------------------
+mvn -Dmaven.surefire.debug test
+-------------------------------------------
+
+Although this is correct, it will run _every_ test class in your project and - which is time consuming and mostly unnecessary - halt before each of these tests.
+To counter this problem you can simply execute a single test class through the following command (here we execute the `TablemanagementRestServiceTest` from the restaurant sample application):
+[source]
+-------------------------------------------
+mvn test -Dmaven.surefire.debug test -Dtest=TablemanagementRestServiceTest
+-------------------------------------------
+
+It is important to notice that you first have to execute the Maven command in the according submodule, e.g. to execute the `TablemanagementRestServiceTest` you have first to navigate to the core module's directory.
+
