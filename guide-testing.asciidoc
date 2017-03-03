@@ -334,6 +334,69 @@ public void testDeleteTable() {
 === System Test
 TODO
 
+=== How to run test levels
+
+The base classes of the four test levels (SystemTest, SubsystemTest, ComponentTest, ModuleTest) are defined in the `oasp4j-test` project under the following fully qualified names:
+
+[source,java]
+-------------------------------------------
+io.oasp.module.test.common.base.SystemTest
+io.oasp.module.test.common.base.SubsystemTest
+io.oasp.module.test.common.base.ComponentTest
+io.oasp.module.test.common.base.ModuleTest
+-------------------------------------------
+
+These classes are annotated with JUnit's `@Category` annotation. There exists an according category for each test level. These categories are aswell located in the `oasp4j-test` project under the following fully qualified names:
+
+[source,java]
+-------------------------------------------
+io.oasp.module.test.common.api.category.CategorySystemTest
+io.oasp.module.test.common.api.category.CategorySubsystemTest
+io.oasp.module.test.common.api.category.CategoryComponentTest
+io.oasp.module.test.common.api.category.CategoryModuleTest
+-------------------------------------------
+
+We have assigned categories to the base classes by adding `@Category` in the following way:
+[source,java]
+-------------------------------------------
+@Category(CategorySystemTest.class)
+public abstract class SystemTest extends BaseTest { ... }
+
+@Category(CategorySubsystemTest.class)
+public abstract class SubsystemTest extends BaseTest { ... }
+
+@Category(CategoryComponentTest.class)
+public abstract class ComponentTest extends BaseTest { ... }
+
+@Category(CategoryModuleTest.class)
+public abstract class ModuleTest extends BaseTest { ... }
+-------------------------------------------
+
+Now, how can we control the execution of different test levels and categories respectively?
+In the `pom.xml` of the restaurant sample application you can define the following propery:
+
+[source,xml]
+-------------------------------------------
+  <properties>
+    ...
+    <oasp.test.excluded.groups>io.oasp.module.test.common.api.category.CategorySystemTest</oasp.test.excluded.groups>
+    ...
+  </properties>
+-------------------------------------------
+Here, you can exclude any test level(s) by adding the fully qualified name of the according category of one or more levels separated by comma.
+E.g., to exclude `CategorySubsystemTest` and  `CategoryComponentTest` write the following:
+
+[source,xml]
+-------------------------------------------
+  <properties>
+    ...
+    <oasp.test.excluded.groups>io.oasp.module.test.common.api.category.CategorySubsystemTest,io.oasp.module.test.common.api.category.CategoryComponentTest</oasp.test.excluded.groups>
+    ...
+  </properties>
+-------------------------------------------
+
+So, if you now want to run tests using Maven (`mvn test`), any tests of the excluded categories are *not* executed.
+
 == Deployment Pipeline
 
 A deployment pipeline is a semi-automated process that gets software-changes from version control into production. It contains several validation steps, e.g. automated tests of all integration levels.
