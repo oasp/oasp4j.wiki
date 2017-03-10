@@ -212,7 +212,7 @@ id = Optional.ofNullable(fooCto).map(FooCto::getBar).map(BarCto::getBar).map(Bar
 Encoding (esp. Unicode with combining characters and surrogates) is a complex topic. Please study this topic if you have to deal with encodings and processing of special characters. For the basics follow these recommendations:
 
 * When you have explicitly decide for an encoding always prefer Unicode (UTF-8 or better). This especially impacts your databases and has to be defined upfront as it typically can not be changed (easily) afterwards.
-* Do not cast from ```byte``` to ```char``` (Unicode characters can be composed of multiple bytes, this can only work for ASCII)
+* Do not cast from ```byte``` to ```char``` (Unicode characters can be composed of multiple bytes, such cast may only work for ASCII characters)
 * Write your code independent form the default encoding (system property ```file.encoding```) - this will most likely differ in JUnit from production environment
 ** Always provide an encoding when you create a ```String``` from ```byte[]```: ```new String(bytes, encoding)```
 ** Always provide an encoding when you create a ```Reader``` or ```Writer``` : ```new InputStreamReader(inStream, encoding)``` 
@@ -222,5 +222,5 @@ Avoid unnecessary strong bindings:
 
 * Do not bind your code to implementations such as ```Vector``` or ```ArrayList``` instead of ```List```
 * In APIs for input (=parameters) always consider to make little assumptions:
-** prefer ```Collection``` over ```List``` or ```Set``` where the difference does not matter
-** prefer ```Collection<? extends Foo>``` over ```Collection<Foo>```
+** prefer ```Collection``` over ```List``` or ```Set``` where the difference does not matter (e.g. only use ```Set``` when you require uniqueness or highly efficient ```contains```)
+** consider prefering ```Collection<? extends Foo>``` over ```Collection<Foo>``` when ```Foo``` is an interface or super-class
