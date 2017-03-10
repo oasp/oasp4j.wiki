@@ -143,6 +143,59 @@ set.stream().flatMap(x -> x.getChildren().stream()).filter(this::isSpecial).coll
 set.stream().collect(Collectors.toList()).forEach(...) // bad
 set.stream().peek(...).collect(Collectors.toList()) // fine
 ----
+. Lambda parameters with Types inference 
++
+[source,java]
+----
+(a,b,c)  -> a.toString() + Float.toString(b) + Arrays.toString(c)  // fine
+(String a, Float b, Byte[] c) -> a.toString() + Float.toString(b) + Arrays.toString(c)  //bad
+
+Collections.sort(personList, (p1, p2) -> p1.getSurName().compareTo(p2.getSurName()));  //fine
+Collections.sort(personList, (Person p1, Person p2) -> p1.getSurName().compareTo(p2.getSurName()));  //bad
+
+----
+. Avoid Return Braces and Statement
++
+[source,java]
+----
+ (a) ->  a.toString();   // fine
+ (a) ->  { return a.toString(); } //bad
+----
+. Avoid Parentheses with Single Parameter
++
+[source,java]
+----
+ a -> a.toString();  // fine
+(a) -> a.toString(); //bad
+----
+. Avoid if/else inside foreach method. Use Filter method & comprehension
++
+[source,C#]
+----
+Bad
+static public Iterator<String> TwitterHandles(Iterator<Author> authors, string company) {
+    final List result = new ArrayList<String> ();
+    foreach (Author a : authors) {
+      if (a.Company.equlas(company)) {
+        String handle = a.TwitterHandle;
+        if (handle != null)
+          result.Add(handle);
+      }
+    }
+    return result;
+  }
+----
++
+[source,java]
+----
+Fine
+public List<String> twitterHandles(List<Author> authors, String company) {
+    return authors.stream()
+            .filter(a -> null != a && a.getCompany().equals(company))
+            .map(a -> a.getTwitterHandle())
+            .collect(toList());
+  }
+----
 
 === Optionals
 With `Optional` you can wrap values to avoid a `NullPointerException` (NPE). However, it is not a good code-style to use `Optional` for every parameter or result to express that it may be null. For such case use `@Nullable` or even better instead annotate `@NotNull` where `null` is not acceptable.
