@@ -144,7 +144,7 @@ private String user;
 	* spring.datasource.username
 	* spring.datasource.password
 
-•       Run the script core/src/test/setup/mssqldb.bat for Windows Environment and the script script core/src/test/setup/mssqldb.sh for Unix/Linux Environments.
+•       Run the script core/src/test/setup/mssqldb.bat for Windows Environment and the script core/src/test/setup/mssqldb.sh for Unix/Linux Environments.
 
 •	Comment the spring active profile *h2mem* and uncomment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
 
@@ -189,7 +189,7 @@ private String user;
 </named-native-query>
 --------
 
-•	Run the script core/src/test/setup/disablemssqldb.bat for Windows Environment and the script script core/src/test/setup/disablemssqldb.sh for Unix/Linux Environments.
+•	Run the script core/src/test/setup/disablemssqldb.bat for Windows Environment and the script core/src/test/setup/disablemssqldb.sh for Unix/Linux Environments.
 
 •	Uncomment the spring active profile *h2mem* and comment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_
 
