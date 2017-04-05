@@ -185,44 +185,7 @@ public Blob getData() {
    * spring.datasource.password
 
 
-•	Rename the following SQL files as given below  
-
-|===
-|*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre/_V0001__R001_Create_schema_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0002__R001_Master_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0002__R001_Master_data_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre /_V0004__R001_Add_batch_tables_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0004__R001_Add_batch_tables_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql_
-|===
-
+•	Run the script core/src/test/setup/postgresdb.bat for Windows Environment and the script core/src/test/setup/postgresdb.sh for Unix/Linux Environments.
 
 •	Make a copy of _bills.csv_at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_h2.csv_
 
@@ -268,43 +231,7 @@ public Blob getData() {
 -->
 --------
 
-•	Rename the following SQL files as given below.
-
-|===
-|*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0002__R001_Master_data_pg.sql_	
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0002__R001_Master_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_	
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_	
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0004__R001_Add_batch_tables_pg.sql_	
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0004__R001_Add_batch_tables_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_	
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_	
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_	
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_ 	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql.pg_
-|===
+•	Run the script core/src/test/setup/disablepostgresdb.bat for Windows Environment and the script core/src/test/setup/disablepostgresdb.sh for Unix/Linux Environments.
 
 •	Make a copy of _bills.csv_ at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_pg.csv_
 
