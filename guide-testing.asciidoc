@@ -332,7 +332,8 @@ public void testDeleteTable() {
 
 
 === System Test
-TODO
+
+OASP4J does not provide guidance on automated system testing.
 
 === How to run test levels
 
