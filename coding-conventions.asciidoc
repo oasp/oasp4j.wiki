@@ -106,7 +106,7 @@ try (InputStream in = new FileInputStream(file)) {
 
 === Lambdas and Streams
 With Java8 you have cool new feautres like lambdas and monads like (`Stream`, `CompletableFuture`, `Optional`, etc.).
-However, these new features can also be misused or lead to code that is hard to read or debug. To avoid pain, we given you the following best practices:
+However, these new features can also be misused or lead to code that is hard to read or debug. To avoid pain, we give you the following best practices:
 
 . Learn how to use the new features properly before using. Often developers are keen on using cool new features. When you do your first experiments in your project code you will cause deep pain and might be ashamed afterwards. Please study the features properly. Even Java8 experts still write for loops to iterate over collections, so only use these features where it really makes sense.
 . Streams shall only be used in fluent API calls as a Stream can not be forked or reused. 
@@ -212,15 +212,16 @@ id = Optional.ofNullable(fooCto).map(FooCto::getBar).map(BarCto::getBar).map(Bar
 Encoding (esp. Unicode with combining characters and surrogates) is a complex topic. Please study this topic if you have to deal with encodings and processing of special characters. For the basics follow these recommendations:
 
 * When you have explicitly decide for an encoding always prefer Unicode (UTF-8 or better). This especially impacts your databases and has to be defined upfront as it typically can not be changed (easily) afterwards.
-* Do not cast from ```byte``` to ```char``` (Unicode characters can be composed of multiple bytes, such cast may only work for ASCII characters)
-* Write your code independent form the default encoding (system property ```file.encoding```) - this will most likely differ in JUnit from production environment
-** Always provide an encoding when you create a ```String``` from ```byte[]```: ```new String(bytes, encoding)```
-** Always provide an encoding when you create a ```Reader``` or ```Writer``` : ```new InputStreamReader(inStream, encoding)``` 
+* Do not cast from `byte` to `char` (Unicode characters can be composed of multiple bytes, such cast may only work for ASCII characters)
+* Never convert the case of a String using the default locale (esp. when writing generic code like in OASP or DevonFW). E.g. if you do `"HI".toLowerCase()` and your system locale is Turkish, then the output will be "hı" instead of "hi" what can lead to wrong assumptions and serious problems. If you want to do a "universal" case conversion always use explicitly an according western locale (e.g. `toLowerCase(Locale.US)`). Consider using a library (https://github.com/m-m-m/util/blob/master/core/src/main/java/net/sf/mmm/util/lang/api/BasicHelper.java) or create your own little static utility for that in your project.
+* Write your code independent form the default encoding (system property `file.encoding`) - this will most likely differ in JUnit from production environment
+** Always provide an encoding when you create a `String` from `byte[]`: `new String(bytes, encoding)`
+** Always provide an encoding when you create a `Reader` or `Writer` : `new InputStreamReader(inStream, encoding)` 
 
 === Prefer general API
 Avoid unnecessary strong bindings:
 
-* Do not bind your code to implementations such as ```Vector``` or ```ArrayList``` instead of ```List```
+* Do not bind your code to implementations such as `Vector` or `ArrayList` instead of `List`
 * In APIs for input (=parameters) always consider to make little assumptions:
-** prefer ```Collection``` over ```List``` or ```Set``` where the difference does not matter (e.g. only use ```Set``` when you require uniqueness or highly efficient ```contains```)
-** consider prefering ```Collection<? extends Foo>``` over ```Collection<Foo>``` when ```Foo``` is an interface or super-class
+** prefer `Collection` over `List` or `Set` where the difference does not matter (e.g. only use `Set` when you require uniqueness or highly efficient `contains`)
+** consider prefering `Collection<? extends Foo>` over `Collection<Foo>` when `Foo` is an interface or super-class
