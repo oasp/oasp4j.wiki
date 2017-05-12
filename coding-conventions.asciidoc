@@ -79,7 +79,7 @@ Resources such as streams (`InputStream`, `OutputStream`, `Reader`, `Writer`) or
 
 * Each resource has to be closed properly, otherwise you will get out of file handles, TX sessions, memory or the like
 * Where possible avoid to deal with such resources manually. That is why we are recommending `@Transactional` for transactions in OASP (see link:guide-transactions[Transaction Handling]).
-* In case you have to deal with resources manually (e.g. streams) ensure to close them properly. See the example below for details.
+* In case you have to deal with resources manually (e.g. binary streams) ensure to close them properly. See the example below for details.
 
 Closing streams and other such resources is error prone. Have a look at the following example:
 [source,java]
