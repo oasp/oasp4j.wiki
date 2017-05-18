@@ -6,7 +6,7 @@ REST (https://en.wikipedia.org/wiki/Representational_state_transfer[REpresentati
 However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you.
 
 *ATTENTION:*
-REST and RESTful often implies very strict and specific rules and conventions. However different people will often have different opinions of such rules. We learned that this leads to "religious discussions" (starting from `PUT` vs. `POST` and IDs in path vs. playload up to Hypermedia and https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]). These "religious discussions" waste a lot of time and money without adding real value in case of common business applications (if you publish your API on the internet to billions of users this is a different story). Therefore we give best practices that lead to simple, easy and pragmatic "HTTP APIs" (to avoid the term "REST services" and end "religious discussions"). Please also note that we do not want to assault anybody nor force anyone to follow out guidelines. Please read the following best practices carefully and be aware that they might slightly differ from what your first hit on the web will say about REST.
+REST and RESTful often implies very strict and specific rules and conventions. However different people will often have different opinions of such rules. We learned that this leads to "religious discussions" (starting from `PUT` vs. `POST` and IDs in path vs. playload up to Hypermedia and https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]). These "religious discussions" waste a lot of time and money without adding real value in case of common business applications (if you publish your API on the internet to billions of users this is a different story). Therefore we give best practices that lead to simple, easy and pragmatic "HTTP APIs" (to avoid the term "REST services" and end "religious discussions"). Please also note that we do not want to assault anybody nor force anyone to follow out guidelines. Please read the following best practices carefully and be aware that they might slightly differ from what your first hit on the web will say about REST (see e.g. http://restcookbook.com/[RESTful cookbook] or https://pages.apigee.com/web-api-design-ebook.html[API Design eBook]).
 
 == URLs
 URLs are not case sensitive. Hence, we follow the best practice to use only lower-case-letters-with-hypen-to-separate-words.
@@ -73,8 +73,6 @@ Further we define how to use the HTTP status codes for REST services properly. I
 |404          |Not found   |_none_           |Either the service URL is wrong or the requested resource does not exist
 |500          |Server Error|error code, UUID |Internal server error occurred (used for all technical exceptions)
 |=======================
-
-For more details about REST service design please consult the http://restcookbook.com/[RESTful cookbook].
 
 == Metadata
 OASP has support for the following metadata in REST service invocations:
