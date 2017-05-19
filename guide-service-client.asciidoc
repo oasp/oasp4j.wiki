@@ -43,8 +43,7 @@ public interface ServiceHeaders {
   void addHeader(String key, String value);
 }
 --------
-+
-** *Service Discovery*
+** *Service Discovery* +
 [source,java]
 --------
 public interface ServiceDiscovery {
@@ -72,11 +71,27 @@ public class ServiceContext {
     return getValue(type.getName(), type);
   }
 
+  public void setValue(String key, Object value) {
+    this.map.put(key, value);
+  }
+
+  public <T> void setValue(Class<T> type, T value) {
+    this.map.put(type.getName(), value);
+  }
+
   public String getUrl() {
     return getValue("url", String.class);
   }
 
-  public void 
+  public void setUrl(String url) {
+    setValue("url", url);
+  }
 }
 --------
-** Error Handling
+** Error Handling +
+[source,java]
+--------
+public interface ServiceDiscovery {
+  ServiceContext discover(Class<?> serviceInterface);
+}
+--------
