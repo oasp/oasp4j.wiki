@@ -33,6 +33,49 @@ public class UcMyUseCaseImpl extends MyUseCaseBase implements UcMyUseCase {
 }
 --------
 * Further we have to consider the following aspects:
-** Tweaking HTTP-Headers (e.g. forwarding OAuth security token and Correlation-ID).
-** Service Discovery
+** *Tweaking HTTP-Headers* (e.g. forwarding OAuth security token and Correlation-ID). This could be addressed by the following SPI (service provide interface) where all spring beans implementing `ServiceHeaderCustomizer` would be triggered: +
+[source,java]
+--------
+public interface ServiceHeaderCustomizer {
+  void addHeaders(Class<?> serviceInterface, Headers headers);
+}
+public interface ServiceHeaders {
+  void addHeader(String key, String value);
+}
+--------
+** *Service Discovery*
+[source,java]
+--------
+public interface ServiceDiscovery {
+  ServiceContext discover(Class<?> serviceInterface);
+}
+public class ServiceContext {
+  private final Map<String, Object> map;
+  
+  public ServiceContext() {
+    super();
+    this.map = new HashMap<>();
+  }
+
+  public ServiceContext(String url) {
+    this();
+    setUrl(url);
+  }
+
+  public <T> T getValue(String key, Class<T> type) {
+    Object value = this.map.get(key);
+    type.cast(value);
+  }
+
+  public <T> T getValue(Class<T> type) {
+    return getValue(type.getName(), type);
+  }
+
+  public String getUrl() {
+    return getValue("url", String.class);
+  }
+
+  public void 
+}
+--------
 ** Error Handling
