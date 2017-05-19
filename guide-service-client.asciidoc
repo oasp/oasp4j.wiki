@@ -32,6 +32,7 @@ public class UcMyUseCaseImpl extends MyUseCaseBase implements UcMyUseCase {
   }
 }
 --------
+* An optional feature would be a spring factory that does this automatically in case your service implements the `RestService` marker interface. Then you can simply `@Inject` your service interface as spring dependency. The factory will then use the above component but can hide that away for your business code.
 * Further we have to consider the following aspects:
 ** *Tweaking HTTP-Headers* (e.g. forwarding OAuth security token and Correlation-ID). This could be addressed by the following SPI (service provide interface) where all spring beans implementing `ServiceHeaderCustomizer` would be triggered: +
 [source,java]
@@ -49,6 +50,7 @@ public interface ServiceHeaders {
 public interface ServiceDiscovery {
   ServiceContext discover(Class<?> serviceInterface);
 }
+
 public class ServiceContext {
   private final Map<String, Object> map;
   
@@ -90,3 +92,38 @@ public class ServiceContext {
 --------
 ** Error Handling (ResponseExceptionMapper annotated with `@Provider`)
 ** Performance Logging Interceptor (automatically enabled)
+
+== Async Support
+An important aspect is also asynchronous (and reactive) support. We want to first start with the above proposal and add async support afterwards as a second step. The proposal for async support is to create an API like this:
+
+[source,java]
+--------
+public interface ServiceClientAsyncFactory extends ServiceClientFactory {
+  AsyncClient<S> createAsync(Class<S> serviceInterface);
+}
+
+public interface AsyncClient<S> {
+  S getClient();
+  <R> Mono<R> call(R result);
+  <R> void call(R result, Consumer<R> callback);
+  <R> Future<R> callFuture(R result);
+}
+--------
+
+This API would allow typesafe usage like this:
+[source,java]
+--------
+@Named
+public class UcMyUseCaseImpl extends MyUseCaseBase implements UcMyUseCase {
+  @Inject private ServiceClientFactoryAsync clientFactory;
+ 
+  @Override @RolesAllowed(...)
+  public void doSomething(Bar bar) {
+    AsyncClient<MyExternalServiceApi> client = this.clientFactory.createAsync(MyExternalServiceApi.class);
+    Mono<Some> result = client.call(client.getService().doSomething(convert(bar)));
+    // client.call(client.getService().doSomething(convert(bar)), x -> processSync(x));
+    return process(result);
+  }
+}
+--------
+How can this work? The ServiceClientAsyncFactory implementation would create its own dynamic proxy for the given service interface. That proxy would only track the last call that was invoked internally and always return a dummy result (`null` for Object types, `false` for boolean, `0` for primitive numbers). The actual implementation of the `call` methods can access the internal invocation that has been recorded from the last service call. It will then trigger the actual service call internally according to the desired style (using a `Consumer` callback, `Mono`, `Flux`, `Future`...).
