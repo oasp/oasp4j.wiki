@@ -88,10 +88,5 @@ public class ServiceContext {
   }
 }
 --------
-** Error Handling +
-[source,java]
---------
-public interface ServiceDiscovery {
-  ServiceContext discover(Class<?> serviceInterface);
-}
---------
+** Error Handling (ResponseExceptionMapper annotated with `@Provider`)
+** Performance Logging Interceptor (automatically enabled)
