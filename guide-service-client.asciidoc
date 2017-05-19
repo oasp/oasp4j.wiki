@@ -43,6 +43,7 @@ public interface ServiceHeaders {
   void addHeader(String key, String value);
 }
 --------
++
 ** *Service Discovery*
 [source,java]
 --------
