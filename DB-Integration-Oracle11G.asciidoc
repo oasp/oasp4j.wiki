@@ -189,7 +189,7 @@ return this.comment;
 </dependency>
 --------
 
-•	Uncomment the named native query for oracle in /oasp4j-sample-core/src/main/resources/META-INF/orm.xml show below : 
+•	Uncomment the named native query for oracle in /oasp4j-sample-core/src/main/resources/META-INF/orm.xml shown below : 
 
 [source,java]
 --------
@@ -198,7 +198,7 @@ return this.comment;
 </named-native-query>
 --------
 
-And comment out the named native query for H2 show below
+And comment out the named native query for H2 shown below
 
 [source,java]
 --------
