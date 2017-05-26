@@ -195,9 +195,9 @@ And comment out the named native query for H2 shown below
   </named-native-query>
 --------
 
-•	Rename file bills.csv_at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/  to bills_h2.csv
+•	Rename file bills.csv at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/  to bills_h2.csv
 
-•	Rename the file bills_orcl.csv_  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to bills.csv
+•	Rename the file bills_orcl.csv  in oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ to bills.csv
 
 •	Change the value of following property ‘spring.datasource.url’ in this file ‘oasp4j-sample-core/src/main/resources/config/_application-orcl.properties_’. Accordingly, change the following properties:
    * Hostname
