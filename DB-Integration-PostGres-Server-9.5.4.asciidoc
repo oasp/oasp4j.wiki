@@ -147,16 +147,6 @@ CREATE INDEX schema_version_vr_idx
 
 --------
 
-•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/common/_AdvancedRevisionEntity.java_. Below is the uncommented code for the reference.
-
-[source,java]
---------
-/** @see #getUser() */
-/** Comment the following line completely (Column Annotation) in case of database other than PostGres 9.5.4 */
-Column(name = "`user`") 
-private String user;
---------
-
 •	Uncomment *Type* annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
 [source,java]
@@ -199,16 +189,6 @@ public Blob getData() {
 Assuming that OASP4J is integrated with the PostGres 9.5.4, following are the steps to enable H2 Database.
 
 ## Disabling PostGres and enabling H2 Database
-
-•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/common/_AdvancedRevisionEntity.java_. Below is the commented code for reference.
-
-[source,java]
---------
-/** @see #getUser() */
-/** Remove the following line completely (Column Annotation) in case of database other than PostGres */
-//Column(name = "`user`") 
-private String user;
---------
 
 •	Comment *Type* annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
