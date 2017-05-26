@@ -115,18 +115,6 @@ mvn install:install-file -Dfile=C:\app\vkiran\product\11.2.0\dbhome_1\jdbc\lib\o
   TABLESPACE "USERS"  ENABLE;
 --------
 
-•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for reference
-
-[source,java]
---------
-/** @see #getUser() */
-/** Uncomment the following Column annotation if the database used is 
-Oracle 11g
-   **/
-@Column(name = "\"user\"") 
-private String user;
---------
-
 •	Uncomment column annotation for ‘number’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_OfferEntity.java_. Below is the uncommented code for reference.
 
 [source,java]
@@ -224,17 +212,6 @@ And comment out the named native query for H2 shown below
 Assuming that OASP4J is integrated with Oracle 11g, following are the steps to enable H2 Database
 
 ## Disabling Oracle 11g and enabling H2 Database
-•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for reference.
-
-[source,java]
---------
-/** @see #getUser() */
-/** Uncomment the following Column annotation if the database used is 
-Oracle 11g
-   **/
-//@Column(name = "\"user\"") 
-private String user;
---------
 
 •	Comment column annotation for ‘number’ attribute in oasp4j-sample -core/src/main/java/io/gastronomy/restaurant/offermanagement/dataaccess/api/_OfferEntity.java_. Below is the uncommented code for reference.
 
