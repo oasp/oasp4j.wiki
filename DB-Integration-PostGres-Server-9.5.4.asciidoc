@@ -147,7 +147,7 @@ CREATE INDEX schema_version_vr_idx
 
 --------
 
-•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for the reference.
+•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/common/_AdvancedRevisionEntity.java_. Below is the uncommented code for the reference.
 
 [source,java]
 --------
@@ -200,7 +200,7 @@ Assuming that OASP4J is integrated with the PostGres 9.5.4, following are the st
 
 ## Disabling PostGres and enabling H2 Database
 
-•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the commented code for reference.
+•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/common/_AdvancedRevisionEntity.java_. Below is the commented code for reference.
 
 [source,java]
 --------
