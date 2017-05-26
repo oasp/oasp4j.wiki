@@ -189,6 +189,24 @@ return this.comment;
 </dependency>
 --------
 
+•	Uncomment the named native query for oracle in /oasp4j-sample-core/src/main/resources/META-INF/orm.xml show below : 
+
+[source,java]
+--------
+<named-native-query name="get.all.ids.of.payed.bills">
+    <query><![CDATA[SELECT id FROM Bill WHERE payed = 1]]></query>
+</named-native-query>
+--------
+
+And comment out the named native query for H2 show below
+
+[source,java]
+--------
+<named-native-query name="get.all.ids.of.payed.bills">
+    <query><![CDATA[SELECT id FROM Bill WHERE payed = true]]></query>
+  </named-native-query>
+--------
+
 •	Change the value of following property ‘spring.datasource.url’ in this file ‘oasp4j-sample-core/src/main/resources/config/_application-orcl.properties_’. Accordingly, change the following properties:
    * Hostname
    * Port
