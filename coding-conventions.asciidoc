@@ -77,7 +77,7 @@ Avoid using `byte[]` for BLOBs as this will load them entirely into your memory.
 === Closing Resources
 Resources such as streams (`InputStream`, `OutputStream`, `Reader`, `Writer`) or transactions need to be handled properly. Therefore it is important to follow these rules:
 
-* Each resource has to be closed properly, otherwise you will get out of file handles, TX sessions, memory or the like
+* Each resource has to be closed properly, otherwise you will get out of file handles, TX sessions, memory leaks or the like
 * Where possible avoid to deal with such resources manually. That is why we are recommending `@Transactional` for transactions in OASP (see link:guide-transactions[Transaction Handling]).
 * In case you have to deal with resources manually (e.g. binary streams) ensure to close them properly. See the example below for details.
 
@@ -136,7 +136,7 @@ collection.stream().map(this::convertToFoo).collect(Collectors.toList());
 set.stream().flatMap(x -> x.getChildren().stream().filter(this::isSpecial)).collect(Collectors.toList()); // bad
 set.stream().flatMap(x -> x.getChildren().stream()).filter(this::isSpecial).collect(Collectors.toList()); // fine
 ----
-. Only use `collect` and the end of the stream:
+. Only use `collect` at the end of the stream:
 +
 [source,java]
 ----
