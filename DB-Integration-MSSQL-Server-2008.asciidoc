@@ -106,16 +106,6 @@ GO
 ALTER TABLE [dbo].[schema_version] ADD  DEFAULT (getdate()) FOR [installed_on]
 GO
 --------
- 
-•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for reference
-
-[source,java]
---------
-/** @see #getUser() */
-/** UnComment the following line completely (Column Annotation) in case of database other than MS SQL Server 2008 */
-@Column(name = "[user]") 
-private String user;
---------
 
 •	Add the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. 
 
@@ -155,16 +145,6 @@ private String user;
 Assuming that OASP4J is integrated with *MS SQL Server 2008*, following are the steps to enable H2 Database.
 
 ## Disabling MSSQL Server 2008 and enabling H2 Database
-
-•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the commented code for reference
-
-[source,java]
---------
-/** @see #getUser() */
-/** Comment the following line completely (Column Annotation) in case of database other than MS SQL Server 2008 */
-/* @Column(name = "[user]") */
-private String user;
---------
 
 •	Comment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. 
 
