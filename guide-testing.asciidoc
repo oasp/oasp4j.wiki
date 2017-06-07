@@ -173,7 +173,7 @@ public class StaffmanagementImplTest extends ModuleTest {
 
 Note that the test class does not use the `@SpringApplicationConfiguration` annotation. In a module test one does not use the whole application.
 The JUnit rule is the best solution to use in order to get all needed functionality of Mockito. Static imports are a convenient option to enhance readability within Mockito tests.
-You can define mocks with the `@Mock` annotation or the `mock(*.class)` call. To inject the mocked objects into your class under test you can use the `@InjectMocks` annotation. This automatically uses the setters of `StaffmanagementImpl` to inject the defined mocks into the class under test (CUT) when there is a setter available. In this case the `beanMapper` and the `staffMemberDao` are injected. Of course it is possible to do this manually if you need more control. 
+You can define mocks with the `@Mock` annotation or the `mock(*.class)` call. To inject the mocked objects into your class under test you can use the `@InjectMocks` annotation. This automatically uses the setters of `StaffmanagementImpl` to inject the defined mocks into the _class under test (CUT)_ when there is a setter available. In this case the `beanMapper` and the `staffMemberDao` are injected. Of course it is possible to do this manually if you need more control. 
 
 [source,java]
 -------------------------------------------
@@ -332,7 +332,71 @@ public void testDeleteTable() {
 
 
 === System Test
-TODO
+
+OASP4J does not provide guidance on automated system testing.
+
+=== How to run test levels
+
+The base classes of the four test levels (SystemTest, SubsystemTest, ComponentTest, ModuleTest) are defined in the `oasp4j-test` project under the following fully qualified names:
+
+[source,java]
+-------------------------------------------
+io.oasp.module.test.common.base.SystemTest
+io.oasp.module.test.common.base.SubsystemTest
+io.oasp.module.test.common.base.ComponentTest
+io.oasp.module.test.common.base.ModuleTest
+-------------------------------------------
+
+These classes are annotated with JUnit's `@Category` annotation. There exists an according category for each test level. These categories are aswell located in the `oasp4j-test` project under the following fully qualified names:
+
+[source,java]
+-------------------------------------------
+io.oasp.module.test.common.api.category.CategorySystemTest
+io.oasp.module.test.common.api.category.CategorySubsystemTest
+io.oasp.module.test.common.api.category.CategoryComponentTest
+io.oasp.module.test.common.api.category.CategoryModuleTest
+-------------------------------------------
+
+We have assigned categories to the base classes by adding `@Category` in the following way:
+[source,java]
+-------------------------------------------
+@Category(CategorySystemTest.class)
+public abstract class SystemTest extends BaseTest { ... }
+
+@Category(CategorySubsystemTest.class)
+public abstract class SubsystemTest extends BaseTest { ... }
+
+@Category(CategoryComponentTest.class)
+public abstract class ComponentTest extends BaseTest { ... }
+
+@Category(CategoryModuleTest.class)
+public abstract class ModuleTest extends BaseTest { ... }
+-------------------------------------------
+
+Now, how can we control the execution of different test levels and categories respectively?
+In the `pom.xml` of the restaurant sample application you can define the following propery:
+
+[source,xml]
+-------------------------------------------
+  <properties>
+    ...
+    <oasp.test.excluded.groups>io.oasp.module.test.common.api.category.CategorySystemTest</oasp.test.excluded.groups>
+    ...
+  </properties>
+-------------------------------------------
+Here, you can exclude any test level(s) by adding the fully qualified name of the according category of one or more levels separated by comma.
+E.g., to exclude `CategorySubsystemTest` and  `CategoryComponentTest` write the following:
+
+[source,xml]
+-------------------------------------------
+  <properties>
+    ...
+    <oasp.test.excluded.groups>io.oasp.module.test.common.api.category.CategorySubsystemTest,io.oasp.module.test.common.api.category.CategoryComponentTest</oasp.test.excluded.groups>
+    ...
+  </properties>
+-------------------------------------------
+
+So, if you now want to run tests using Maven (`mvn test`), any tests of the excluded categories are *not* executed.
 
 == Deployment Pipeline
 
@@ -397,3 +461,32 @@ The following http://docs.spring.io/spring/docs/current/spring-framework-referen
 
 === Test Data
 It is possible to obtain test data in two different ways depending on your test's integration level.
+
+== Debugging Tests
+The following two sections describe two debugging approaches for tests. Tests are either run from within the IDE or from the command line using Maven.
+
+=== Debugging with the IDE
+Debugging with the IDE is as easy as always. Even if you want to execute a `SubsystemTest` which needs a Spring context and a server infrastructure to run properly, you just set your breakpoints and click on Debug As -> JUnit Test. The test infrastructure will take care of initializing the necessary infrastructure - if everything is configured properly.
+
+=== Debugging with Maven
+Please refer to the following two links to find a guide for debugging tests when running them from Maven.
+
+* http://maven.apache.org/surefire/maven-surefire-plugin/examples/debugging.html 
+* https://www.eclipse.org/jetty/documentation/9.3.x/debugging-with-eclipse.html 
+
+In essence, you first have to start execute a test using the command line. Maven will halt just before the test execution and wait for your IDE to connect to the process. When receiving a connection the test will start and then pause at any breakpoint set in advance.
+The first link states that tests are started through the following command: 
+[source]
+-------------------------------------------
+mvn -Dmaven.surefire.debug test
+-------------------------------------------
+
+Although this is correct, it will run _every_ test class in your project and - which is time consuming and mostly unnecessary - halt before each of these tests.
+To counter this problem you can simply execute a single test class through the following command (here we execute the `TablemanagementRestServiceTest` from the restaurant sample application):
+[source]
+-------------------------------------------
+mvn test -Dmaven.surefire.debug test -Dtest=TablemanagementRestServiceTest
+-------------------------------------------
+
+It is important to notice that you first have to execute the Maven command in the according submodule, e.g. to execute the `TablemanagementRestServiceTest` you have first to navigate to the core module's directory.
+

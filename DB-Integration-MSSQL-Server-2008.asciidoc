@@ -6,7 +6,41 @@ toc::[]
 
 OASP4J is by default configured with the H2 Databse.  
 
-Firstly, we need to install the MS SQL Server 2008 to integrate it with the OASP4J. Following are the steps with screen shots to configure the MS SQL Server 2008. 
+## MSSQL Installation and Configuration using Docker
+
+We can now use SQL Server in Linux and run it easily using docker executing:
+[source,bash]
+--------
+docker run --name mssql -e 'ACCEPT_EULA=Y' -e 'SA_PASSWORD=Passw0rd' -p 1433:1433 -d microsoft/mssql-server-linux
+--------
+
+This makes MSSQL avaiable on the docker-machine host on port 1433. If using docker on windows with docker toolbox it usually means that MSSQL will be on 192.168.99.100 (please check the IP of your docker machine)
+
+So the configuration for the datasource url strig will be: 
+
+`jdbc:sqlserver://192.168.99.100:1433;databaseName=restaurant`
+
+There are no client tools on this image to test and connect to the MSSQL but we can create a connection within eclipse using a generic JDBC connection
+
+## Installing mssql ojdbc driver dependency
+
+The maven dependency required for MS SQL server JDBC driver is not avaiable in Maven central so a manual install can be required.
+
+In order to do so yo can manually download the driver from:
+
+http://clojars.org/repo/com/microsoft/sqlserver/sqljdbc4/4.0/sqljdbc4-4.0.jar
+
+And then install using the command line:
+
+[source,bash]
+--------
+mvn install:install-file -Dfile=sqljdbc4-4.0.jar -DgroupId=com.microsoft.sqlserver -DartifactId=sqljdbc4 -Dversion=4.0  -Dpackaging=jar
+--------
+
+
+## Installing MSQL Server on Windows
+
+Following are the steps with screen shots to configure the MS SQL Server 2008 in windows.
 
 *Note* : One can ignore the following section if they are well versed with installation process of the MS SQL Server 2008. 
 MSSQL Server 2008 Installation and Configuration
@@ -83,13 +117,13 @@ GO
 private String user;
 --------
 
-•	Uncomment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. Uncomment dependency below:
+•	Add the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. 
 
 [source,java]
 --------
 <dependency>
     <groupId>com.microsoft.sqlserver</groupId>
-    <artifactId>sqljdbc</artifactId>
+    <artifactId>sqljdbc4</artifactId>
     <version>4.0</version>
 </dependency>
 --------
@@ -110,26 +144,7 @@ private String user;
 	* spring.datasource.username
 	* spring.datasource.password
 
-• Rename the following  SQL files as given below 
-|===
-|*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0001__R001_Create_schema_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0001__R001_Create_schema_MSSQL.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0002__R001_Master_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0002__R001_Master_data_MSSQL.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0003__R001_Add_blob_table_and_data_MSSQL.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0004__R001_Add_batch_tables_MSSQL.sql.mssql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0004__R001_Add_batch_tables_MSSQL.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_
-|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_
-|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql_
-|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_
-|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MSSQL.sql_
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MSSQL.sql.mssql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MSSQL.sql_
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_  
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MSSQL.sql.mssql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MSSQL.sql_
-|===
+•       Run the script core/src/test/setup/mssqldb.bat for Windows Environment and the script core/src/test/setup/mssqldb.sh for Unix/Linux Environments.
 
 •	Comment the spring active profile *h2mem* and uncomment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
 
@@ -159,7 +174,7 @@ private String user;
 <!--
 <dependency>
    <groupId>com.microsoft.sqlserver</groupId>
-   <artifactId>sqljdbc</artifactId>
+   <artifactId>sqljdbc4</artifactId>
    <version>4.0</version>
 </dependency>
 -->
@@ -174,28 +189,7 @@ private String user;
 </named-native-query>
 --------
 
-•	Rename the following SQL files as given below 
-
-|===
-|*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0001__R001_Create_schema_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0001__R001_Create_schema_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0002__R001_Master_data_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0002__R001_Master_data_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/main/resources/db/migration/V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0003__R001_Add_blob_table_and_data_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0003__R001_Add_blob_table_and_data_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/main/resources/db/migration/V0003__R001_Add_blob_table_and_data.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/mssql/V0004__R001_Add_batch_tables_MSSQL.sql_|oasp4j-sample-core/src/main/resources/db/migration/mssql/_V0004__R001_Add_batch_tables_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/main/resources/db/migration/V0004__R001_Add_batch_tables.sql.h2_|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
-|oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data.sql.h2_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
-|oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/test/resources/AllTests/setup/db/V9001_1__Delete_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/AllTests/setup/db/_V9001_1__Delete_data_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/test/resources/ BillExportJobTest/setup/db/V9901_1__Import_data.sql.h2_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
-|oasp4j-sample-core/src/test/resources/ BillExportJobTest/setup/db/V9901_1__Import_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/BillExportJobTest/setup/db/_V9901_1__Import_data_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0001__R001_Create_schema_MSSQL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0001__R001_Create_schema_MSSQL.sql.mssql_
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data.sql.h2_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_  
-|oasp4j-sample-core/src/test/resources/db/tablemanagement/V0002__R001_Master_data_MSSQL.sql_|oasp4j-sample-core/src/test/resources/db/tablemanagement/_V0002__R001_Master_data_MSSQL.sql.mssql_
-|===
+•	Run the script core/src/test/setup/disablemssqldb.bat for Windows Environment and the script core/src/test/setup/disablemssqldb.sh for Unix/Linux Environments.
 
 •	Uncomment the spring active profile *h2mem* and comment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_
 

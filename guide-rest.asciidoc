@@ -5,20 +5,25 @@ toc::[]
 REST (https://en.wikipedia.org/wiki/Representational_state_transfer[REpresentational State Transfer]) is an inter-operable protocol for link:guide-service-layer[services] that is more lightweight than link:guide-soap[SOAP].
 However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you.
 
+*ATTENTION:*
+REST and RESTful often implies very strict and specific rules and conventions. However different people will often have different opinions of such rules. We learned that this leads to "religious discussions" (starting from `PUT` vs. `POST` and IDs in path vs. playload up to Hypermedia and https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]). These "religious discussions" waste a lot of time and money without adding real value in case of common business applications (if you publish your API on the internet to billions of users this is a different story). Therefore we give best practices that lead to simple, easy and pragmatic "HTTP APIs" (to avoid the term "REST services" and end "religious discussions"). Please also note that we do not want to assault anybody nor force anyone to follow out guidelines. Please read the following best practices carefully and be aware that they might slightly differ from what your first hit on the web will say about REST (see e.g. http://restcookbook.com/[RESTful cookbook]).
+
 == URLs
+URLs are not case sensitive. Hence, we follow the best practice to use only lower-case-letters-with-hypen-to-separate-words.
 For operations in REST we distinguish the following types of URLs:
 
-* A _collection URL_ is build from the rest service URL by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: 'https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity'
-* An _element URL_ is build from a collection URL by appending an element ID. It identifies a single element (entity) within the collection. Example: 'https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42'
-* A _search URL_ is build from a collection URL by appending the segment `search`. The search criteria is send as `POST`. Example: 'https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/search'
+* A _collection URL_ is build from the rest service URL by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: `\https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity`
+* An _element URL_ is build from a collection URL by appending an element ID. It identifies a single element (entity) within the collection. Example: `\https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42`
+* A _search URL_ is build from a collection URL by appending the segment `search`. The search criteria is send as `POST`. Example: `\https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/search`
 
 This fits perfect for https://en.wikipedia.org/wiki/Create,_read,_update_and_delete[CRUD] operations. For business operations (processing, calculation, etc.) we simply create a collection URL with the name of the business operation instead of the entity name (use a clear naming convention to avoid collisions). Then we can `POST` the input for the business operation and get the result back.
 
-If you want to provide an entity with a different structure (e.g. extended via link:guide-transferobject#CTO[CTO]) do not append further details to an element URL but create a separate collection URL as base.
-So use 'https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity-with-details/42' instead of 'https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42/with-details'.
+If you want to provide an entity with a different structure do not append further details to an element URL but create a separate collection URL as base.
+So use `\https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity-with-details/42` instead of `\https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42/with-details`.
+For offering a link:guide-transferobject#CTO[CTO] simply append `-cto` to the collection URL (e.g. `.../myentity-cto/`).
 
 == HTTP Methods
-While REST was designed as a pragmatical approach it sometimes leads to "religious" discussions e.g. about using `PUT` instead of `POST`. In the end these discussions mainly waste time and energy but add little to no value. Further there are complex paradigms on top of REST such as https://en.wikipedia.org/wiki/HATEOAS[HATEOAS]. These may be useful if you provide public REST services consumed by the entire world. Otherwise the extra effort may not be worth the added value.
+While REST was designed as a pragmatical approach it sometimes leads to "religious discussions" e.g. about using `PUT` vs. `POST` (see ATTENTION notice above).
 As the OASP has a string focus on usual business applications it proposes a more "pragmatic" approach to REST services.
 
 On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the OASP proposal.
@@ -42,14 +47,16 @@ Bulk deletion.
 
 |`DELETE`     .<|Delete an entity.
 
-Delete an entiry collection (typically not supported) .<|Delete an entity.
+Delete an entire collection (typically not supported) .<|Delete an entity.
 
-Delete an entiry collection (typically not supported)|
+Delete an entire collection (typically not supported)|
 |=======================
 
 Please consider these guidelines and rationales:
-* We use `POST` on the collection URL for both create and update operations on an entity. This avoids pointless discussions in distinctions between `PUT` and `POST` and what to do if a "creation" contains an ID or if an "update" is missing the ID property.
+
+* We use `POST` on the collection URL to save an entity (`create` if no ID provided in payload otherwise `update`). This avoids pointless discussions in distinctions between `PUT` and `POST` and what to do if a `create` contains an ID in the payload or if an `update` is missing the ID property or contains a different ID in payload than in URL.
 * Hence, we do NOT use `PUT` but always use `POST` for write operations. As we always have a technical ID for each entity, we can simply distinguish create and update by the presence of the ID property.
+* Please also note that for (large) bulk deletions you may be forced to used `POST` instead of `DELETE` as according to the HTTP standard `DELETE` must not have payload and URLs are limited in length.
 
 == HTTP Status Codes
 Further we define how to use the HTTP status codes for REST services properly. In general the 4xx codes correspond to an error on the client side and the 5xx codes to an error on the server side.
@@ -67,15 +74,13 @@ Further we define how to use the HTTP status codes for REST services properly. I
 |500          |Server Error|error code, UUID |Internal server error occurred (used for all technical exceptions)
 |=======================
 
-For more details about REST service design please consult the http://restcookbook.com/[RESTful cookbook].
-
 == Metadata
 OASP has support for the following metadata in REST service invocations:
 
 [options="header"]
 |=======
 |Name |Description| Further information
-|Correlation ID |A unique identifier to associate different requests belonging to the same session / action| link:guide-logging[Logging guide]
+|X-Correlation-Id|HTTP header for a _correlation ID_ that is a unique identifier to associate different requests belonging to the same session / action| link:guide-logging[Logging guide]
 |Validation errors |Standardized format for a service to communicate validation errors to the client| Server-side validation is documented in the link:guide-validation[Validation guide].
 
 The protocol to communicate these validation errors to the client is worked on at https://github.com/oasp/oasp4j/issues/218
@@ -84,68 +89,47 @@ The protocol to communicate these validation errors to the client is worked on a
 
 == JAX-RS
 For implementing REST services we use the https://jax-rs-spec.java.net/[JAX-RS] standard. As an implementation we recommend http://cxf.apache.org/[CXF]. For link:guide-json[JSON] bindings we use http://wiki.fasterxml.com/JacksonHome[Jackson] while link:guide-xml[XML] binding works out-of-the-box with http://www.oracle.com/technetwork/articles/javase/index-140168.html[JAXB].
-To implement a service you simply write a regular class and use JAX-RS annotations to annotate methods that shall be exposed as REST operations. Here is a simple example:
+To implement a service you write an interface with JAX-RS annotations for the API and a regular implementation class annotated with `@Named` to make it a spring-bean. Here is a simple example:
 
 [source,java]
 --------
-@Path("/tablemanagement")
-@Named("TableManagementRestService")
-public class TableManagementRestServiceImpl implements RestService {
-  // ...
-  @Produces(MediaType.APPLICATION_JSON)
+@Path("/tablemanagement/v1")
+@Consumes(MediaType.APPLICATION_JSON)
+@Produces(MediaType.APPLICATION_JSON)
+public interface TableManagementRestService extends RestService {
   @GET
   @Path("/table/{id}/")
-  @RolesAllowed(PermissionConstant.GET_TABLES)
-  public TableEto getTable(@PathParam("id") String id) throws RestServiceException {
+  public TableEto getTable(@PathParam("id") long id);
+}
 
-    Long idAsLong;
-    if (id == null)
-      throw new BadRequestException("missing id");
-    try {
-      idAsLong = Long.parseLong(id);
-    } catch (NumberFormatException e) {
-      throw new RestServiceException("id is not a number");
-    } catch (NotFoundException e) {
-      throw new RestServiceException("table not found");
-    }
+@Named
+public class TableManagementRestServiceImpl implements TableManagementRestService {
+  @Inject
+  private TableManagement tableManagement;
+
+  @Override
+  public TableEto getTable(@PathParam("id") long id) {
+
     return this.tableManagement.getTable(idAsLong);
   }
-  // ...
 }
 --------
-Here we can see a REST service for the link:architecture#business-architecture[business component] `tablemanagement`. The method `getTable` can be accessed via HTTP GET (see `@GET`) under the URL path `tablemanagement/table/{id}` (see `@Path` annotations) where `{id}` is the ID of the requested table and will be extracted from the URL and provided as parameter `id` to the method `getTable`. It will return its result (`TableEto`) as link:guide-json[JSON] (see `@Produces`). As you can see it delegates to the link:guide-logic-layer[logic] component `tableManagement` that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the `@RolesAllowed` for link:guide-security[security]. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
+Here we can see a REST service for the link:architecture#business-architecture[business component] `tablemanagement`. The method `getTable` can be accessed via HTTP GET (see `@GET`) under the URL path `tablemanagement/table/{id}` (see `@Path` annotations) where `{id}` is the ID of the requested table and will be extracted from the URL and provided as parameter `id` to the method `getTable`. It will return its result (`TableEto`) as link:guide-json[JSON] (see `@Produces` - should already be defined as defaults in `RestService` marker interface). As you can see it delegates to the link:guide-logic-layer[logic] component `tableManagement` that contains the actual business logic while the service itself only exposes this logic via HTTP. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
+The separation of the API as a Java interface allows to use it for link:guide-service-client[service client calls].
 
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (`@GET`,`@POST`,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
 === JAX-RS Configuration
 Starting from CXF 3.0.0 it is possible to enable the auto-discovery of JAX-RS roots and providers thus avoiding having to specify each service bean in the `beans-service.xml` file.
 
-When the jaxrs server is instantiated all the scanned root and provider beans (beans annotated with `javax.ws.rs.Path` and `javax.ws.rs.ext.Provider`) are configured. The xml configuration still allows us to specify the root path for all endpoints.
-
-[source,xml]
---------
-  <jaxrs:server id="CxfRestServices" address="/rest" />
-   
---------
+When the jaxrs server is instantiated all the scanned root and provider beans (beans annotated with `javax.ws.rs.Path` and `javax.ws.rs.ext.Provider`) are configured.
 
 == REST Exception Handling
-For exceptions a service needs to have an exception facade that catches all exceptions and handles them by writing proper log messages and mapping them to a HTTP response with an according xref:http-status-codes[HTTP status code]. Therefore the OASP provides a generic solution via `RestServiceExceptionFacade`. You need to follow the link:guide-exceptions[exception guide] so that it works out of the box because the facade needs to be able to distinguish between business and technical exceptions.
-You need to configure it in your `beans-service.xml` as following:
-
-[source,xml]
---------
-  <jaxrs:server id="CxfRestServices" address="/rest">
-    <jaxrs:providers>
-      <bean class="io.oasp.module.rest.service.impl.RestServiceExceptionFacade"/>
-      <!-- ... -->
-    </jaxrs:providers>
-    <!-- ... -->
-  </jaxrs:server>
---------
-Now your service may throw exceptions but the facade with automatically handle them for you.
+For exceptions a service needs to have an exception façade that catches all exceptions and handles them by writing proper log messages and mapping them to a HTTP response with an according link:http-status-codes[HTTP status code]. Therefore the OASP provides a generic solution via `RestServiceExceptionFacade`. You need to follow the link:guide-exceptions[exception guide] so that it works out of the box because the façade needs to be able to distinguish between business and technical exceptions.
+Now your service may throw exceptions but the façade with automatically handle them for you.
 
 == Recommendations for REST requests and responses
-The OASP proposes, for simplicity, a deviation from the REST common pattern:
+The OASP proposes, for simplicity, a deviation from the common REST pattern:
 
 * Using `POST` for updates (instead of `PUT`)
 * Using the payload for addressing resources on POST (instead of identifier on the `URL`)
@@ -153,12 +137,7 @@ The OASP proposes, for simplicity, a deviation from the REST common pattern:
 
 This use of REST will lead to simpler code both on client and on server. We discuss this use on the next points.
 
-REST services are called via HTTP(S) URIs. We distinguish between *collection* and *element* URIs:
-
-* A collection URI is build from the rest service URI by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity
-* An element URI is build from a collection URI by appending an element ID. It identifies a single element (entity) within the collection. Example: https://mydomain.com/myapp/services/rest/mycomponent/myentity/42
-
-The following table specifies how to use the HTTP methods (verbs) for collection and element URIs properly (see http://en.wikipedia.org/wiki/Representational_State_Transfer#Applied_to_web_services[wikipedia]). For general design considerations beyond this documentation see the https://pages.apigee.com/web-api-design-ebook.html[API Design eBook].
+The following table specifies how to use the HTTP methods (verbs) for collection and element URIs properly (see http://en.wikipedia.org/wiki/Representational_State_Transfer#Applied_to_web_services[wikipedia]).
 
 === Unparameterized loading of a single resource
 * *HTTP Method*: `GET`
@@ -256,14 +235,14 @@ Compare the code needed on server side to accept this request:
 
 [source,java]
 ----
-@Path("/order")
+ @Path("/order")
  @POST
  public List<OrderCto> findOrders(OrderSearchCriteriaTo criteria) {
     return this.salesManagement.findOrderCtos(criteria);
  }
 ----
 
-With the equivalent code required if doing it the REST way by issuing a `GET` request:
+With the equivalent code required if doing it the RESTful way by issuing a `GET` request:
 
 [source,java]
 ----
@@ -325,25 +304,6 @@ If the error is caused by a failed validation of the entity, the above format is
 
 == REST Media Types
 The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the OASP recommends are link:guide-xml[XML] and link:guide-json[JSON]. Follow these links for further details and guidance how to use them properly. `JAX-RS` and `CXF` properly support these formats (`MediaType.APPLICATION_JSON` and `MediaType.APPLICATION_XML` can be specified for `@Produces` or `@Consumes`). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
-
-In order to use link:guide-json[JSON via Jackson] with `CXF` you need to register the factory in your `beans-service.xml` and make `CXF` use it as following:
-
-[source,xml]
---------
-  <jaxrs:server id="CxfRestServices" address="/rest">
-    <jaxrs:providers>
-      <bean class="org.codehaus.jackson.jaxrs.JacksonJsonProvider">
-        <property name="mapper">
-          <ref bean="ObjectMapperFactory"/>
-        </property>
-      </bean>
-      <!-- ... -->
-    </jaxrs:providers>
-    <!-- ... -->
-  </jaxrs:server>
-
-  <bean id="ObjectMapperFactory" factory-bean="RestaurantObjectMapperFactory" factory-method="createInstance"/>
---------
 
 == REST Testing
 For testing REST services in general consult the link:guide-testing[testing guide].

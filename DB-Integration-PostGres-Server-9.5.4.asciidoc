@@ -10,6 +10,36 @@ As a first step to integrate OASP4J with the PostGres 9.5.4, PostGres 9.5.4 has 
 
 *Note* : One can ignore the following section if they are well versed with the installation process  of PostGres 9.5.4. 
 
+## PostGres Installation and Configuration using Docker
+
+In order to have a Postgres up and running with docker we can execute
+[source,bash]
+--------
+docker run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=mysecretpassword -d postgres:9.5.4
+--------
+
+This makes Postgres avaiable on the docker-machine host on port 5432. If using docker on windows with docker toolbox it usually means that Postgres will be on 192.168.99.100 (please check the IP of your docker machine)
+
+So the configuration for the datasource url strig will be: 
+
+`jdbc:postgresql://192.168.99.100:5432/mydb?currentSchema=oasp4j`
+
+To check the installation or to have an interactive query tool with Postgres we can run another docker process like this:
+[source,bash]
+--------
+docker run -it --rm --link postgres:postgres postgres psql -h postgres -U postgres
+--------
+
+Now we can create the databas and schema by running on the psql console
+
+[source,bash]
+--------
+create database mydb;
+create schema oasp4j;
+--------
+
+
+
 ## PostGres Installation and Configuration  
 
 •	Download *PostGres 9.5.4* for Windows 64 bit Operating System from http://www.enterprisedb.com/products-services-training/pgdownload#windows[here]. Screenshot of the download page below.
@@ -49,6 +79,15 @@ image::images/postgre/setup_advanced_options.png[,align="center",width="350",set
 image::images/postgre/setup_completing_postgre.png[,align="center",width="350",setup completing postgre, link="https://github.com/devonfw/devon-guide/wiki/images/postgre/setup_completing_postgre.png"]
 
 ## Enabling PostGres and disabling H2 Database
+
+•	Add an entry similar to the following entry in 'IPv4 local connections' section in  pg_hba.conf file that is located inside 'data' directory of PostGres installation. For instance , if the installation path of PostGres is D:\installations\PostGres9.5.4 , path of pg_hba.conf will be D:\installations\PostGres9.5.4\data\pg_hba.conf
+
+[source,java]
+--------
+host    all             postgres        10.102.114.142/32       trust
+--------
+
+In the above entry , replace the IP details with details of your machine. 
 
 •	Assuming the schema created under *PostGres* database *mydb* is *oasp4j*, execute the following script to create Flyway MetaData Table *schema_version* in the schema oasp4j.
 
@@ -108,16 +147,6 @@ CREATE INDEX schema_version_vr_idx
 
 --------
 
-•	Uncomment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the uncommented code for the reference.
-
-[source,java]
---------
-/** @see #getUser() */
-/** Comment the following line completely (Column Annotation) in case of database other than PostGres 9.5.4 */
-Column(name = "`user`") 
-private String user;
---------
-
 •	Uncomment *Type* annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
 [source,java]
@@ -146,44 +175,7 @@ public Blob getData() {
    * spring.datasource.password
 
 
-•	Rename the following SQL files as given below  
-
-|===
-|*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre/_V0001__R001_Create_schema_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0002__R001_Master_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0002__R001_Master_data_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/ postgre /_V0004__R001_Add_batch_tables_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0004__R001_Add_batch_tables_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql_
-|===
-
+•	Run the script core/src/test/setup/postgresdb.bat for Windows Environment and the script core/src/test/setup/postgresdb.sh for Unix/Linux Environments.
 
 •	Make a copy of _bills.csv_at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_h2.csv_
 
@@ -191,22 +183,14 @@ public Blob getData() {
 
 •	Comment the spring active profile *h2mem* and uncomment the spring active profile *postgre* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
 
+•	Comment the line that has spring active profile *junit* and comment the line that has spring active profiles *junit* and *postgre* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_.
+
 
 *Note* : Make sure that JUNIT Test cases run successfully for OASP4J Project using the command *‘mvn clean install’*.
 
 Assuming that OASP4J is integrated with the PostGres 9.5.4, following are the steps to enable H2 Database.
 
 ## Disabling PostGres and enabling H2 Database
-
-•	Comment column annotation for ‘user’ attribute in oasp4j-jpa-envers/src/main/java/io/oasp/module/jpa/dataaccess/api/_AdvancedRevisionEntity.java_. Below is the commented code for reference.
-
-[source,java]
---------
-/** @see #getUser() */
-/** Remove the following line completely (Column Annotation) in case of database other than PostGres */
-//Column(name = "`user`") 
-private String user;
---------
 
 •	Comment *Type* annotation for ‘data’ attribute in oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/dataacess/api/_BinaryObjectEntity.java_
 
@@ -229,43 +213,7 @@ public Blob getData() {
 -->
 --------
 
-•	Rename the following SQL files as given below.
-
-|===
-|*Existing Name*|*New Name*
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql.h2_
-|oasp4j-sample-core/src/main/resources/db/migration/h2/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0002__R001_Master_data_pg.sql_	
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0002__R001_Master_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql.h2_	
-|oasp4j-sample-core/src/main/resources/db/migration/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0003__R001_Add_blob_table_and_data_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql.h2_	
-|oasp4j-sample-core/src/main/resources/db/migration/_V0003__R001_Add_blob_table_and_data.sql_
-|oasp4j-sample-core/src/main/resources/db/migration/postgre /_V0004__R001_Add_batch_tables_pg.sql_	
-|oasp4j-sample-core/src/main/resources/db/migration/postgre/_V0004__R001_Add_batch_tables_pg.sql.pg_
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql.h2_	
-|oasp4j-sample-core/src/main/resources/db/migration/_V0004__R001_Add_batch_tables.sql_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql.h2_	
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data.sql_
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/AllTests/setup/db/_V9001_1__Delete_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql.h2_	
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data.sql_
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/ BillExportJobTest/setup/db/_V9901_1__Import_data_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql.h2_	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0001__R001_Create_schema_pg.sql.pg_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql.h2_ 	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data.sql_
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql_	
-|oasp4j-sample-core/src/ test/resources/db/tablemanagement/_V0002__R001_Master_data_pg.sql.pg_
-|===
+•	Run the script core/src/test/setup/disablepostgresdb.bat for Windows Environment and the script core/src/test/setup/disablepostgresdb.sh for Unix/Linux Environments.
 
 •	Make a copy of _bills.csv_ at following path oasp4j-sample -core/src/test/resources/BillExportJobTest/expected/ and rename it to _bills_pg.csv_
 

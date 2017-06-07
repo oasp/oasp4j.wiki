@@ -138,7 +138,7 @@ public interface MyEntityDao extends Dao<MyEntity> {
 As you can see, the interface +Dao+ has a type parameter for the entity class. All CRUD operations are only inherited so you only have to declare the additional methods.
 
 ==== DAO Implementation
-Implementing a DAO is quite simple. We crate a class named +<Entity>DaoImpl+ that extends +io.oasp.module.jpa.persistence.base.AbstractDao+ and implements your +<Entity>Dao+ interface:
+Implementing a DAO is quite simple. We create a class named +<Entity>DaoImpl+ that extends +io.oasp.module.jpa.persistence.base.AbstractDao+ and implements your +<Entity>Dao+ interface:
 [source,java]
 ----
 public class MyEntityDaoImpl extends AbstractDao<MyEntity> implements MyEntityDao { 
@@ -631,7 +631,7 @@ The class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ already
 You only have to care about two things:
 
 * How to deal with optimistic locking in xref:relationships[relationships]? +
-Assume an entity +A+ contains a collection of +B+ entities. Should there be a locking conflict if one user modifies an instance of +A+ while another user in parallel modifies an instance of +B+ that is contained in the other instance? To address this , take a look at https://oasp.github.io/oasp4j/2.0.0/maven/apidocs/io/oasp/module/jpa/dataaccess/api/GenericDao.html#forceIncrementModificationCounter(E)[GenericDao.forceIncrementModificationCounter].
+Assume an entity +A+ contains a collection of +B+ entities. Should there be a locking conflict if one user modifies an instance of +A+ while another user in parallel modifies an instance of +B+ that is contained in the other instance? To address this , take a look at https://oasp.github.io/oasp4j/2.3.0/maven/apidocs/io/oasp/module/jpa/dataaccess/api/GenericDao.html#forceIncrementModificationCounter(E)[GenericDao.forceIncrementModificationCounter].
 * What should happen in the UI if an +OptimisticLockException+ occurred? +
 According to KISS our recommendation is that the user gets an error displayed that tells him to do his change again on the recent data. Try to design your system and the work processing in a way to keep such conflicts rare and you are fine.
 
@@ -686,7 +686,16 @@ The environment specific settings (especially passwords) are configured by the o
 For further details about +database.hibernate.hbm2ddl.auto+ please see https://docs.jboss.org/hibernate/orm/3.3/reference/en-US/html/session-configuration.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
 
 === Database Migration
-See link:guide-database-migration[database migration guide].
+See link:guide-database-migration[database migration].
+
+=== Database Logging
+Add the following properties to `application.properties` to enable logging of database queries for debugging purposes.
+
+``` properties
+spring.jpa.properties.hibernate.show_sql=true
+spring.jpa.properties.hibernate.use_sql_comments=true
+spring.jpa.properties.hibernate.format_sql=true
+```
 
 == Security
 === SQL-Injection
