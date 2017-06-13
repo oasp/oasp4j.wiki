@@ -120,7 +120,7 @@ The goal of a _isolated module test_ is to provide fast feedback to the develope
 
 An isolated module test is testing a single classes or at least a small set of classes in isolation. If such classes depend on other components or external resources, etc. these shall be replaced with a xref:test-doubles[test double].
 
-For an example see https://github.com/oasp/oasp4j/blob/develop/modules/rest/src/test/java/io/oasp/module/rest/service/impl/RestServiceExceptionFacadeTest.java[here].
+For an example see https://github.com/oasp/oasp4j/blob/master/modules/rest/src/test/java/io/oasp/module/rest/service/impl/RestServiceExceptionFacadeTest.java[here].
 
 === Level 2 Component Test
 
