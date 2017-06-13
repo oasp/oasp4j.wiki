@@ -23,7 +23,7 @@ For testing please follow our general best practices:
 == Test Automation Technology Stack
 For test automation we use http://junit.org/[JUnit]. However, we are strictly doing all assertions with http://joel-costigliola.github.io/assertj/[AssertJ]. For xref:test-doubles[mocking] we use http://mockito.org/[mockito].
 In order to mock remote connections we use xref:wiremock[wiremock].
-For testing entire components or integrations we recommend to use http://docs.spring.io/spring/docs/current/spring-framework-reference/html/testing.html#integration-testing[spring-test]. 
+For testing entire components or integrations we recommend to use https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-testing.html[spring-boot-starter-test]. 
 
 == Test Doubles
 Due to the non-consistent use and understanding of mocks/stubs/fakes/dummies for any kind of interface for testing purposes, we shortly want to give a common understanding about the different types of test doubles. Therefore we mainly stick on Gerard Meszaros's definitions, who also introduced the term http://xunitpatterns.com/Using%20Test%20Doubles.html[test doubles] as generic term for mocks/stubs/fakes/dummies/spys. Another interesting discussion about http://martinfowler.com/articles/mocksArentStubs.html[stubs VS mocks] has been published by Martin Fowler, which focuses more on the differences between stubs and mocks. A short summary (by Martin Fowler):
@@ -125,7 +125,7 @@ For an example see https://github.com/oasp/oasp4j/blob/develop/modules/rest/src/
 === Level 2 Component Test
 
 A http://istqbexamcertification.com/what-is-component-testing/[_component test_] aims to test components or component parts as a unit.
-These tests typically run with a (light-weight) infrastructure such as spring-test and can access resources such as a database (e.g. for DAO tests).
+These tests typically run with a (light-weight) infrastructure such as spring-boot-starter-test and can access resources such as a database (e.g. for DAO tests).
 Further, no remote communication is intended here. Access to external systems shall be replaced by a xref:test-doubles[test double].
 
 === Level 3 Subsystem Test
@@ -133,7 +133,7 @@ A _subsystem test_ runs against the external interfaces (e.g. HTTP service) of t
 
 Subsystem tests of the client subsystem are described in the https://github.com/oasp/oasp4js/wiki/testing[OASP4JS-Wiki].
 
-If you are using spring-boot, you should use `spring-test` as lightweight and fast testing infrastructure that is already shipped with `oasp4j-test`. In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian].
+If you are using spring-boot, you should use `spring-boot-starter-test` as lightweight and fast testing infrastructure that is already shipped with `oasp4j-test`. In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian].
 To get started look http://arquillian.org/guides/getting_started/index.html#add_the_arquillian_apis[here].
 
 Do not confuse a _subsystem test_ with a http://istqbexamcertification.com/what-is-system-integration-testing/[system integration test]. A system integration test validates the interaction of several systems where we do not recommend test automation.
