@@ -533,7 +533,7 @@ Using the address in the +StaffMember+ entity class can be done as shown in the 
 ...
  
 @Entity
-public class StaffMemberEntity extends implements StaffMember {
+public class StaffMemberEntity implements StaffMember {
  
   ...
   private Address address;
