@@ -220,7 +220,7 @@ public List<WorkingTime> getWorkingTimesForStaffMember(StaffMember staffMember) 
 ----
 Do not forget to adapt the +WorkingTimeDao+ interface and the +NamedQueries+ class accordingly.
 
-To get a more detailed description of how to create queries using JPQL, please have a look http://docs.oracle.com/javaee/5/tutorial/doc/bnbtg.html[here] or http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/api/jpql/JpqlSyntax.html#JPQL_STATEMENT[here].
+To get a more detailed description of how to create queries using JPQL, please have a look https://docs.oracle.com/javaee/7/tutorial/persistence-querylanguage.htm#BNBTG[here] or http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/api/jpql/JpqlSyntax.html#JPQL_STATEMENT[here].
 
 ==== Dynamic Queries
 For dynamic queries we recommend to use http://www.querydsl.com/[QueryDSL]. It allows to implement queries in a powerful but readable and type-safe way (unlike Criteria API). If you already know JPQL you will quickly be able to read and write QueryDSL code. It feels like JPQL but implemented in Java instead of plain text.
