@@ -153,7 +153,7 @@ OASP4J further pre-configures the maven build to only run integration levels 1-2
 This section introduces how to implement tests on the different levels with the given OASP infrastructure and the proposed frameworks.
 
 === Module Test
-In OASP4J you can extend the abstract class https://github.com/oasp/oasp4j/blob/develop/modules/test/src/main/java/io/oasp/module/test/common/base/ModuleTest.java[ModuleTest] to basically get access to assertions. In order to test classes embedded in dependencies  and external services one needs to provide mocks for that. As the xref:test-automation-technology-stack[technology stack] recommends we use the Mockito framework to offer this functionality. The following example shows how to implement Mockito into a JUnit test.
+In OASP4J you can extend the abstract class https://github.com/oasp/oasp4j/blob/master/modules/test/src/main/java/io/oasp/module/test/common/base/AbstractModuleTest.java[AbstractModuleTest] to basically get access to assertions. In order to test classes embedded in dependencies  and external services one needs to provide mocks for that. As the xref:test-automation-technology-stack[technology stack] recommends we use the Mockito framework to offer this functionality. The following example shows how to implement Mockito into a JUnit test.
 
 [source,java]
 -------------------------------------------
@@ -161,7 +161,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.mock;
 ...
 
-public class StaffmanagementImplTest extends ModuleTest {
+public class StaffmanagementImplTest extends AbstractModuleTest {
   @Rule
   public MockitoRule rule = MockitoJUnit.rule();
 
@@ -189,7 +189,7 @@ You can define mocks with the `@Mock` annotation or the `mock(*.class)` call. To
   StaffmanagementImpl staffmanagementImpl = new StaffmanagementImpl();
 -------------------------------------------
 
-The mocked objects do not provide any functionality at the time being. To define what happens on a method call on a mocked dependency in the CUT one can use `when(_condition_).thenReturn(_result_)`. In this case we want to test `findStaffMember(Long id)` in the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/staffmanagement/logic/impl/StaffmanagementImpl.java[StaffmanagementImpl].
+The mocked objects do not provide any functionality at the time being. To define what happens on a method call on a mocked dependency in the CUT one can use `when(_condition_).thenReturn(_result_)`. In this case we want to test `findStaffMember(Long id)` in the https://github.com/oasp/oasp4j/blob/master/samples/core/src/main/java/io/oasp/gastronomy/restaurant/staffmanagement/logic/impl/StaffmanagementImpl.java[StaffmanagementImpl].
 
 [source,java]
 -------------------------------------------
@@ -220,16 +220,16 @@ After the test method call one can verify the expected results. Mockito can chec
 
 === Component Test
 
-In order to implement a component test one can extend the https://github.com/oasp/oasp4j/blob/develop/modules/test/src/main/java/io/oasp/module/test/common/base/ComponentTest.java[ComponentTest] class to get access to several test listeners and the `SpringJUnit4ClassRunner.class`. 
+In order to implement a component test one can extend the https://github.com/oasp/oasp4j/blob/master/modules/test/src/main/java/io/oasp/module/test/common/base/AbstractComponentTest.java[AbstractComponentTest] class to get access to several test listeners and the `SpringRunner.class`. 
 [source,java]
 -------------------------------------------
-@SpringApplicationConfiguration(classes = { SpringBootApp.class })
+@SpringBootTest(classes = { SpringBootApp.class })
 @WebAppConfiguration
-public class TablemanagementTest extends ComponentTest { ... }
+public class TablemanagementTest extends AbstractComponentTest { ... }
 -------------------------------------------
  
 Note that a component test uses parts of the infrastructure given by the application. In this case the `SpringBootApp` is started by annotation. The `@WebAppConfiguration` may be necessary if a `WebApplicationContext` is needed.
-In the restaurant example one needs login credentials in order to execute actions. A https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/TestUtil.java[TestUtil] helper class is available to provide this functionality. If you for example need permission to save a table and find an offer one would use the following procedure in the test.
+In the restaurant example one needs login credentials in order to execute actions. A https://github.com/oasp/oasp4j/blob/master/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/TestUtil.java[TestUtil] helper class is available to provide this functionality. If you for example need permission to save a table and find an offer one would use the following procedure in the test.
 [source,java]
 -------------------------------------------
   @Inject
@@ -238,7 +238,9 @@ In the restaurant example one needs login credentials in order to execute action
   @Before
   public void setUp() {
 
-    TestUtil.login("waiter", PermissionConstants.SAVE_TABLE, PermissionConstants.FIND_OFFER);
+    TestUtil.login("waiter", PermissionConstants.SAVE_ORDER_POSITION, PermissionConstants.SAVE_ORDER,
+        PermissionConstants.FIND_TABLE, PermissionConstants.FIND_ORDER, PermissionConstants.SAVE_TABLE,
+        PermissionConstants.FIND_OFFER);
     this.dbTestHelper.setMigrationVersion("0002");
     this.dbTestHelper.resetDatabase();
   }
@@ -247,13 +249,13 @@ Of course one can add more permissions if needed. The "waiter" string does not m
 In the `@Before` method the database is reset and migrated to a specific database version using _Flyway_ in order to provide a well-regulated and reproducible test data environment.
 To provide a controlled surrounding for other tests one logs out the user in the `@After` method by `TestUtil.logout()`.
 
-As an example let us go to the class https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/logic/api/Tablemanagement.java[Tablemanagement]. When testing the method _deleteTable()_ there are several scenarios that can happen and thus should be covered by tests.
+As an example let us go to the class https://github.com/oasp/oasp4j/blob/master/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/logic/api/Tablemanagement.java[Tablemanagement]. When testing the method _deleteTable()_ there are several scenarios that can happen and thus should be covered by tests.
 
 First let us see the valid conditions to delete a table:
 
-* One needs permission to delete a table https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java[PermissionConstants.DELETE_TABLE]
+* One needs permission to delete a table https://github.com/oasp/oasp4j/blob/master/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java[PermissionConstants.DELETE_TABLE]
 * The table to delete needs to exist (the table with the given id has to be in the database) and
-* The table to delete is required to be https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/common/api/datatype/TableState.java[TableState.FREE]
+* The table to delete is required to be https://github.com/oasp/oasp4j/blob/master/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/common/api/datatype/TableState.java[TableState.FREE]
 
 Invalid conditions are: No credentials, table does not exist or table is not free. 
 If you combine one invalid condition with valid conditions this yields the following test cases. Note that not working actions yield exceptions that can be expected in a test method.
@@ -286,7 +288,7 @@ public void testDeleteTableWithCredentials() {...}
 This type of testing is known as http://epf.eclipse.org/wikis/xp/xp/guidances/guidelines/equivalence_class_analysis_E178943D.html[equivalence class analysis]. Note that this is a general practice and can be applied to every level of tests.
 
 === Subsystem Test
-OASP4J provides a simple test infrastructure to aid with the implementation of subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
+OASP4J provides a simple test infrastructure to aid with the implementation of subsystem tests. It becomes available by simply subclassing link:https://github.com/oasp/oasp4j/blob/master/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/base/AbstractRestServiceTest.java[AbstractRestServiceTest.java].
 [source,java]
 -------------------------------------------
 /*
@@ -299,27 +301,26 @@ public class TablemanagementRestServiceTest extends AbstractRestServiceTest { ..
 
 The base class provides simple helper and configuration classes for different tasks via getters. Currently the following are supported:
 
-* Resetting the in-memory database based on _Flyway_ (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/RestTestClientBuilder.java[RestTestClientBuilder.java])
+* Resetting the in-memory database based on _Flyway_ (see link:https://github.com/oasp/oasp4j/blob/master/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/RestTestClientBuilder.java[RestTestClientBuilder.java])
 
-* Login and logout functionality (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/SecurityTestHelper.java[SecurityTestHelper.java])
+* Login and logout functionality (see link:https://github.com/oasp/oasp4j/blob/master/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/common/SecurityTestHelper.java[SecurityTestHelper.java])
 
 Additionally, a central point for Java-based bean configuration is available.
 
-* Provision of beans in the test context only (see link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/configuration/RestaurantTestConfig.java[RestaurantTestConfig.java])
+* Provision of beans in the test context only (see link:https://github.com/oasp/oasp4j/blob/master/samples/core/src/test/java/io/oasp/gastronomy/restaurant/general/service/impl/config/RestaurantTestConfig.java[RestaurantTestConfig.java])
 
-Java-based bean configuration can be turned on for a test by adding the `@SpringApplicationConfiguration` annotation as shown in the following listing:
+Java-based bean configuration can be turned on for a test by adding the `@SpringBootTest` annotation as shown in the following listing:
 
 [source,java]
 -------------------------------------------
-@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)
-@WebIntegrationTest
-@ActiveProfiles(profiles = { SpringProfileConstants.JUNIT })
-public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
+@SpringBootTest(classes = { RestaurantTestConfig.class,
+SpringBootApp.class }, webEnvironment = WebEnvironment.RANDOM_PORT)
+public abstract class AbstractRestServiceTest extends AbstractSubsystemTest{ ... }
 -------------------------------------------
 
-It is important to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` (and classes using `@SpringApplicationConfiguration(classes = RestaurantTestConfig.class)`).
+It is important to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` .
 
-In the https://github.com/oasp/oasp4j/blob/develop/samples/core/src/test/java/io/oasp/gastronomy/restaurant/tablemanagement/service/impl/rest/TablemanagementRestServiceTest.java[TablemanagementRestServiceTest] example the default login credentials are name="waiter" and password="waiter" as given in the `application.properties` file. If one needs other permissions such as those of a "chief" it is possible to overwrite this login in the specific test.
+In the https://github.com/oasp/oasp4j/blob/master/samples/core/src/test/java/io/oasp/gastronomy/restaurant/tablemanagement/service/impl/rest/TablemanagementRestServiceTest.java[TablemanagementRestServiceTest] example the default login credentials are name="waiter" and password="waiter" as given in the `application.properties` file. If one needs other permissions such as those of a "chief" it is possible to overwrite this login in the specific test.
 [source,java]
 -------------------------------------------
 @Test
@@ -341,10 +342,10 @@ The base classes of the four test levels (SystemTest, SubsystemTest, ComponentTe
 
 [source,java]
 -------------------------------------------
-io.oasp.module.test.common.base.SystemTest
-io.oasp.module.test.common.base.SubsystemTest
-io.oasp.module.test.common.base.ComponentTest
-io.oasp.module.test.common.base.ModuleTest
+io.oasp.module.test.common.base.AbstractSystemTest
+io.oasp.module.test.common.base.AbstractSubsystemTest
+io.oasp.module.test.common.base.AbstractComponentTest
+io.oasp.module.test.common.base.AbstractModuleTest
 -------------------------------------------
 
 These classes are annotated with JUnit's `@Category` annotation. There exists an according category for each test level. These categories are aswell located in the `oasp4j-test` project under the following fully qualified names:
@@ -361,20 +362,20 @@ We have assigned categories to the base classes by adding `@Category` in the fol
 [source,java]
 -------------------------------------------
 @Category(CategorySystemTest.class)
-public abstract class SystemTest extends BaseTest { ... }
+public abstract class AbstractSystemTest extends AbstractTest { ... }
 
 @Category(CategorySubsystemTest.class)
-public abstract class SubsystemTest extends BaseTest { ... }
+public abstract class AbstractSubsystemTest extends AbstractTest { ... }
 
 @Category(CategoryComponentTest.class)
-public abstract class ComponentTest extends BaseTest { ... }
+public abstract class AbstractComponentTest extends AbstractTest { ... }
 
 @Category(CategoryModuleTest.class)
-public abstract class ModuleTest extends BaseTest { ... }
+public abstract class AbstractModuleTest extends AbstractTest { ... }
 -------------------------------------------
 
 Now, how can we control the execution of different test levels and categories respectively?
-In the `pom.xml` of the restaurant sample application you can define the following propery:
+In the `pom.xml` of the restaurant sample application you can define the following property:
 
 [source,xml]
 -------------------------------------------
