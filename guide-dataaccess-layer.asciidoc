@@ -683,7 +683,7 @@ The environment specific settings (especially passwords) are configured by the o
   database.hibernate.hbm2ddl.auto=create
 ----
 
-For further details about +database.hibernate.hbm2ddl.auto+ please see https://docs.jboss.org/hibernate/orm/3.3/reference/en-US/html/session-configuration.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
+For further details about +database.hibernate.hbm2ddl.auto+ please see http://docs.jboss.org/hibernate/orm/5.0/manual/en-US/html/ch03.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
 
 === Database Migration
 See link:guide-database-migration[database migration].
