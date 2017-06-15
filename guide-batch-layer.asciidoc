@@ -805,16 +805,22 @@ Also provided by the utils class is `launchJob(JobParameters)`, which allows the
 
 [source,java]
 ----
-@SpringApplicationConfiguration(classes= { SpringBootBatchApp.class }, locations = { "classpath:config/app/batch/beans-productimport.xml" })
+@SpringBootTest(classes = { SpringBootBatchApp.class }, webEnvironment = WebEnvironment.RANDOM_PORT)
+@ImportResource("classpath:config/app/batch/beans-productimport.xml")
+@EnableAutoConfiguration
 public class ProductImportJobTest extends AbstractSpringBatchIntegrationTest {
 
   @Inject
-  private Job billExportJob;
+  private Job productImportJob;
 
   @Test
-  public void shouldExportBills() throws Exception {
-    JobExecution jobExecution = getJobLauncherTestUtils(this.billExportJob).launchJob();
-    assertThat(jobExecution.getExitStatus()).isEqualTo(ExitStatus.COMPLETED);
+  public void testJob() throws Exception {
+    ......
+    ......
+    JobExecution jobExecution = getJobLauncherTestUtils(this.productImportJob).launchJob(jobParameters);
+    assertThat(jobExecution.getStatus()).isEqualTo(BatchStatus.COMPLETED);
+    ......
+    ......
   }
 }
 ---- 
@@ -825,7 +831,7 @@ This is not true for the method `launchJob(JobParameters)` however, which will r
 
 We will add methods for appropriately handling this situation in future releases of OASP. Until then you can help yourself by using the method `getUniqueJobParameters()` and then add all required parameters to those parameters returned by the method (as shown in the section on xref:parameters[parameters]). 
 
-Also note that even if skips occurred, the ExitStatus is still COMPLETED. That is one reason why you should always check whether the batch did what it was supposed to do or not.
+Also note that even if skips occurred, the BatchStatus is still COMPLETED. That is one reason why you should always check whether the batch did what it was supposed to do or not.
 
 ===== Testing Individual Steps
 
