@@ -2,8 +2,9 @@
 
 _io.oasp.module.jpa.dataaccess.api.AdvancedRevisionEntity.java_ is deprecated and has been moved to the package _io.oasp.module.jpa.dataaccess.base_.This deprecated class is provided for backward compatibility . So, if the user intends to use the deprecated class, he can do so by 
 
-- pointing to (importing) the class _io.oasp.module.jpa.dataaccess.base.AdvancedRevisionEntity.java_ in all the classes where earlier , the class _io.oasp.module.jpa.dataaccess.api.AdvancedRevisionEntity.java_ was being used.
-- Modifying the schema definition of the table _RevInfo_  in ..\core\src\main\resources\db\migration\<dbName>\V0001__R001_Create_schema.sql, to use the column _user_ instead of _userLogin_' . Resulting schema definition follows : 
+- pointing to (importing) the class _io.oasp.module.jpa.dataaccess.base.AdvancedRevisionEntity.java_ in all the classes where earlier , the class _io.oasp.module.jpa.dataaccess.api.AdvancedRevisionEntity.java_ was used.
+- Modifying the schema definition of the table _RevInfo_  in ..\src\main\resources\db\migration\<dbName>\V0001__R001_Create_schema.sql, to use the column _user_ instead of _userLogin_' . Resulting schema definition follows : 
+
 
 [source,sql]
 --------
@@ -13,4 +14,5 @@ CREATE TABLE RevInfo(
   user VARCHAR(255)
 );
 --------
+
 - and doing a 'mvn clean install' of the project.
