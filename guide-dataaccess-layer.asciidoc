@@ -7,7 +7,7 @@ The data-access layer is responsible for all outgoing connections to access and 
 
 == Persistence
 For mapping java objects to a relational database we use the http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API (JPA)]. 
-As JPA implementation we recommend to use http://hibernate.org/orm/[hibernate]. For general documentation about JPA and hibernate follow the links above as we will not replicate the documentation. Here you will only find guidelines and examples how we recommend to use it properly. The following examples show how to map the data of a database to an entity. As we use JPA we abstract from link:guide-sql[SQL] here. However, you will still need a https://de.wikipedia.org/wiki/Data_Definition_Language[DDL] script for your schema and during maintenance also link:guide-database-migration[database migrations]. Please follow our link:guide-sql[SQL guide] for such artefacts.
+As JPA implementation we recommend to use http://hibernate.org/orm/[hibernate]. For general documentation about JPA and hibernate follow the links above as we will not replicate the documentation. Here you will only find guidelines and examples how we recommend to use it properly. The following examples show how to map the data of a database to an entity. As we use JPA we abstract from link:guide-sql[SQL] here. However, you will still need a https://en.wikipedia.org/wiki/Data_definition_language[DDL] script for your schema and during maintenance also link:guide-database-migration[database migrations]. Please follow our link:guide-sql[SQL guide] for such artefacts.
 
 === Entity
 Entities are part of the persistence layer and contain the actual data. They are POJOs (Plain Old Java Objects) on which the relational data of a database is mapped and vice versa. The mapping is configured via JPA annotations (+javax.persistence+). Usually an entity class corresponds to a table of a database and a property to a column of that table. A persistent entity instance then represents a row of the database table.
@@ -19,7 +19,7 @@ The following listing shows a simple example:
 ----
 @Entity
 @Table(name="TEXTMESSAGE")
-public class MessageEntity extends AbstractPersistenceEntity {
+public class MessageEntity extends ApplicationPersistenceEntity implements Message{
 
   private String text;
  
@@ -75,7 +75,7 @@ public byte[] getIcon() {
   return this.icon;
 }
 ----
-WARNING: Using a byte array will cause problems if BLOBs get large because the entire BLOB is loaded into the RAM of the server and has to be processed by the garbage collector. For larger BLOBs the type http://docs.oracle.com/javase/6/docs/api/java/sql/Blob.html[Blob] and streaming should be used.
+WARNING: Using a byte array will cause problems if BLOBs get large because the entire BLOB is loaded into the RAM of the server and has to be processed by the garbage collector. For larger BLOBs the type http://docs.oracle.com/javase/7/docs/api/java/sql/Blob.html[Blob] and streaming should be used.
 
 [source,java]
 ----
@@ -119,7 +119,7 @@ Using the Aliases API of QueryDSL might result in an +InvalidDataAccessApiUsageE
 . Make sure, that all your custom types used in entities provide a non-argument constructor with at least visibility level +protected+.
 
 ==== Primary Keys
-We only use simple Long values as primary keys (IDs). By default it is auto generated (+@GeneratedValue(strategy=GenerationType.AUTO)+). This is already provided by the class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ that you can extend.
+We only use simple Long values as primary keys (IDs). By default it is auto generated (+@GeneratedValue(strategy=GenerationType.AUTO)+). This is already provided by the class +io.oasp.<projectName>.general.dataaccess.api.AbstractPersistenceEntity+ that you can extend.
 In case you have business oriented keys (often as +String+), you can define an additional property for it and declare it as unique (+@Column(unique=true)+).
 Be sure to include "AUTO_INCREMENT" in your sql table field ID to be able to persist data (or similar for other databases).
 
@@ -127,21 +127,21 @@ Be sure to include "AUTO_INCREMENT" in your sql table field ID to be able to per
 _Data Acccess Objects_ (DAOs) are part of the persistence layer. They are responsible for a specific xref:entity[entity] and should be named +<Entity>Dao[Impl]+. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as query or locking methods.
 
 ==== DAO Interface
-For each DAO there is an interface named +<Entity>Dao+ that defines the API. For CRUD support and common naming we derive it from the interface +io.oasp.module.jpa.persistence.api.Dao+:
+For each DAO there is an interface named +<Entity>Dao+ that defines the API. For CRUD support and common naming we derive it from the interface +io.oasp.module.jpa.persistence.api.MasterDataDao+:
 [source,java]
 ----
-public interface MyEntityDao extends Dao<MyEntity> { 
+public interface MyEntityDao extends ApplicationDao<MyEntity>, MasterDataDao<MyEntity> { 
 
   List<MyEntity> findByCriteria(MyEntitySearchCriteria criteria);
 }
 ----
-As you can see, the interface +Dao+ has a type parameter for the entity class. All CRUD operations are only inherited so you only have to declare the additional methods.
+As you can see, the interface +MasterDataDao+ has a type parameter for the entity class. All CRUD operations are only inherited so you only have to declare the additional methods.
 
 ==== DAO Implementation
-Implementing a DAO is quite simple. We create a class named +<Entity>DaoImpl+ that extends +io.oasp.module.jpa.persistence.base.AbstractDao+ and implements your +<Entity>Dao+ interface:
+Implementing a DAO is quite simple. We create a class named +<Entity>DaoImpl+ that extends +io.oasp.<projectName>.general.dataaccess.base.dao.ApplicationMasterDataDaoImpl+ and implements your +<Entity>Dao+ interface:
 [source,java]
 ----
-public class MyEntityDaoImpl extends AbstractDao<MyEntity> implements MyEntityDao { 
+public class MyEntityDaoImpl extends ApplicationMasterDataDaoImpl<MyEntity> implements MyEntityDao { 
 
   public List<MyEntity> findByCriteria(MyEntitySearchCriteria criteria) {
     TypedQuery<MyEntity> query = createQuery(criteria, getEntityManager());
@@ -151,7 +151,7 @@ public class MyEntityDaoImpl extends AbstractDao<MyEntity> implements MyEntityDa
 }
 ----
 
-As you can see +AbstractDao+ already implements the CRUD operations so you only have to implement the additional methods that you have declared in your +<Entity>Dao+ interface.
+As you can see +MasterDataDao+ already implements the CRUD operations so you only have to implement the additional methods that you have declared in your +<Entity>Dao+ interface.
 In the DAO implementation you can use the method +getEntityManager()+ to access the +EntityManager+ from the JPA. You will need the +EntityManager+ to create and execute xref:queries[queries].
 
 === Queries
@@ -178,10 +178,10 @@ To avoid redundant occurrences of the query name (+get.open.order.positions.for.
 package io.oasp.gastronomy.restaurant.general.common.api.constants;
  
 public class NamedQueries {
-  public static final String GET_OPEN_ORDER_POSITION_FOR_ORDER = "get.open.order.positions.for.order"; 
+  public static final String GET_OPEN_ORDER_POSITIONS_FOR_ORDER= "get.open.order.positions.for.order"; 
 }
 ----
-Note that changing the name of the java constant (+GET_OPEN_ORDER_POSITION_FOR_ORDER+) can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
+Note that changing the name of the java constant (+GET_OPEN_ORDER_POSITIONS_FOR_ORDER+) can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
 
 The following listing shows how to use this query (in class +StaffMemberDaoImpl+, remember to adapt +StaffMemberDao+!):
 [source,java]
@@ -220,7 +220,7 @@ public List<WorkingTime> getWorkingTimesForStaffMember(StaffMember staffMember) 
 ----
 Do not forget to adapt the +WorkingTimeDao+ interface and the +NamedQueries+ class accordingly.
 
-To get a more detailed description of how to create queries using JPQL, please have a look http://docs.oracle.com/javaee/5/tutorial/doc/bnbtg.html[here] or http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/api/jpql/JpqlSyntax.html#JPQL_STATEMENT[here].
+To get a more detailed description of how to create queries using JPQL, please have a look https://docs.oracle.com/javaee/7/tutorial/persistence-querylanguage.htm#BNBTG[here] or http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/api/jpql/JpqlSyntax.html#JPQL_STATEMENT[here].
 
 ==== Dynamic Queries
 For dynamic queries we recommend to use http://www.querydsl.com/[QueryDSL]. It allows to implement queries in a powerful but readable and type-safe way (unlike Criteria API). If you already know JPQL you will quickly be able to read and write QueryDSL code. It feels like JPQL but implemented in Java instead of plain text.
@@ -533,7 +533,7 @@ Using the address in the +StaffMember+ entity class can be done as shown in the 
 ...
  
 @Entity
-public class StaffMember implements StaffMemberRo {
+public class StaffMemberEntity implements StaffMember {
  
   ...
   private Address address;
@@ -553,7 +553,7 @@ The +@Embedded+ annotation needs to be used for embedded attributes. Note that i
       
 Moreover, if the database tables are created automatically by Hibernate and a primitive data type is used in the embeddable (in the example this would be the case if +int+ is used instead of +Integer+ as data type for the +zipCode+), there will be a not null constraint on the corresponding column (reason: a primitive data type can never be null in java, so hibernate always introduces a not null constraint). This constraint would be violated if one tries to insert a +StaffMember+ without an +Address+ object (this might be considered as a bug in Hibernate).
       
-Another way to realize the one table mapping are Hibernate UserType's, as described http://tedyoung.me/2012/02/07/custom-user-types-with-jpa-and-spring/[here].
+Another way to realize the one table mapping are Hibernate UserType's, as described https://theodoreyoung.wordpress.com/2012/02/07/custom-user-types-with-jpa-and-spring/[here].
 
 === Inheritance
 Just like normal java classes, xref:entity[entity] classes can inherit from others. The only difference is that you need to specify how to map a subtype hierarchy to database tables. 
@@ -620,9 +620,9 @@ To specify how to map the class hierarchy, the +@Inheritance+ annotation is used
 As a best practice we advise you to avoid deep class hierarchies among entity classes (unless they reduce complexity).
 
 === Concurrency Control
-The concurrency control defines the way concurrent access to the same data of a database is handled. When several users (or threads of application servers) concurrently access a database, anomalies may happen, e.g. a transaction is able to see changes from another transaction although that one did, not yet commit these changes. Most of these anomalies are automatically prevented by the database system, depending on the http://en.wikipedia.org/wiki/Isolation_(database_systems)[_isolation level_] (property +hibernate.connection.isolation+ in the +jpa.xml+, see http://docs.jboss.org/hibernate/orm/3.3/reference/en/html/session-configuration.html[here]).
+The concurrency control defines the way concurrent access to the same data of a database is handled. When several users (or threads of application servers) concurrently access a database, anomalies may happen, e.g. a transaction is able to see changes from another transaction although that one did, not yet commit these changes. Most of these anomalies are automatically prevented by the database system, depending on the http://en.wikipedia.org/wiki/Isolation_(database_systems)[_isolation level_] (property +hibernate.connection.isolation+ in the +jpa.xml+, see http://docs.jboss.org/hibernate/orm/5.0/manual/en-US/html/ch03.html[here]).
 
-Another anomaly is when two stakeholders concurrently access a record, do some changes and write them back to the database. The JPA addresses this with different locking strategies (see http://www.objectdb.com/java/jpa/persistence/lock[here] or https://weblogs.java.net/blog/2009/07/30/jpa-20-concurrency-and-locking[here]).
+Another anomaly is when two stakeholders concurrently access a record, do some changes and write them back to the database. The JPA addresses this with different locking strategies (see http://www.objectdb.com/java/jpa/persistence/lock[here]).
 
 As a best practice we are using optimistic locking for regular end-user link:guide-service-layer[services] (OLTP) and pessimistic locking for link:guide-batch-layer[batches].
 
@@ -631,13 +631,13 @@ The class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ already
 You only have to care about two things:
 
 * How to deal with optimistic locking in xref:relationships[relationships]? +
-Assume an entity +A+ contains a collection of +B+ entities. Should there be a locking conflict if one user modifies an instance of +A+ while another user in parallel modifies an instance of +B+ that is contained in the other instance? To address this , take a look at https://oasp.github.io/oasp4j/2.3.0/maven/apidocs/io/oasp/module/jpa/dataaccess/api/GenericDao.html#forceIncrementModificationCounter(E)[GenericDao.forceIncrementModificationCounter].
+Assume an entity +A+ contains a collection of +B+ entities. Should there be a locking conflict if one user modifies an instance of +A+ while another user in parallel modifies an instance of +B+ that is contained in the other instance? To address this , take a look at https://oasp.github.io/oasp4j_content/2.4.0/maven/apidocs/io/oasp/module/jpa/dataaccess/api/GenericDao.html#forceIncrementModificationCounter(E)[GenericDao.forceIncrementModificationCounter].
 * What should happen in the UI if an +OptimisticLockException+ occurred? +
 According to KISS our recommendation is that the user gets an error displayed that tells him to do his change again on the recent data. Try to design your system and the work processing in a way to keep such conflicts rare and you are fine.
 
 ==== Pessimistic Locking
 For back-end link:guide-service-layer[services] and especially for link:guide-batch-layer[batches] optimistic locking is not suitable. A human user shall not cause a large batch process to fail because he was editing the same entity. Therefore such use-cases use pessimistic locking what gives them a kind of priority over the human users.
-In your xref:data-access-object[DAO] implementation you can provide methods that do pessimistic locking via http://docs.oracle.com/javaee/6/api/javax/persistence/EntityManager.html[+EntityManager+] operations that take a http://docs.oracle.com/javaee/6/api/javax/persistence/LockModeType.html[+LockModeType+]. Here is a simple example:
+In your xref:data-access-object[DAO] implementation you can provide methods that do pessimistic locking via http://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html[+EntityManager+] operations that take a http://docs.oracle.com/javaee/7/api/javax/persistence/LockModeType.html[+LockModeType+]. Here is a simple example:
 [source,java]
 ----
   getEntityManager().lock(entity, LockModeType.READ);
@@ -645,7 +645,7 @@ In your xref:data-access-object[DAO] implementation you can provide methods that
 When using the +lock(Object, LockModeType)+ method with +LockModeType.READ+, Hibernate will issue a +select ... for update+. This means that no one else can update the entity (see http://docs.oracle.com/cd/B28359_01/server.111/b28286/statements_10002.htm[here] for more information on the statement). If +LockModeType.WRITE+ is specified, Hibernate issues a +select ... for update nowait+ instead, which has has the same meaning as the statement above, but if there is already a lock, the program will not wait for this lock to be released. Instead, an exception is raised. +
 Use one of the types if you want to modify the entity later on, for read only access no lock is required.
         
-As you might have noticed, the behavior of Hibernate deviates from what one would expect by looking at the +LockModeType+ (especially +LockModeType.READ+ should not cause a +select ... for update+ to be issued). The framework actually deviates from what is http://docs.oracle.com/javaee/6/api/javax/persistence/LockModeType.html[specified] in the JPA for unknown reasons.
+As you might have noticed, the behavior of Hibernate deviates from what one would expect by looking at the +LockModeType+ (especially +LockModeType.READ+ should not cause a +select ... for update+ to be issued). The framework actually deviates from what is http://docs.oracle.com/javaee/7/api/javax/persistence/LockModeType.html[specified] in the JPA for unknown reasons.
 
 === Database Auditing
 See link:guide-auditing[auditing guide].
@@ -683,7 +683,7 @@ The environment specific settings (especially passwords) are configured by the o
   database.hibernate.hbm2ddl.auto=create
 ----
 
-For further details about +database.hibernate.hbm2ddl.auto+ please see https://docs.jboss.org/hibernate/orm/3.3/reference/en-US/html/session-configuration.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
+For further details about +database.hibernate.hbm2ddl.auto+ please see http://docs.jboss.org/hibernate/orm/5.0/manual/en-US/html/ch03.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
 
 === Database Migration
 See link:guide-database-migration[database migration].
