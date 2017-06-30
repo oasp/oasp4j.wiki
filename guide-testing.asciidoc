@@ -153,7 +153,7 @@ OASP4J further pre-configures the maven build to only run integration levels 1-2
 This section introduces how to implement tests on the different levels with the given OASP infrastructure and the proposed frameworks.
 
 === Module Test
-In OASP4J you can extend the abstract class https://github.com/oasp/oasp4j/blob/master/modules/test/src/main/java/io/oasp/module/test/common/base/AbstractModuleTest.java[AbstractModuleTest] to basically get access to assertions. In order to test classes embedded in dependencies  and external services one needs to provide mocks for that. As the xref:test-automation-technology-stack[technology stack] recommends we use the Mockito framework to offer this functionality. The following example shows how to implement Mockito into a JUnit test.
+In OASP4J you can extend the abstract class https://github.com/oasp/oasp4j/blob/master/modules/test/src/main/java/io/oasp/module/test/common/base/ModuleTest.java[ModuleTest] to basically get access to assertions. In order to test classes embedded in dependencies  and external services one needs to provide mocks for that. As the xref:test-automation-technology-stack[technology stack] recommends we use the Mockito framework to offer this functionality. The following example shows how to implement Mockito into a JUnit test.
 
 [source,java]
 -------------------------------------------
@@ -161,7 +161,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.mock;
 ...
 
-public class StaffmanagementImplTest extends AbstractModuleTest {
+public class StaffmanagementImplTest extends ModuleTest {
   @Rule
   public MockitoRule rule = MockitoJUnit.rule();
 
@@ -220,12 +220,12 @@ After the test method call one can verify the expected results. Mockito can chec
 
 === Component Test
 
-In order to implement a component test one can extend the https://github.com/oasp/oasp4j/blob/master/modules/test/src/main/java/io/oasp/module/test/common/base/AbstractComponentTest.java[AbstractComponentTest] class to get access to several test listeners and the `SpringRunner.class`. 
+In order to implement a component test one can extend the https://github.com/oasp/oasp4j/blob/master/modules/test/src/main/java/io/oasp/module/test/common/base/ComponentTest.java[ComponentTest] class  
 [source,java]
 -------------------------------------------
 @SpringBootTest(classes = { SpringBootApp.class })
 @WebAppConfiguration
-public class TablemanagementTest extends AbstractComponentTest { ... }
+public class TablemanagementTest extends ComponentTest { ... }
 -------------------------------------------
  
 Note that a component test uses parts of the infrastructure given by the application. In this case the `SpringBootApp` is started by annotation. The `@WebAppConfiguration` may be necessary if a `WebApplicationContext` is needed.
@@ -294,8 +294,8 @@ OASP4J provides a simple test infrastructure to aid with the implementation of s
 /*
  * Basic configuration of a *RestServiceTest
  */
-@RunWith(SpringJUnit4ClassRunner.class)
-@SpringApplicationConfiguration(classes = SpringBootApp.class)
+@RunWith(SpringRunner.class)
+@TestPropertySource(properties = { "flyway.locations=filesystem:src/test/resources/db/tablemanagement" })
 public class TablemanagementRestServiceTest extends AbstractRestServiceTest { ... }
 -------------------------------------------
 
@@ -315,7 +315,7 @@ Java-based bean configuration can be turned on for a test by adding the `@Spring
 -------------------------------------------
 @SpringBootTest(classes = { RestaurantTestConfig.class,
 SpringBootApp.class }, webEnvironment = WebEnvironment.RANDOM_PORT)
-public abstract class AbstractRestServiceTest extends AbstractSubsystemTest{ ... }
+public abstract class AbstractRestServiceTest extends SubsystemTest { ... }
 -------------------------------------------
 
 It is important to notice that the config class does not necessarily need an `@Configuration` annotation. In fact, by omitting this annotation the beans specified in the config class will be solely available to the subclasses of  `AbstractRestServiceTest` .
@@ -342,10 +342,10 @@ The base classes of the four test levels (SystemTest, SubsystemTest, ComponentTe
 
 [source,java]
 -------------------------------------------
-io.oasp.module.test.common.base.AbstractSystemTest
-io.oasp.module.test.common.base.AbstractSubsystemTest
-io.oasp.module.test.common.base.AbstractComponentTest
-io.oasp.module.test.common.base.AbstractModuleTest
+io.oasp.module.test.common.base.SystemTest
+io.oasp.module.test.common.base.SubsystemTest
+io.oasp.module.test.common.base.ComponentTest
+io.oasp.module.test.common.base.ModuleTest
 -------------------------------------------
 
 These classes are annotated with JUnit's `@Category` annotation. There exists an according category for each test level. These categories are aswell located in the `oasp4j-test` project under the following fully qualified names:
@@ -362,16 +362,16 @@ We have assigned categories to the base classes by adding `@Category` in the fol
 [source,java]
 -------------------------------------------
 @Category(CategorySystemTest.class)
-public abstract class AbstractSystemTest extends AbstractTest { ... }
+public abstract class SystemTest extends BaseTest { ... }
 
 @Category(CategorySubsystemTest.class)
-public abstract class AbstractSubsystemTest extends AbstractTest { ... }
+public abstract class SubsystemTest extends BaseTest { ... }
 
 @Category(CategoryComponentTest.class)
-public abstract class AbstractComponentTest extends AbstractTest { ... }
+public abstract class ComponentTest extends BaseTest { ... }
 
 @Category(CategoryModuleTest.class)
-public abstract class AbstractModuleTest extends AbstractTest { ... }
+public abstract class ModuleTest extends BaseTest { ... }
 -------------------------------------------
 
 Now, how can we control the execution of different test levels and categories respectively?
