@@ -10,7 +10,7 @@ Injection flaws, such as SQL, OS, and LDAP injection occur when untrusted data i
 |V5.10 L1|Verify that the runtime environment is not susceptible to SQL Injection, or that security controls prevent SQL Injection.|OASP4J V1.0.0, 3.4.3.1 SQL-Injection: Prevents 100% injections in static SQLs, gives advises how to handle dynamic SQLs|yes|
 |V5.11 L1|Verify that the runtime environment is not susceptible to LDAP Injection, or that security controls prevent LDAP Injection.|-|no|Spring Security with its ldap query builder could be already immune to this one. Example is missing.
 |V5.12 L1|Verify that the runtime environment is not susceptible to OS Command Injection, or that security controls prevent OS Command Injection.|-|no|We could probably handly this one quite easy using static code analysis (preventing the usage of the class Runtime?).
-|V5.14 L1|Verify that the runtime environment is not susceptible to XML Injections or that security controls prevents XML Injections.|-|no|This is primarily about the XPath injection. Could be handled with a good encoder (https://owasp-esapi-java.googlecode.com/svn/ trunk_doc/latest/org/owasp/esapi/Encoder.html)
+|V5.14 L1|Verify that the runtime environment is not susceptible to XML Injections or that security controls prevents XML Injections.|-|no|This is primarily about the XPath injection. Could be handled with a good encoder (https://github.com/ESAPI/esapi-java)
 |====================
 
 
