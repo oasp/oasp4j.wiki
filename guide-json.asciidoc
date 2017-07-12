@@ -67,7 +67,7 @@ As clearly can be seen, the JSON contains too much information and reveals imple
 ------
 +
 Even worse, when we send the JSON data to the server, Jackson will see that `MonetaryAmount` is an interface and does not know how to instantiate it so the request will fail.
-Therefore we need a customized link:http://jackson.codehaus.org/1.7.3/javadoc/org/codehaus/jackson/map/JsonSerializer.html[Serializer] and link:http://jackson.codehaus.org/1.2.1/javadoc/org/codehaus/jackson/map/JsonDeserializer.html[Deserializer].
+Therefore we need a customized link:https://github.com/FasterXML/jackson-docs/wiki/JacksonHowToCustomSerializers[Serializer].
 
 . We implement `MonetaryAmountJsonSerializer` to define how a `MonetaryAmount` is serialized to JSON:
 +
@@ -107,7 +107,7 @@ public final class MonetaryAmountJsonDeserializer extends AbstractJsonDeserializ
 }
 ------  
 +
-For composite datatypes we extend from https://github.com/oasp/oasp4j/blob/develop/oasp4j-rest/src/main/java/org/oasp/module/rest/service/impl/json/AbstractJsonDeserializer.java[`AbstractJsonDeserializer`] as this makes our task easier. So we already get a `JsonNode` with the parsed payload of our datatype. Based on this API it is easy to retrieve individual fields from the payload without taking care of their order, etc.
+For composite datatypes we extend from https://github.com/oasp/oasp4j/blob/develop/modules/rest/src/main/java/io/oasp/module/rest/service/impl/json/AbstractJsonDeserializer.java[`AbstractJsonDeserializer`] as this makes our task easier. So we already get a `JsonNode` with the parsed payload of our datatype. Based on this API it is easy to retrieve individual fields from the payload without taking care of their order, etc.
 `AbstractJsonDeserializer` also provides methods such as `getRequiredValue` to read required fields and get them converted to the desired basis datatype. So we can easily read the amount and currency and construct an instance of `MonetaryAmount` via the official factory API.
 
 . Finally we need to register our custom (de)serializers with the following configuration code in the constructor of xref:configure-json-mapping[ApplicationObjectMapperFactory]:+

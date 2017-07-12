@@ -115,7 +115,7 @@ public class TableManagementRestServiceImpl implements TableManagementRestServic
 }
 --------
 Here we can see a REST service for the link:architecture#business-architecture[business component] `tablemanagement`. The method `getTable` can be accessed via HTTP GET (see `@GET`) under the URL path `tablemanagement/table/{id}` (see `@Path` annotations) where `{id}` is the ID of the requested table and will be extracted from the URL and provided as parameter `id` to the method `getTable`. It will return its result (`TableEto`) as link:guide-json[JSON] (see `@Produces` - should already be defined as defaults in `RestService` marker interface). As you can see it delegates to the link:guide-logic-layer[logic] component `tableManagement` that contains the actual business logic while the service itself only exposes this logic via HTTP. The REST service implementation is a regular CDI bean that can use link:guide-dependency-injection[dependency injection].
-The separation of the API as a Java interface allows to use it for link:guide-service-client[service client calls].
+The separation of the API as a Java interface allows to use it for link:guide-client-layer[service client calls].
 
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (`@GET`,`@POST`,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
