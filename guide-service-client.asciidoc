@@ -3,7 +3,7 @@ toc::[]
 
 = Service Client
 
-The link:guide-service-layer[Service-Layer Guide] explains how to provide services. This guide is about consuming (calling) services from other applications (micro-services). Services can be consumed in the link:guide-client-layer[client] or the server. As the client is typically not written in Java you should consult the according guide for your client technology. In case you want to call a service within your Java code this guide is the right place to get help.
+This guide is about consuming (calling) services from other applications (micro-services). For providing services see the link:guide-service-layer[Service-Layer Guide]. Services can be consumed in the link:guide-client-layer[client] or the server. As the client is typically not written in Java you should consult the according guide for your client technology. In case you want to call a service within your Java code this guide is the right place to get help.
 
 == Motivation
 Various solutions already exist for calling services such as `RestTemplate` from spring or the JAX-RS client API. Further each and every service framework offers its own API as well. These solutions might be suitable for small and simple projects. However, with the trend of microservices the invocation of a service becomes a very common use-case that occurs all over the place. Have a look at the following features to get an idea why you want to use the solution offered here.
