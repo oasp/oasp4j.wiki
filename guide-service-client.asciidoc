@@ -55,6 +55,7 @@ service.client.default.url=https://api.company.com/services/rest
 Assuming your service interface would have the fully qualified name `com.company.department.foo.mycomponent.service.api.MyService` then the URL would be resolved to `https://foo.company.com:8443` as the `«application»` is `foo`.
 
 Additionally, the URL might use the following variables:
+
 * ${app} will be resolved to `«application»` (useful for default URL)
 * ${type} will type of the service. E.g. `rest` in case of a link:guide-rest[REST] service and `ws` for a link:guide-soap[SOAP] service.
 Therefore, the default URL may also be configured as:
