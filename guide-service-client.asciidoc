@@ -43,7 +43,8 @@ The configuration on level 1. and 2. are configured via `application.properties`
 Configuration on level 3. has to be provided as `Map` argument to the method `ServiceClientFactory.create(Class<S> serviceInterface, Map<String, String> config)`. The keys of this `Map` will not use prefixes (such as the ones above). For common configuration parameters a type-safe builder is offered to create such map via `ServiceClientConfigBuilder`. E.g. for testing you may want to do:
 [source,java]
 --------
-this.serviceClientFactory.create(MyService.class, new ServiceClientConfigBuilder().authBasic().userLogin(login).userPassword(password).buildMap())`.
+this.serviceClientFactory.create(MyService.class, 
+  new ServiceClientConfigBuilder().authBasic().userLogin(login).userPassword(password).buildMap())
 --------
 
 === Service Discovery
