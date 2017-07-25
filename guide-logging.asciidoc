@@ -68,16 +68,16 @@ We always use the following log files:
 
 The log file name pattern is as follows:
 [source]
-<LOGTYPE>_log_<HOST>_<APPLICATION>_<TIMESTAMP>.log
+«LOGTYPE»_log_«HOST»_«APPLICATION»_«TIMESTAMP».log
 
 .Segments of Logfilename
 [options="header"]
 |=======================
 | *Element*     | *Value*              | *Description*
-| <LOGTYPE>     |  info, error, debug  |  Type of log file
-| <HOST>        |  e.g. mywebserver01  |  Name of server, where logs are generated 
-| <APPLICATION> |  e.g. myapp          |  Name of application, which causes logs
-| <TIMESTAMP>   |  +YYYY-MM-DD_HH00+   |  date of log file
+| «LOGTYPE»     |  info, error, debug  |  Type of log file
+| «HOST»        |  e.g. mywebserver01  |  Name of server, where logs are generated 
+| «APPLICATION» |  e.g. myapp          |  Name of application, which causes logs
+| «TIMESTAMP»   |  +YYYY-MM-DD_HH00+   |  date of log file
 |=======================
 Example:
 +error_log_mywebserver01_myapp_2013-09-16_0900.log+
@@ -89,11 +89,11 @@ Error log from +mywebserver01+ at application +myapp+ at 16th September 2013 9pm
 We use the following output format for all log entries to ensure that searching and filtering of log entries work consistent for all logfiles:
 
 [source]
- [D: <timestamp>] [P: <priority (Level)>] [C: <NDC>][T: <thread>][L: <logger name>]-[M: <message>]
+ [D: «timestamp»] [P: «priority»] [C: «NDC»][T: «thread»][L: «logger»]-[M: «message»]
 
-   * *D*: Date ( ISO8601: 2013-09-05 16:40:36,464)
+   * *D*: Date (Timestamp in ISO8601 format e.g. 2013-09-05 16:40:36,464)
    * *P*: Priority (the log level)
-   * *C*: Correlation ID (ID to identify users across multiple systems, needed when application is distributed)
+   * *C*: xref:correlation-id[Correlation ID] (ID to identify users across multiple systems, needed when application is distributed)
    * *T*: Thread (Name of thread)
    * *L*: Logger name (use class name)
    * *M*: Message (log message)
