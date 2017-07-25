@@ -84,11 +84,9 @@ You can configure timeouts in a very flexible way. First of all you can configur
 === Error Handling
 Whilst invoking a remote service an error may occur. This solution will automatically handle such errors and map them to a higher level `ServiceInvocationFailedException`. In general we separate two different types of errors:
 
-* *Network error* 
-+
+* *Network error* +
 In such case (host not found, connection refused, time out, etc.) there is not even a response from the server. However, in advance to a low-level exception you will get a wrapped `ServiceInvocationFailedException` (with code `ServiceInvoke`) with a readable message containing the service that could not be invoked.
-* *Service error*
-+
+* *Service error* +
 In case the service failed on the server-side the link:guide-rest#error-results[error result] will be parsed and thrown as a `ServiceInvocationFailedException` with the received message and code.
 
 === Logging
