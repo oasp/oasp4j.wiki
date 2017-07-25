@@ -31,6 +31,7 @@ As you can see the synchronous invocation of a service is very simple. Still it 
 
 === Configuration
 This solution allows a very flexible configuration on the following levels:
+
 1. Global configuration (defaults)
 2. Configuration per remote service application (microservice)
 3. Configuration per invocation.
