@@ -40,7 +40,7 @@ A configuration on a deeper level (e.g. 3.) overrides the configuration from a h
 
 The configuration on level 1. and 2. are configured via `application.properties` (see link:guide-configuration[configuration guide]). For level 1. the prefix `service.client.default.` is used for properties. Further, for level 2. the prefix `service.client.app.«application».` is used where `«application»` is the technical name of the application providing the service. This name will automatically be derived from the java package of the service interface (e.g. `MyService`) following our link:coding-conventions#packages[packaging conventions]. In case these conventions are not met it will fallback to the fully qualified name of the service interface.
 
-Configuration on level 3. have to be provided are provided as `Map` argument to the method `ServiceClientFactory.create(Class<S> serviceInterface, Map<String, String> config)`. The keys of this `Map` will not use prefixes (such as the ones above). For common configuration parameters a type-safe builder is offered to create such map via `ServiceClientConfigBuilder`. E.g. for testing you may want to do:
+Configuration on level 3. has to be provided as `Map` argument to the method `ServiceClientFactory.create(Class<S> serviceInterface, Map<String, String> config)`. The keys of this `Map` will not use prefixes (such as the ones above). For common configuration parameters a type-safe builder is offered to create such map via `ServiceClientConfigBuilder`. E.g. for testing you may want to do:
 [source,java]
 --------
 this.serviceClientFactory.create(MyService.class, new ServiceClientConfigBuilder().authBasic().userLogin(login).userPassword(password).buildMap())`.
