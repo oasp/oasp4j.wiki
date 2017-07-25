@@ -5,96 +5,90 @@ toc::[]
 
 The link:guide-service-layer[Service-Layer Guide] explains how to provide services. This guide is about consuming (calling) services from other applications (micro-services). Services can be consumed in the link:guide-client-layer[client] or the server. As the client is typically not written in Java you should consult the according guide for your client technology. In case you want to call a service within your Java code this guide is the right place to get help.
 
-== Proposal
-This guide is heavily work in progress and is currently a proposal to enhance OASP:
+== Motivation
+Various solutions already exist for calling services such as `RestTemplate` from spring or the JAX-RS client API. Further each and every service framework offers its own API as well. These solutions might be suitable for small and simple projects. However, with the trend of microservices the invocation of a service becomes a very common use-case that occurs all over the place. Have a look at the following features to get an idea why you want to use the solution offered here.
 
-* Spring offerings for service clients is simply too low level and too complex to use! See https://spring.io/guides/gs/consuming-rest/ and https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-restclient.html
-* The same applies for JAX-RS (https://docs.oracle.com/javaee/7/tutorial/jaxrs-client002.htm#BABJCIJC) and CXF (http://cxf.apache.org/docs/jax-rs-client-api.html#JAX-RSClientAPI-JAX-RS2.0ClientAPI).
-* Assuming we have a service API as Java interface as described in link:guide-rest[REST Guide] what we actually want to have is a simple API to create a client stub for that like: +
-[source,java]
---------
-public interface ServiceClientFactory {
- <S> S create(Class<S> serviceInterface);
-}
---------
-* So in case I want to call a service synchronously my code would look like this: +
+== Features
+When invoking a service you need to consider many cross-cutting aspects. You might not think about them in the very first place and you do not want to implement them multiple times redundantly. Therefore you should consider using this approach. Therefore the following sub-sections list the covered features and aspects:
+
+=== Simple usage
+Assuming you already have a Java interface `MyService` of the service you want to invoke. Then all you need to do is this:
 [source,java]
 --------
 @Named
 public class UcMyUseCaseImpl extends MyUseCaseBase implements UcMyUseCase {
-  @Inject private ServiceClientFactory clientFactory;
- 
-  @Override @RolesAllowed(...)
-  public Foo doSomething(Bar bar) {
-    MyExternalServiceApi externalService = this.clientFactory.create(MyExternalServiceApi.class);
-    Some result = externalService.doSomething(convert(bar));
-    return convert(result);
+  @Inject private ServiceClientFactory serviceClientFactory;
+
+  ...
+  private MyResult callMyServiceMethod(MyArgs myArgs) {
+    MyService myService = this.serviceClientFactory.create(MyService.class);
+    MyResult myResult = myService.myMethod(myArgs); // synchronous call of service over the wire
+    return myResult;
   }
-}
 --------
-* An optional feature would be a spring factory that does this automatically in case your service implements the `RestService` marker interface. Then you can simply `@Inject` your service interface as spring dependency. The factory will then use the above component but can hide that away for your business code.
-* Further we have to consider the following aspects:
-** *Tweaking HTTP-Headers* (e.g. forwarding OAuth security token and Correlation-ID). This could be addressed by the following SPI (service provide interface) where all spring beans implementing `ServiceHeaderCustomizer` would be triggered: +
+
+As you can see the synchronous invocation of a service is very simple. Still it is very flexible and powerful (see following features). The actual call of `myMethod` will technically call the remote service over the wire (e.g. via HTTP) including marshaling the arguments (e.g. converting `myArgs` to JSON) and unmarshalling the result (e.g. converting the received JSON to `myResult`).
+
+== Configuration
+This solution allows a very flexible configuration on the following levels:
+1. Global configuration (defaults)
+2. Configuration per remote service application (microservice)
+3. Configuration per invocation.
+
+A configuration on a deeper level (e.g. 3.) overrides the configuration from a higher level (e.g. 1.). 
+
+The configuration on level 1. and 2. are configured via `application.properties` (see link:guide-configuration[configuration guide]). For level 1. the properties use the prefix `service.client.default.`. Further, for level 2. the prefix `service.client.app.«application».` is used where `«application»` is the technical name of the application providing the service. This name will automatically be derived from the java package of the service interface (e.g. `MyService`) following our link:coding-conventions#packages[packaging conventions]. In case these conventions are not met it will fallback to the fully qualified name of the service interface.
+
+Configuration on level 3. have to be provided are provided as `Map` argument to the method `ServiceClientFactory.create(Class<S> serviceInterface, Map<String, String> config)`. The keys of this `Map` will not use prefixes (such as the ones above). For common configuration parameters a type-safe builder is offered to create such map via `ServiceClientConfigBuilder`. E.g. for testing you may want to do:
 [source,java]
 --------
-public interface ServiceHeaderCustomizer {
-  void addHeaders(Class<?> serviceInterface, Headers headers);
-}
-public interface ServiceHeaders {
-  void addHeader(String key, String value);
-}
+this.serviceClientFactory.create(MyService.class, new ServiceClientConfigBuilder().authBasic().userLogin(login).userPassword(password).buildMap())`.
 --------
-** *Service Discovery* +
-[source,java]
---------
-public interface ServiceDiscovery {
-  ServiceContext discover(Class<?> serviceInterface);
-}
 
-public class ServiceContext {
-  private final Map<String, Object> map;
-  
-  public ServiceContext() {
-    super();
-    this.map = new HashMap<>();
-  }
+== Service Discovery
+You do not want to hardwire service URLs in your code, right? Therefore different strategies might apply to _discover_ the URL of the invoked service. This is done internally by an implementation of the interface `ServiceDiscoverer`. The default implementation simply reads the base URL from the configuration (see above). So you can simply add this to your `application.properties`:
+```
+service.client.app.foo.url=https://foo.company.com:8443/services/rest
+service.client.app.bar.url=http://bar.company.com:8080/services/rest
+service.client.default.url=https://api.company.com/services/rest
+```
+Assuming your service interface would have the fully qualified name (`com.company.department.foo.mycomponent.service.api.MyService`) then the URL would be resolved to `https://foo.company.com:8443` as the `«application»` is `foo`.
 
-  public ServiceContext(String url) {
-    this();
-    setUrl(url);
-  }
+Additionally, the URL might use the following variables:
+* ${app} will be resolved to `«application»` (useful for default URL)
+* ${type} will type of the service. E.g. `rest` in case of a link:guide-rest[REST] service and `ws` for a link:guide-soap[SOAP] service.
+Therefore, the default URL may also be configured as:
+```
+service.client.default.url=https://api.company.com/${app}/services/${type}
+```
 
-  public <T> T getValue(String key, Class<T> type) {
-    Object value = this.map.get(key);
-    type.cast(value);
-  }
+As you can use any implementation of `ServiceDiscoverer`, you can also easily use https://github.com/Netflix/eureka#eureka[eureka] (or anything else) instead to discover your services.
 
-  public <T> T getValue(Class<T> type) {
-    return getValue(type.getName(), type);
-  }
+== Headers
+A very common demand is to tweak (HTTP) headers in the request to invoke the service. May it be for security (authentication data) or for other cross-cutting concerns (such as the link:guide-logging#correlation-id[Correlation ID]). This is done internally by implementations of the interface  `ServiceHeaderCustomizer`.
+We already provide several implementations such as:
 
-  public void setValue(String key, Object value) {
-    this.map.put(key, value);
-  }
+* `ServiceHeaderCustomizerBasicAuth` for basic authentication (mainly for testing).
+* `ServiceHeaderCustomizerOAuth` for OAuth (passes a security token from security context such as a https://jwt.io/[JWT] via OAuth).
+* `ServiceHeaderCustomizerCorrelationId` passed the link:guide-logging#correlation-id[Correlation ID] to the service request.
 
-  public <T> void setValue(Class<T> type, T value) {
-    this.map.put(type.getName(), value);
-  }
+Additionally, you can add further custom implementations of `ServiceDiscoverer` for your individual requirements and additional headers.
 
-  public String getUrl() {
-    return getValue("url", String.class);
-  }
+=== Timeouts
+You can configure timeouts in a very flexible way. First of all you can configure timeouts to establish the connection (`timeout.connection`) and to wait for the response (`timeout.response`) separately. These timeouts can be configured on all three levels as described in the configuration section above.
 
-  public void setUrl(String url) {
-    setValue("url", url);
-  }
-}
---------
-** Error Handling (ResponseExceptionMapper annotated with `@Provider`)
-** Performance Logging Interceptor (automatically enabled)
+=== Error Handling
+Whilst invoking a remote service an error may occur. This solution will automatically handle such errors and map them to a higher level `ServiceInvocationFailedException`. In general we separate two different types of errors:
+* *Network error* 
+In such case (host not found, connection refused, time out, etc.) there is not even a response from the server. However, in advance to a low-level exception you will get a wrapped `ServiceInvocationFailedException` (with code `ServiceInvoke`) with a readable message containing the service that could not be invoked.
+* *Service error*
+In case the service failed on the server-side the link:guide-rest#error-results[error result] will be parsed and thrown as a `ServiceInvocationFailedException` with the received message and code.
 
-== Async Support
-An important aspect is also asynchronous (and reactive) support. We want to first start with the above proposal and add async support afterwards as a second step. The proposal for async support is to create an API like this:
+=== Logging
+By default this solution will log all invocations including the URL of the invoked service, success or error status flag and the duration in seconds (with decimal nano precision as available). Therefore you can easily monitor the status and performance of the service invocations.
+
+=== Asynchronous Support
+An important aspect is also asynchronous (and reactive) support. So far we only propose this as an enhancement for a future release with an API like this:
 
 [source,java]
 --------
@@ -105,8 +99,9 @@ public interface ServiceClientAsyncFactory extends ServiceClientFactory {
 public interface AsyncClient<S> {
   S getClient();
   <R> Mono<R> call(R result);
+  <T> Flux<T> call(Collection<? extends T> result);
   <R> void call(R result, Consumer<R> callback);
-  <R> Future<R> callFuture(R result);
+  <R> CompletableFuture<R> callFuture(R result);
 }
 --------
 
