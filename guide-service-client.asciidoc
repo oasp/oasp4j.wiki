@@ -60,7 +60,7 @@ Additionally, the URL might use the following variables that will automatically 
 
 * `${app}` to `«application»` (useful for default URL)
 * `${type}` to the type of the service. E.g. `rest` in case of a link:guide-rest[REST] service and `ws` for a link:guide-soap[SOAP] service.
-* `${local.server.port}` technically spring can not resolve this variable for you but we do it for you here.
+* `${local.server.port}` for the port of your current Java servlet container running the JVM. Should only used for testing with spring-boot random port mechanism (technically spring can not resolve this variable but we do it for you here).
 
 Therefore, the default URL may also be configured as:
 ```
