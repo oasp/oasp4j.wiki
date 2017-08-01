@@ -37,19 +37,18 @@ A description of how to enable BV can be found in the relevant http://docs.sprin
  <bean class="org.springframework.validation.beanvalidation.MethodValidationPostProcessor"/>
 ----
 
-* Add the +@Validated+ annotation to the implementation (spring bean) to be validated.
-For methods to validate go to their declaration and add constraint annotations to the method parameters.
+* Add the +@Validated+ annotation to the implementation (spring bean) to be validated. The standard use case is to annotate the logic layer implementation, i.e. the use case implementation or component facade in case of simple logic layer pattern. Thus, the validation will be executed for service requests as well as batch processing. For methods to validate go to their declaration and add constraint annotations to the method parameters.
 ** +@Valid+ annotation to the arguments to validate (if that class itself is annotated with constraints to check).
 ** +@NotNull+ for required arguments.
 ** Other constraints (e.g. +@Size+) for generic arguments (e.g. of type +String+ or +Integer+). However, consider to create link:guide-datatype[custom datatypes] and avoid adding too much validation logic (especially redundant in multiple places).
 
-.*OffermanagementRestServiceImpl.java*
+.*TablemanagementImpl.java*
 [source,java]
 ----
 @Validated
-public class OffermanagementRestServiceImpl implements RestService {
+public class TablemanagementImpl extends AbstractComponentFacade implements Tablemanagement {
   ...
-  public void createOffer(@Valid OfferEto offer) {
+  public TableEto saveTable(@Valid TableEto table) {
   ...
 ----
 
@@ -64,6 +63,9 @@ public class OffermanagementRestServiceImpl implements RestService {
 
 A list with all bean validation constraint annotations available for hibernate-validator can be found http://docs.jboss.org/hibernate/stable/validator/reference/en-US/html_single/#table-spec-constraints[here]. In addition it is possible to configure custom constraints. Therefor it is neccessary to implement a annotation and a corresponding validator. A description can also be found in the http://docs.spring.io/spring-framework/docs/current/spring-framework-reference/htmlsingle/#validation-beanvalidation-spring-constraints[Spring documentation] or with more details in the http://docs.jboss.org/hibernate/validator/4.3/reference/en-US/html/validator-customconstraints.html[hibernate documentation].
 
+=== Validation and Wildfly
+
+Wildfly comes with bean validation based on hibernate-validator out of the box. In case someone is running Spring in Wildfly for whatever reasons, the spring based annotation @Validated would duplicate bean validation at runtime and thus should be omitted.
 
 === GUI-Integration
 TODO
