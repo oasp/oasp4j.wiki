@@ -3,11 +3,11 @@ toc::[]
 
 = Oracle RDBMS
 
-This section contains hints for those who use Oracle RDBMS. If you use a different persistence technology you can simply ignore it. Besides general hints about the driver there are tips for more tight integration with other Oracle features or products. However, if you work for a project where Oracle RDBMS is settled and not going to be replaced (you are in a vendor lock-in anyways), you might want to use even more from Oracle technology to take advantage from a closer integration.
+This section contains hints for those who use Oracle RDBMS. If you use a different persistence technology you can simply ignore it. Besides general hints about the driver there are tips for more tight integration with other Oracle features or products. However, if you work for a project where Oracle RDBMS is settled and not going to be replaced (you are in a vendor lock-in anyway), you might want to use even more from Oracle technology to take advantage from a closer integration.
 
 == Driver
-The oracle JDBC driver is not available in maven central. It can be downloaded http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-112010-090769.html[here]. Your project should use a maven repository server such as http://www.sonatype.org/nexus/[nexus] or https://www.jfrog.com/open-source/[artifactory].
-Your dependency for the oracle driver should look as following:
+The oracle JDBC driver is not available in maven central. Depending on the Oracle DB version and the Java version, you can use either the 11g/Java7 or 12c/Java8 version of the driver. Oracle JDBC drivers usually are backward and forward compatible so you should be able to use the 12c/Java8 driver with a 11g DB and vice versa. As a rule of thumb, use the 12c/Java8 driver unless you must use Java7. Both drivers can be downloaded without registration: http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-112010-090769.html[11g/Java7], http://www.oracle.com/technetwork/database/features/jdbc/jdbc-ucp-122-3110062.html[12c/Java8]. Your project should use a maven repository server such as http://www.sonatype.org/nexus/[nexus] or https://www.jfrog.com/open-source/[artifactory].
+Your dependency for the oracle driver should look as follows:
 ```
 <dependency>
   <groupId>com.oracle</groupId>
@@ -15,9 +15,29 @@ Your dependency for the oracle driver should look as following:
   <version>${oracle.driver.version}</version>
 </dependency>
 ```
+or
+```
+<dependency>
+  <groupId>com.oracle</groupId>
+  <artifactId>ojdbc8</artifactId>
+  <version>${oracle.driver.version}</version>
+</dependency>
+```
+oracle.driver version being 11.2.0.4 for ojdbc7 or 12.2.0.1 for ojdbc8 or newer
 
 == Pooling
-In order to boost performance JDBC connections should be pooled and reused. If you are using Oracle RDBMS and do not plan to change that you can use the Oracle specific connection pool that is perfectly integrated with the Oracle driver. TODO
+In order to boost performance JDBC connections should be pooled and reused. If you are using Oracle RDBMS and do not plan to change that you can use the Oracle specific connection pool "Universal Connection Pool (UCP)" that is perfectly integrated with the Oracle driver. The 11g version of UCP can be downloaded without registration http://www.oracle.com/technetwork/database/enterprise-edition/downloads/ucp-112010-099129.html[here], the 12c version of UCP is available at the same download locations as the 12c JDBC driver (see above). As a rule of thumb, use the version that is the same as the JDBC driver version.
+Again, you have to upload the artefact manually to your maven repository. The dependency should look like this:
+```
+<dependency>
+  <groupId>com.oracle</groupId>
+  <artifactId>ucp</artifactId>
+  <version>${oracle.ucp.version}</version>
+</dependency>
+```
+with oracle.ucp.version being 11.2.0.4 or 12.2.0.1 or newer.
+
+Note: there is a bug in UCP 12.1.0.2 that results in the creation of thousands of java.lang.Timer threads over hours or days of system uptime (see https://stackoverflow.com/questions/37245827/too-many-ucp-timer-threads[article on stackoverflow]). Also, Oracle has a strange bug fixing / patching policy: instead of producing a fixed version 12.1.0.3 or 12.1.0.2.x, Oracle publishes collections of *.class files that must be manually patched into the ucp.jar! Therefore, use the newest versions only, keep an eye on Oracle security alerts and prepare for contacting https://support.oracle.com[oracle support] at an early stage of your project (you will need the support ID of your customer and your customer must grant you permission to use it in a service request).
 
 == Messaging
 In case you want to do messaging based on JMS you might consider the https://docs.oracle.com/cd/B19306_01/server.102/b14257/jm_create.htm[Oracle JMS].
