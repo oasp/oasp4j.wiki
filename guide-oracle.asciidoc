@@ -16,8 +16,8 @@ Your dependency for the oracle driver should look as following:
 </dependency>
 ```
 
-== Connection Pool
-TODO
+== Pooling
+In order to boost performance JDBC connections should be pooled and reused. If you are using Oracle RDBMS and do not plan to change that you can use the Oracle specific connection pool that is perfectly integrated with the Oracle driver. TODO
 
 == Messaging
 In case you want to do messaging based on JMS you might consider the https://docs.oracle.com/cd/B19306_01/server.102/b14257/jm_create.htm[Oracle JMS].
