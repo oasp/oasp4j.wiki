@@ -683,7 +683,7 @@ The environment specific settings (especially passwords) are configured by the o
   database.hibernate.hbm2ddl.auto=create
 ----
 
-For further details about +database.hibernate.hbm2ddl.auto+ please see http://docs.jboss.org/hibernate/orm/5.0/manual/en-US/html/ch03.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
+For further details about +database.hibernate.hbm2ddl.auto+ please see http://docs.jboss.org/hibernate/orm/5.0/manual/en-US/html/ch03.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default. In case you want to use Oracle RDBMS you can find additional hints link:guide-oracle#driver[here].
 
 === Database Migration
 See link:guide-database-migration[database migration].
@@ -696,6 +696,8 @@ spring.jpa.properties.hibernate.show_sql=true
 spring.jpa.properties.hibernate.use_sql_comments=true
 spring.jpa.properties.hibernate.format_sql=true
 ```
+=== Pooling
+You typically want to pool JDBC connections to boost performance by recycling previous connections. There are many libraries available to do connection pooling. We recommend to use https://github.com/brettwooldridge/HikariCP[HikariCP]. For Oracle RDBMS see link:guide-oracle#pooling[here].
 
 == Security
 === SQL-Injection
