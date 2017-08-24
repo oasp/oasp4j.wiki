@@ -75,7 +75,7 @@ include::guide-sql[]
 
 <<<<
 
-include::guide-database-migration
+include::guide-database-migration[]
 
 <<<<
 
