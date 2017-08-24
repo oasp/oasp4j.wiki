@@ -59,6 +59,30 @@ include::guide-configuration[]
 
 <<<<
 
+include::guide-jpa[]
+
+<<<<
+
+include::guide-auditing[]
+
+<<<<
+
+include::guide-transactions[]
+
+<<<<
+
+include::guide-sql[]
+
+<<<<
+
+include::guide-database-migration
+
+<<<<
+
+include::guide-oracle[]
+
+<<<<
+
 include::guide-logging[]
 
 <<<<
@@ -72,10 +96,6 @@ include::guide-access-control[]
 <<<<
 
 include::guide-validation[]
-
-<<<<
-
-include::guide-auditing[]
 
 <<<<
 
@@ -107,6 +127,10 @@ include::guide-soap[]
 
 <<<<
 
+include::guide-service-client[]
+
+<<<<
+
 include::guide-testing[]
 
 <<<<
@@ -120,14 +144,6 @@ include::guide-beanmapping[]
 <<<<
 
 include::guide-datatype[]
-
-<<<<
-
-include::guide-transactions[]
-
-<<<<
-
-include::guide-sql[]
 
 <<<<
 
