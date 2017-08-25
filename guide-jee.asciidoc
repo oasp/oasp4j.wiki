@@ -22,7 +22,7 @@ Spring has an extremely open and active community. There is documentation for ev
 Spring is really great for developers on exception messages. If you do something wrong you get detailed and helpful messages that guide you to the problem or even the solution. This is not as great in application servers.
 * *Future-proof*
 +
-Spring has evolved really awesome over time. Since its 1.0 release in 2004 spring has continuously been improved and always catched up with important trends and innovations. Even in critical situations, when the company behind it (interface21) was sold, spring went on perfectly.
+Spring has evolved really awesome over time. Since its 1.0 release in 2004 spring has continuously been improved and always caught up with important trends and innovations. Even in critical situations, when the company behind it (interface21) was sold, spring went on perfectly.
 JEE went through a lot of trouble and crisis. Just look at the EJB pain stories. This happened often in the past and also recent. See https://dzone.com/articles/java-ee-8-in-crisis[JEE 8 in crisis].
 * *Free*
 +
