@@ -29,7 +29,7 @@ JEE went through a lot of trouble and crisis. Just look at the EJB pain stories.
 Spring and its ecosystem is free and open-source. It still perfectly integrates with commercial solutions for specific needs. Most application servers are commercial and cost a lot of money. As of today the ROI for this is of question.
 * *Fun*
 +
-If you go to conferences or ask developers you will see that spring is popular and fun. If new developers are forced to use an old application server product they will be less motivated or even get frustrated. Especially in today's agile projects this is a very important factory. In the end you will get into trouble with maintenance on the long run.
+If you go to conferences or ask developers you will see that spring is popular and fun. If new developers are forced to use an old application server product they will be less motivated or even get frustrated. Especially in today's agile projects this is a very important factory. In the end you will get into trouble with maintenance on the long run if you rely on a proprietary application server.
 
 Of course the vendors of application servers will tell you a different story. This is simply because they still make a lot of money from their products. We do not get paid from application servers nor from spring. We are just developers who love to build great systems. A good reason for application servers is that they combine a set of solutions to particular aspects to one product that helps to standardize your IT. However, OASP fills exactly this gap for the spring ecosystem in a very open and flexible way. However, there is one important aspect that you need to understand and be aware of:
 
