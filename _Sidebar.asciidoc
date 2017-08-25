@@ -34,6 +34,10 @@
 * link:guide-blob-support[BLOB support]
 * link:guide-sql[SQL]
 
+== Options
+* link:guide-oracle[Oracle]
+* link:guide-jee[JEE]
+
 === Coding 
 * link:coding-conventions[Coding Conventions]
 * link:coding-tools[Development Tools]
