@@ -30,6 +30,24 @@ Again, you have to upload the artefact manually to your maven repository. The de
 ```
 with oracle.ucp.version being 11.2.0.4 or 12.2.0.1 or newer. 
 
+Configuration is done via application.properties like this:
+```
+#Oracle UCP
+spring.datasource.factory=oracle.ucp.jdbc.PoolDataSourceFactory
+spring.datasource.factory-method=getPoolDataSource
+spring.datasource.type=oracle.ucp.jdbc.PoolDataSourceImpl
+spring.datasource.connectionFactoryClassName=oracle.jdbc.pool.OracleDataSource
+spring.datasource.validateConnectionOnBorrow=true
+spring.datasource.connectionPoolName=${CP_NAME}
+spring.datasource.minPoolSize=10
+spring.datasource.maxPoolSize=40
+spring.datasource.initialPoolSize=20
+spring.datasource.jmx-enabled=true
+
+logging.level.oracle.ucp=debug
+```
+
+
 Resources: http://www.oracle.com/technetwork/database/application-development/default-2248812.html[FAQ], https://docs.oracle.com/database/122/JJUCP/toc.htm[developer's guide], https://docs.oracle.com/database/122/JJUAR/toc.htm[Java API Reference]. For an in-depth discussion on how to use JDBC and UCP, see the Oracle documentation http://www.oracle.com/technetwork/database/application-development/jdbc-ucp-conn-mgmt-strategies-3045654.pdf[Connection Management Strategies for Java Applications using JDBC and UCP].
 
 
