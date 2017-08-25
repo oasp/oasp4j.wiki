@@ -10,7 +10,7 @@ We designed everything based on standards to work with different technology stac
 
 * *Up-to-date* 
 +
-With spring you easily keep up to date with evolving technologies (microservices, reactive, NoSQL, etc.). Most application servers put you in a jail with old legacy technology. In many cases you are even forced to use a totally outdated JDK version. This may even cause severe IT-Security vulnerabilities but with expensive support you might get updates.
+With spring you easily keep up to date with evolving technologies (microservices, reactive, NoSQL, etc.). Most application servers put you in a jail with old legacy technology. In many cases you are even forced to use a totally outdated JDK version. This may even cause severe IT-Security vulnerabilities but with expensive support you might get updates. Also with spring and open-source you need to be aware that for IT-security you need to update recently what can cost quite a lot of additional maintenance effort.
 * *Development speed* 
 +
 With spring-boot you can implement and especially test your individual logic very fast. Starting the app in your IDE is very easy, fast, and realistic (close to production). You can easily write JUnit tests that startup your server application to e.g. test calls to your remote services via HTTP fast and easy. For application servers you need to bundle and deploy your app what takes more time and limits you in various ways. We are aware that this has improved in the past but also spring continuously improves and it is still a huge limitation. Further, with spring you have your configurations as code while with application servers these are configured externally and can not be easily tested during development.
