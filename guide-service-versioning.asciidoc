@@ -174,7 +174,7 @@ The following example gives an idea of the structure:
             ├──/api/rest/v1
             |  └──FooRestServiceV1
             └──impl/rest
-            |  └──FooRestServiceImpl
-            └──/v1
-               └── FooRestServiceImplV1
+               ├──/v1
+               |  └── FooRestServiceImplV1
+               └──FooRestServiceImpl
 ----
