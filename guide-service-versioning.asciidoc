@@ -128,3 +128,50 @@ In general anything can be used to differentiate versions of a service. Possibil
 As we are following the KISS principle (see link:architecture#key-principles[key principles]) we propose to use sequential version numbers. These are short, clear, and easy while still allowing to see what version is after another one. Especially composed version numbers (even `1.1` vs. `2.0`) lead to decisions and discussions that easily waste more time than adding value. It is still very easy to maintain an excel sheet or release-notes document that is explaining the changes for each version (`v1`, `v2`, `v3`) of a particular service.
 
 We suggest to always add the version schema to the service URL to be prepared for service versioning even if service versioning is not (yet) actively used. For simplicity it is explicitly stated that you may even do incompatible changes to the current version (typically `v1`) of your service if you can update the according consumers within the same deployment.
+
+== Practice
+So assuming you know that you have to do service versioning the question is how to do it practically in the code.
+The approach is as following for your OASP4J project in case of code-first:
+
+* First you need to determine which types in the code need to be changed. That is for sure the API and implementation of the according service but most likely also impacts transfer objects and potentially even datatypes.
+* You create new packages for all these concerned objects containing the current version number (e.g. `v1`).
+* You copy all your objects to that new packages.
+* Rename these copies so they carry the version number as suffix (e.g. `V1`).
+* You increase the version of the service in the unversioned package (e.g. from `v1` to `v2`).
+* Now you have two versions of the same service (e.g. `v1` and `v2`) but so far they behave exactly the same.
+* You start with your actual changes and modify the original files that have been copied before.
+* You will also ensure the links (import statements) of the copied types point to the copies with the version number
+* This will cause incompatibilities (and compile errors) in the copied service. Therefore you need to fix that service implementation to map from the old API to the new API and behavior. In some cases you this may be easy (e.g. mapping `x.y.z.v1.FooTo` to `x.y.z.FooTo` using link:guide-beanmapping[bean-mapping] with some custom mapping for the incompatible change), in other cases this can get very complex. Be aware of this complexity from the start before you make your decision about service versioning.
+* Finally ensure that both the old service behaves as before as well as the new service works as planned.
+
+=== Modularization
+For modularization we also follow the KISS principle (see link:architecture#key-principles[key principles]):
+We suggest to have one API module per application (`server/api`) that will contain the most recent version of your service and gets released with every release-version of the application. The compatibility code with the versioned packages will be added to the core module (`server/core`) and is therefore not exposed via the API module (because it has already been exposed in the previous release of the app). This way you can always for sure determine which version of a service is used by another application just by its maven dependencies.
+
+The KISS approach with only a single module that may contain multiple services (e.g. one for each business component) will cause problems when you want to have mixed usages of service versions: You can not use an old version of one service and a new version of another service from the same APP as then you would need to have its API module twice as dependency with different versions what is not possible. However, to avoid complicated overhead for exotic problems we still suggest to follow this easy approach. Only if you come to the point that you really need this complexity you can still solve it (even afterwards by publishing another maven artefact). As we are all on our way to build more but smaller applications (SOA, microservices, etc.) we should always start simple and only add complexity when really needed.
+
+The following example gives an idea of the structure:
+
+[source]
+----
+/server
+└──/api
+   └──/src/main/java/
+      └──/«rootpackage»/«application»/«component»
+         ├──/common/api/to
+         |  └──FooTo
+         └──/service/api/rest
+            └──FooRestService
+└──/core
+   └──/src/main/java/
+      └──«rootpackage»/«application»/«component»
+         ├──/common/api/to/v1
+         |  └──FooToV1
+         └──/service
+            ├──/api/rest/v1
+            |  └──FooRestServiceV1
+            └──impl/rest
+            |  └──FooRestServiceImpl
+            └──/v1
+               └── FooRestServiceImplV1
+----
