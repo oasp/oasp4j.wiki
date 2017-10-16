@@ -30,43 +30,101 @@ Which changes do not cause incompatibilities?
 == Procedure
 The procedure when rolling out incompatible changes is illustrated by the following example:
 
-== Test ASCIIDoc
+[ditaa]
+----
++------+  +------+
+| App1 |  | App2 |
++---+--+  +--+---+
+    |        |
+    +---+----+
+        |
++-------+--------+
+|      Sv1       |
+|                |
+|      App3      |
++----------------+
+----
+
+So here we see a simple example where `App3` provides a Service `S` in Version `v1` that is consumed both by `App1` and `App2`.
+
+Now for some reason the service `S` has to be changed in an incompatible way to make it proof for future demands. However, upgrading all 3 applications at the same time is not possible here for whatever reason. Therefore service versioning is applied for the changes of `S`.
 
 [ditaa]
 ----
-                   +-------------+
-                   | Asciidoctor |-------+
-                   |  Diagram    |       |
-                   +-------------+       | PNG out
-                       ^                 |
-                       | ditaa in        |
-                       |                 v
- +--------+   +--------+----+    /----------------\
- |        | --+ Asciidoctor +--> |                |
- |  Text  |   +-------------+    |Beautiful output|
- |Document|   |   !magic!   |    |                |
- |     {d}|   |             |    |                |
- +---+----+   +-------------+    \----------------/
-     :                                   ^
-     |          Lots of work             |
-     +-----------------------------------+
++------+  +------+
+| App1 |  | App2 |
++---+--+  +--+---+
+    |        |
+    +--------+
+    |
++---+------------+
+|  Sv1  |  Sv2   |
+|                |
+|      App3*     |
++----------------+
 ----
 
-[graphviz, dot-example, svg]
+Now, `App3` has been upgraded and the new release was deployed. A new version `v2` of `S` has been added while still `v1` is kept for compatibility reasons and that version is still used by `App1` and `App2`.
+
+[ditaa]
 ----
-digraph g {
-    a -> b
-    b -> c
-    c -> d
-    d -> a
-}
++------+  +------+
+| App1 |  | App2*|
++---+--+  +--+---+
+    |        |
+    |        |
+    |        |
++---+--------+---+
+|  Sv1  |  Sv2   |
+|                |
+|      App3      |
++----------------+
 ----
 
-[[main-classes]]
-.The PlantUML block extension class
-[plantuml, sample-plantuml-diagram, alt="Class diagram", width=135, height=118]
+Now, `App2` has been updated and deployed that is using the new version `v2` of `S`.
+
+[ditaa]
 ----
-class BlockProcessor
-class PlantUmlBlock
-BlockProcessor <|-- PlantUmlBlock
++------+  +------+
+| App1*|  | App2 |
++---+--+  +--+---+
+    |        |
+    +--------+
+             |
++------------+---+
+|  Sv1  |  Sv2   |
+|                |
+|      App3      |
++----------------+
 ----
+
+Now, also `App1` has been updated and deployed that is using the new version `v2` of `S`. The version `v1` of `S` is not used anymore. This can be verified via logging and monitoring.
+
+[ditaa]
+----
++------+  +------+
+| App1 |  | App2 |
++---+--+  +--+---+
+    |        |
+    +--------+
+             |
++------------+---+
+|          Sv2   |
+|                |
+|      App3*     |
++----------------+
+----
+
+Finally version `v1` of the service `S` was removed from `App3` and the new release has been deployed.
+
+== Versioning Schema
+In general anything can be used to differentiate versions of a service. Possibilities are:
+
+* Code names (e.g. `Stawberry`, `Blueberry`, `Grapefruit`)
+* Timestamps (`YYYYMMDD-HHmmSS`)
+* Sequential version numbers (e.g. `v1`, `v2`, `v3`)
+* Composed version numbers (e.g. `1.0.48-pre-alpha-3-20171231-235959-Strawberry`)
+
+As we are following the KISS principle (see link:architecture#key-principles[key principles]) we propose to use sequential version numbers. These are short, clear, and easy while still allowing to see what version is after another one. Especially composed version numbers (even `1.1` vs. `2.0`) lead to decisions and discussions that easily waste more time than adding value. It is still very easy to maintain an excel sheet or release-notes document that is explaining the changes for each version (`v1`, `v2`, `v3`) of a particular service.
+
+We suggest to always add the version schema to the service URL to be prepared for service versioning even if service versioning is not (yet) actively used. For simplicity it is explicitly stated that you may even do incompatible changes to the current version (typically `v1`) of your service if you can update the according consumers within the same deployment.
