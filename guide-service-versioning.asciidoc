@@ -1,0 +1,29 @@
+:toc: macro
+toc::[]
+
+= Service-Versioning
+
+This guide describes the aspect and details about versioning of link:guide-service-layer[services]
+
+== Motivation
+Why versioning of services? First of all you should only care about this topic if you really have to. Service versioning is complex and requires effort (time and budget). Only do that is you have to. The best way to avoid this is to be smart in the first place when designing the service API.
+Further, if you are creating services where the only consumer is e.g. the web-client that you deploy together with the consumed services then you can change your service without the overhead to create new service versions and keeping old services for compatibility.
+
+However, if the following indicators are given you typically need to do service versioning:
+* Your service is part of a complex and distributed IT landscape
+* Your service requires incompatible changes
+* There are many consumers or there is at least one (relevant) consumer that can not be updated at the same time or is entirely out of control (unknown or totally different party/company)
+
+What are incompatible changes?
+* Almost any change when link:guide-soap[SOAP] is used changes the WSDL and breaks the contract. Therefore we recommend to use link:guide-rest[REST] instead. Then only the following changes are critical.
+* A change where existing properties (attributes) have to change their name
+* A change where existing features (properties, operations, etc.) have to change their semantics (meaning)
+
+Which changes do not cause incompatibilities?
+* Adding new service operations is entirely uncritical with link:guide-rest[REST].
+* Adding new properties is only a problem in the following cases:
+** Adding new mandatory properties to the input of a service is causing incompatibilities. This problem can be avoided by contract-design.
+** If a consumer is using a service to read data, modify it and then save it back via a service and a property is added to the data, then this property might be lost. This is not a problem with dynamic languages such as JavaScript/TypeScript but with strictly typed languages such as Java. In Java you will typically use structured typed transfer-objects (and not `Map<String, Object>`) so new properties that have been added but are not known to the consumer can not be mapped to the transfer-object and will be lost. When saving that transfer-object later the property will be gone. It might be impossible to determine the difference between a lost property and a property that was removed on purpose. This is a general problem that you need to be aware of and that you have to consider by your design in such situations.
+
+== Procedure
+The procedure when rolling out incompatible changes is illustrated by the following example:
