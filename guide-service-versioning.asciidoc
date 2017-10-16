@@ -158,13 +158,13 @@ The following example gives an idea of the structure:
 [source]
 ----
 /server
-└──/api
-   └──/src/main/java/
-      └──/«rootpackage»/«application»/«component»
-         ├──/common/api/to
-         |  └──FooTo
-         └──/service/api/rest
-            └──FooRestService
+├──/api
+|  └──/src/main/java/
+|     └──/«rootpackage»/«application»/«component»
+|        ├──/common/api/to
+|        |  └──FooTo
+|        └──/service/api/rest
+|           └──FooRestService
 └──/core
    └──/src/main/java/
       └──«rootpackage»/«application»/«component»
