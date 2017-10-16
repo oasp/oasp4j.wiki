@@ -7,7 +7,7 @@ This guide describes the aspect and details about versioning of link:guide-servi
 
 == Motivation
 Why versioning of services? First of all you should only care about this topic if you really have to. Service versioning is complex and requires effort (time and budget). Only spend this effort that is you have to. The best way to avoid this is to be smart in the first place when designing the service API.
-Further, if you are creating services where the only consumer is e.g. the web-client that you deploy together with the consumed services then you can change your service without the overhead to create new service versions and keeping old services for compatibility.
+Further, if you are creating services where the only consumer is e.g. the web-client that you deploy together with the consumed services then you can change your service without the overhead to create new service versions and keeping old service versions for compatibility.
 
 However, if the following indicators are given you typically need to do service versioning:
 * Your service is part of a complex and distributed IT landscape
