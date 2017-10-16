@@ -24,7 +24,7 @@ For offering a link:guide-transferobject#CTO[CTO] simply append `-cto` to the co
 
 == HTTP Methods
 While REST was designed as a pragmatical approach it sometimes leads to "religious discussions" e.g. about using `PUT` vs. `POST` (see ATTENTION notice above).
-As the OASP has a string focus on usual business applications it proposes a more "pragmatic" approach to REST services.
+As the OASP has a strict focus on usual business applications it proposes a more "pragmatic" approach to REST services.
 
 On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the OASP proposal.
 
