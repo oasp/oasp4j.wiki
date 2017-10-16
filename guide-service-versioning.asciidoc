@@ -17,7 +17,7 @@ However, if the following indicators are given you typically need to do service 
 
 What are incompatible changes?
 
-* Almost any change when link:guide-soap[SOAP] is used changes the WSDL and breaks the contract. Therefore we recommend to use link:guide-rest[REST] instead. Then only the following changes are critical.
+* Almost any change when link:guide-soap[SOAP] is used (as it changes the WSDL and breaks the contract). Therefore we recommend to use link:guide-rest[REST] instead. Then only the following changes are critical.
 * A change where existing properties (attributes) have to change their name
 * A change where existing features (properties, operations, etc.) have to change their semantics (meaning)
 
