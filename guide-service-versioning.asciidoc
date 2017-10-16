@@ -136,11 +136,11 @@ We suggest to always add the version schema to the service URL to be prepared fo
 So assuming you know that you have to do service versioning the question is how to do it practically in the code.
 The approach is as following for your OASP4J project in case of code-first:
 
-* First you need to determine which types in the code need to be changed. That is for sure the API and implementation of the according service but most likely also impacts transfer objects and potentially even datatypes.
-* You create new packages for all these concerned objects containing the current version number (e.g. `v1`).
-* You copy all your objects to that new packages.
+* Determine which types in the code need to be changed. That is for sure the API and implementation of the according service but most likely also impacts transfer objects and potentially even datatypes.
+* Create new packages for all these concerned types containing the current version number (e.g. `v1`).
+* Copy all these types to that new packages.
 * Rename these copies so they carry the version number as suffix (e.g. `V1`).
-* You increase the version of the service in the unversioned package (e.g. from `v1` to `v2`).
+* Increase the version of the service in the unversioned package (e.g. from `v1` to `v2`).
 * Now you have two versions of the same service (e.g. `v1` and `v2`) but so far they behave exactly the same.
 * You start with your actual changes and modify the original files that have been copied before.
 * You will also ensure the links (import statements) of the copied types point to the copies with the version number
