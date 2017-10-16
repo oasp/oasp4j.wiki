@@ -10,6 +10,7 @@ Why versioning of services? First of all you should only care about this topic i
 Further, if you are creating services where the only consumer is e.g. the web-client that you deploy together with the consumed services then you can change your service without the overhead to create new service versions and keeping old service versions for compatibility.
 
 However, if the following indicators are given you typically need to do service versioning:
+
 * Your service is part of a complex and distributed IT landscape
 * Your service requires incompatible changes
 * There are many consumers or there is at least one (relevant) consumer that can not be updated at the same time or is entirely out of control (unknown or totally different party/company)
