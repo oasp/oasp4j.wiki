@@ -19,7 +19,7 @@ Java Packages are the most important element to structure your code. We use a st
 
 For an OASP based application we use the following Java-Package schema:
 [source]
-<rootpackage>.<application>.<component>.<layer>.<scope>[.<detail>]*
+«rootpackage».«application».«component».«layer».«scope»[.«detail»]*
 
 E.g. in our example application we find the DAO interfaces for the `salesmanagement` component in the package `io.oasp.gastronomy.restaurant.salesmanagement.dataaccess.api.dao`
 
@@ -27,14 +27,14 @@ E.g. in our example application we find the DAO interfaces for the `salesmanagem
 [options="header"]
 |=============================================
 |*Segment*      | *Description* | *Example*
-|<rootpackage>|Is the basic Java Package name-space of the organization or IT project owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |`io.oasp.gastronomy`
-| <application> | The name of the application build in this project. | `restaurant`
-| <component> | The (business) component the code belongs to. It is defined by the business architecture and uses terms from the business domain. Use the implicit component `general` for code not belonging to a specific component (foundation code).| `salesmanagement`
-| <layer> | The name of the technical layer (See link:architecture[technical architecture]) which is one of the predefined layers (`dataaccess`, `logic`, `service`, `batch`, `gui`, `client`) or `common` for code not assigned to a technical layer (datatypes, cross-cutting concerns). | `dataaccess`
-| <scope> | The scope which is one of `api` (official API to be used by other layers or components),`base` (basic code to be reused by other implementations) and `impl` (implementation that should never be imported from outside) | `api`
-| <detail> | Here you are free to further divide your code into sub-components and other concerns according to the size of your component part. | `dao`
+|«rootpackage»|Is the basic Java Package name-space of the organization or IT project owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |`io.oasp.gastronomy`
+| «application» | The name of the application build in this project. | `restaurant`
+| «component» | The (business) component the code belongs to. It is defined by the business architecture and uses terms from the business domain. Use the implicit component `general` for code not belonging to a specific component (foundation code).| `salesmanagement`
+| «layer» | The name of the technical layer (See link:architecture[technical architecture]) which is one of the predefined layers (`dataaccess`, `logic`, `service`, `batch`, `gui`, `client`) or `common` for code not assigned to a technical layer (datatypes, cross-cutting concerns). | `dataaccess`
+| «scope» | The scope which is one of `api` (official API to be used by other layers or components),`base` (basic code to be reused by other implementations) and `impl` (implementation that should never be imported from outside) | `api`
+| «detail» | Here you are free to further divide your code into sub-components and other concerns according to the size of your component part. | `dao`
 |=============================================
-Please note that for library modules where we use `io.oasp.module` as `<basepackage>` and the name of the module as `<component>`. E.g. the API of our `beanmapping` module can be found in the package `io.oasp.module.beanmapping.common.api`.
+Please note that for library modules where we use `io.oasp.module` as `«basepackage»` and the name of the module as `«component»`. E.g. the API of our `beanmapping` module can be found in the package `io.oasp.module.beanmapping.common.api`.
 
 == Code Tasks
 Code spots that need some rework can be marked with the following tasks tags. These are already properly pre-configured in your development environment for auto completion and to view tasks you are responsible for. It is important to keep the number of code tasks low. Therefore every member of the team should be responsible for the overall code quality. So if you change a piece of code and hit a code task that you can resolve in a reliable way do this as part of your change and remove the according tag.
@@ -43,19 +43,19 @@ Code spots that need some rework can be marked with the following tasks tags. Th
 Used to mark a piece of code that is not yet complete (typically because it can not be completed due to a dependency on something that is not ready).
 
 [source,java]
- // TODO <author> <description>
+ // TODO «author» «description»
 
 A TODO tag is added by the author of the code who is also responsible for completing this task.
 
 === FIXME
 [source,java]
- // FIXME <author> <description>
+ // FIXME «author» «description»
 
-A FIXME tag is added by the author of the code or someone who found a bug he can not fix right now. The <author> who added the FIXME is also responsible for completing this task. This is very similar to a TODO but with a higher priority. FIXME tags indicate problems that should be resolved before a release is completed while TODO tags might have to stay for a longer time.
+A FIXME tag is added by the author of the code or someone who found a bug he can not fix right now. The «author» who added the FIXME is also responsible for completing this task. This is very similar to a TODO but with a higher priority. FIXME tags indicate problems that should be resolved before a release is completed while TODO tags might have to stay for a longer time.
 
 === REVIEW
 [source,java]
- // REVIEW <responsible> (<reviewer>) <description>
+ // REVIEW «responsible» («reviewer») «description»
 
 A REVIEW tag is added by a reviewer during a code review. Here the original author of the code is responsible to resolve the REVIEW tag and the reviewer is assigning this task to him. This is important for feedback and learning and has to be aligned with a review "process" where people talk to each other and get into discussion. In smaller or local teams a peer-review is preferable but this does not scale for large or even distributed teams.
 
