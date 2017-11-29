@@ -20,6 +20,7 @@
 * link:guide-json[JSON]
 * link:guide-rest[REST]
 * link:guide-soap[SOAP]
+* link:guide-service-client[Service Client]
 * link:guide-validation[Validation]
 * link:guide-security[Security]
 * link:guide-access-control[Access Control]
