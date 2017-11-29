@@ -93,10 +93,8 @@ this.serviceClientFactory.create(MyService.class,
   new ServiceClientConfigBuilder().authBasic().userLogin(login).userPassword(password).buildMap());
 --------
 
-[NOTE]
-====
-*TODO* add configuration properties for external/mock service from Sneha
-====
+NOTE: *TODO* add configuration properties for external/mock service from Sneha
+
 
 === Service Discovery
 You do not want to hardwire service URLs in your code, right? Therefore different strategies might apply 
