@@ -43,20 +43,18 @@ e.g For release 2.5.0 the command would look like
 git tag -a release/2.5.0 -m "#618: tagged 2.5.0" 
 + 
 where #618 is the issue number created for release itself under release milestone.
-
 You can confirm if the tag is created by listing out the tags with the following command
-+
-[source,bash]
+```
 git tag
-+
+```
 
 === Configure OSSRH
 For publishing artifacts to OSSRH, we need an OSSRH account with necessary rights for publishing and managing staging repositories. And configure this account in Devon distribution to create connection and deploy to OSSRH.
-- If you do not already have an account on OSSRH, create an account on the link below
+* If you do not already have an account on OSSRH, create an account on the link below
 https://issues.sonatype.org/secure/Signup!default.jspa
-- You need manager access to publish artifacts to OSSRH. For same contact OASP administrators for OSSRH.
-- Create a new batch file at the root of devonfw distribution with name "variables-customized.bat". Add content below to the file and save. This will override default credentials for OSSRH. 
-+
+* You need manager access to publish artifacts to OSSRH. For same contact OASP administrators for OSSRH.
+* Create a new batch file at the root of devonfw distribution with name "variables-customized.bat". Add content below to the file and save. This will override default credentials for OSSRH. 
+```
 [source,bash]
 @echo off
 rem *******************************************************************************
@@ -64,9 +62,9 @@ rem Customized OSSRH User credentials.
 rem *******************************************************************************
 set OSSRH_USER=<ossrh_username>
 set OSSRH_PASSWD=<ossrh_password>
-+
+```
 Here ossrh_username & ossrh_password are the credentials used to login into OSSRH and should have rights to publish artifacts to OSSRH OASP repository.
-- Open file <devon_distribution_root> > conf > .m2 > setting.xml and add a new server with following details
+* Open file <devon_distribution_root> > conf > .m2 > setting.xml and add a new server with following details
 ```xml
 <server>
    <id>ossrh</id>
