@@ -1,0 +1,12 @@
+:toc: macro
+toc::[]
+
+= Feature-Toggle
+
+TODO: Motivation & Introduction
+TODO: Indications when to use feature-toggles and when NOT to use them
+
+== Implementation
+
+TODO: Guideline how to implement feature-toggles (recommended libararies, strategy, etc.)
+TODO: Example-Code with explanation
