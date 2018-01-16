@@ -83,10 +83,11 @@ Artifacts should be PGP signed before they can be deployed to OSSRH. Artifacts c
 
 * Download tools
 GnuPg - https://www.gnupg.org/download/
-
 gpg4win - https://www.gpg4win.org/download.html
 * Installation
-Installation is self explanatory for GnuPG and gpg4win. To verify installation of GnuPg, open windows command line and run "gpg --version" or "gpg2 --version".
+Installation is self explanatory for GnuPG and gpg4win. To verify installation of GnuPg, open windows command line and run ``gpg --version``` 
+or 
+```gpg2 --version```
 * Generate PGP key pair for signing artifacts.
 [NOTE]
 ====
