@@ -80,14 +80,14 @@ image::images/release/oasp4j_dist_mgmt.png[,width="650", link="images/release/oa
 
 === Configure PGP
 Artifacts should be PGP signed before they can be deployed to OSSRH. Artifacts can be signed either by using command line tool GnuPG or GUI based tool Gpg4win Kleopetra(preferred). Follow the steps below to sign artifacts using either of the two tools.
-- Download tools
 
+* Download tools
 GnuPg - https://www.gnupg.org/download/
 
 gpg4win - https://www.gpg4win.org/download.html
-- Installation
+* Installation
 Installation is self explanatory for GnuPG and gpg4win. To verify installation of GnuPg, open windows command line and run "gpg --version" or "gpg2 --version".
-- Generate PGP key pair for signing artifacts.
+* Generate PGP key pair for signing artifacts.
 [NOTE]
 ====
 Remember the passphrase set for PGP keys as it will be used later for authentication during signing of artifacts by maven.
