@@ -118,13 +118,13 @@ mvn clean deploy -P deploy,!all
 +
 * A pop will appear asking for passphrase for PGP key. Enter the passphrase and press "OK".
 
-image::images/release/pgpkey_passphrase.png[,width="450", link="images/release/pgpkey_passphrase.png"]
+image::images/release/pgpkey_passphrase.png[,width="750", link="images/release/pgpkey_passphrase.png"]
 
 [NOTE]
 ====
 If you face the error below, contact one of the people who have access to the repository for access rights.
 ====
-image::images/release/ossrh_publish_error_forbidden.png[,width="450", link="images/release/ossrh_publish_error_forbidden.png"]
+image::images/release/ossrh_publish_error_forbidden.png[,width="750", link="images/release/ossrh_publish_error_forbidden.png"]
 * Open https://oss.sonatype.org/[OSSRH], login and open staging repositories.
 * Find your deployment repository as +iooasp-NNNN+ and check its +Content+.
 * Then click on +Close+ to close the repository and wait a minute.
