@@ -76,7 +76,7 @@ Here ossrh_username & ossrh_password are the credentials used to login into OSSR
 ```
 Here OSSRH_USER & OSSRH_PASSWD are OSSRH credentials configured above in file "variables-customized.bat". Id "ossrh" here points to the OSSRH repository for snaphost and release declared in OASP4J/pom.xml under "<distributionManagement>" section as shown below. "ossrh" is the default Id but please check and ascertain the Ids match.
 
-image::images/release/oasp4j_dist_mgmt.png[,width="450", link="images/release/oasp4j_dist_mgmt.png"]
+image::images/release/oasp4j_dist_mgmt.png[,width="650", link="images/release/oasp4j_dist_mgmt.png"]
 
 === Configure PGP
 Artifacts should be PGP signed before they can be deployed to OSSRH. Artifacts can be signed either by using command line tool GnuPG or GUI based tool Gpg4win Kleopetra(preferred). Follow the steps below to sign artifacts using either of the two tools.
@@ -117,13 +117,14 @@ image::images/release/pgp_key_publish.png[,width="450", link="images/release/pgp
 mvn clean deploy -P deploy,!all
 +
 * A pop will appear asking for passphrase for PGP key. Enter the passphrase and press "OK".
+
 image::images/release/pgpkey_passphrase.png[,width="450", link="images/release/pgpkey_passphrase.png"]
 
 [NOTE]
 ====
 If you face the error below, contact one of the people who have access to the repository for access rights.
 ====
-image::images/release/ossrh_publish_error_forbidden.png[,width="250", link="images/release/ossrh_publish_error_forbidden.png"]
+image::images/release/ossrh_publish_error_forbidden.png[,width="450", link="images/release/ossrh_publish_error_forbidden.png"]
 * Open https://oss.sonatype.org/[OSSRH], login and open staging repositories.
 * Find your deployment repository as +iooasp-NNNN+ and check its +Content+.
 * Then click on +Close+ to close the repository and wait a minute.
