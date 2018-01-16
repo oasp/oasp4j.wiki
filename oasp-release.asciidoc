@@ -47,12 +47,13 @@ You can confirm if the tag is created by listing out the tags with the following
 ```
 git tag
 ```
+
 === Configure OSSRH
 For publishing artifacts to OSSRH, we need an OSSRH account with necessary rights for publishing and managing staging repositories. And configure this account in Devon distribution to create connection and deploy to OSSRH.
 
 * If you do not already have an account on OSSRH, create an account on the link below
 https://issues.sonatype.org/secure/Signup!default.jspa
-* You need manager access to publish artifacts to OSSRH. For same contact OASP administrators for OSSRH.
+* You need manager access to deploy artifacts to OSSRH. For same contact OASP administrators for OSSRH.
 * Create a new batch file at the root of devonfw distribution with name "variables-customized.bat". Add content below to the file and save. This will override default credentials for OSSRH. 
 ```
 [source,bash]
@@ -74,6 +75,7 @@ Here ossrh_username & ossrh_password are the credentials used to login into OSSR
 </server>
 ```
 Here OSSRH_USER & OSSRH_PASSWD are OSSRH credentials configured above in file "variables-customized.bat". Id "ossrh" here points to the OSSRH repository for snaphost and release declared in OASP4J/pom.xml under "<distributionManagement>" section as shown below. "ossrh" is the default Id but please check and ascertain the Ids match.
+
 image::images/release/oasp4j_dist_mgmt.png[,width="450", link="images/release/oasp4j_dist_mgmt.png"]
 
 === Configure PGP
@@ -99,10 +101,13 @@ https://www.youtube.com/watch?v=DE3FVty3NgE&feature=youtu.be
 Using Kleopetra follow link below
 
 https://www.deepdotweb.com/2015/02/21/pgp-tutorial-for-windows-kleopatra-gpg4win/
-- Exporting PGP key to public key-server
+
+Exporting PGP key to public key-server
+
 Using GnuPg - http://central.sonatype.org/pages/working-with-pgp-signatures.html#distributing-your-public-key
 
 Using Kleopetra, click on the certificate entry you want to publish to OpenPGP certificate servers and select File > Publish on Server as shown below. These instructions are as per Kleopatra 3.0.1-gpg4win-3.0.2, for latest versions there might be some variation.
+
 image::images/release/pgp_key_publish.png[,width="450", link="images/release/pgp_key_publish.png"]
 
 === Deploy to OSSRH
@@ -118,7 +123,7 @@ image::images/release/pgpkey_passphrase.png[,width="450", link="images/release/p
 ====
 If you face the error below, contact one of the people who have access to the repository for access rights.
 ====
-image::images/release/ossrh_publish_error_forbidden.png[,width="450", link="images/release/ossrh_publish_error_forbidden.png"]
+image::images/release/ossrh_publish_error_forbidden.png[,width="250", link="images/release/ossrh_publish_error_forbidden.png"]
 * Open https://oss.sonatype.org/[OSSRH], login and open staging repositories.
 * Find your deployment repository as +iooasp-NNNN+ and check its +Content+.
 * Then click on +Close+ to close the repository and wait a minute.
