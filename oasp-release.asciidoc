@@ -87,6 +87,7 @@ gpg4win - https://www.gpg4win.org/download.html
 * Installation
 Installation is self explanatory for GnuPG and gpg4win. To verify installation of GnuPg, open windows command line and run "gpg --version or gpg2 --version"
 * Generate PGP key pair for signing artifacts.
+
 [NOTE]
 ====
 Remember the passphrase set for PGP keys as it will be used later for authentication during signing of artifacts by maven.
