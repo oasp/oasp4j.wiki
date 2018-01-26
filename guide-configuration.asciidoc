@@ -45,7 +45,7 @@ For basic bean configuration we rely on spring boot using mainly configuration c
  
 Beans are configured via annotations in your java code (see link:guide-dependency-injection[dependency-injection]).
 
-For technical configuration you will typically write additional spring config classes annotated with `@Component` that provide bean implementations via methods annotated with `@Bean`. See http://docs.spring.io/spring-javaconfig/docs/1.0.0.M4/reference/html/ch02s02.html[spring @Bean documentation] for further details. Like in XML you can also use `@Import` to make a @Configuration class include other configurations.
+For technical configuration you will typically write additional spring config classes annotated with `@Configuration` that provide bean implementations via methods annotated with `@Bean`. See http://docs.spring.io/spring-javaconfig/docs/1.0.0.M4/reference/html/ch02s02.html[spring @Bean documentation] for further details. Like in XML you can also use `@Import` to make a `@Configuration` class include other configurations.
 
 === XML-based beans configuration
 It is still possible and allowed to provide (bean-) configurations using XML, though not recommended. These configuration files are no more bundled via a main xml config file but loaded individually from their respective owners, e.g. for unit-tests:
