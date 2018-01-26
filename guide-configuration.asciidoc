@@ -158,15 +158,17 @@ Often you need have passwords (for databases, third-party services, etc.) as par
 === Password Encryption
 A simple but reasonable approach is to configure the passwords encrypted with a master-password. The master-password should be a strong secret that is specific for each environment. It must never be committed to version-control.
 In order to support encrypted passwords in spring-boot `application.properties` all you need to do is to add https://github.com/ulisesbocchio/jasypt-spring-boot#jasypt-spring-boot[jasypt-spring-boot] as dependency in your `pom.xml`(please check for recent version):
-```
+[source, xml]
+----
 <dependency>
   <groupId>com.github.ulisesbocchio</groupId>
   <artifactId>jasypt-spring-boot-starter</artifactId>
   <version>1.12</version>
 </dependency>
-```
+----
 This will smoothly integrate http://jasypt.org/[jasypt] into your https://projects.spring.io/spring-boot/[spring-boot] application. Read this https://wiki.jasig.org/display/CASUM/HOWTO+Use+Jasypt+to+encrypt+passwords+in+configuration+files[HOWTO] to learn how to encrypt and decrypt passwords using jasypt. Here is a simple example output of an enctrypted password (of course you have to use strong passwords instead of `secret` and `postgres` - this is only an example):
-```
+[source, bash]
+----
 ----ARGUMENTS-------------------
 
 input: postgres
@@ -175,7 +177,7 @@ password: secret
 ----OUTPUT----------------------
 
 jd5ZREpBqxuN9ok0IhnXabgw7V3EoG2p
-```
+----
 
 The master-password can be configured as "JAVA_OPTS" on your target environment via `-Djasypt.encryptor.password=secret` (of course you will replace `secret` with a strong password).
 Now you are able to put encrypted passwords into your `application.properties` 
