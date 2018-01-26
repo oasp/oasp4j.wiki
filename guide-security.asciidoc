@@ -33,7 +33,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A5-Security_Misconfiguration[A5 Security Misconfiguration]
 |Use OASP application template and guides to avoid
-|http://repo1.maven.org/maven2/io/oasp/java/templates/[application template]
+|http://repo1.maven.org/maven2/io/oasp/java/templates/[application template] and link:guide-configuration#security[sensitive configuration]
 
 |https://www.owasp.org/index.php/Top_10_2013-A6-Sensitive_Data_Exposure[A6 Sensitive Data Exposure]
 |Use secured exception facade, design your data model accordingly
