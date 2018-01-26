@@ -185,6 +185,11 @@ Now you are able to put encrypted passwords into your `application.properties`
 spring.datasource.password=ENC(jd5ZREpBqxuN9ok0IhnXabgw7V3EoG2p)
 ```
 
+To prevent jasypt to throw an exception in dev or test scenarios simply put this in your local config (`src/main/config/application.properties` and same for `test`, see above for details):
+```
+jasypt.encryptor.password=none
+```
+
 Is this Security by Obscurity?
 
 * Yes, from the point of view to protect the passwords on the target environment this is nothing but security by obscurity. If an attacker somehow got full access to the machine this will only cause him to spend some more minutes.
