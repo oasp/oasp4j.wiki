@@ -179,7 +179,13 @@ password: secret
 jd5ZREpBqxuN9ok0IhnXabgw7V3EoG2p
 ----
 
-The master-password can be configured as "JAVA_OPTS" on your target environment via `-Djasypt.encryptor.password=secret` (of course you will replace `secret` with a strong password).
+The master-password can be configured on your target environment via the property `jasypt.encryptor.password`. As system properties given on the command-line are visible in the process list, we recommend to use an `config/application.yml` file only for this purpose (as we recommended to use `application.properties` for regular configs):
+```
+jasypt:
+    encryptor:
+        password: secret
+```
+(of course you will replace `secret` with a strong password).
 Now you are able to put encrypted passwords into your `application.properties` 
 ```
 spring.datasource.password=ENC(jd5ZREpBqxuN9ok0IhnXabgw7V3EoG2p)
@@ -192,5 +198,5 @@ jasypt.encryptor.password=none
 
 Is this Security by Obscurity?
 
-* Yes, from the point of view to protect the passwords on the target environment this is nothing but security by obscurity. If an attacker somehow got full access to the machine this will only cause him to spend some more minutes.
+* Yes, from the point of view to protect the passwords on the target environment this is nothing but security by obscurity. If an attacker somehow got full access to the machine this will only cause him to spend some more time.
 * No, if someone only gets the configuration file. So all your developers might have access to the version-control where the config is stored. Others might have access to the software releases that include this configs. But without the master-password that should only be known to specific operators none else can decrypt the password (except with brute-force what will take a very long time, see jasypt for details).
