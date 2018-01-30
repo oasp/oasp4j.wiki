@@ -16,91 +16,55 @@ The one authenticated is properly called _subject_ or http://docs.oracle.com/jav
 
 To prove his authenticity the user provides some secret called _credentials_. The most simple form of credentials is a password.
 
-NOTE: Please never implement your own authentication mechanism or credential store. You have to be aware of implicit demands such as salting and hashing credentials, password life-cycle with recovery, expiry, and renewal including email notification confirmation tokens, central password policies, etc. This is the domain of access managers and identity management systems. In a business context you will typically already find a system for this purpose that you have to integrate (e.g. via LDAP).
+NOTE: Please never implement your own authentication mechanism or credential store. You have to be aware of implicit demands such as salting and hashing credentials, password life-cycle with recovery, expiry, and renewal including email notification confirmation tokens, central password policies, etc. This is the domain of access managers and identity management systems. In a business context you will typically already find a system for this purpose that you have to integrate (e.g. via LDAP). Otherwise you should consider establishing such a system e.g. using http://keycloak.org[keycloak].
 
-oasp4j uses Spring Security as a framework for authentication purposes. Therefore you need to define an authentication provider implementing the `org.springframework.security.authentication.AuthenticationProvider` interface from Spring Security. The implemented authentication provider can be registered as main authentication provider using the authentication-manager declaration.
-[source,xml]
+We use https://projects.spring.io/spring-security/[spring-security] as a framework for authentication purposes. 
+
+Therefore you need to provide an implementation of https://docs.spring.io/spring-security/site/docs/4.2.x/apidocs/org/springframework/security/config/annotation/web/WebSecurityConfigurer.html[WebSecurityConfigurerAdapter]:
+[source,java]
 ----
-<beans:beans xmlns="http://www.springframework.org/schema/security" xmlns:beans="http://www.springframework.org/schema/beans">
+@Configuration
+@EnableWebSecurity
+public class MyWebSecurityConfig extends WebSecurityConfigurerAdapter {
 
-  <beans:bean id="restaurantAuthenticationProvider"
-              class="io.oasp.gastronomy.restaurant.general.common.api.security.ServletAuthenticationProvider"/>
-
-  <authentication-manager alias="restaurantAuthenticationManager" erase-credentials="false">
-    <authentication-provider ref="restaurantAuthenticationProvider"/>
-  </authentication-manager>
-</beans:beans>
-----
-
-=== Mechanisms
-
-==== Basic
-Http-Basic authentication can be easily implemented with this configuration:
-
-[source,xml]
-----
-<http auto-config="true" use-expressions="true">
+  @Inject
+  private UserDetailsService userDetailsService;
   ...
-  <http-basic/>
-  ...
-</http>
+  public void configure(HttpSecurity http) throws Exception {
+    http.userDetailsService(this.userDetailsService)
+        .authorizeRequests().antMatchers("/public/**").permitAll()
+        .anyRequest().authenticated().and()
+        ...
+  }
+}
 ----
 
-==== Form Login
-For a form login the spring security implementation might look like this:
+As you can see spring-security offers a fluent API for easy configuration. You can simply add invocations like `formLogin().loginPage("/public/login")` or `httpBasic().realmName("MyApp")`. Also link:guide-security[CSRF] protection can be configured by invoking `csrf()`.
+For further details see https://docs.spring.io/spring-security/site/docs/current/reference/html/jc.html#jc-httpsecurity[spring Java-config for HTTP security].
 
-[source,xml]
-----
-<http auto-config="false" use-expressions="true">
-    ...
-    <form-login login-page="/login" authentication-failure-url="/login?authentication_failed=1"
-      login-processing-url="/j_spring_security_login" default-target-url="/services"/>
-    <logout logout-url="/j_spring_security_logout" logout-success-url="/login?logout=1" invalidate-session="true"/>
-    <access-denied-handler error-page="/login?access_denied=1"/>
-    ...
-</http>
-----
-
-The interesting part is, that there is a login-processing-url, which should be adressed to handle the internal spring security authentication and similarly there is a logout-url, which has to be called to logout a user.
+Further, you need to provide an implementation of the https://docs.spring.io/spring-security/site/docs/4.2.x/apidocs/org/springframework/security/core/userdetails/UserDetailsService.html[UserDetailsService] interface.
+A good starting point comes with our application template.
 
 === Preserve original request anchors after form login redirect
-Spring Security will automatically redirect any unauthorized access to the defined login-page. After sucuessful login, the user will be redirected to the original requested URL. The only pitfall is, that anchors in the request URL will not be transmitted to server and thus cannot be restored after successful login. Therefore the oasp4j-security module provides the RetainAnchorFilter, which is able to inject javascript code to the source page and to the target page of any redirection. Using javascript this filter is able to retrieve the requested anchors and store them into a cookie. Heading the target URL this cookie will be used to restore the original anchors again.
+Spring Security will automatically redirect any unauthorized access to the defined login-page. After successful login, the user will be redirected to the original requested URL. The only pitfall is, that anchors in the request URL will not be transmitted to server and thus cannot be restored after successful login. Therefore the `oasp4j-security` module provides the `RetainAnchorFilter`, which is able to inject javascript code to the source page and to the target page of any redirection. Using javascript this filter is able to retrieve the requested anchors and store them into a cookie. Heading the target URL this cookie will be used to restore the original anchors again.
 
-To enable this mechanism you have to integrate the RetainAnchorFilter as follows:
+To enable this mechanism you have to integrate the `RetainAnchorFilter` as follows:
 First, declare the filter with 
 
 * `storeUrlPattern`: an regular expression matching the URL, where anchors should be stored
 * `restoreUrlPattern`: an regular expression matching the URL, where anchors should be restored
 * `cookieName`: the name of the cookie to save the anchors in the intermediate time
 
-[source,xml]
+You can easily configure this as code in your `WebSecurityConfig` as following:
+
+[source,java]
 ----
-<beans:bean id="retainAnchorFilter" class="io.oasp.module.security.common.web.api.RetainAnchorFilter">
-    <!-- first [^/]+ part describes host name and possibly port, second [^/]+ is the application name -->
-    <beans:property name="storeUrlPattern" value="http://[^/]+/[^/]+/login.*"/>
-    <beans:property name="restoreUrlPattern" value="http://[^/]+/[^/]+/.*"/>
-    <beans:property name="cookieName" value="TARGETANCHOR"/>
-</beans:bean>
+RetainAnchorFilter filter = new RetainAnchorFilter();
+filter.setStoreUrlPattern("http://[^/]+/[^/]+/login.*");
+filter.setRestoreUrlPattern("http://[^/]+/[^/]+/.*");
+filter.setCookieName("TARGETANCHOR");
+http.addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class);
 ----
-
-Second, register the filter as first filter in the request filter chain. You might want to use the before="FIRST" or after="FIRST" attribute if you have multiple request filters, which should be run before the default filters.
-
-.simple Spring Security filter insertion
-[source,xml]
-----
-<http auto-config="false" use-expressions="true">
-    <custom-filter ref="retainAnchorFilter" after="FIRST"/>
-</http>
-----
-
-Nevertheless, the oasp4j follows a different approach. The simple interface of Spring Security for inserting custom filters as stated above is driven by a relative alignment of the different filters been executed. You relatively can insert custom filters before or after existing ones and also at the beginning or at the end. You might easily see, that the real filter chain will get more and more invisible. Thus the oasp4j follows the default ordering of the Spring Security filter chain, such that it gets more transparent for any developer, which filters will be executed in which order and at which position a new custom filter may be inserted.
-
-This documentation depends on Spring Security v3.2.5.RELEASE:
-
-* http://docs.spring.io/spring-security/site/docs/3.2.5.RELEASE/reference/htmlsingle/#filter-ordering[general filter ordering]
-* http://docs.spring.io/spring-security/site/docs/3.2.5.RELEASE/reference/htmlsingle/#ns-custom-filters[detailed filter ordering]
-
-These lists will be maintained each release, which will include a Spring Security upgrade. Thus first, we will not loose any changes from the possibly updated default filter chain of Spring Security. Second, due to the absolute declaration of the filter order, you might not get any strange behavior in your system after upgrading to a new version of Spring Security.
 
 === Users vs. Systems
 If we are talking about authentication we have to distinguish two forms of principals:
@@ -128,12 +92,12 @@ For clarification we also want to give a common understanding of related terms t
 |Group|We use the term group in this context for an object that contains permissions. A group may also contain other groups. Then the group represents the set of all recursively contained permissions.
 |Role|We consider a role as a specific form of group that also contains permissions. A role identifies a specific function of a principal. A user can act in a role.
 
-For simple scenarios a principal has a single role associated. In more complex situations a principal can have multiple roles but has only one active role at a time that he can choose out of his assigned roles. For KISS it is sometimes sufficient to avoid this by creating multiple accounts for the few users with multiple roles. Otherwise at least avoid switching roles at runtime in clients as this may cause problems with related states. Simply restart the client with the new role as parameter in case the user wants to switch his role.
+For simple scenarios a principal has a single role associated. In more complex situations a principal can have multiple roles but has only one active role at a time that he can choose out of his assigned roles. For KISS it is sometimes sufficient to avoid this by creating multiple accounts for the few users with multiple roles. Otherwise at least avoid switching roles at run-time in clients as this may cause problems with related states. Simply restart the client with the new role as parameter in case the user wants to switch his role.
 | Access Control | Any permission, group, role, etc., which declares a control for access management.
 |=======================
 
 === Suggestions on the access model
-The access model provided by oasp4j-security follows this suggestions:
+For the access model we give the following suggestions:
 
 * Each Access Control (permission, group, role, ...) is uniquely identified by a human readable string.
 * We create a unique permission for each use-case.
@@ -141,24 +105,98 @@ The access model provided by oasp4j-security follows this suggestions:
 * We define roles as specific groups as required by our business demands.
 * We allow to associate users with a list of Access Controls.
 * For authorization of an implemented use case we determine the required permission. Furthermore, we determine the current user and verify that the required permission is contained in the tree spanned by all his associated Access Controls. If the user does not have the permission we throw a security exception and thus abort the operation and transaction.
-* We try to avoid negative permissions, that is a user has no permission by default but only those granted to him additively permit him for executing use cases.
+* We avoid negative permissions, that is a user has no permission by default and only those granted to him explicitly give him additional permission for specific things. Permissions granted can not be reduced by other permissions.
 * Technically we consider permissions as a secret of the application. Administrators shall not fiddle with individual permissions but grant them via groups. So the access management provides a list of strings identifying the Access Controls of a user. The individual application itself contains these Access Controls in a structured way, whereas each group forms a permission tree.
+
+=== Naming conventions
+As stated above each Access Control is uniquely identified by a human readable string. This string should follow the naming convention: 
+```
+«app-id».«local-name»
+```
+For Access Control Permissions the `«local-name»` again follows the convention:
+```
+«verb»«object»
+```
+The segments are defined by the following table:
+
+.Segments of Access Control Permission ID
+[options="header"]
+|=============================================
+|*Segment* | *Description* | *Example*
+|«app-id»|Is a unqiue technical but human readable string of the application (or microservice). It shall not contain special characters and especially no dot or whitespace. We recommend to use `lower-train-case-ascii-syntax`. The identity and access management should be organized on enterprise level rather than application level. Therefore permissions of different apps might easily clash (e.g. two apps might both define a group `ReadMasterData` but some user shall get this group for only one of these two apps). Using the `«app-id».` prefix is a simple but powerful namespacing concept that allows you to scale and grow. You may also reserve specific «app-id»s for cross-cutting concerns that do not actually reflect a single app e.g to grant access to a geographic region. |`shop`
+|«verb»|The action that is to be performed on «object». We use `Find` for searching and reading data. `Save` shall be used both for create and update. Only if you really have demands to separate these two you may use `Create` in addition to `Save`. Finally, `Delete` is used for deletions. For non CRUD actions you are free to use additional verbs such as `Approve` or `Reject`.|`Find`
+|«object»|The affected object or entity. Shall be named according to your data-model|`Product`
+|=============================================
+
+So as an example `shop.FindProduct` will reflect the permission to search and retrieve a `Product` in the `shop` application. The group `shop.ReadMasterData` may combine all permissions to read master-data from the `shop`. However, also a group `shop.Admin` may exist for the `Admin` role of the `shop` application. Here the `«local-name»` is `Admin` that does not follow the `«verb»«object»` schema.
 
 === oasp4j-security
 
-The OASP provides a ready to use module +oasp4j-security+ that is based on http://projects.spring.io/spring-security/[spring-security] and makes your life a lot easier.
+The OASP provides a ready to use module `oasp4j-security` that is based on http://projects.spring.io/spring-security/[spring-security] and makes your life a lot easier.
 
 .OASP4J Security Model
 image::images/Security-AccessControl.png["access-control", width="450", link="images/Security-AccessControl.png"]
 
-The diagram shows the model of +oasp4j-security+ that separates two different aspects:
+The diagram shows the model of `oasp4j-security` that separates two different aspects:
 
 * The _Indentity- and Access-Management_ is provided by according products and typically already available in the enterprise landscape (e.g. an active directory). It provides a hierarchy of _primary access control objects_ (roles and groups) of a user. An administrator can grant and revoke permissions (indirectly) via this way.
-* The application security is using +oasp4j-security+ defines a hierarchy of _secondary access control objects_ (groups and permissions) in the file +access-control-schema.xml+ (see https://github.com/oasp/oasp4j/blob/develop/oasp4j-samples/oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). This hierarchy defines the application internal access control schema that should be an implementation secret of the application. Only the top-level access control objects are public and define the interface to map from the primary to secondary access control objects. This mapping is simply done by using the same names for access control objects to match.
+* The application security defines a hierarchy of _secondary access control objects_ (groups and permissions). This is done by configuration owned by the application (see following section). The "API" is defined by the IDs public access control objects (groups) that may be referenced from the _Indentity- and Access-Management_.
 
-==== Access Control Schema
+==== Access Control Config
+In your application simply extend `AccessControlConfig` to configure your access control objects as code and reference it from your use-cases. An example config may look like this:
+[source,java]
+----
+@Named
+public class MyAccessControlConfig extends AccessControlConfig {
 
-The `oasp4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions. The general terms discussed above can be mapped to the implementation as follows:
+  public static final String APP_ID = "MyApp";
+
+  private static final String PREFIX = APP_ID + ".";
+
+  public static final String PERMISSION_FIND_OFFER = PREFIX + "FindOffer";
+
+  public static final String PERMISSION_SAVE_OFFER = PREFIX + "SaveOffer";
+
+  public static final String PERMISSION_DELETE_OFFER = PREFIX + "DeleteOffer";
+
+  public static final String PERMISSION_FIND_PRODUCT = PREFIX + "FindProduct";
+
+  public static final String PERMISSION_SAVE_PRODUCT = PREFIX + "SaveProduct";
+
+  public static final String PERMISSION_DELETE_PRODUCT = PREFIX + "DeleteProduct";
+
+  public static final String GROUP_READ_MASTER_DATA = PREFIX + "ReadMasterData";
+
+  public static final String GROUP_MANAGER = PREFIX + "Manager";
+
+  public static final String GROUP_ADMIN = PREFIX + "Admin";
+
+  public MyAccessControlConfig() {
+
+    super();
+    AccessControlGroup readMasterData = group(GROUP_READ_MASTER_DATA, PERMISSION_FIND_OFFER, PERMISSION_FIND_PRODUCT);
+    AccessControlGroup manager = group(GROUP_MANAGER, readMasterData, PERMISSION_SAVE_OFFER, PERMISSION_SAVE_PRODUCT);
+    AccessControlGroup admin = group(GROUP_ADMIN, manager, PERMISSION_DELETE_OFFER, PERMISSION_DELETE_PRODUCT);
+  }
+}
+----
+
+In your use-case you can now reference a permission like this:
+[source,java]
+----
+@Named
+public class UcSafeOfferImpl extends ApplicationUc implements UcSafeOffer {
+
+  @Override
+  @RolesAllowed(MyAccessControlConfig.PERMISSION_SAVE_OFFER)
+  public OfferEto save(OfferEto offer) { ... }
+  ...
+}
+----
+
+==== Access Control Schema (deprecated)
+
+The `oasp4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions (see https://github.com/oasp/oasp4j/blob/develop/oasp4j-samples/oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). The general terms discussed above can be mapped to the implementation as follows:
 
 .General security terms related to oasp4j access control schema
 [options="header", cols="15%,15%,70%"]
