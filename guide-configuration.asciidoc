@@ -185,7 +185,7 @@ jasypt:
     encryptor:
         password: secret
 ```
-(of course you will replace `secret` with a strong password).
+(of course you will replace `secret` with a strong password). In case you happen to have multiple apps on the same machine, you can symlink the `application.yml` from a central place.
 Now you are able to put encrypted passwords into your `application.properties` 
 ```
 spring.datasource.password=ENC(jd5ZREpBqxuN9ok0IhnXabgw7V3EoG2p)
