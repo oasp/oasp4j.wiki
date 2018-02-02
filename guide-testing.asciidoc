@@ -31,22 +31,20 @@ For testing entire components or sub-systems we recommend to use https://docs.sp
 In case you have to use a full blown JEE application server, we recommend to use http://arquillian.org/[arquillian]. To get started with arquillian, look http://arquillian.org/guides/getting_started/index.html#add_the_arquillian_apis[here].
 
 == Test Doubles
-Due to the non-consistent use and understanding of mocks/stubs/fakes/dummies for any kind of interface for testing purposes, we shortly want to give a common understanding about the different types of test doubles. Therefore we mainly stick on Gerard Meszaros's definitions, who also introduced the term http://xunitpatterns.com/Using%20Test%20Doubles.html[test doubles] as generic term for mocks/stubs/fakes/dummies/spys. Another interesting discussion about http://martinfowler.com/articles/mocksArentStubs.html[stubs VS mocks] has been published by Martin Fowler, which focuses more on the differences between stubs and mocks. A short summary (by Martin Fowler):
-
+We use http://xunitpatterns.com/Using%20Test%20Doubles.html[test doubles] as generic term for mocks, stubs, fakes, dummies, or spys to avoid confusion. Here is a short summary from http://martinfowler.com/articles/mocksArentStubs.html[stubs VS mocks]:
 * **Dummy** objects are passed around but never actually used. Usually they are just used to fill parameter lists.
 * **Fake** objects actually have working implementations, but usually take some shortcut which makes them not suitable for production (an in memory database is a good example).
 * **Stubs** provide canned answers to calls made during the test, usually not responding at all to anything outside what's programmed in for the test. Stubs may also record information about calls, such as an email gateway stub that remembers the messages it 'sent', or maybe only how many messages it 'sent'.
 * **Mocks** are objects pre-programmed with expectations, which form a specification of the calls they are expected to receive.
 
-What both authors do not cover is the applicability of the different concepts. We try to give some examples, which should make it somehow clearer:
+We try to give some examples, which should make it somehow clearer:
 
 === Stubs
 Best Practices for applications:
 
-* A good way to replace small to medium large boundary systems, whose impact (e.g. latency) should be ignored during performing load and performance tests of the application under development.
+* A good way to replace small to medium large boundary systems, whose impact (e.g. latency) should be ignored during load and performance tests of the application under development.
 * As stub implementation will rely on state-based verification, there is the threat, that test developers will partially reimplement the state transitions based on the replaced code. This will immediately lead to a black maintenance whole, so better use mocks to assure the certain behavior on interface level.
 * Do NOT use stubs as basis of a large amount of test cases as due to state-based verification of stubs, test developers will enrich the stub implementation to become a large monster with its own hunger after maintenance efforts.
-
 
 === Mocks
 Best Practices for applications:
@@ -54,7 +52,6 @@ Best Practices for applications:
 * Replace not-needed dependencies of your system-under-test (SUT) to minimize the application context to start of your component framework.
 * Replace dependencies of your SUT to impact the control flow under test without establishing all the context parameters needed to match the control flow.
 * Remember: Not everything has to be mocked! Especially on lower levels of tests like isolated module tests you can be betrayed into a mocking delusion, where you end up in a hundred lines of code mocking the whole context and five lines executing the test and verifying the mocks behavior. Always keep in mind the benefit-cost ratio, when implementing tests using mocks.
-
 
 === Wiremock
 
