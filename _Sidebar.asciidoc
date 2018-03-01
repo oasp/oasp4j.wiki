@@ -59,3 +59,5 @@
 
 === For Core-Developers
 * link:oasp-release[Release Process]
+* link:oasp-release[Release Process]
+* link:a-guide-for-Product-Owners[How to steer an OASP Project]
