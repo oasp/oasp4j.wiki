@@ -24,14 +24,15 @@ With spring-boot you provide a simple _main class_ (also called starter class) l
 [source, java]
 ----
 @SpringBootApplication(exclude = { EndpointAutoConfiguration.class })
-@EntityScan(basePackages = { "io.oasp.gastronomy.restaurant" }, basePackageClasses = { AdvancedRevisionEntity.class })
+@EntityScan(basePackages = { "io.oasp.application.mtsj" }, basePackageClasses = { AdvancedRevisionEntity.class })
 @EnableGlobalMethodSecurity(jsr250Enabled = true)
+@ComponentScan(basePackages = { "io.oasp.application.mtsj.general", "io.oasp.application.mtsj" })
 public class SpringBootApp {
 
   public static void main(String[] args) {
+
     SpringApplication.run(SpringBootApp.class, args);
   }
-}
 ----
 
 In an OASP application this main class is always located in the `<basepackage>` of the application package namespace (see link:coding-conventions#packages[package-conventions]). This is because a spring boot application will automatically do a classpath scan for components (spring-beans) and entities in the package where the application main class is located including all sub-packages. You can use the `@ComponentScan` and `@EntityScan` annotations to customize this behaviour.

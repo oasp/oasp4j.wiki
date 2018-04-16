@@ -121,7 +121,7 @@ The separation of the API as a Java interface allows to use it for link:guide-se
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (`@GET`,`@POST`,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
 === JAX-RS Configuration
-Starting from CXF 3.0.0 it is possible to enable the auto-discovery of JAX-RS roots and providers thus avoiding having to specify each service bean through `@Bean` annotation.
+Starting from CXF 3.0.0 it is possible to enable the auto-discovery of JAX-RS roots.
 
 When the jaxrs server is instantiated all the scanned root and provider beans (beans annotated with `javax.ws.rs.Path` and `javax.ws.rs.ext.Provider`) are configured.
 
