@@ -29,6 +29,7 @@ With spring-boot you provide a simple _main class_ (also called starter class) l
 @ComponentScan(basePackages = { "io.oasp.application.mtsj.general", "io.oasp.application.mtsj" })
 public class SpringBootApp {
 
+   */
   public static void main(String[] args) {
 
     SpringApplication.run(SpringBootApp.class, args);

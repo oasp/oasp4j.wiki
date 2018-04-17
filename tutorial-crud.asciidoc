@@ -22,99 +22,74 @@ For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-
 
 == Persitence provider configuration
 == Create the JPA entity
-We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with table on the different layers.
+We are going to create a `Order` entity. First, we are going to create the `Order` entity interface. This will be reused between all the objects involved with order on the different layers.
 
 [source,java]
 ----
-package io.oasp.gastronomy.restaurant.tablemanagement.common.api;
+package io.oasp.application.mtsj.ordermanagement.common.api;
 
-import io.oasp.gastronomy.restaurant.general.common.api.ApplicationEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+import io.oasp.application.mtsj.general.common.api.ApplicationEntity;
 
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotNull;
-/**
- * This is the interface for a table of the restaurant. 
- */
-public interface Table extends ApplicationEntity {
+public interface Order extends ApplicationEntity {
 
-  /**
-   * @return the unique table number.
-   */
-  Long getNumber();
+  public Long getBookingId();
 
-  /**
-   * @param number is the new {@link #getNumber() number}.
-   */
-  void setNumber(Long number);
+  public void setBookingId(Long bookingId);
 
-  /**
-   * @return the current {@link TableState state} of this {@link Table}.
-   */
-  TableState getState();
+  public Long getInvitedGuestId();
 
-  /**
-   * @param state is the new {@link #getState() state}.
-   */
-  void setState(TableState state);
+  public void setInvitedGuestId(Long invitedGuestId);
 
-  /**
-   * @return the ID of the waiter
-   */
-  Long getWaiterId();
+  public Long getHostId();
 
-  /**
-   * Sets the field 'waiterId'.
-   *
-   * @param waiterId New value for waiterId
-   */
-  void setWaiterId(Long waiterId);
+  public void setHostId(Long hostId);
 
 }
+
 ----
 
-As you can see, Table should extend `ApplicationEntity` class. This class provides the neccesary methods for a mutable entity (ID getter and setter basically).
+// As you can see, Table should extend `ApplicationEntity` class. This class provides the neccesary methods for a mutable entity (ID getter and setter basically).
 
-In this case, we also need a TableState class for our CRUD example:
+// In this case, we also need a TableState class for our CRUD example:
 
-[source,java]
-----
+// [source,java]
+// ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
+// package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
 
-/**
- * Represents the state table.
- */
-public enum TableState {
-  FREE,
-  RESERVED,
-  OCCUPIED;
+// /**
+//  * Represents the state table.
+//  */
+// public enum TableState {
+//   FREE,
+//   RESERVED,
+//   OCCUPIED;
 
-  /**
-   * @return ``true`` if {@link #FREE}, ``false`` otherwise.
-   */
-  public boolean isFree() {
+//   /**
+//    * @return ``true`` if {@link #FREE}, ``false`` otherwise.
+//    */
+//   public boolean isFree() {
 
-    return (this == FREE);
-  }
+//     return (this == FREE);
+//   }
 
-  /**
-   * @return ``true`` if {@link #RESERVED}, ``false`` otherwise.
-   */
-  public boolean isReserved() {
+//   /**
+//    * @return ``true`` if {@link #RESERVED}, ``false`` otherwise.
+//    */
+//   public boolean isReserved() {
 
-    return (this == RESERVED);
-  }
+//     return (this == RESERVED);
+//   }
 
-  /**
-   * @return ``true`` if {@link #OCCUPIED}, ``false`` otherwise.
-   */
-  public boolean isOccupied() {
+//   /**
+//    * @return ``true`` if {@link #OCCUPIED}, ``false`` otherwise.
+//    */
+//   public boolean isOccupied() {
 
-    return (this == OCCUPIED);
-  }
+//     return (this == OCCUPIED);
+//   }
 
-}
+// }
 
 ----
 
@@ -123,84 +98,181 @@ Finally, we should create the entity implementation:
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api;
+package io.oasp.application.mtsj.ordermanagement.dataaccess.api;
 
-import io.oasp.gastronomy.restaurant.general.dataaccess.api.ApplicationPersistenceEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+import java.util.List;
 
-import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
+import javax.persistence.Transient;
 
-@Entity(name = "Table")
-@javax.persistence.Table(name = "RestaurantTable")
-public class TableEntity extends ApplicationPersistenceEntity implements Table {
+import io.oasp.application.mtsj.bookingmanagement.dataaccess.api.BookingEntity;
+import io.oasp.application.mtsj.bookingmanagement.dataaccess.api.InvitedGuestEntity;
+import io.oasp.application.mtsj.general.dataaccess.api.ApplicationPersistenceEntity;
+import io.oasp.application.mtsj.ordermanagement.common.api.Order;
+
+/**
+ * The {@link io.oasp.application.mtsj.general.dataaccess.api.ApplicationPersistenceEntity persistent entity} for
+ * {@link Order}.
+ */
+@Entity
+@Table(name = "Orders")
+public class OrderEntity extends ApplicationPersistenceEntity implements Order {
 
   private static final long serialVersionUID = 1L;
 
-  private Long number;
+  private BookingEntity booking;
 
-  private Long waiterId;
+  private InvitedGuestEntity invitedGuest;
 
-  private TableState state;
+  private BookingEntity host;
+
+  private List<OrderLineEntity> orderLines;
 
   /**
-   * {@inheritDoc}
+   * @return booking
    */
-  @Override
-  @Column(unique = true)
-  public Long getNumber() {
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(name = "idBooking")
+  public BookingEntity getBooking() {
 
-    return this.number;
+    return this.booking;
   }
 
   /**
-   * {@inheritDoc}
+   * @param booking new value of {@link #getbooking}.
    */
-  @Override
-  public void setNumber(Long number) {
+  public void setBooking(BookingEntity booking) {
 
-    this.number = number;
+    this.booking = booking;
   }
 
   /**
-   * {@inheritDoc}
+   * @return invitedGuest
    */
-  @Override
-  @Column(name = "waiter_id")
-  public Long getWaiterId() {
+  @OneToOne(fetch = FetchType.EAGER)
+  @JoinColumn(name = "idInvitedGuest")
+  public InvitedGuestEntity getInvitedGuest() {
 
-    return this.waiterId;
+    return this.invitedGuest;
   }
 
   /**
-   * {@inheritDoc}
+   * @param invitedGuest new value of {@link #getinvitedGuest}.
    */
-  @Override
-  public void setWaiterId(Long waiterId) {
+  public void setInvitedGuest(InvitedGuestEntity invitedGuest) {
 
-    this.waiterId = waiterId;
+    this.invitedGuest = invitedGuest;
   }
 
   /**
-   * {@inheritDoc}
+   * @return orderLines
    */
-  @Override
-  public TableState getState() {
+  @OneToMany(mappedBy = "order", fetch = FetchType.EAGER)
+  public List<OrderLineEntity> getOrderLines() {
 
-    return this.state;
+    return this.orderLines;
   }
 
   /**
-   * {@inheritDoc}
+   * @param orderLines new value of {@link #getorderLines}.
    */
-  @Override
-  public void setState(TableState state) {
+  public void setOrderLines(List<OrderLineEntity> orderLines) {
 
-    this.state = state;
+    this.orderLines = orderLines;
+  }
+
+  @Override
+  @Transient
+  public Long getBookingId() {
+
+    if (this.booking == null) {
+      return null;
+    }
+    return this.booking.getId();
+  }
+
+  @Override
+  public void setBookingId(Long bookingId) {
+
+    if (bookingId == null) {
+      this.booking = null;
+    } else {
+      BookingEntity bookingEntity = new BookingEntity();
+      bookingEntity.setId(bookingId);
+      this.booking = bookingEntity;
+    }
+  }
+
+  @Override
+  @Transient
+  public Long getInvitedGuestId() {
+
+    if (this.invitedGuest == null) {
+      return null;
+    }
+    return this.invitedGuest.getId();
+  }
+
+  @Override
+  public void setInvitedGuestId(Long invitedGuestId) {
+
+    if (invitedGuestId == null) {
+      this.invitedGuest = null;
+    } else {
+      InvitedGuestEntity invitedGuestEntity = new InvitedGuestEntity();
+      invitedGuestEntity.setId(invitedGuestId);
+      this.invitedGuest = invitedGuestEntity;
+    }
+  }
+
+  /**
+   * @return host
+   */
+  @OneToOne
+  @JoinColumn(name = "idHost")
+  public BookingEntity getHost() {
+
+    return this.host;
+  }
+
+  /**
+   * @param host new value of {@link #gethost}.
+   */
+  public void setHost(BookingEntity host) {
+
+    this.host = host;
+  }
+
+  @Override
+  @Transient
+  public Long getHostId() {
+
+    if (this.host == null) {
+      return null;
+    }
+    return this.host.getId();
+  }
+
+  @Override
+  public void setHostId(Long hostId) {
+
+    if (hostId == null) {
+      this.host = null;
+    } else {
+      BookingEntity bookingEntity = new BookingEntity();
+      bookingEntity.setId(hostId);
+      this.host = bookingEntity;
+    }
   }
 
 }
+
 
 ----
 
@@ -215,13 +287,9 @@ For example, we are going to add a validation in TableEntity to validate number 
 
 [source,java]
 ----
-  
-  @Min(0)
-  @Column(unique = true)
-  public Long getNumber() {
-
-    return this.number;
-  }
+  @Min(value = 1, message = "Assistants must be greater than 0")
+  @Digits(integer = 2, fraction = 0)
+  private Integer assistants;
 ----
 
 == Creating persistence layer
