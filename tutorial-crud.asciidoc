@@ -12,11 +12,11 @@ It is important to mention OASP packaging convention. OASP use a strict packagin
 
 In our example application we find the different classes in this packages:
 
-* Entity and DAO: +io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api[.<detail>]+
+* Entity and DAO: +io.oasp.application.mtsj.ordermanagement.dataaccess.api[.<detail>]+
 
-* Logic: +io.oasp.gastronomy.restaurant.tablemanagement.logic[.<detail>]+
+* Logic: +io.oasp.application.mtsj.ordermanagement.logic[.<detail>]+
 
-* Services: +io.oasp.gastronomy.restaurant.tablemanagement.services[.<detail>]+
+* Services: +io.oasp.application.mtsj.ordermanagement.service[.<detail>]+
 
 For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[packaging OASP documentation]
 
@@ -48,7 +48,7 @@ public interface Order extends ApplicationEntity {
 
 ----
 
-// As you can see, Table should extend `ApplicationEntity` class. This class provides the neccesary methods for a mutable entity (ID getter and setter basically).
+As you can see, Table should extend `ApplicationEntity` class. This class provides the neccesary methods for a mutable entity (ID getter and setter basically).
 
 // In this case, we also need a TableState class for our CRUD example:
 
