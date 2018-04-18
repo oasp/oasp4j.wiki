@@ -88,28 +88,36 @@ public interface UcChangeTable {
 
 The implementation of the use case typically needs access to the persistent data. This is done by link:guide-dependency-injection[injecting] the corresponding link:guide-dataaccess-layer#data-access-object[DAO]. According to the  link:architecture#architecture-principles[principle _data sovereignty_] , only DAOs of the same business component may be accessed directly from the use case. For accessing data from other components the use case has to use the corresponding xref:component-interface[component interface]. Further, it shall not expose persistent entities from the persistence layer and has to map them to link:guide-transferobject[transfer objects].
 
-Within a use-case implementation, entities are mapped via a +BeanMapper+ to link:guide-dataaccess-layer#entity[persistent entities]. Let's take a quick look at some of the StaffManagement methods: 
+Within a use-case implementation, entities are mapped via a +BeanMapper+ to link:guide-dataaccess-layer#entity[persistent entities]. Let's take a quick look at some of the Ordermanagement methods: 
 [source,java]
 ----
-package io.oasp.gastronomy.restaurant.staffmanagement.logic.impl;
+package io.oasp.application.mtsj.ordermanagement.logic.impl;
 
-public class StaffManagementImpl extends AbstractComponentFacade implements StaffManagement {
+@Named
+@Transactional
+public class OrdermanagementImpl extends AbstractComponentFacade implements Ordermanagement {
 
-  public StaffMemberEto getStaffMemberByLogin(String login) {
-    StaffMemberEntity staffMember = getStaffMemberDao().searchByLogin(login);
-    return getBeanMapper().map(staffMember, StaffMemberEto.class);
+  @Inject
+  private OrderDao orderDao;
+
+  @Override
+  public OrderCto findOrder(Long id) {
+
+    OrderEntity entity = getOrderDao().findOne(id);
+    OrderCto cto = new OrderCto();
+    cto.setBooking(getBeanMapper().map(entity.getBooking(), BookingEto.class));
+    cto.setHost(getBeanMapper().map(entity.getHost(), BookingEto.class));
+    cto.setOrderLines(getBeanMapper().mapList(entity.getOrderLines(), OrderLineCto.class));
+    cto.setOrder(getBeanMapper().map(entity, OrderEto.class));
+    cto.setInvitedGuest(getBeanMapper().map(entity.getInvitedGuest(), InvitedGuestEto.class));
+    return cto;
   }
 
-  public StaffMemberEto getStaffMember(Login id) {
-    StaffMemberEntity staffMember = getStaffMemberDao().find(id);
-    return getBeanMapper().map(staffMember, StaffMemberEto.class);
-  }
-}
 ----
 
-As you can see, provided entities are mapped to corresponding business objects (here +StaffMemberEto.class+). These business objects are simple POJOs (Plain Old Java Objects) and stored in: +
+As you can see, provided entities are mapped to corresponding business objects (here +BookingEto.class+). These business objects are simple POJOs (Plain Old Java Objects) and stored in: +
 +<package-name-prefix>.<domain>.<application-name>.<component>.api+. +
-The mapping process of these entities and the declaration of the +AbstractLayerImpl+ class are described xref:passing-parameters-among-components[here]. For every business object there has to be a mapping entry in the +src/main/resources/config/app/common/dozer-mapping.xml+ file. For example, the mapping entry of a +TableEto+ to a +Table+ looks like this:
+The mapping process of these entities and the declaration of the +AbstractLayerImpl+ class are described xref:passing-parameters-among-components[here]. For every business object there has to be a mapping entry in the +config/app/common/dozer-mapping.xml+ file. For example, the mapping entry of a +BookingEto+ to a +Booking+ looks like this:
 [source,html]
 ----
   <mapping>
