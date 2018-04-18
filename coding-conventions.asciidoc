@@ -21,14 +21,14 @@ For an OASP based application we use the following Java-Package schema:
 [source]
 «rootpackage».«application».«component».«layer».«scope»[.«detail»]*
 
-E.g. in our example application we find the DAO interfaces for the `salesmanagement` component in the package `io.oasp.gastronomy.restaurant.salesmanagement.dataaccess.api.dao`
+E.g. in our example application we find the DAO interfaces for the `ordermanagement` component in the package `io.oasp.application.mtsj.ordermanagement.dataaccess.api.dao`
 
 .Segments of package schema
 [options="header"]
 |=============================================
 |*Segment*      | *Description* | *Example*
 |«rootpackage»|Is the basic Java Package name-space of the organization or IT project owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |`io.oasp.gastronomy`
-| «application» | The name of the application build in this project. | `restaurant`
+| «application» | The name of the application build in this project. | `oasp`
 | «component» | The (business) component the code belongs to. It is defined by the business architecture and uses terms from the business domain. Use the implicit component `general` for code not belonging to a specific component (foundation code).| `salesmanagement`
 | «layer» | The name of the technical layer (See link:architecture[technical architecture]) which is one of the predefined layers (`dataaccess`, `logic`, `service`, `batch`, `gui`, `client`) or `common` for code not assigned to a technical layer (datatypes, cross-cutting concerns). | `dataaccess`
 | «scope» | The scope which is one of `api` (official API to be used by other layers or components),`base` (basic code to be reused by other implementations) and `impl` (implementation that should never be imported from outside) | `api`
@@ -170,7 +170,7 @@ Collections.sort(personList, (Person p1, Person p2) -> p1.getSurName().compareTo
 ----
 . Avoid if/else inside foreach method. Use Filter method & comprehension
 +
-[source,C#]
+[source,java]
 ----
 Bad
 static public Iterator<String> TwitterHandles(Iterator<Author> authors, string company) {
