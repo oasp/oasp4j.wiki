@@ -29,11 +29,16 @@ With spring-boot you provide a simple _main class_ (also called starter class) l
 @ComponentScan(basePackages = { "io.oasp.application.mtsj.general", "io.oasp.application.mtsj" })
 public class SpringBootApp {
 
+  /**
+   * Entry point for spring-boot based app
+   *
+   * @param args - arguments
    */
   public static void main(String[] args) {
 
     SpringApplication.run(SpringBootApp.class, args);
   }
+}
 ----
 
 In an OASP application this main class is always located in the `<basepackage>` of the application package namespace (see link:coding-conventions#packages[package-conventions]). This is because a spring boot application will automatically do a classpath scan for components (spring-beans) and entities in the package where the application main class is located including all sub-packages. You can use the `@ComponentScan` and `@EntityScan` annotations to customize this behaviour.
@@ -76,12 +81,12 @@ Subclasses must use the `@Profile` annotation to further discriminate between be
 ----
 @Configuration
 @EnableWebSecurity
-@Profile(OaspProfile.JUNIT_TEST)
+@Profile(SpringProfileConstants.JUNIT)
 public class TestWebSecurityConfig extends BaseWebSecurityConfig {...}
 
 @Configuration
 @EnableWebSecurity
-@Profile(OaspProfile.NO_TEST)
+@Profile(SpringProfileConstants.NOT_JUNIT)
 public class WebSecurityConfig extends BaseWebSecurityConfig {...}
 ----
 
