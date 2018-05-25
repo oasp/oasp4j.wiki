@@ -1,3 +1,8 @@
+:toc: macro
+toc::[]
+
+= Errors & Fix
+
 == Unable to find valid certification path to requested target
 
 image::images/release/error_fix/ssl_certificate_error.png[,width="650", link="images/release/error_fix/ssl_certificate_error.png"]
@@ -11,6 +16,7 @@ Add SSL certificates for Maven repository in distribution's JRE.
 1. Open the links below in browser and save their SSL certificates into a file.
 
 a) https://oss.sonatype.org/service/local/staging/deploy/maven2
+
 b) https://oss.sonatype.org/content/repositories/snapshots/
 
 image::images/release/error_fix/save_certificate.png[,width="650", link="images/release/error_fix/save_certificate.png"]
