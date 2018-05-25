@@ -5,7 +5,7 @@ toc::[]
 
 == Unable to find valid certification path to requested target
 
-image::images/release/error_fix/ssl_certificate_error.png[,width="650", link="images/release/error_fix/ssl_certificate_error.png"]
+image::images/release/error_fix/ssl_certificate_error.png[,width="650",link="images/release/error_fix/ssl_certificate_error.png"]
 
 Analysis: Possible cause of error due to missing SSL certificate for Maven OSSRH portal in distribution's JRE.
 
@@ -18,6 +18,7 @@ Add SSL certificates for Maven repository in distribution's JRE.
 a) https://oss.sonatype.org/service/local/staging/deploy/maven2
 
 b) https://oss.sonatype.org/content/repositories/snapshots/
+
 
 image::images/release/error_fix/save_certificate.png[,width="650", link="images/release/error_fix/save_certificate.png"]
  
