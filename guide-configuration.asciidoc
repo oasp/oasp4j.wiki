@@ -20,7 +20,8 @@ The OASP recommends using http://projects.spring.io/spring-boot/[spring-boot] to
 For a complete documentation see the http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/[Spring Boot Reference Guide].
 
 With spring-boot you provide a simple _main class_ (also called starter class) like this:
-
+//Using new SpringBootApp now
+//io.oasp.application.mtsj
 [source, java]
 ----
 @SpringBootApplication(exclude = { EndpointAutoConfiguration.class })
@@ -95,10 +96,10 @@ See https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oa
 
 === WebSocket configuration
 A websocket endpoint is configured within the business package as a Spring configuration class. The annotation `@EnableWebSocketMessageBroker` makes Spring Boot registering this endpoint.
- 
+//Changed path due to non existent configuration in the example project
 [source, java]
 ----
-package io.oasp.gastronomy.restaurant.salesmanagement.websocket.config;
+package your.path.to.the.websocket.config;
 ...
 @Configuration
 @EnableWebSocketMessageBroker
