@@ -1,0 +1,4 @@
+## **Migration Guide to Migrate from oasp4j-2.5.0 to oasp4j-2.6.0**
+
+
+- Flyway has been updated to 4.2.0. Update the property <flyway.version> from 3.2.1 to 4.2.0, save and build your project.

@@ -1,6 +1,6 @@
-= Open Application Standard Platform for Java V2.4.0
+= Open Application Standard Platform for Java V2.6.0
 Jörg Hohwiller <joerg.hohwiller@capgemini.com>
-v2.4.0
+v2.6.0
 :imagesdir: ./
 :footnote: test footnote from asciidoc
 :productname: test productname from asciidoc
