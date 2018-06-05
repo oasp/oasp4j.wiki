@@ -83,7 +83,7 @@ public class TestWebSecurityConfig extends BaseWebSecurityConfig {...}
 public class WebSecurityConfig extends BaseWebSecurityConfig {...}
 ----
 
-See https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/configuration/WebSecurityConfig.java#L106[WebSecurityConfig].
+See https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/service/impl/config/WebSecurityConfig.java[WebSecurityConfig].
 
 
 === WebSocket configuration

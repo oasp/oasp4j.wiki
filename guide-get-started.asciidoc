@@ -18,4 +18,4 @@ NOTE: *Steps 1 to 3 can be omitted once the oasp4j-app-template is published to 
 
 == Start with an example
 
-Clone the link:https://github.com/oasp/oasp4j-sample[oasp4j-example-application].
+Clone the link:https://github.com/oasp/oasp4j/tree/develop/samples[oasp4j-example-application].
