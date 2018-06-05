@@ -62,7 +62,7 @@ The setting must be communicated to and coordinated with the customer and her ne
 In acceptance testing the same configuration as for the production environment should be enabled.
 
 Since migration scripts will also be versioned the end-of-line (EOL) style must be fixated according to https://github.com/flyway/flyway/issues/253[this issue]. This is however solved in flyway 4.0+ and the latest OASP release.
-Also, the version numbers of migration scripts should not consist of simple ascending integer numbers like `V0001__...`, `V0002__...`, ... This naming may lead to problems when merging branches. Instead the usage of timestamps as version numbers will help to avoid such problems.
+Also, the version numbers of migration scripts should not consist of simple ascending integer numbers like V0001__..., V0002__..., ... This naming may lead to problems when merging branches. Instead the usage of timestamps as version numbers will help to avoid such problems.
 
 == Naming Conventions
 Database migrations should follow this naming convention:
@@ -76,7 +76,7 @@ flyway.locations=classpath:db/migration/releases,classpath:db/migration/testdata
 ----
 Then Flyway scans the additional location for migrations and applies all in the order specified by their version. If migrations +V0001__...+ and +V0002__...+ exist and a test data migration should be applied in between you can name it +V0001_1__...+.
 
-= Database Integration
+== Database Integration
 
 To integrate OASP4J with various databases namely Microsoft SQL Server 2008, PostGres 9.5.4 , Oracle 11g and MariaDB 10.0.27 , refer the following sections 
 
