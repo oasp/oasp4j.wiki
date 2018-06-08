@@ -12,15 +12,14 @@ For database auditing we use http://envers.jboss.org/[hibernate envers]. If you 
 </dependency>
 ----
 
-Make sure that entity manager (configured in +beans-jpa.xml+) also scans the package from the +oasp4j-jpa[-envers]+ module in order to work properly.
-[source,xml]
+Make sure that entity manager also scans the package from the +oasp4j-jpa[-envers]+ module in order to work properly.
+[source,java]
 ----
+@EntityScan(basePackages = { "«my.base.package»" }, basePackageClasses = { AdvancedRevisionEntity.class })
 ...
-<property name="packagesToScan">
-  <list>
-    <value>io.oasp.module.jpa.dataaccess.api</value>
-    ...
-  </list>
+public class SpringBootApp {
+  ...
+}
 ----
 
 Now let your DAO implementation extend from +AbstractRevisionedDao+ instead of +AbstractDao+ and your DAO interface extend from +[Application]RevisionedDao+ instead of +[Application]Dao+.
