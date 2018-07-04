@@ -5,7 +5,7 @@ toc::[]
 
 This page documents how to create and publish a release of OASP4J.
 
-For each release there is a https://github.com/oasp/oasp4j/milestones[milestone] that contains an issue for creating the release itself (what is referred to as +<issue>+).
+For each release there is a https://github.com/oasp/oasp4j/milestones[milestone] that contains an issue for creating the release itself (what is referred to as +«issue»+).
 
 == Releasing the code
 To release the code follow these steps.
@@ -30,7 +30,7 @@ git pull
 * Create an annotated tag for your release:
 +
 [source,bash]
-git tag -a release/x.y.z -m "#<issue>: tagged x.y.z"
+git tag -a release/x.y.z -m "#«issue»: tagged x.y.z"
 +
 * Build and deploy the release (you need to have a proper PGP key, and configure your credentials for OSSRH).
 +
@@ -47,7 +47,7 @@ mvn clean deploy -P deploy,!all
 * Commit and push the changes:
 +
 [source,bash]
-git commit -m "#<issue>: open next snapshot version"
+git commit -m "#«issue»: open next snapshot version"
 git push
 +
 * In case you build the release from a branch other that `develop` ensure to follow the next steps. Otherwise you are done here and can continue to the next section. To merge the changes (bug fixes) onto develop do:
@@ -60,7 +60,7 @@ git merge develop-«x.y»
 * If there are local changes to the top-level `pom.xml`, commit them:
 +
 [source,bash]
-git commit -m "#<issue>: open next snapshot version"
+git commit -m "#«issue»: open next snapshot version"
 +
 * Push the changes of your `develop` branch:
 +
@@ -102,13 +102,13 @@ git push origin
 mvn site
 mvn site:deploy
 +
-* Review that the maven site is intact and copy it to the new release version folder (from +oasp4j/target/oasp4j/maven+ to +oasp.github.io/oasp4j/x.y.z/maven+).
+* Review that the maven site is intact and copy it to the new release version folder (from +oasp4j/target/oasp4j/maven+ to +oasp.github.io/oasp4j/«x.y.z»/maven+).
 * Update the link in the oasp4j/index.html to the latest stable documentation.
 * Add, commit and push the new release version folder.
 +
 [source,bash]
-git add x.y.z
-git commit -m "oasp/oasp4j#<issue>: released documentation"
+git add «x.y.z»
+git commit -m "oasp/oasp4j#«issue»: released documentation"
 git push
 
 
