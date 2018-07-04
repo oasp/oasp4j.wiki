@@ -50,15 +50,22 @@ mvn clean deploy -P deploy,!all
 git commit -m "#<issue>: open next snapshot version"
 git push
 +
-* In case you build the release from a branch other that `develop` ensure to merge the changes (bug fixes) onto develop:
+* In case you build the release from a branch other that `develop` ensure to follow the next steps. Otherwise you are done here and can continue to the next section. To merge the changes (bug fixes) onto develop do:
 +
 [source,bash]
 git checkout develop
 git merge develop-«x.y»
 +
-* You most probably will have conflicts in the top-level `pom.xml`. In any case edit this `pom.xml` and ensure that it is still pointing to the latest planned `SNAPSHOT` for the `develop` branch.
-* Commit the top-level `pom.xml`.
-* Push the changes of your `develop` branch.
+* You most probably will have a conflict in the top-level `pom.xml`. Then resolve this conflict. In any case edit this `pom.xml` and ensure that it is still pointing to the latest planned `SNAPSHOT` for the `develop` branch.
+* If there are local changes to the top-level `pom.xml`, commit them:
++
+[source,bash]
+git commit -m "#<issue>: open next snapshot version"
++
+* Push the changes of your `develop` branch:
++
+[source,bash]
+git push
 
 == Releasing the documentation
 
