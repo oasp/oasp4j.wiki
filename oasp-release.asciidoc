@@ -35,7 +35,7 @@ git tag -a release/x.y.z -m "#«issue»: tagged x.y.z"
 * Build and deploy the release (you need to have a proper PGP key, and configure your credentials for OSSRH).
 +
 [source,bash]
-mvn clean deploy -P deploy,!all
+mvn clean deploy -P deploy
 +
 * Open https://oss.sonatype.org/[OSSRH], login and open staging repositories.
 * Find your deployment repository as +iooasp-NNNN+ and check its +Content+.
