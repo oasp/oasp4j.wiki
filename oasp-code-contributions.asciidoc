@@ -11,10 +11,11 @@ For contributions to the code please consider:
 * In case of more complex issues please get involved with the community and ensure that there is a common understanding of what and how to do it. You do not want to invest into something that will later be rejected by the community.
 * Before you get started ensure that you comment the issue accordingly and you are the person assigned to the issue. If there is already someone else assigned get in contact with him if you still want to contribute to the same issue. You do not want to invest into something that is already done by someone else.
 * Create a https://help.github.com/articles/fork-a-repo/[fork] of the repository on github to your private github space.
-* Checkout this fork.
-* Before doing any change create a feature branch (named by the feature you are planning) and checkout this branch.
+* Clone this fork.
+* Before doing any change choose the branch you want to add your feature to. In most cases this will be the `develop` branch to add new features. However, if you want to fix a bug, check if an according maintenance branch `develop-x.y` already exists and switch to that one before.
+* Then the first step is to create a local feature branch (named by the feature you are planning so `feature-«issue-id»-«keyword») and checkout this branch.
 * Start your modifications.
-* Ensure that we stick to our link:coding-conventions[].
+* Ensure to stick to our link:coding-conventions[].
 * Check in features or fixes as individual commits associated with an link:../issues[issue] using the commit message format:
 +
 [source]
@@ -27,7 +28,9 @@ oasp/<repository>#<issueId>: <describe your change>
 So as an example:
 [source]
 oasp/oasp4j#1: added REST service for tablemanagement
-* If you completed your feature (bugfix, improvement, etc.) use a https://help.github.com/articles/using-pull-requests/[pull request] to give it back to the community. One who is working on a feature, has to create a branch under the corresponding _develop_ branch that is in place for that release . For eg., if _develop-2.3.0_ is the _develop_ for that particular release , one has to create new branch (for eg., _feature_) under _develop-2.3.0_ in their forked repository and finally a Pull Request is created on the branch _feature_ . 
-* If one has to change the base branch onto which the changes will be merged , one can do the same by following the instructions at https://github.com/blog/2224-change-the-base-branch-of-a-pull-request/[here]   
-
+* If you completed your feature (bugfix, improvement, etc.) use a https://help.github.com/articles/using-pull-requests/[pull request] to give it back to the community.
+* Your pull request will automatically be checked if it builds correctly (no compile or test errors), can be merged without conflicts, and https://github.com/oasp-forge/devon-guide/wiki/cookbook-cla[CLA] has been signed. Please ensure to do the required tasks and reworks unless all checks are satisfied.
+* From here a reviewer should take over and give feedback. In the best case, your contribution gets merged and everything is completed.
+* In case you should not get feedback for weeks, do not hesitate to ask the community.
+* If one (typically the reviewer) has to change the base branch (because the wrong develop branch was used, see above) onto which the changes will be merged, one can do the same by following the instructions at https://github.com/blog/2224-change-the-base-branch-of-a-pull-request/[here].
 * see also the link:oasp-documentation[documentation] guidelines.
