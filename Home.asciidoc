@@ -4,7 +4,7 @@ Welcome to the Java edition of OASP. OASP4J is documented by a platform guide (s
 
 You will find the latest stable versions of documents generated from this wiki here:
 
-* https://oasp.github.io/assets/PDF/OASP4J.pdf[stable OASP platform guide as PDF].
+* https://github.com/oasp/oasp.github.io/raw/master/oasp4j/2.6.0/OASP4J.pdf[stable OASP platform guide as PDF].
 If you want to search the wiki you might want to try https://github.com/linyows/github-wiki-search[github-wiki-search].
 
 == For contributors
