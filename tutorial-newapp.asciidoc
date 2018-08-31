@@ -21,6 +21,7 @@ mvn -DarchetypeVersion=3.0.0 -DarchetypeGroupId=io.oasp.java.templates -Darchety
 ---- 
 
 Further providing additional properties (using `-D` parameter) you can customize the generated app:
+
 .Options for app template
 [options="header"]
 |=======================
