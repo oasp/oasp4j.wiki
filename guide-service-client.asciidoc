@@ -10,17 +10,18 @@ This guide is about consuming (calling) services from other applications (micro-
 Various solutions already exist for calling services such as `RestTemplate` from spring or the JAX-RS client API. Further each and every service framework offers its own API as well. These solutions might be suitable for very small and simple projects (with one or two such invocations). However, with the trend of microservices the invocation of a service becomes a very common use-case that occurs all over the place. Have a look at the following features to get an idea why you want to use the solution offered here.
 
 == Requirements
-You need to add these dependencies to your application:
+You need to add (at least one of) these dependencies to your application:
 [source,xml]
 --------
+<!-- Starter for consuming REST services -->
 <dependency>
   <groupId>io.oasp.java.modules</groupId>
   <artifactId>oasp4j-starter-cxf-client-rest</artifactId>
 </dependency>
-
+<!-- Starter for consuming SOAP services -->
 <dependency>
   <groupId>io.oasp.java.modules</groupId>
-  <artifactId>oasp4j-starter-cxf-server-rest</artifactId>
+  <artifactId>oasp4j-starter-cxf-client-ws</artifactId>
 </dependency>
 --------
 
