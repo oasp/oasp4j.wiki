@@ -24,7 +24,7 @@ Further providing additional properties (using `-D` parameter) you can customize
 .Options for app template
 [options="header"]
 |=======================
-|*property*|*comment*|*example*|
+|*property*|*comment*|*example*
 |`dbType`  |Choose the type of RDBMS to use (`hana`, `oracle`, `mssql`, `postgresql`, `mariadb`, `mysql`, etc.)|`-DdbTpye=postgresql`
 |`batch`|Option to add an `batch` module|`-Dbatch=batch`
 |`earProjectName`|Option to add an EAR module with the given name|`-DearProjectName=ear`
