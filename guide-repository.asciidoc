@@ -5,7 +5,7 @@ toc::[]
 If you are using the springframework and have no restrictions regarding that, we recommend to use https://projects.spring.io/spring-data-jpa/[spring-data-jpa] via http://repo1.maven.org/maven2/io/oasp/java/starters/oasp4j-starter-spring-data-jpa/[oasp4j-starter-spring-data-jpa] that brings advanced integration (esp. for QueryDSL).
 
 == Motivation
-The benefits of spring-data are (for examples and explanations see next section):
+The benefits of spring-data are (for examples and explanations see next sections):
 
 * All you need is one single repository interface for each entity. No need for a separate implementation or other code artefacts like XML descriptors, `NamedQueries` class, etc.
 * You have all information together in one place (the repository interface) that actually belong together (where as in the classic approach you have the static queries in an XML file, constants to them in `NamedQueries` class and referencing usages in DAO implementation classes).
