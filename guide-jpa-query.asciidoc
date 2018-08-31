@@ -10,7 +10,7 @@ The simplest CRUD-Queries (e.g. find an entity by its ID) are already build in t
 E.g. to find all https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/dishmanagement/dataaccess/api/DishEntity.java[DishEntries] (from MTS sample app) that have a price not exceeding a given `maxPrice` we write the following JPQL query:
 [source,sql]
 ----
-SELECT dish FROM DishEntity dish where dish.price <= :maxPrice
+SELECT dish FROM DishEntity dish WHERE dish.price <= :maxPrice
 ----
 Here `dish` is used as alias (variable name) for our selected `DishEntity` (what refers to the simple name of the Java entity class). With `dish.price` we are referring to the Java property `price` (`getPrice()`/`setPrice(...)`) in `DishEntity`. A named variable provided from outside (the search criteria at runtime) is specified with a colon (`:`) as prefix. Here with `:maxPrice` we reference to a variable that needs to be set via `query.setParameter("maxPrice", maxPriceValue);`. JPQL also supports indexed parameters (`?`) but they are discouraged because they easily cause confusion and mistakes.
 
@@ -19,7 +19,7 @@ With the usage of queries it is possible to avoid exposing relationships or mode
 So for example to get all https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/ordermanagement/dataaccess/api/OrderLineEntity.java[OrderLineEntities] for a specific https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/ordermanagement/dataaccess/api/OrderEntity.java[OrderEntity] without using the `orderLines` relation from `OrderEntity` the following query could be used:
 [source,sql]
 ----
-SELECT line from OrderLineEntity line where line.order.id = :orderId
+SELECT line FROM OrderLineEntity line WHERE line.order.id = :orderId
 ----
 
 == Dynamic Queries
