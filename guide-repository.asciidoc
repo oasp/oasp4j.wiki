@@ -14,8 +14,8 @@ The benefits of spring-data are (for examples and explanations see next sections
 * Still you have the freedom to write custom implementations via default methods within the repository interface (e.g. for dynamic queries).
 
 == Repository
-The entire idea of spring-data is about having a so called _repository_ interface for each entity with all the database operations related to that entity. Such repository is the analogy to a https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-dao[Data-Access-Object (DAO)] used in the classic approach or when spring-data is not an option.
-The repository interface is named `«Entity»Repository` where `«Entity»` is the name of the managed entity excluding the `Entity` suffix. Further, the repository interface extends https://github.com/oasp/oasp4j/blob/develop/modules/jpa-spring-data/src/main/java/io/oasp/module/jpa/dataaccess/api/data/DefaultRepository.java[`DefaultRepository`].
+For each entity `«Entity»Entity` an interface is created with the name `«Entity»Repository` extending https://github.com/oasp/oasp4j/blob/develop/modules/jpa-spring-data/src/main/java/io/oasp/module/jpa/dataaccess/api/data/DefaultRepository.java[`DefaultRepository`].
+Such repository is the analogy to a https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-dao[Data-Access-Object (DAO)] used in the classic approach or when spring-data is not an option.
 
 === Example
 The following example shows how to write such a repository:
