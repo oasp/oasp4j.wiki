@@ -155,6 +155,4 @@ POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
 
 
 == Query Meta-Parameters
-Queries can have meta-parameters and the OASP currently provides support for _timeout_.
-The OASP provides the method `applyCriteria` in `AbstractGenericDao` that applies meta-parameters to a query based on `SearchCriteriaTo`.
-If you already use the pagination support (see above), you do not need to call `applyCriteria` manually, as it is called internally by `findPaginated`.
+Queries can have meta-parameters and that are provided via `SearchCriteriaTo`. Besides paging (see above) we also get https://github.com/oasp/oasp4j/blob/develop/modules/jpa-basic/src/main/java/io/oasp/module/jpa/dataaccess/api/QueryHelper.java#L51[timeout support].
