@@ -30,13 +30,6 @@ A description of how to enable BV can be found in the relevant http://docs.sprin
     </dependency>
 ----
 
-* Define Spring beans:
-[source,xml]
-----
- <bean id="validator" class="org.springframework.validation.beanvalidation.LocalValidatorFactoryBean"/>
- <bean class="org.springframework.validation.beanvalidation.MethodValidationPostProcessor"/>
-----
-
 * Add the +@Validated+ annotation to the implementation (spring bean) to be validated. The standard use case is to annotate the logic layer implementation, i.e. the use case implementation or component facade in case of simple logic layer pattern. Thus, the validation will be executed for service requests as well as batch processing. For methods to validate go to their declaration and add constraint annotations to the method parameters.
 ** +@Valid+ annotation to the arguments to validate (if that class itself is annotated with constraints to check).
 ** +@NotNull+ for required arguments.
