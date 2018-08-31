@@ -25,7 +25,7 @@ You need to add these dependencies to your application:
 --------
 
 == Features
-When invoking a service you need to consider many cross-cutting aspects. You might not think about them in the very first place and you do not want to implement them multiple times redundantly. Therefore you should consider using this approach. Therefore the following sub-sections list the covered features and aspects:
+When invoking a service you need to consider many cross-cutting aspects. You might not think about them in the very first place and you do not want to implement them multiple times redundantly. Therefore you should consider using this approach. The following sub-sections list the covered features and aspects:
 
 === Simple usage
 Assuming you already have a Java interface `MyService` of the service you want to invoke:
