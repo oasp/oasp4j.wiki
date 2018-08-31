@@ -64,7 +64,6 @@ return QueryUtil.get().findPaginated(criteria.getPageable(), query, determineTot
 ----
 
 === Pagination example
-
 For the table entity we can make a search request by accessing the REST endpoint with pagination support like in the following examples:
 
 
@@ -150,9 +149,22 @@ POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
 }
 ---- 
 
-
-
-
-
 == Query Meta-Parameters
 Queries can have meta-parameters and that are provided via `SearchCriteriaTo`. Besides paging (see above) we also get https://github.com/oasp/oasp4j/blob/develop/modules/jpa-basic/src/main/java/io/oasp/module/jpa/dataaccess/api/QueryHelper.java#L51[timeout support].
+
+== Advanced Queries
+Writing queries can sometimes get rather complex. The current examples given above only showed very simple basics. Within this topic a lot of advanced features need to be considered like:
+
+* https://www.w3schools.com/sql/sql_join.asp[Joins]
+* https://docs.oracle.com/html/E13946_04/ejb3_langref.html#ejb3_langref_constructor[Constructor queries]
+* https://www.w3schools.com/sql/sql_orderby.asp[Order By] (Sorting)
+* https://www.w3schools.com/sql/sql_groupby.asp[Grouping]
+* https://www.w3schools.com/sql/sql_having.asp[Having]
+* https://www.w3schools.com/sql/sql_union.asp[Unions]
+* https://docs.oracle.com/cd/E11035_01/kodo41/full/html/ejb3_langref.html#ejb3_langref_subqueries[Sub-Queries]
+* Aggregation functions like e.g. https://www.w3schools.com/sql/sql_count_avg_sum.asp[count/avg/sum]
+* https://www.w3schools.com/sql/sql_distinct.asp[Distinct selections]
+* SQL Hints (see e.g. https://docs.oracle.com/cd/B19306_01/server.102/b14211/hintsref.htm#i8327[Oracle hints] or http://sqlhints.com/[SQL-Server hints]) - only when required for ultimate performance tuning
+
+This list is just containing the most important aspects. As we can not cover all these topics here, they are linked to external documentation that can help and guide you.
+
