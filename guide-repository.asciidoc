@@ -15,25 +15,26 @@ The benefits of spring-data are (for examples and explanations see next sections
 
 == Repository
 The entire idea of spring-data is about having a so called _repository_ interface for each entity with all the database operations related to that entity. Such repository is the analogy to a https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-dao[Data-Access-Object (DAO)] used in the classic approach or when spring-data is not an option.
+The repository interface is named `«Entity»Repository` where `«Entity»` is the name of the managed entity excluding the `Entity` suffix. Further, the repository interface extends https://github.com/oasp/oasp4j/blob/develop/modules/jpa-spring-data/src/main/java/io/oasp/module/jpa/dataaccess/api/data/DefaultRepository.java[`DefaultRepository`].
 
 === Example
 The following example shows how to write such a repository:
 
 [source,java]
 ----
-public interface MyEntityRepository extends DefaultRepository<MyEntity> {
+public interface ExampleRepository extends DefaultRepository<ExampleEntity> {
 
-  @Query("SELECT my FROM MyEntity my" //
-      + " WHERE my.name = :name")
-  List<MyEntity> findByName(@Param("name") String name);
+  @Query("SELECT example FROM ExampleEntity example" //
+      + " WHERE example.name = :name")
+  List<ExampleEntity> findByName(@Param("name") String name);
 
-  @Query("SELECT my FROM MyEntity my" //
-      + " WHERE my.name = :name")
-  Page<MyEntity> findByNamePaginated(@Param("name") String name, Pageable pageable);
+  @Query("SELECT example FROM ExampleEntity example" //
+      + " WHERE example.name = :name")
+  Page<ExampleEntity> findByNamePaginated(@Param("name") String name, Pageable pageable);
 
-  default Page<MyEntity> findByCriteria(MySearchCriteriaTo criteria) {
-    MyEntity alias = newDslAlias();
-    JPAQuery<MyEntity> query = newDslQuery(alias);
+  default Page<ExampleEntity> findByCriteria(ExampleSearchCriteriaTo criteria) {
+    ExampleEntity alias = newDslAlias();
+    JPAQuery<ExampleEntity> query = newDslQuery(alias);
     String name = criteria.getName();
     if ((name != null) && !name.isEmpty()) {
       QueryUtil.get().whereString(query, $(alias.getName()), name, criteria.getNameOption());
@@ -43,11 +44,11 @@ public interface MyEntityRepository extends DefaultRepository<MyEntity> {
 
 }
 ----
-This example `MyEntityRepository` has the following features:
+This `ExampleRepository` has the following features:
 
 * CRUD support from spring-data (see https://docs.spring.io/spring-data/data-jpa/docs/current/api/org/springframework/data/jpa/repository/JpaRepository.html[JavaDoc] for details).
 * Support for https://github.com/oasp/oasp4j/blob/develop/modules/jpa-spring-data/src/main/java/io/oasp/module/jpa/dataaccess/api/data/QueryDslSupport.java[QueryDSL integration], https://github.com/oasp/oasp4j/blob/develop/modules/jpa-basic/src/main/java/io/oasp/module/jpa/dataaccess/api/QueryUtil.java[paging and more] as well as https://github.com/oasp/oasp4j/blob/develop/modules/jpa-basic/src/main/java/io/oasp/module/jpa/dataaccess/api/feature/FeatureForceIncrementModificationCounter.java[locking] via https://github.com/oasp/oasp4j/blob/develop/modules/jpa-spring-data/src/main/java/io/oasp/module/jpa/dataaccess/api/data/GenericRepository.java[GenericRepository]
-* A static link:guide-jpa-query[query] method `findByName` to find all `MyEntity` instances from DB that have the given name.
+* A static link:guide-jpa-query[query] method `findByName` to find all `ExampleEntity` instances from DB that have the given name. Please note the `@Param` annotation that links the method parameter with the variable inside the query (`:name`).
 * The same with pagination support via `findByNamePaginated` method.
 * A dynamic link:guide-jpa-query[query] method `findByCriteria` showing the QueryDSL and paging integration into spring-data provided by devon.
 
