@@ -7,7 +7,7 @@ The http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.ht
 The simplest CRUD-Queries (e.g. find an entity by its ID) are already build in the Devon CRUD functionality (via link:guide-repository[Repository] or link:guide-dao[DAO]). For other cases you need to write your own query. We distinguish between _static_ and _dynamic_ queries. xref:static-queries[Static queries] have a fixed JPQL query string that may only use parameters to customize the query at runtime. Instead, xref:dynamic-queries[dynamic queries] can change their clauses (`WHERE`, `ORDER BY`, `JOIN`, etc.) at runtime depending on the given search criteria.
 
 == Static Queries
-E.g. to find all from https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/dishmanagement/dataaccess/api/DishEntity.java[DishEntries] (from MTS sample app) that have a price not exceeding a given `maxPrice` we write the following JPQL query:
+E.g. to find all https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/dishmanagement/dataaccess/api/DishEntity.java[DishEntries] (from MTS sample app) that have a price not exceeding a given `maxPrice` we write the following JPQL query:
 [source,sql]
 ----
 SELECT dish FROM DishEntity dish where dish.price <= :maxPrice
