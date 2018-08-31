@@ -2,24 +2,23 @@
 toc::[]
 
 = Data Access Object
-_Data Acccess Objects_ (DAOs) are part of the persistence layer. They are responsible for a specific xref:entity[entity] and should be named `<Entity>Dao[Impl]`. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as query or locking methods.
+_Data Acccess Objects_ (DAOs) are part of the persistence layer. They are responsible for a specific xref:entity[entity] and should be named `<Entity>Dao[Impl]`. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as link:guide-jpa-query[query] or locking methods.
 
 == DAO Interface
-For each DAO there is an interface named `<Entity>Dao` that defines the API. For CRUD support and common naming we derive it from the interface `io.oasp.module.jpa.persistence.api.MasterDataDao`:
+For each DAO there is an interface named `<Entity>Dao` that defines the API. For CRUD support and common naming we derive it from the `ApplicationDao` class that comes with the devon application template:
 [source,java]
 ----
-public interface MyEntityDao extends ApplicationDao<MyEntity>, MasterDataDao<MyEntity> { 
-
+public interface MyEntityDao extends ApplicationDao<MyEntity> { 
   List<MyEntity> findByCriteria(MyEntitySearchCriteria criteria);
 }
 ----
-As you can see, the interface `MasterDataDao` has a type parameter for the entity class. All CRUD operations are only inherited so you only have to declare the additional methods.
+All CRUD operations are only inherited from `ApplicationDao` so you only have to declare the additional methods.
 
 == DAO Implementation
-Implementing a DAO is quite simple. We create a class named `<Entity>DaoImpl` that extends `io.oasp.<projectName>.general.dataaccess.base.dao.ApplicationMasterDataDaoImpl` and implements your `<Entity>Dao` interface:
+Implementing a DAO is quite simple. We create a class named `<Entity>DaoImpl` that extends `ApplicationDaoImpl` and implements your `<Entity>Dao` interface:
 [source,java]
 ----
-public class MyEntityDaoImpl extends ApplicationMasterDataDaoImpl<MyEntity> implements MyEntityDao { 
+public class MyEntityDaoImpl extends ApplicationDaoImpl<MyEntity> implements MyEntityDao { 
 
   public List<MyEntity> findByCriteria(MyEntitySearchCriteria criteria) {
     TypedQuery<MyEntity> query = createQuery(criteria, getEntityManager());
@@ -29,226 +28,44 @@ public class MyEntityDaoImpl extends ApplicationMasterDataDaoImpl<MyEntity> impl
 }
 ----
 
-As you can see `MasterDataDao` already implements the CRUD operations so you only have to implement the additional methods that you have declared in your `<Entity>Dao` interface.
-In the DAO implementation you can use the method `getEntityManager()` to access the `EntityManager` from the JPA. You will need the `EntityManager` to create and execute xref:queries[queries].
+Again you only need to implement the additional non-CRUD methods that you have declared in your `<Entity>Dao` interface.
+In the DAO implementation you can use the method `getEntityManager()` to access the `EntityManager` from the JPA. You will need the `EntityManager` to create and execute link:guide-jpa-query[queries].
 
-= Queries
-The http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API (JPA)] defines its own query language, the java persistence query language (JPQL), which is similar to SQL but operates on entities and their attributes instead of tables and columns.
-
-== Static Queries
-The OASP4J advises to specify all queries in one mapping file `src\main\resources\META-INF\orm.xml`.
-        
-Add the following query to this file: 
+=== Static queries for DAO Implementation
+All static link:guide-jpa-query[queries] are declared in the file `src\main\resources\META-INF\orm.xml`:
 [source,xml]
 ----
 <?xml version="1.0" encoding="UTF-8"?>
 <entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
-  <named-query name="get.open.order.positions.for.order">
-    <query><![CDATA[SELECT op FROM OrderPosition op where op.order.id = ? AND op.state NOT IN (PAYED, CANCELLED)]]></query>
+  <named-query name="find.dish.with.max.price">
+    <query><![SELECT dish FROM DishEntity dish WHERE dish.price <= :maxPrice]]></query>
   </named-query>
   ...
 </hibernate-mapping>
 ----
-To avoid redundant occurrences of the query name (`get.open.order.positions.for.order`) we define the constants for each named query:
+When your application is started, all these static queries will be created as prepared statements. This allows better performance and also ensures that you get errors for invalid JPQL queries when you start your app rather than later when the query is used.
+
+To avoid redundant occurrences of the query name (`get.open.order.positions.for.order`) we define a constant for each named query:
 [source,java]
 ----
-package io.oasp.gastronomy.restaurant.general.common.api.constants;
- 
 public class NamedQueries {
-  public static final String GET_OPEN_ORDER_POSITIONS_FOR_ORDER= "get.open.order.positions.for.order"; 
+  public static final String FIND_DISH_WITH_MAX_PRICE = "find.dish.with.max.price"; 
 }
 ----
-Note that changing the name of the java constant (`GET_OPEN_ORDER_POSITIONS_FOR_ORDER`) can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
+Note that changing the name of the java constant (`FIND_DISH_WITH_MAX_PRICE`) can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
 
-The following listing shows how to use this query (in class `StaffMemberDaoImpl`, remember to adapt `StaffMemberDao`!):
+The following listing shows how to use this query:
 [source,java]
 ----
-public List<StaffMember> getStaffMemberByName(String firstName, String lastName) {
-  Query query = getEntityManager().createNamedQuery(NamedQueries.STAFFMEMBER_SEARCH_BY_NAME);
-        
-  query.setParameter("firstName", firstName);
-  query.setParameter("lastName", lastName);
-        
+public List<DishEntity> findDishByMaxPrice(BigDecimal maxPrice) {
+  Query query = getEntityManager().createNamedQuery(NamedQueries.FIND_DISH_WITH_MAX_PRICE);
+  query.setParameter("maxPrice", maxPrice);
   return query.getResultList();
 }
 ----
-The EntityManager contains a method called `createNamedQuery(String)`, which takes as parameter the name of the query and creates a new query object. As the query has two parameters, these have to be set using the `setParameter(String, Object)` method. +
-Note that using the `createQuery(String)` method, which takes as parameter the query as string (this string already contains the parameters) is not allowed as this makes the application vulnerable to SQL injection attacks. +
-When the method `getResultList()` is invoked, the query is executed and the result is delivered as list. As an alternative, there is a method called `getSingleResult()`, which returns the entity if the query returned exactly one and throws an exception otherwise.
+Via `EntityManager.createNamedQuery(String)` we create an instance of `Query` for our predefined static query.
+Next we use `setParameter(String, Object)` to provide a parameter (`maxPrice`) to the query. This has to be done for all parameters of the query.
 
-=== Using Queries to Avoid Bidirectional Relationships 
-With the usage of queries it is possible to avoid bidirectional relationships, which have some disadvantages (see xref:relationships[relationships]). So for example to get all `WorkingTime`'s for a specific `StaffMember` without having an attribute in the `StaffMember`'s class that stores these `WorkingTime`'s, the following query is needed:
-[source,xml]
-----
-<query name="working.time.search.by.staff.member">
-
-  <![CDATA[select work from WorkingTime work where work.staffMember = :staffMember]]>
-
-</query>
-----    
-The method looks as follows (extract of class `WorkingTimeDaoImpl`):
-[source,java]
-----
-public List<WorkingTime> getWorkingTimesForStaffMember(StaffMember staffMember) {
-  Query query = getEntityManager().createNamedQuery(NamedQueries.WORKING_TIMES_SEARCH_BY_STAFFMEMBER);
-  query.setParameter("staffMember", staffMember);
-  return query.getResultList();
-}
-----
-Do not forget to adapt the `WorkingTimeDao` interface and the `NamedQueries` class accordingly.
-
-To get a more detailed description of how to create queries using JPQL, please have a look https://docs.oracle.com/javaee/7/tutorial/persistence-querylanguage.htm#BNBTG[here] or http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/api/jpql/JpqlSyntax.html#JPQL_STATEMENT[here].
-
-== Dynamic Queries
-For dynamic queries we recommend to use http://www.querydsl.com/[QueryDSL]. It allows to implement queries in a powerful but readable and type-safe way (unlike Criteria API). If you already know JPQL you will quickly be able to read and write QueryDSL code. It feels like JPQL but implemented in Java instead of plain text.
-
-Please be aware that code-generation can be painful especially with large teams. We therefore recommend to use QueryDSL without code-generation. Here is an example from our sample application:
-
-[source,java]
-----
-  public List<OrderEntity> findOrders(OrderSearchCriteriaTo criteria) {
-
-    OrderEntity order = Alias.alias(OrderEntity.class);
-    EntityPathBase<OrderEntity> alias = Alias.$(order);
-    JPAQuery query = new JPAQuery(getEntityManager()).from(alias);
-    Long tableId = criteria.getTableId();
-    if (tableId != null) {
-      query.where(Alias.$(order.getTableId()).eq(tableId));
-    }
-    OrderState state = criteria.getState();
-    if (state != null) {
-      query.where(Alias.$(order.getState()).eq(state));
-    }
-    applyCriteria(criteria, query);
-    return query.list(alias);
-  }
-----
-
-== Using Wildcards
-For flexible queries it is often required to allow wildcards (especially in xref:dynamic_queries[dynamic queries]). While users intuitively expect glob syntax the SQL and JPQL standards work different. Therefore a mapping is required (see http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/api/jpql/JpqlSyntax.html#PATTERN_VALUE[here]).
-
-== Pagination
-The OASP provides the method `findPaginated` in `AbstractGenericDao` that executes a given query (for now only QueryDSL is supported) with pagination parameters based on `SearchCriteriaTo`. So all you need to do is derive your individual search criteria objects from `SearchCriteriaTo`, prepare a QueryDSL-query with the needed custom search criterias, and call `findPaginated`. Here is an example from our sample application:
-
-[source,java]
-----
-  @Override
-  public PaginatedListTo<OrderEntity> findOrders(OrderSearchCriteriaTo criteria) {
-
-    OrderEntity order = Alias.alias(OrderEntity.class);
-    EntityPathBase<OrderEntity> alias = Alias.$(order);
-    JPAQuery query = new JPAQuery(getEntityManager()).from(alias);
-
-    Long tableId = criteria.getTableId();
-    if (tableId != null) {
-      query.where(Alias.$(order.getTableId()).eq(tableId));
-    }
-    OrderState state = criteria.getState();
-    if (state != null) {
-      query.where(Alias.$(order.getState()).eq(state));
-    }
-
-    return findPaginated(criteria, query, alias);
-  }
-----
-
-Then the query allows pagination by setting `pagination.size` (`SearchCriteriaTo.getPagination().setSize(Integer)`) to the number of hits per page and `pagination.page` (`SearchCriteriaTo.getPagination().setPage(int)`) to the desired page.
-If you allow the client to specify `pagination.size`, it is recommended to limit this value on the server side (`SearchCriteriaTo.limitMaximumPageSize(int)`) to prevent performance problems or DOS-attacks.
-If you need to also return the total number of hits available, you can set `SearchCriteria.getPagination().setTotal(boolean)` to `true`.
-
-=== Pagination example
-
-For the table entity we can make a search request by accessing the REST endpoint with pagination support like in the following examples:
-
-
-
-[source,json]
-----
-POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
-{
-  "pagination": { 
-    "size":2,
-    "total":true
-  }
-}
-
-//Response
-{
-    "pagination": {
-        "size": 2,
-        "page": 1,
-        "total": 11
-    },
-    "result": [
-        {
-            "id": 101,
-            "modificationCounter": 1,
-            "revision": null,
-            "waiterId": null,
-            "number": 1,
-            "state": "OCCUPIED"
-        },
-        {
-            "id": 102,
-            "modificationCounter": 1,
-            "revision": null,
-            "waiterId": null,
-            "number": 2,
-            "state": "FREE"
-        }
-    ]
-}
-----
-
-NOTE: As we are requesting with the `total` property set to `true` the server responds with the total count of rows for the query.
-
-For retrieving a concrete page, we provide the `page` attribute with the desired value. Here we also left out the `total` property so the server doesn't incur on the effort to calculate it:
-
-[source,json]
-----
-POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
-{
-  "pagination": { 
-    "size":2, 
-    "page":2
-  }
-}
-
-//Response
-
-{
-    "pagination": {
-        "size": 2,
-        "page": 2,
-        "total": null
-    },
-    "result": [
-        {
-            "id": 103,
-            "modificationCounter": 1,
-            "revision": null,
-            "waiterId": null,
-            "number": 3,
-            "state": "FREE"
-        },
-        {
-            "id": 104,
-            "modificationCounter": 1,
-            "revision": null,
-            "waiterId": null,
-            "number": 4,
-            "state": "FREE"
-        }
-    ]
-}
----- 
-
-
-
-
-
-== Query Meta-Parameters
-Queries can have meta-parameters and the OASP currently provides support for _timeout_.
-The OASP provides the method `applyCriteria` in `AbstractGenericDao` that applies meta-parameters to a query based on `SearchCriteriaTo`.
-If you already use the pagination support (see above), you do not need to call `applyCriteria` manually, as it is called internally by `findPaginated`.
+Note that using the `createQuery(String)` method, which takes the entire query as string (that may already contain the parameter) is not allowed to avoid SQL injection vulnerabilities.
+When the method `getResultList()` is invoked, the query is executed and the result is delivered as `List`. As an alternative, there is a method called `getSingleResult()`, which returns the entity if the query returned exactly one and throws an exception otherwise.
