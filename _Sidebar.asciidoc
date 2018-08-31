@@ -28,6 +28,8 @@
 * link:guide-transactions[Transaction Handling]
 * link:guide-aop[AOP]
 * link:guide-jpa[JPA]
+* link:guide-repository[Repository]
+* link:guide-dao[DAO]
 * link:guide-auditing[Auditing]
 * link:guide-database-migration[Database Migration]
 * link:guide-accessibility[Accessibility]
