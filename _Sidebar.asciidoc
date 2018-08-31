@@ -31,7 +31,7 @@
 * link:guide-repository[Repository]
 * link:guide-dao[DAO]
 * link:guide-jpa-query[Queries]
-* link:guide-n1-problem[N+1 Problem]
+* link:guide-jpa-performance[JPA Performance]
 * link:guide-auditing[Auditing]
 * link:guide-database-migration[Database Migration]
 * link:guide-accessibility[Accessibility]
