@@ -12,7 +12,7 @@ E.g. to find all https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/cor
 ----
 SELECT dish FROM DishEntity dish WHERE dish.price <= :maxPrice
 ----
-Here `dish` is used as alias (variable name) for our selected `DishEntity` (what refers to the simple name of the Java entity class). With `dish.price` we are referring to the Java property `price` (`getPrice()`/`setPrice(...)`) in `DishEntity`. A named variable provided from outside (the search criteria at runtime) is specified with a colon (`:`) as prefix. Here with `:maxPrice` we reference to a variable that needs to be set via `query.setParameter("maxPrice", maxPriceValue);`. JPQL also supports indexed parameters (`?`) but they are discouraged because they easily cause confusion and mistakes.
+Here `dish` is used as alias (variable name) for our selected `DishEntity` (what refers to the simple name of the Java entity class). With `dish.price` we are referring to the Java property `price` (`getPrice()`/`setPrice(...)`) in `DishEntity`. A named variable provided from outside (the search criteria at runtime) is specified with a colon (`:`) as prefix. Here with `:maxPrice` we reference to a variable that needs to be set via `query.setParameter("maxPrice", maxPriceValue)`. JPQL also supports indexed parameters (`?`) but they are discouraged because they easily cause confusion and mistakes.
 
 === Using Queries to Avoid Bidirectional Relationships 
 With the usage of queries it is possible to avoid exposing relationships or modelling bidirectional relationships, which have some disadvantages (see link:guide-jpa#relationships[relationships]). This is especially desired for relationships between entities of different business components.
