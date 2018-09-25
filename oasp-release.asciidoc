@@ -5,7 +5,7 @@ toc::[]
 
 This page documents how to create and publish a release of OASP4J.
 
-For each release there is a https://github.com/oasp/oasp4j/milestones[milestone] that contains an issue for creating the release itself (what is referred to as +<issue>+).
+For each release there is a https://github.com/oasp/oasp4j/milestones[milestone] that contains an issue for creating the release itself (the github issue of that issue is referred as +«issue»+). The release version is referred as «x.y.z».
 
 == Releasing the code
 To release the code follow these steps.
@@ -15,27 +15,22 @@ To release the code follow these steps.
 [source,bash]
 git clone https://github.com/oasp/oasp4j.git
 +
-* Ensure your repository is up-to-date:
+* In case you want to build a (bug fix) release from a different branch, switch to that branch:
++
+[source,bash]
+git checkout -b develop-«x.y» origin/develop-«x.y»
++
+* Ensure your branch is up-to-date:
 +
 [source,bash]
 git pull
-+
-* Switch (from develop) to the master branch:
-+
-[source,bash]
-git checkout master
-+
-* Merge the develop branch into master:
-+
-[source,bash]
-git merge develop
 +
 * Ensure that the result is what you want to release (+mvn clean install+).
 * Bump the release version by removing the +-SNAPSHOT+ from +oasp4j.version+ property in top-level +pom.xml+.
 * Create an annotated tag for your release:
 +
 [source,bash]
-git tag -a release/x.y.z -m "#<issue>: tagged x.y.z"
+git tag -a release/x.y.z -m "#«issue»: tagged x.y.z"
 +
 e.g For release 2.5.0 the command would look like
 +
@@ -114,7 +109,7 @@ image::images/release/pgp_key_publish.png[,width="450", link="images/release/pgp
 * Go to the root of OASP4J project and run following command. Make sure there are no spaces between comma separated profiles.
 +
 [source,bash]
-mvn clean deploy -P deploy,!all
+mvn clean deploy -P deploy
 +
 * A pop will appear asking for passphrase for PGP key. Enter the passphrase and press "OK".
 
@@ -132,20 +127,29 @@ image::images/release/ossrh_publish_error_forbidden.png[,width="950", link="imag
 * Refresh the repository and copy the URL.
 * Create a vote for the release and paste the URL of the staging repository.
 * After the vote has passed with success go back to OSSRH and and click on +Release+ to publish the release and stage to maven central.
-* Switch back to the +develop+ branch and merge from +master+:
-+
-[source,bash]
-git checkout develop
-git merge master
-+
 * Edit the top-level +pom.xml+ and change +oasp4j.version+ property to the next planned release version including the +-SNAPSHOT+ suffix.
 * Commit and push the changes:
 +
 [source,bash]
-git commit -m "#<issue>: open next snapshot version"
+git commit -m "#«issue»: open next snapshot version"
 git push
 +
-
+* In case you build the release from a branch other that `develop` ensure to follow the next steps. Otherwise you are done here and can continue to the next section. To merge the changes (bug fixes) onto develop do:
++
+[source,bash]
+git checkout develop
+git merge develop-«x.y»
++
+* You most probably will have a conflict in the top-level `pom.xml`. Then resolve this conflict. In any case edit this `pom.xml` and ensure that it is still pointing to the latest planned `SNAPSHOT` for the `develop` branch.
+* If there are local changes to the top-level `pom.xml`, commit them:
++
+[source,bash]
+git commit -m "#«issue»: open next snapshot version"
++
+* Push the changes of your `develop` branch:
++
+[source,bash]
+git push
 
 == Releasing the documentation
 
@@ -172,7 +176,7 @@ git push origin
 +
 * In case you have rejected changes or merged content, you also need to integrate these changes back into the forge wiki.
 * Build the documentation PDF as described by https://github.com/oasp/oasp-docgen/wiki#usage[docgen] or fetch it from the automtic jenkins build job (report and pdf located at http://oasp-ci.cloudapp.net/jenkins/job/oasp4j-wiki/ ) which runs after every change of wiki.
-* Create a new folder for your version in your checkout of https://github.com/oasp/oasp.github.io/tree/master/oasp4j[oasp.github.io/oasp4j] (as +x.y.z+).
+* Create a new folder for your version in your checkout of https://github.com/oasp/oasp.github.io/tree/master/oasp4j[oasp.github.io/oasp4j] (as +«x.y.z»+).
 * Copy the just generated +OASP4J.pdf+ into the new release version folder.
 * Copy the +index.html+ from the previous release to the new release version folder.
 * Edit the new copy of +index.html+ and replace all occurrences of the version to the new release as well as the release date.
@@ -182,13 +186,13 @@ git push origin
 mvn site
 mvn site:deploy
 +
-* Review that the maven site is intact and copy it to the new release version folder (from +oasp4j/target/oasp4j/maven+ to +oasp.github.io/oasp4j/x.y.z/maven+).
+* Review that the maven site is intact and copy it to the new release version folder (from +oasp4j/target/oasp4j/maven+ to +oasp.github.io/oasp4j/«x.y.z»/maven+).
 * Update the link in the oasp4j/index.html to the latest stable documentation.
 * Add, commit and push the new release version folder.
 +
 [source,bash]
-git add x.y.z
-git commit -m "oasp/oasp4j#<issue>: released documentation"
+git add «x.y.z»
+git commit -m "oasp/oasp4j#«issue»: released documentation"
 git push
 
 

@@ -17,15 +17,19 @@ For only war packaging (arguments before `archetype:generate` identifies oasp ar
 
 [source,bash]
 ---- 
-mvn -DarchetypeVersion=2.4.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp
+mvn -DarchetypeVersion=3.0.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1.0-SNAPSHOT -Dpackage=io.oasp.application.sampleapp 
 ---- 
 
-For war and ear packaging (argumens before `archetype:generate` identifies oasp artifact): 
-[source]
----- 
-mvn -DarchetypeVersion=2.4.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp 
--DearProjectName=enterprise-ear
----- 
+Further providing additional properties (using `-D` parameter) you can customize the generated app:
+
+.Options for app template
+[options="header"]
+|=======================
+|*property*|*comment*|*example*
+|`dbType`  |Choose the type of RDBMS to use (`hana`, `oracle`, `mssql`, `postgresql`, `mariadb`, `mysql`, etc.)|`-DdbTpye=postgresql`
+|`batch`|Option to add an `batch` module|`-Dbatch=batch`
+|`earProjectName`|Option to add an EAR module with the given name|`-DearProjectName=ear`
+|=======================
 
 === From Eclipse
 To create a new application, you should have installed OASP IDE. After that, you should follow this Eclipse steps to create your application:
@@ -44,25 +48,21 @@ image::https://cloud.githubusercontent.com/assets/11404205/7963678/43421092-0a14
 
 == What is generated
 
-OASP archetype generates a Maven Modules Project. It has 3 Maven Modules and a pom.xml file:
+The application template (archetype) generates a Maven multi-module project. It has the following modules:
 
-* xxx-core: This Maven Module Project constains the different Java classes in our application and the application configuration (beans definition, security configuration, access to database configuration, etc).
+* `api`: module with the API (REST service interfaces, transferobjects, datatypes, etc.) to be imported by other apps as a maven dependency in order to invoke and consume the offered (micro)services.
+* `core`: maven module containing the core of the application.
+* `batch`: optional module for link:guide-batch-layer[batch](es)
+* `server`: module that bundles the entire app (`core` with optional `batch`) as a WAR file.
+* `ear`: optional maven module is responsible to packaging the application as a EAR file.
 
-* xxx-ear: This module is responsible to packaging the application as a EAR file.
+The toplevel `pom.xml` of the generated project has the following features:
 
-* xxx-server: This module is the responsible to package the application as a WAR file. It has as a dependency the core module.
-
-* pom.xml: 
-
-** Properties definition: Spring-boot version, Java version, server port, database port.
-
-** Modules definition: Imports for 3 modules (core, EAR and server).
-
-** Dependency Management: Spring-boot, OASP4J-BOM and JUnit dependencies.
-
-** Maven plugin compiler to compile the application to desired Java version.
-
-** Profiles for Testing??? TODO
+* Properties definition: Spring-boot version, Java version, etc.
+* Modules definition for the modules (described above)
+* Dependency management: define versions for dependencies of the technology stack that are recommended and work together in a compatible way.
+* Maven plugins with desired versions and configuration
+* Profiles for link:guide-testing[test stages]
 
 === Core Module
 

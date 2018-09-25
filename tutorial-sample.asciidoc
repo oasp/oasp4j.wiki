@@ -1,9 +1,9 @@
 :toc: macro
 toc::[]
 
-= Sample restaurant application
+= Sample My-Thai-Star application
 
-The restaurant application is an example implementation for an OASP4J web application. It is used not only for demo purposes but also as the basis to build the OASP4J archetype for a new application.
+The My-Thai-Star application is an example implementation for an OASP4J web application. It is used not only for demo purposes but also as the basis to build the OASP4J archetype for a new application.
 
 The application showcases the following aspects of the architecture:
 
